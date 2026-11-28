@@ -1,12 +1,12 @@
-# Informe de seguimiento · 28/11/2026
+# Cierre diario · 28/11/2026
 
-`GR-2026-11-28-1647-84310b` · cita este identificador al reenviar el informe.
+`GR-2026-11-28-2246-a8bca3` · cita este identificador al reenviar el informe.
 
-> ⚠️ Certificado con avisos: mediciones no recientes: body_battery_live.
+> ⚠️ Certificado con avisos: mediciones no recientes: sleep_hrv.
 
 > **Hoy: 🔴 rojo — Prioriza recuperar.** RPE ≤ 4 · volumen 0–50 %.
 >
-> **Por qué:** lo marca Híbrido Garmin + local (15); señales: Sueño 2,5 h, puntuación 22, deuda 6,1 h en 3 noches · ACWR 1.26.
+> **Por qué:** lo marca Híbrido Garmin + local (19); señales: Sueño 2,5 h, puntuación 22, deuda 6,1 h en 3 noches · ACWR 1.26.
 >
 > **Qué hacer:** Movilidad, zona 2 suave (30–40 min) o descanso. Sin cargas máximas ni WOD intensos.
 
@@ -14,16 +14,16 @@
 
 | RPE máximo | Volumen | HRV | FC reposo | Sueño | Garmin Readiness |
 |--:|--:|--:|--:|--:|--:|
-| 4 | 0–50 % | 51 ms | 55 lpm | 2,53 h | 3/100 |
+| 4 | 0–50 % | 51 ms | 52 lpm | 2,53 h | 3/100 |
 
 <details><summary>Cómo se decide (modelos)</summary>
 
 | Modelo | Puntuación | Zona | Papel |
 |---|--:|---|---|
 | Recuperación oficial | — | pendiente | oficial |
-| Híbrido Garmin + local | 15 | rojo | salvaguarda |
-| Modelo experimental | 63 | ámbar | sombra |
-| Modelo de compatibilidad | 23 | rojo | compatibilidad |
+| Híbrido Garmin + local | 19 | rojo | salvaguarda |
+| Modelo experimental | 64 | ámbar | sombra |
+| Modelo de compatibilidad | 29 | rojo | compatibilidad |
 | Garmin Training Readiness | 3 | — | contexto |
 
 _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conservadora entre el modelo oficial, el híbrido y el experimental. Un rojo prevalece siempre; si no hay rojo y algún modelo está pendiente, sin datos o es de otro día, queda pendiente. Un rojo de otro día sigue limitando hasta que llegue el dato de hoy._
@@ -56,26 +56,49 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-11-28-1352-09d72f (28/11 13:52):
-- Nueva noche registrada: HRV 51 → 51 ms, sueño 2,57 → 2,53 h, FC reposo 55 → 55 lpm.
+Frente al informe GR-2026-11-28-1647-84310b (28/11 16:47):
+- Híbrido: 15 → 19 (+4).
+- v3: 63 → 64 (+1).
 
-## Actividad de hoy
+## Balance del día
 
 _Sin sesiones registradas._
 
-**¿Encaja con la decisión?** Sin sesiones registradas todavía hoy.
+## Balance de la semana
 
-**Carga 7 días:** 192 en 10 sesiones (+42 % vs. semana previa) · sRPE 1.903 · monotonía 0,73.
+- Carga 7 días: **192** en 10 sesiones (+42 % vs. semana previa).
+- sRPE 7 días 1.903 · monotonía 0,73 · strain 1.382.
+- Fatiga acumulada: ATL 25,0, CTL 14,9, TSB -10,0 (CTL insuficiente: la forma no se interpreta todavía).
+
+## Previsión orientativa para mañana
+
+- Objetivo de sueño esta noche: **8,5 h** (necesidad + parte de la deuda de 6,1 h).
+- La decisión de mañana dependerá del sueño y la HRV de esta noche; no se anticipa.
 
 ## Gráficas
 
 ![RPE frente al máximo del día](charts/rpe.svg)
 
+_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 4, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
+
 ![Carga](charts/load.svg)
 
-![Sesiones](charts/sessions.svg)
+![Disponibilidad](charts/readiness.svg)
 
-_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 4, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
+## Validación de modelos
+
+_¿La puntuación de la mañana anticipa cuánto te cuesta entrenar? Se compara con tu esfuerzo relativo (RPE × duración frente a la carga cardiaca, dentro de cada tipo de sesión). Un modelo útil tiene correlación negativa: puntuación baja → el mismo trabajo te cuesta más._
+
+**El v3 todavía no muestra relación clara con el esfuerzo: se mantiene el v2.**
+
+| Modelo | ρ esfuerzo | IC 90 % | Días |
+|---|--:|---|--:|
+| Oficial v2 | -0,12 | -0,46 a 0,24 | 23 |
+| Híbrido | -0,16 | -0,49 a 0,20 | 23 |
+| v3 (en pruebas) | -0,16 | -0,49 a 0,20 | 23 |
+| Decisión operativa | -0,14 | -0,47 a 0,22 | 23 |
+
+- Días entrenados con predicción: 24; por encima del RPE máximo del día: 15.
 
 ## Recuperación: tendencias de 28 días
 
@@ -119,16 +142,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-11-28-1647-84310b`
+- **Identificador del informe:** `GR-2026-11-28-2246-a8bca3`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-11-28-1645 · datos sincronizados a las 16:46
-- **Antigüedad:** fin del sueño hace 4,3 h ✓ · última HRV hace 12,6 h ✓ · última FC hace 1,9 h ✓ · último Body Battery hace 4,2 h !
+- **Ciclo:** 2026-11-28-2245 · datos sincronizados a las 22:46
+- **Antigüedad:** fin del sueño hace 10,3 h ✓ · última HRV hace 18,6 h ! · última FC hace 2,7 h ✓ · último Body Battery hace 2,7 h ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 15/15 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-11-28 16:47 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-11-28 22:46 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
