@@ -1,27 +1,32 @@
 <!-- cycle_id: 2026-11-29-0830-post-sleep -->
-**En breve:** recuperación oficial alta, pero la salvaguarda con Garmin pide cautela: hoy toca recuperar.
-🟢 Recuperación oficial 85/100 · confianza alta (sin dato oficial de ayer para comparar)
-🌙 Sueño 10,4 h · puntuación 90 (deuda 5,0 h en 3 noches)
-🏋️ Carga: 10 sesiones en 7 días, carga 192 (+42 % vs. semana previa)
-❤️ HRV media 7 días 61,7 ms, por encima de tu rango normal (47–59 ms)
-Orientación: sin turno hoy ni mañana; RPE ≤ 4, movilidad o zona 2 suave.
+**En breve:** la recuperación oficial es alta, pero la salvaguarda con Garmin marca rojo: hoy toca recuperar.
+🟢 Recuperación oficial 85/100 · confianza alta
+🌙 Sueño 10,4 h · puntuación 90
+🏋️ Carga: 11 sesiones en 7 días, 220 de carga (+63 % vs. semana previa)
+❤️ HRV 7 días 61,7 ms, por encima de tu rango normal (47,4–59,2)
+Orientación: día libre; RPE ≤ 4, movilidad o zona 2 suave de 30–40 min.
 
-**Qué explica la puntuación.** La decisión es roja porque el híbrido con Garmin (49; Garmin Training Readiness 21) es el más conservador. Pesan a favor la HRV, la FC en reposo (53 lpm, −3 vs. mediana) y el estrés de ayer (28 vs. 33). En contra, la carga (ACWR 1,26). El modelo experimental (77, verde) es más permisivo y aún no está validado.
+## Qué explica la puntuación
+- ↑ HRV media 7 días 61,7 ms (+16 % vs. base 53 ms); FC en reposo 53 lpm (−3 vs. mediana).
+- ↑ Estrés Garmin ayer 28 (mediana 33).
+- ↓ Carga: ACWR 1,26. Garmin Training Readiness 21 empuja el híbrido a 49 (rojo); el experimental (77) es más permisivo y no manda.
+- → Sueño 10,4 h, pero deuda de 5,0 h en 3 noches.
 
-**Carga reciente.** sRPE semanal 1.903, monotonía 0,73 y RPE registrado en todas las sesiones. El 27/11 hubo front squat (RPE 7), WOD (7,5) y press (5). El análisis por reglas marca el 34 % de sesiones con RPE ≥ 8 y 5 casos de dos días duros seguidos.
+## Carga reciente
+Semana con sRPE 1903, monotonía 0,73. Hoy hay una sesión de fuerza (54 min, carga 28) sin RPE: anótalo con el ID i216006001. Sensaciones en Intervals: 0 de 14 días.
 
-**Prioridades**
-1. Sueño: adelanta 30–45 min la hora de acostarte, sobre todo antes de un TN.
-2. Distribución de la intensidad: intercala RPE 5–6 entre sesiones duras, con ≥ 48 h entre esfuerzos máximos.
-3. Sensaciones: registra fatiga, agujetas y ánimo en Intervals (0 de 14 días).
+## 3 prioridades
+1. **Sueño:** adelanta 30–45 min la hora de acostarte, sobre todo antes de un TN.
+2. **Intensidad:** 10 de 29 sesiones con RPE fueron ≥ 8; intercala RPE 5–6 y deja ≥ 48 h entre esfuerzos máximos.
+3. **Registro:** RPE el mismo día y sensaciones cada mañana.
 
-**Plan 7 días** (respetando el rojo de hoy)
-- Dom 29: movilidad o zona 2 suave, RPE ≤ 4.
-- Lun 30: si mañana la decisión mejora, fuerza moderada RPE 6.
-- Mar 1 (MT): suave, RPE ≤ 5; acuéstate pronto.
-- Mié 2 (TN): descanso o movilidad; siesta antes del turno.
-- Jue 3: recuperación del TN, solo suave.
-- Vie 4: una sesión dura (RPE 7–8) solo si la decisión es verde.
-- Sáb 5: técnica y zona 2, RPE 5–6.
+## Plan 7 días
+- dom 29: suave/movilidad (decisión roja, RPE ≤ 4)
+- lun 30: exigente, si mañana sigue sin rojo
+- mar 01 (MT): movilidad o descanso
+- mié 02 (TN): moderada por la mañana
+- jue 03: descanso, prioriza dormir
+- vie 04: exigente
+- sáb 05: moderada
 
-_Herramienta de entrenamiento; no es un diagnóstico médico._
+La decisión de cada día manda sobre este plan. No es un diagnóstico médico.
