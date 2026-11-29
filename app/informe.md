@@ -1,6 +1,6 @@
 # Informe matutino · 29/11/2026
 
-`GR-2026-11-29-1047-8c5548` · cita este identificador al reenviar el informe.
+`GR-2026-11-29-1107-cacae0` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🔴 rojo — Prioriza recuperar.** RPE ≤ 4 · volumen 0–50 %.
 >
@@ -20,7 +20,7 @@
 |---|--:|---|---|
 | Recuperación oficial | 85 | verde | oficial |
 | Híbrido Garmin + local | 49 | rojo | salvaguarda |
-| Modelo experimental | — | pendiente | sombra |
+| Modelo experimental | 77 | verde | sombra |
 | Modelo de compatibilidad | 81 | verde | compatibilidad |
 | Garmin Training Readiness | 21 | — | contexto |
 
@@ -54,10 +54,8 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-11-29-1012-8373a1 (29/11 10:12):
-- **Decisión:** pendiente → **rojo**.
-- Híbrido: 74 → 49 (-25).
-- Nueva noche registrada: HRV — → 56 ms, sueño — → 10,43 h, FC reposo 55 → 53 lpm.
+Frente al informe GR-2026-11-29-1047-8c5548 (29/11 10:47):
+- Sin cambios en los datos.
 
 ## Qué ha cambiado respecto a tu línea base
 
@@ -70,9 +68,9 @@ Frente al informe GR-2026-11-29-1012-8373a1 (29/11 10:12):
 
 ## Incertidumbre
 
-- Confianza de los datos: **baja** (sueño de hoy sin confirmar)
-- Confianza de la recomendación: **baja** (sin evaluación completa hoy)
-- El modelo experimental (pendiente) es más permisivo que la decisión (rojo); se aplica la más conservadora.
+- Confianza de los datos: **alta**
+- Confianza de la recomendación: **media** (modelo experimental aún sin validar frente a tu rendimiento real (modo sombra))
+- El modelo experimental (verde) es más permisivo que la decisión (rojo); se aplica la más conservadora.
 
 ## Plan del día
 
@@ -124,16 +122,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-11-29-1047-8c5548`
+- **Identificador del informe:** `GR-2026-11-29-1107-cacae0`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-11-29-0830 · datos sincronizados a las 10:46 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 27 min ✓ · última HRV hace 30 min ✓ · última FC hace 12 min ✓ · último Body Battery hace 30 min ✓
+- **Ciclo:** 2026-11-29-0830-post-sleep · datos sincronizados a las 11:06
+- **Antigüedad:** fin del sueño hace 47 min ✓ · última HRV hace 50 min ✓ · última FC hace 32 min ✓ · último Body Battery hace 50 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 15/15 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-11-29 10:47 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-11-29 11:07 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
