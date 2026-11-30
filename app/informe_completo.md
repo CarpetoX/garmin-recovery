@@ -1,6 +1,6 @@
 # Garmin Recovery · Informe de tarde
 
-Lunes, 30 de noviembre de 2026 · 16:49 · `GR-2026-11-30-1649-976ae1`
+Lunes, 30 de noviembre de 2026 · 21:27 · `GR-2026-11-30-2127-d1c70a`
 
 ```cards
 Decisión|Entrenar con control|RPE máx. 7|yellow
@@ -36,7 +36,7 @@ Carga 7 días|13 sesiones|sRPE 1908|unavailable
 
 ⚠️ Franjas de Sync sin ejecutar o recuperadas tarde: 11-29 16:45, 11-29 22:45, 11-30 08:30.
 
-La calidad describe los datos disponibles, no el software. No se han incorporado mediciones posteriores al ciclo.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (21:26), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
@@ -80,7 +80,7 @@ La HRV está 30 % por encima de su mediana; la FC en reposo está 2 lpm por deba
 | Modelo de compatibilidad | 🟢 94/100 | compatibilidad |
 | Garmin Training Readiness | ⚪ 64/100 | contexto |
 | Tiempo de recuperación Garmin | 24,6 h | contexto |
-| Índice personal experimental | 82/100 | provisional |
+| Índice personal experimental | 78/100 | provisional |
 
 _Divergencia entre modelos:_ El modelo experimental (verde) es más permisivo que la decisión (ámbar); se aplica la más conservadora.
 
@@ -133,7 +133,7 @@ No se incorporan siestas no confirmadas.
 
 | Ventana | FC diurna | FC nocturna |
 |---|---|---|
-| Hoy* | 92,9 lpm | 57,1 lpm |
+| Hoy* | 88,3 lpm | 57,1 lpm |
 | 3 días | 68,8 lpm | 59,7 lpm |
 | 7 días | 74,2 lpm | 58,1 lpm |
 | 28 días | 76,9 lpm | 60,7 lpm |
@@ -153,8 +153,8 @@ Cobertura histórica fusionada (días con dato de 28):
 
 ### Estrés y Body Battery
 
-- Estrés medio: 22, máximo 97.
-- Body Battery: último valor 48/100, medido a las 15:30.
+- Estrés medio: 26, máximo 97.
+- Body Battery: último valor 33/100, medido a las 20:12.
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 24,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -333,7 +333,7 @@ Turno: hoy libre, mañana MT (08–22).
 ### Recomendaciones
 
 1. **Entrenar con control** — Mantén técnica y fuerza submáxima; reduce volumen un 20–30 % y evita series al fallo y WOD máximos.
-2. Ajusta la sesión de hoy con las reglas por tipo del informe del ciclo (`app/informe.md`).
+2. Prioriza el próximo sueño y comprueba al despertar si HRV, FC en reposo y puntuación de sueño se acercan a tus referencias.
 3. Registra sensaciones y fatiga percibida en Intervals: ayudan a contextualizar la recuperación tras varios entrenamientos exigentes.
 
 ## 8. Análisis de mejora física y recuperación
@@ -416,4 +416,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟡 E
 
 ---
 
-Traza: informe de tarde · ciclo 2026-11-30-1645 · generado 30/11/2026 16:49 Europe/Madrid · certificado READY · sync_run_id 46454463934.
+Traza: informe de tarde · ciclo 2026-11-30-1645 · generado 30/11/2026 21:27 Europe/Madrid · certificado READY · sync_run_id 46454463934.
