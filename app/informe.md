@@ -1,6 +1,6 @@
 # Cierre diario · 30/11/2026
 
-`GR-2026-11-30-2127-d1c70a` · cita este identificador al reenviar el informe.
+`GR-2026-11-30-2150-a0722b` · cita este identificador al reenviar el informe.
 
 > ⚠️ Certificado con avisos: 3 franja(s) de Sync sin ejecutar ni recuperar.
 
@@ -57,7 +57,7 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-11-30-1649-976ae1 (30/11 16:49):
+Frente al informe GR-2026-11-30-2127-d1c70a (30/11 21:27):
 - Sin cambios en los datos.
 
 ## Balance del día
@@ -152,16 +152,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-11-30-2127-d1c70a`
+- **Identificador del informe:** `GR-2026-11-30-2150-a0722b`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-11-30-1645 · datos sincronizados a las 21:26 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 13,2 h ✓ · última HRV hace 13,2 h ✓ · última FC hace 71 min ✓ · último Body Battery hace 75 min ✓
+- **Ciclo:** 2026-11-30-1645 · datos sincronizados a las 21:49 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 13,6 h ✓ · última HRV hace 13,6 h ✓ · última FC hace 1,6 h ✓ · último Body Battery hace 1,6 h ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 16/20 (+4 sin RPE por diseño: calentamiento/técnica) (sin RPE: 30/11 09:18, 30/11 09:56, 30/11 10:29, 30/11 15:33)
 - **Ejecución:** 3 franja(s) de Sync perdidas (29/11 16:45, 29/11 22:45, 30/11 08:30)
 - **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-11-30 21:27 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-11-30 21:50 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
