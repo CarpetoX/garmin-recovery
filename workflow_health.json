@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-29T19:38:10.903299+01:00",
+  "checked_at": "2026-11-30T01:22:20.610700+01:00",
   "repository": "CarpetoX/garmin-recovery",
   "status": "attention",
   "workflows": {
@@ -7,7 +7,7 @@
       "last_completed_conclusion": "cancelled",
       "last_completed_at": "2026-11-29T16:25:43Z",
       "last_success_at": "2026-11-29T12:11:38+01:00",
-      "last_success_age_hours": 7.44,
+      "last_success_age_hours": 13.18,
       "latest_run_url": "https://github.com/CarpetoX/garmin-recovery/actions/runs/46283900555",
       "latest_run_event": "schedule"
     },
@@ -15,7 +15,7 @@
       "last_completed_conclusion": "skipped",
       "last_completed_at": "2026-11-29T16:25:47Z",
       "last_success_at": "2026-11-29T12:12:18+01:00",
-      "last_success_age_hours": 7.43,
+      "last_success_age_hours": 13.17,
       "latest_run_url": "https://github.com/CarpetoX/garmin-recovery/actions/runs/46283957762",
       "latest_run_event": "workflow_run"
     },
@@ -23,7 +23,7 @@
       "last_completed_conclusion": "skipped",
       "last_completed_at": "2026-11-29T16:25:52Z",
       "last_success_at": "2026-11-29T12:12:43+01:00",
-      "last_success_age_hours": 7.42,
+      "last_success_age_hours": 13.16,
       "latest_run_url": "https://github.com/CarpetoX/garmin-recovery/actions/runs/46283966764",
       "latest_run_event": "workflow_run"
     },
@@ -31,7 +31,7 @@
       "last_completed_conclusion": "skipped",
       "last_completed_at": "2026-11-29T16:25:59Z",
       "last_success_at": "2026-11-29T12:13:11+01:00",
-      "last_success_age_hours": 7.42,
+      "last_success_age_hours": 13.15,
       "latest_run_url": "https://github.com/CarpetoX/garmin-recovery/actions/runs/46283976422",
       "latest_run_event": "workflow_run"
     }
@@ -72,13 +72,14 @@
       "severity": "warning",
       "code": "sync_slot_not_recovered",
       "slots": [
-        "2026-11-29T16:45:00+01:00"
+        "2026-11-29T16:45:00+01:00",
+        "2026-11-29T22:45:00+01:00"
       ],
       "cron_missed": [
-        "2026-11-28T16:45:00+01:00",
         "2026-11-28T22:45:00+01:00",
         "2026-11-29T08:30:00+01:00",
-        "2026-11-29T16:45:00+01:00"
+        "2026-11-29T16:45:00+01:00",
+        "2026-11-29T22:45:00+01:00"
       ]
     },
     {
@@ -91,7 +92,7 @@
     {
       "severity": "warning",
       "code": "report_gate_not_current",
-      "last_due_slot": "2026-11-29T16:45:00+01:00",
+      "last_due_slot": "2026-11-29T22:45:00+01:00",
       "last_ready_cycle": "2026-11-29-0830-post-sleep"
     }
   ],
@@ -100,9 +101,8 @@
     "state": "attention",
     "due": 4,
     "matched": 0,
-    "recovered_count": 3,
+    "recovered_count": 2,
     "recovered": [
-      "2026-11-28T16:45:00+01:00",
       "2026-11-28T22:45:00+01:00",
       "2026-11-29T08:30:00+01:00"
     ],
@@ -112,16 +112,18 @@
     "recovered_by_unattributed": [],
     "dispatch_caller_verified": true,
     "cron_missed": [
-      "2026-11-28T16:45:00+01:00",
       "2026-11-28T22:45:00+01:00",
       "2026-11-29T08:30:00+01:00",
-      "2026-11-29T16:45:00+01:00"
+      "2026-11-29T16:45:00+01:00",
+      "2026-11-29T22:45:00+01:00"
     ],
     "uncovered": [
-      "2026-11-29T16:45:00+01:00"
+      "2026-11-29T16:45:00+01:00",
+      "2026-11-29T22:45:00+01:00"
     ],
     "missed": [
-      "2026-11-29T16:45:00+01:00"
+      "2026-11-29T16:45:00+01:00",
+      "2026-11-29T22:45:00+01:00"
     ],
     "manual_runs_counted_as_schedule": false,
     "dispatch_origin_verified": true,
@@ -141,7 +143,6 @@
     "effective_date": "2026-10-10",
     "note": "repository_dispatch is compatible with Apps Script but sender unverified; workflow_dispatch caller unverified; only schedule confirms GitHub cron.",
     "recovered_by_apps_script_verified": [
-      "2026-11-28T16:45:00+01:00",
       "2026-11-28T22:45:00+01:00",
       "2026-11-29T08:30:00+01:00"
     ],
@@ -153,7 +154,7 @@
     "state": "ready",
     "cycle_id": "2026-11-29-0830-post-sleep",
     "last_verified_at": "2026-11-29T11:07:39.452659+01:00",
-    "age_hours": 8.51,
+    "age_hours": 14.24,
     "last_sync_run_id": 46250627064,
     "report_delivered": "not_verified"
   },
@@ -161,7 +162,7 @@
     "state": "failed",
     "current_stage": "sync",
     "sync_run_id": 46283900555,
-    "age_minutes": 133.0,
+    "age_minutes": 477.2,
     "stages": {
       "sync": {
         "run_id": 46283900555,
@@ -174,14 +175,14 @@
   },
   "operational_quality_v28": {
     "version": "2.8",
-    "checked_at": "2026-11-29T19:38:10.903299+01:00",
+    "checked_at": "2026-11-30T01:22:20.610700+01:00",
     "observation_scope": "monitor_bounded_lookback; not 7d_or_28d_slo",
     "schedule_state": "missed_uncovered",
     "due_observed": 4,
     "cron_confirmed": 0,
-    "recovered_unattributed": 3,
+    "recovered_unattributed": 2,
     "cron_confirmed_pct": 0.0,
-    "sync_started_or_recovered_pct": 75.0,
+    "sync_started_or_recovered_pct": 50.0,
     "backup_sender_verified": null,
     "last_sync_event": "schedule",
     "last_sync_origin": "github_schedule",
@@ -206,7 +207,7 @@
   },
   "origin_monitor_v292": {
     "version": "2.9.2",
-    "checked_at": "2026-11-29T18:38:23.690772+00:00",
+    "checked_at": "2026-11-30T00:22:30.339466+00:00",
     "cycle_id": "2026-11-29-0830-post-sleep",
     "origin": {
       "source": "unknown",
@@ -228,7 +229,7 @@
   },
   "report_status_v34": {
     "version": "3.4",
-    "checked_at": "2026-11-29T19:38:23.804029+01:00",
+    "checked_at": "2026-11-30T01:22:30.442508+01:00",
     "scheduled_slots": {
       "state": "attention",
       "due_matured_count": 4,
@@ -272,10 +273,8 @@
       "note": "GitHub JSON publication, not ChatGPT message delivery."
     },
     "post_sleep": {
-      "state": "supplement_data_ready_once",
-      "supplement_ids": [
-        "2026-11-29-0830-post-sleep"
-      ],
+      "state": "no_post_sleep_supplement",
+      "supplement_ids": [],
       "duplicate_certificate_ids": [],
       "orphan_certificate_ids": [],
       "invalid_certificate_ids": [],
@@ -292,7 +291,7 @@
   },
   "monitor_v297": {
     "version": "2.9.7",
-    "checked_at": "2026-11-29T19:38:25.407766+01:00",
+    "checked_at": "2026-11-30T01:22:31.515756+01:00",
     "cycle_id": "2026-11-29-0830-post-sleep",
     "current_cycle": {
       "state": "cycle_unverified",
