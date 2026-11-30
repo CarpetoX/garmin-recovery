@@ -7,13 +7,13 @@
     "schema_version": 2,
     "ledger_version": "2.8.0",
     "purpose": "Historical data-readiness ledger (not an outgoing notification receipt)",
-    "count": 179
+    "count": 180
   },
-  "source_bytes_sha256": "545ceac611b015dafade559087e16c0d8dbdc00439a0de035f33546f3d86df6a",
-  "source_ledger_sha256": "1f36752701658096305185365d3ee70cbc37abdce1c8815d7498242c81102b1a",
-  "source_cycle_count": 179,
-  "source_cycles_sha256": "4b51854645cdac50980f0041503964b9bdcc40105b40fa076e20a0d145e2470d",
-  "shard_index_bytes_sha256": "388dbfc48bf002e41d8845ffd59533a3a5b242fb180286f7d2ccfd6d58d5c315",
+  "source_bytes_sha256": "767e3f3eca6933036843f4f2e04859ad90967bff92b030dcf43ec05172ec5662",
+  "source_ledger_sha256": "08c7ddcdb0b95cc7864315f55131807232b21438633cc03a82178042b8506337",
+  "source_cycle_count": 180,
+  "source_cycles_sha256": "9c056748b9f67f11b00c47d11b228f5f62e383cec16cc9f95a75bf68f37e124a",
+  "shard_index_bytes_sha256": "875b8c650ef755940e20d729c65afcb001541162d557c570b6c4212c274f0005",
   "shard_index_name": "index.json",
   "snapshot_payloads_stored_only_in_shards": true,
   "cycles": [
@@ -15511,6 +15511,93 @@
         "recovery_state": "assessed",
         "recovery_confidence": "high",
         "snapshot_sha256": "92a5368fa4954851f89077354837e12d38d608e6ad14a07e7ff1714b2954bf4b",
+        "state": "data_ready",
+        "notification_delivery": "unverified",
+        "notice": "No ChatGPT delivery acknowledgment is available to GitHub Actions."
+      }
+    },
+    {
+      "record_index": 179,
+      "cycle_id": "2026-11-30-1645",
+      "shard_ref": {
+        "path": "shards/2026-11-30/0001.json",
+        "offset": 0
+      },
+      "metadata": {
+        "entry_schema_version": 2,
+        "certificate_kind": "scheduled_cycle",
+        "parent_cycle_id": null,
+        "cycle_id": "2026-11-30-1645",
+        "ready_at": "2026-11-30T16:49:55.869307+01:00",
+        "slot_at": "2026-11-30T16:45:00+01:00",
+        "target_report_at": "17:10",
+        "sync_run_id": 46454463934,
+        "crossfit_run_id": 46454790024,
+        "chain": {
+          "sync": {
+            "id": 46454463934,
+            "event": "workflow_dispatch",
+            "started_at": "2026-11-30T16:47:58+01:00",
+            "finished_at": "2026-11-30T16:48:25+01:00",
+            "conclusion": "success"
+          },
+          "heart": {
+            "id": 46454567641,
+            "event": "workflow_run",
+            "started_at": "2026-11-30T16:48:31+01:00",
+            "finished_at": "2026-11-30T16:49:12+01:00",
+            "conclusion": "success"
+          },
+          "advanced": {
+            "id": 46454713510,
+            "event": "workflow_run",
+            "started_at": "2026-11-30T16:49:17+01:00",
+            "finished_at": "2026-11-30T16:49:37+01:00",
+            "conclusion": "success"
+          },
+          "crossfit": {
+            "id": 46454790024,
+            "event": "workflow_run",
+            "started_at": "2026-11-30T16:49:42+01:00",
+            "finished_at": "2026-11-30T16:49:45+01:00",
+            "conclusion": "publishing_in_same_job"
+          }
+        },
+        "source_generated_at": {
+          "daily_summary.json": "2026-11-30T16:48:17.244706+01:00",
+          "weekly_summary.json": "2026-11-30T16:48:17.244706+01:00",
+          "garmin_status.json": "2026-11-30T16:48:53.423048+01:00",
+          "garmin_heart_rate.json": "2026-11-30T16:48:53.423048+01:00",
+          "recovery_assessment.json": "2026-11-30T16:49:29.806749+01:00",
+          "advanced_analytics.json": "2026-11-30T16:49:28.339307+01:00",
+          "data_quality.json": "2026-11-30T16:49:28.339307+01:00",
+          "crossfit_insights.json": "2026-11-30T16:49:49.814810+01:00"
+        },
+        "measurement_provenance": {
+          "confirmed_sleep": {
+            "state": "recent",
+            "measured_at": "2026-11-30T08:13:37+01:00"
+          },
+          "sleep_hrv": {
+            "state": "recent",
+            "measured_at": "2026-11-30T08:13:01+01:00"
+          },
+          "heart_rate_live": {
+            "state": "recent",
+            "measured_at": "2026-11-30T15:34:00+01:00"
+          },
+          "body_battery_live": {
+            "state": "recent",
+            "measured_at": "2026-11-30T15:30:00+01:00"
+          },
+          "resting_hr_summary": {
+            "state": "daily_summary_not_instantaneous",
+            "measured_at": null
+          }
+        },
+        "recovery_state": "assessed",
+        "recovery_confidence": "high",
+        "snapshot_sha256": "6e34ed81746ec22cc9243e0bf490c6f683ac2560000454aeb8d9749c3179712f",
         "state": "data_ready",
         "notification_delivery": "unverified",
         "notice": "No ChatGPT delivery acknowledgment is available to GitHub Actions."
