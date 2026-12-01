@@ -271,7 +271,16 @@ def _plan(root, result, today, sessions):
             legs = muscle_recovery.compute(cf, today).get("legs")
         except (OSError, ValueError, KeyError, TypeError):
             legs = None  # sin detalle de ejercicios: el plan sigue siendo válido sin este margen
-        return week_plan.plan(today, shifts, sessions, dec.get("zone"), (dec.get("guidance") or {}).get("rpe_max"), legs)
+        profile, raw = None, {}
+        try:  # V8.19: perfil personal por posición en el ciclo de turnos
+            import csv
+            raw = json.loads((Path(root) / "shift_calendar.json").read_text(encoding="utf-8")).get("days") or {}
+            with open(Path(root) / "history" / "daily.csv", encoding="utf-8") as fh:
+                profile = week_plan.cycle_profile(list(csv.DictReader(fh)), raw)
+        except (OSError, ValueError, KeyError, TypeError):
+            profile = None
+        return week_plan.plan(today, shifts, sessions, dec.get("zone"), (dec.get("guidance") or {}).get("rpe_max"), legs,
+                              profile, raw)
     except (OSError, ValueError, KeyError):
         return []
 

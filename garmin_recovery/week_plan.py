@@ -23,7 +23,38 @@ def _num(v):
     return v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
 
 
-def plan(today: str, shifts: dict, sessions: list, zone: str | None, rpe_max, legs: dict | None = None) -> list[dict]:
+PROFILE_MIN_DAYS = 5      # días de historial mínimos en una posición del ciclo para usarla
+PROFILE_LOW_SCORE = 65    # recuperación oficial media por debajo de la cual no se planifica duro
+
+
+def days_after_tn(day: str, shifts_by_day: dict) -> int | None:
+    """Días transcurridos desde la última TN (1 = el día siguiente); None si no hay TN en los 4 días previos."""
+    t = date.fromisoformat(day)
+    for k in range(1, 5):
+        if shifts_by_day.get((t - timedelta(days=k)).isoformat()) == "TN":
+            return k
+    return None
+
+
+def cycle_profile(daily_rows: list[dict], shifts_by_day: dict) -> dict:
+    """V8.19: recuperación oficial media de TUS días libres según los días tras la última TN («+2», «+3»…)."""
+    acc: dict[str, list[float]] = {}
+    for r in daily_rows:
+        d = str(r.get("date") or "")[:10]
+        try:
+            v = float(r.get("v2_score"))
+        except (TypeError, ValueError):
+            continue
+        if not d or shifts_by_day.get(d):
+            continue
+        k = days_after_tn(d, shifts_by_day)
+        if k and k >= 2:
+            acc.setdefault(f"+{k}", []).append(v)
+    return {k: {"score": round(sum(v) / len(v), 1), "days": len(v)} for k, v in acc.items()}
+
+
+def plan(today: str, shifts: dict, sessions: list, zone: str | None, rpe_max, legs: dict | None = None,
+         profile: dict | None = None, raw_shifts: dict | None = None) -> list[dict]:
     t0 = date.fromisoformat(today)
     hard_days = sorted({date.fromisoformat(s["date"]) for s in sessions
                         if isinstance(s, dict) and _num(s.get("rpe")) is not None and s["rpe"] >= HARD_RPE
@@ -55,8 +86,14 @@ def plan(today: str, shifts: dict, sessions: list, zone: str | None, rpe_max, le
             in_window = sum(1 for h in hard_days if d - timedelta(days=6) <= h < d)
             next_info = shifts.get((d + timedelta(days=1)).isoformat()) or {}
             legs_blocked = bool(legs) and d.isoformat() < legs["until"]
+            k = days_after_tn(d.isoformat(), raw_shifts or {}) if profile else None
+            prof = (profile or {}).get(f"+{k}") if k else None
+            weak_day = bool(prof) and prof["days"] >= PROFILE_MIN_DAYS and prof["score"] < PROFILE_LOW_SCORE
             if legs_blocked:
                 kind, why = "moderate", "día libre; tren superior o aeróbico tras la serie dura reciente de piernas"
+            elif weak_day:
+                kind, why = "moderate", (f"día libre +{k} tras TN: en tu historial recuperas peor ese día "
+                                         f"(media {str(prof['score']).replace('.', ',')}, {prof['days']} días)")
             elif in_window < MAX_HARD_PER_WEEK and gap_ok:
                 kind, why = "hard", "día libre con margen para una sesión exigente"
                 hard_days.append(d)
@@ -80,4 +117,5 @@ def to_markdown(rows: list[dict]) -> str:
     for r in rows:
         lines.append(f"| {r['dow']} {r['date'][8:]}/{r['date'][5:7]} | {SHIFT_ES.get(r['shift'], r['shift'])} | {KIND_ES[r['kind']]} | {r['why']} |")
     return "\n".join(lines) + ("\n\nPlan orientativo por reglas (máx. 3 sesiones con RPE ≥ 8 por semana, separadas ≥ 48 h, solo en días libres). "
+                              "Los días libres en los que tu recuperación media tras la TN es baja quedan en moderado. "
                               "Se recalcula en cada informe y la decisión del día manda sobre él.")
