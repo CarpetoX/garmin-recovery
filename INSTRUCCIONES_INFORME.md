@@ -6,7 +6,7 @@ Estas son las instrucciones que sigue la tarea programada «Informe Garmin Recov
 
 - Solo lectura: no modifiques archivos ni hagas commits. Responde en español.
 - Usa únicamente cifras presentes en los archivos; nunca inventes ni extrapoles. Si falta un dato, dilo.
-- La decisión del día es `app/readiness_v3.json → decision` (`zone`, `guidance`, `registry`, `divergence`): la más conservadora entre v2 oficial, híbrido y v3. Nunca uses `readiness.guidance` como decisión.
+- La decisión del día es `app/readiness_v3.json → decision` (`zone`, `guidance`, `registry`, `divergence`): la más conservadora entre v2 oficial y v3, que el híbrido puede bajar un nivel (nunca impone un rojo él solo, V8.19). Nunca uses `readiness.guidance` como decisión.
 - Si `readiness.state` es `pending` o el sueño no está confirmado (`morning_sleep_status.json`), dilo y no autorices intensidad alta.
 - La frescura se mide por las marcas de tiempo de las muestras, no por `generated_at`. Un día de FC parcial no es FC en reposo; un Body Battery con retraso no es una medición nueva.
 - No hay causalidad en las comparaciones; no presentes variaciones porcentuales entre semanas si la cobertura no está completa. Una sesión sin registro no demuestra un día de descanso; solo cuentan como descanso los días confirmados por el atleta (`app/readiness_v3.json → rest_days` y `trend_28d[].rest_confirmed`).

@@ -14,7 +14,7 @@ import xml.dom.minidom
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .decision import operative_zone
+from .decision import decision_zone
 from .readiness import GUIDANCE
 
 GR_RE = re.compile(r"^GR-\d{4}-\d{2}-\d{2}-\d{4}-[0-9a-f]{6}$")
@@ -51,8 +51,8 @@ def validate(root: str | Path = ".", max_age_minutes: float | None = None, now: 
     voting = [m for m in dec.get("registry") or [] if m.get("used_in_decision")]
     if voting:
         checks += 1
-        _check(errors, dec.get("zone") == operative_zone([m.get("zone") for m in voting]),
-               "json: la decisión no es la más conservadora de los modelos")
+        _check(errors, dec.get("zone") == decision_zone(voting),
+               "json: la decisión no sigue la regla oficial + experimental con salvaguarda del híbrido")
     if dec.get("zone") in GUIDANCE:
         checks += 1
         ref = GUIDANCE[dec["zone"]]

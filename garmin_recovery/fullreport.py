@@ -248,8 +248,8 @@ def build_full_report(root, result: dict, report_id: str = "", charts_dir=None) 
         add(f"\n**{why_changed.heading(wc)}**\n\n" + why_changed.to_markdown(wc))
     except Exception as exc:  # noqa: BLE001 — bloque opcional
         optional_blocks.failed("why_changed", exc)
-    add("\nLas puntuaciones no son equivalentes entre sí. La decisión es la zona más conservadora entre el modelo oficial, el híbrido y el experimental; "
-        "un rojo prevalece. El índice personal es provisional y no es una medida clínica.")
+    add("\nLas puntuaciones no son equivalentes entre sí. La decisión es la zona más conservadora entre el modelo oficial y el experimental, que el híbrido puede bajar un nivel; "
+        "un rojo del oficial o del experimental prevalece. El índice personal es provisional y no es una medida clínica.")
 
     # 3 ------------------------------------------------------------------
     add("\n## 3. Sueño y recuperación nocturna\n")

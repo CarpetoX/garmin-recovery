@@ -56,7 +56,7 @@ class ValidateTests(unittest.TestCase):
                 m["zone"] = "red"
         data["decision"]["zone"] = "green"
         p.write_text(json.dumps(data), encoding="utf-8")
-        self.assertIn("json: la decisión no es la más conservadora de los modelos", validate(d)["errors"])
+        self.assertIn("json: la decisión no sigue la regla oficial + experimental con salvaguarda del híbrido", validate(d)["errors"])
 
     def test_detects_missing_chart_and_bad_id(self):
         d = self.copy()

@@ -39,7 +39,7 @@ Paquete `garmin_recovery/` que se ejecuta dentro de *Advanced Analytics* (paso n
 
 **V5.6, validación antes de publicar:** después de generar el informe, `python -m garmin_recovery validate` comprueba 30 puntos, entre ellos:
 - el contrato de `readiness_v3.json`;
-- que la decisión sea la más conservadora de los modelos;
+- que la decisión siga la regla de modelos (v2/v3 más conservador, híbrido como salvaguarda de un nivel);
 - que ningún ajuste del plan supere el RPE máximo;
 - que las fechas estén ordenadas y lleguen hasta hoy;
 - que el identificador GR sea correcto en la cabecera, el certificado y `reports.csv`, sin duplicados;
@@ -97,7 +97,7 @@ Nunca supera el RPE máximo de la decisión. Por la tarde compara lo planificado
 
 **V5.4, calidad de datos del informe:** cada informe lleva un identificador (`GR-AAAA-MM-DD-HHMM-xxxxxx`) para poder citarlo y rastrearlo. Incluye "Qué ha cambiado desde el informe anterior", calculado a partir de `history/reports.csv`, una foto por ciclo. Las cargas de fuerza se muestran con su unidad real: total y por mancuerna, con barra, indicada en máquina o en máquina de discos. Hay una sección de acciones pendientes: RPE que faltan por ID exacto, ejercicios con la unidad sin especificar y sensaciones sin registrar. Se añaden pautas específicas para el box según la zona y las gráficas de recuperación con medias de 7 días en todas las franjas.
 
-**Decisión operativa y registro de modelos** (`decision`, V5.2): conviven varias puntuaciones (v2 oficial, híbrido Garmin + local, v3 en pruebas, compatibilidad V2.2 y Garmin Training Readiness). `decision.registry` declara versión, rol, escala y regla de cada una, y la **zona operativa es la más conservadora entre v2, híbrido y v3**: un rojo prevalece siempre; si no hay rojo y alguno está pendiente, sin datos o es de otro día, la decisión queda pendiente. La recomendación del día es `decision.guidance`, nunca `readiness.guidance`. El v3 incluye desde V5.2 el estrés de Garmin del día anterior (completo) frente a tu línea base.
+**Decisión operativa y registro de modelos** (`decision`, V5.2): conviven varias puntuaciones (v2 oficial, híbrido Garmin + local, v3 en pruebas, compatibilidad V2.2 y Garmin Training Readiness). `decision.registry` declara versión, rol, escala y regla de cada una, y la **zona operativa es la más conservadora entre v2 y v3, y el híbrido puede bajarla un nivel** (V8.19: ya no impone un rojo él solo); un rojo de v2 o v3 prevalece siempre; si no hay rojo y alguno está pendiente, sin datos o es de otro día, la decisión queda pendiente. La recomendación del día es `decision.guidance`, nunca `readiness.guidance`. El v3 incluye desde V5.2 el estrés de Garmin del día anterior (completo) frente a tu línea base.
 
 **Certificado del informe** (`certificate` en `app/readiness_v3.json`, V5.1): ciclo y runs de la cadena, hora real de sincronización (detecta Sync fuera de franja), antigüedad de cada medición por su marca temporal, huellas SHA-256 de las fuentes, coherencia v3/v2 de los valores de hoy y estado de entrega declarado como no verificable desde los datos. **Integridad del entrenamiento** (`training_integrity`): sesiones ↔ RPE emparejadas por ID exacto, RPE sin actividad, fechas discrepantes y sesiones sin RPE (no se rellenan ni estiman).
 

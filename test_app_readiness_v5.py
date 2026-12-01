@@ -299,6 +299,18 @@ class DecisionTests(unittest.TestCase):
         self.assertEqual(d["decided_by"], ["recovery_assessment_v2", "readiness_hybrid"])
         self.assertTrue(d["divergence"])
 
+    def test_hybrid_red_alone_lowers_one_level_v819(self):
+        d = self.decide("green", "red", "green")
+        self.assertEqual(d["zone"], "yellow")
+        self.assertEqual(d["base_zone"], "green")
+        self.assertIn("readiness_hybrid", d["decided_by"])
+
+    def test_hybrid_red_with_official_yellow_is_red_v819(self):
+        self.assertEqual(self.decide("yellow", "red", "green")["zone"], "red")
+
+    def test_hybrid_yellow_lowers_green_v819(self):
+        self.assertEqual(self.decide("green", "yellow", "green")["zone"], "yellow")
+
     def test_v3_can_only_make_it_stricter(self):
         d = self.decide("green", "green", "red")
         self.assertEqual(d["zone"], "red")

@@ -6,8 +6,13 @@ rol, regla) y deriva UNA decisión operativa con una regla conservadora:
 
 * Modelo oficial: ``recovery_assessment_v2`` (política del repositorio),
   hasta que el v3 se valide frente al rendimiento real.
-* Zona operativa = la MÁS CONSERVADORA entre el oficial (v2), el híbrido
-  (que incorpora Garmin Training Readiness) y el v3 en sombra.
+* Zona base = la MÁS CONSERVADORA entre el oficial (v2) y el v3 en sombra.
+* V8.19: el híbrido (que incorpora Garmin Training Readiness) es una
+  salvaguarda que puede BAJAR la zona base un nivel (verde → ámbar,
+  ámbar → rojo), pero ya no impone un rojo él solo. Motivo (backtest
+  18/10–30/11, 24 mañanas): 6 de 7 rojos los forzó la regla «Garmin < 35»,
+  con v2 en verde y sensaciones «algo cansado / como esperaba»; Garmin
+  Training Readiness ya incluye la carga aguda, que la app cuenta aparte.
 * Orden de prudencia (de más a menos estricto): rojo → pendiente → ámbar →
   verde. Un rojo de cualquier modelo prevalece siempre; si ninguno es rojo y
   alguno está pendiente, sin datos o es de otro día, la decisión es "pendiente"
@@ -92,29 +97,54 @@ def operative_zone(zones: list) -> str:
     return min(effective, key=lambda z: ORDER[z])
 
 
+def apply_safeguard(base: str, hybrid_zone) -> str:
+    """El híbrido baja la zona base como mucho un nivel; sin dato, la decisión queda pendiente."""
+    if hybrid_zone not in ORDER or hybrid_zone == "unavailable":
+        return operative_zone([base, "unavailable"])
+    if base == "unavailable":
+        # Sin el oficial no hay nada que matizar: el rojo del híbrido se mantiene (criterio prudente).
+        return "red" if hybrid_zone == "red" else base
+    if base == "red" or ORDER[hybrid_zone] >= ORDER[base]:
+        return base
+    return "yellow" if base == "green" else "red"
+
+
+def decision_zone(voting: list[dict]) -> str:
+    """Zona operativa a partir de los modelos que votan (misma regla que operative_decision)."""
+    base = operative_zone([m.get("zone") for m in voting if m.get("id") != "readiness_hybrid"])
+    hybrid = next((m for m in voting if m.get("id") == "readiness_hybrid"), None)
+    return apply_safeguard(base, hybrid.get("zone")) if hybrid else base
+
+
 def operative_decision(readiness_v3: dict, legacy: dict, daily_summary: dict,
                        garmin_readiness, guidance_table: dict, model_validated: bool,
                        today: str | None = None) -> dict:
     registry = model_registry(readiness_v3, legacy, daily_summary, garmin_readiness, today)
     voting = [m for m in registry if m["used_in_decision"]]
-    zones = [m["zone"] for m in voting]
     missing = [m["id"] for m in voting if m["zone"] is None]
-    zone = operative_zone(zones)
+    base_models = [m for m in voting if m["id"] != "readiness_hybrid"]
+    base = operative_zone([m["zone"] for m in base_models])
+    zone = decision_zone(voting)
     deciding = [m["id"] for m in voting if (m["zone"] or "unavailable") == zone]
+    if zone != base and "readiness_hybrid" not in deciding:
+        deciding.append("readiness_hybrid")
     v3_zone = readiness_v3.get("zone")
     divergence = []
     if v3_zone in ORDER and zone in ORDER and ORDER[v3_zone] > ORDER[zone]:
         divergence.append(f"El modelo experimental ({ZONE_ES[v3_zone]}) es más permisivo que la decisión ({ZONE_ES[zone]}); "
                           "se aplica la más conservadora.")
+    if zone != base:
+        divergence.append(f"El híbrido (Garmin Training Readiness + local) baja la zona un nivel: de {ZONE_ES[base]} a {ZONE_ES[zone]}.")
     spread = [m["zone"] for m in voting if m["zone"] in ORDER]
     agreement = "total" if len(set(spread)) == 1 and not missing else "parcial"
     guidance = dict(guidance_table[zone])
     return {
         "zone": zone, "zone_es": ZONE_ES[zone], "guidance": guidance, "crossfit": CROSSFIT[zone],
         "official_model": "recovery_assessment_v2" if not model_validated else "readiness_v3",
-        "rule": ("Zona operativa = la más conservadora entre el modelo oficial, el híbrido y el experimental. Un rojo prevalece "
-                 "siempre; si no hay rojo y algún modelo está pendiente, sin datos o es de otro día, queda pendiente. "
-                 "Un rojo de otro día sigue limitando hasta que llegue el dato de hoy."),
+        "rule": ("Zona operativa = la más conservadora entre el modelo oficial y el experimental; el híbrido (Garmin + local) "
+                 "puede bajarla un nivel, pero no impone un rojo él solo. Si algún modelo está pendiente, sin datos o es de otro "
+                 "día, queda pendiente. Un rojo de otro día sigue limitando hasta que llegue el dato de hoy."),
+        "base_zone": base,
         "decided_by": deciding, "missing_models": missing,
         "agreement": agreement, "divergence": divergence,
         "registry": registry,

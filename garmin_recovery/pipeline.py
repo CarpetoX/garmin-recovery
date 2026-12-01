@@ -122,7 +122,7 @@ def run(root: str | Path = ".", now: datetime | None = None, write: bool = True)
         "today_sources": dict(x.split(":", 1) for x in ((daily.get(today) or {}).get("sources") or "").split("|") if ":" in x),
         "mode": "shadow",
         "mode_note": ("Modelo experimental en paralelo: no sustituye recovery_assessment.json. La recomendación del día es "
-                      "decision.guidance (la más conservadora entre modelos), no readiness.guidance."),
+                      "decision.guidance (oficial/experimental, con el híbrido como salvaguarda de un nivel), no readiness.guidance."),
     }
     from .backtest import update as update_validation
     from .report import slot_for
