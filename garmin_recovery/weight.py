@@ -12,6 +12,28 @@ def _num(v):
     return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and 20 <= float(v) <= 400 else None
 
 
+def from_wellness(rows, today: str) -> list[dict]:
+    """V8.19: pesos de Garmin Connect que llegan por Intervals.icu (wellness.json), como entradas del registro."""
+    out = []
+    for r in rows or []:
+        if not isinstance(r, dict):
+            continue
+        d, w = str(r.get("id") or "")[:10], _num(r.get("weight"))
+        if d and w is not None and d <= today:
+            bf = r.get("bodyFat")
+            fat = float(bf) if isinstance(bf, (int, float)) and not isinstance(bf, bool) and 2 <= bf <= 70 else None
+            out.append({"date": d, "weight_kg": w, "source": "báscula vía Garmin", "fat_pct": fat})
+    return out
+
+
+def merge(registro: dict | None, wellness_rows, today: str) -> dict:
+    """Registro dictado + pesos de Garmin; si un día tiene ambos, manda lo que dijo el atleta."""
+    entries = [e for e in (registro or {}).get("entries") or [] if isinstance(e, dict)]
+    have = {str(e.get("date")) for e in entries}
+    extra = [e for e in from_wellness(wellness_rows, today) if e["date"] not in have]
+    return {"entries": entries + extra}
+
+
 def build(registro: dict | None, today: str) -> dict | None:
     pts = []
     for e in (registro or {}).get("entries") or []:
@@ -20,7 +42,8 @@ def build(registro: dict | None, today: str) -> dict | None:
         pts.append({"date": str(e["date"]), "time": e.get("time"), "weight": _num(e["weight_kg"]),
                     "derived": str(e.get("source") or "").lower().startswith("deriv"),
                     "source": e.get("source") or "", "note": e.get("note") or "",
-                    "fat_pct": _num(e.get("fat_pct")) if e.get("fat_pct") is not None else None,
+                    "fat_pct": (float(e["fat_pct"]) if isinstance(e.get("fat_pct"), (int, float)) and not isinstance(e.get("fat_pct"), bool)
+                                and 2 <= e["fat_pct"] <= 70 else None),
                     "muscle_kg": e.get("muscle_kg"), "water_pct": e.get("water_pct")})
     if not pts:
         return None

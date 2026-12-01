@@ -199,7 +199,9 @@ def _live_extras(root: Path, result: dict) -> dict:
     try:
         from . import weight
         reg = json.loads((root / "peso_registro.json").read_text(encoding="utf-8")) if (root / "peso_registro.json").exists() else None
-        out["weight"] = weight.build(reg, today)
+        wl_path = root / "wellness.json"
+        wl = json.loads(wl_path.read_text(encoding="utf-8")) if wl_path.exists() else []
+        out["weight"] = weight.build(weight.merge(reg, wl if isinstance(wl, list) else [], today), today)
     except Exception as exc:  # noqa: BLE001 — opcional
         optional_blocks.failed("web:weight", exc)
     try:  # V8.13: benchmarks, máximos estimados, gimnasia e historial de carga
