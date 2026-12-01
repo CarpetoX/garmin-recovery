@@ -1,14 +1,25 @@
-from garmin_recovery.notify import watchdog_message, main_watchdog
+import io
+import os
+import unittest
+from contextlib import redirect_stdout
+from unittest import mock
+
+from garmin_recovery.notify import main_watchdog, watchdog_message
 
 
-def test_watchdog_message_names_slot_and_fix():
-    m = watchdog_message("08:30")
-    assert "08:30" in m["title"]
-    assert "instalarActivadoresGarmin" in m["message"]
-    assert m["priority"] == 4
+class Watchdog(unittest.TestCase):
+    def test_message_names_slot_and_fix(self):
+        m = watchdog_message("08:30")
+        self.assertIn("08:30", m["title"])
+        self.assertIn("instalarActivadoresGarmin", m["message"])
+        self.assertEqual(m["priority"], 4)
+
+    def test_without_topic_is_noop(self):
+        env = {k: v for k, v in os.environ.items() if k != "NTFY_TOPIC"}
+        with mock.patch.dict(os.environ, env, clear=True), redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(main_watchdog("16:45"), 0)
+        self.assertIn("sin_tema", out.getvalue())
 
 
-def test_watchdog_without_topic_is_noop(monkeypatch, capsys):
-    monkeypatch.delenv("NTFY_TOPIC", raising=False)
-    assert main_watchdog("16:45") == 0
-    assert "sin_tema" in capsys.readouterr().out
+if __name__ == "__main__":
+    unittest.main()
