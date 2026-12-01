@@ -1,11 +1,11 @@
 # Resumen semanal · 25/11–01/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-01-1443-8f21c6`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-01-1649-7be8c7`)._
 
 ## En una frase
 
 - 11 sesiones (+0); HRV de 7 días por encima de tu rango normal; 4 de 7 noches con datos por debajo de 7,5 h de sueño; 4 de 4 días comprobados por encima del RPE máximo.
-- Decisión registrada en 7/7 días: ámbar 1 · rojo 6.
+- Decisión registrada en 7/7 días: ámbar 2 · rojo 5.
 
 ## Gráficas de la semana
 
@@ -74,7 +74,7 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 
 ## Puntualidad de los informes
 
-**16 de 19** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
+**17 de 20** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
 
 | Fecha | Franja | Sync | Informe listo | Margen |
 |---|---|--:|--:|--:|
@@ -97,6 +97,7 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 | 30/11 | 16:45 | 16:48 | 16:49 | 20 min ✓ |
 | 30/11 | 22:45 | 22:48 | 22:49 | 20 min ✓ |
 | 01/12 | 08:30 | 08:33 | 08:34 | 30 min ✓ |
+| 01/12 | 16:45 | 16:48 | 16:49 | 20 min ✓ |
 
 ## Calidad de los datos
 
