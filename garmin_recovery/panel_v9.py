@@ -633,6 +633,29 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
     tab_ent = train_load + adh_card + '<div class="grid">' + sessions + metcons + "</div>"
 
     # =================== PROGRESO
+    # V8.19: récords con cargas reales (no estimadas) por repeticiones
+    try:
+        from . import pr_records as _rec
+        recs = _rec.load(root)
+    except Exception as exc:  # noqa: BLE001 — opcional
+        from .optional_blocks import failed
+        failed("web:records", exc)
+        recs = []
+    rec_rows = ""
+    for r in [x for x in recs if x.get("best")][:10]:
+        cells = " · ".join(f'{b["reps"]}×<b>{num(b["load"], 1)}</b>' for b in r["best"])
+        new = "".join(f'<span class="up">🏆 {num(p["load"], 1)} kg × {p["reps"]} el {ddmm(p["date"])} (antes {num(p["prev"], 1)})</span>'
+                      for p in r["recent_prs"])
+        rec_rows += (f'<div class="sk"><b>{esc(str(r["exercise"]).capitalize())}</b>'
+                     f'<small>{_ses(r["sessions"])} · última {ddmm(r["last"])} · {r["prs_total"]} '
+                     f'{"récord batido" if r["prs_total"] == 1 else "récords batidos"}</small><p>{cells} kg</p>{new}</div>')
+    n_new = sum(len(r["recent_prs"]) for r in recs)
+    records_card = card("Mis récords",
+                        (takeaway(f'<b>{n_new}</b> {"récord nuevo" if n_new == 1 else "récords nuevos"} en los últimos 7 días.', "ok") if n_new else "")
+                        + (rec_rows + '<p class="muted">Carga real más alta levantada para cada número de repeticiones (barra, kg totales). '
+                           'Un récord es superar tu mejor carga anterior con esas repeticiones o más.</p>' if rec_rows else
+                           '<p class="muted">Aún no hay series de barra registradas.</p>'),
+                        "lo que has levantado de verdad, sin estimar")
     ap = ex.get("athlete_progress") or {}
     mx_rows = ""
     for m in [x for x in ap.get("maxes") or [] if isinstance(x, dict)][:8]:
@@ -705,7 +728,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                    ('<div class="gp">' + "".join(f'<div class="gp-i"><span>{esc(n)}</span><b>{v}</b><small>{d}</small></div>' for n, v, d in gp) + "</div>"
                     + '<p class="muted">Datos del panel de rendimiento de Garmin Connect, tal como los publica Garmin. Las predicciones de carrera y el umbral de lactato '
                       'se basan en carrera, no en CrossFit.</p>') if gp else '<p class="muted">Aún no han llegado datos del panel de rendimiento de Garmin.</p>')
-    tab_pro = ('<div class="grid">' + maxes + tests + "</div>" + olympic + longterm_card(root, today) + gp_card + '<div class="grid">' + skills + weight + "</div>" + wbc)
+    tab_pro = (records_card + '<div class="grid">' + maxes + tests + "</div>" + olympic + longterm_card(root, today) + gp_card + '<div class="grid">' + skills + weight + "</div>" + wbc)
 
     # =================== montaje
     cert_ok = ready.get("status") == "ready"

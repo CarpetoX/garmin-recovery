@@ -90,6 +90,15 @@ def build_message(root: Path, now: datetime | None = None, max_age_min: float = 
         tip = None
     if tip:
         body += "\n" + tip
+    try:  # V8.19: récords batidos hoy
+        from .pr_records import load as _load_records, recent_lines
+        prs = recent_lines(_load_records(root), now.date().isoformat())
+    except Exception as exc:  # noqa: BLE001 — opcional
+        from .optional_blocks import failed
+        failed("aviso:records", exc)
+        prs = []
+    if prs:
+        body += "\n🏆 Récord: " + "; ".join(prs[:3])
     try:
         pend = rpe_pending_tip(result, now)
     except Exception as exc:  # noqa: BLE001 — opcional
