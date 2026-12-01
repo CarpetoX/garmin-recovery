@@ -104,35 +104,13 @@ jobs:
           assert 'push' in ci and 'pull_request' in ci and 'workflow_dispatch' in ci
           assert 'schedule' not in ci, 'CI must not consume scheduled pipeline cycles'
 
-          # V2.9.6: el espejo se dispara fuera de la cadena workflow_run.
-          shadow = workflows['garmin-shadow-publish-v296.yml']['on']
-          assert 'workflow_dispatch' in shadow, 'Manual shadow fallback removed'
-          assert shadow['repository_dispatch']['types'] == ['garmin-shadow-publish']
-          assert 'workflow_run' not in shadow and 'schedule' not in shadow
           steps = workflows['monitor-monthly.yml']['jobs']['monitor']['steps']
-          dispatcher = [x for x in steps if 'garmin_recovery.shadow_autodispatch' in x.get('run', '')]
-          assert len(dispatcher) == 1 and dispatcher[0].get('if') == 'success()'
-
-          # V2.9.7: nueva telemetria opcional, nunca bloquea el espejo.
           clarity = [x for x in steps if 'garmin_recovery.monitor_clarity' in x.get('run', '')]
           assert len(clarity) == 1 and clarity[0].get('continue-on-error') == 'true'
-          assert steps.index(clarity[0]) < steps.index(dispatcher[0])
           crossfit_steps = workflows['crossfit-insights.yml']['jobs']['crossfit']['steps']
-          # V3.9.0: monitor-linked certified reports, no duplicate workflow_run.
+          # V8.19: retirados el espejo V2.9.6 y los informes certificados V3.8.8 (sustituidos por app/informe.md).
           report_jobs = workflows['monitor-monthly.yml']['jobs']
-          assert 'certified-reports-after-monitor' in report_jobs
-          certified = report_jobs['certified-reports-after-monitor']
-          assert certified.get('needs') == 'monitor'
-          assert certified.get('if') == ("$" + "{{ needs.monitor.result == 'success' }}")
-          assert certified.get('permissions', {}).get('contents') == 'read'
-          report_steps = certified.get('steps', [])
-          assert any('garmin_recovery.cycle_report_batch' in x.get('run', '') for x in report_steps)
-          assert any(x.get('uses', '').startswith('actions/upload-artifact@') for x in report_steps)
-          manual = workflows['garmin-certified-reports.yml']['on']
-          assert 'workflow_dispatch' in manual
-          assert 'workflow_run' not in manual and 'schedule' not in manual
-          # V5.9: los informes previos (V3.9.2.2 enriquecido y V4.0.2 visual) se retiraron del monitor;
-          # el informe vigente es app/informe.md (V5). Sus módulos siguen probados en CI hasta su retirada.
+          assert 'certified-reports-after-monitor' not in report_jobs
           assert 'v40-preview-after-monitor' not in report_jobs and 'enriched-reports-after-monitor' not in report_jobs
           assert 'workflow_run' not in workflows['monitor-monthly.yml']['on']
           # V5.0: la app corre en modo sombra y nunca bloquea la cadena.
@@ -180,12 +158,6 @@ jobs:
           print("::notice title=Menos cubiertos (líneas sin cubrir)::" + " | ".join(f"{n} {miss}/{tot} ({pc}%)" for miss, pc, n, tot in rows[:12]))
           PY
           { echo '### Cobertura de tests'; echo '```'; cat coverage.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Validate real historical V3.8.2 report against pinned cycle snapshot
-        run: python -m unittest -v test_cycle_real_integration_v382
-
-      - name: V3.9.0 - Certified report regression suite
-        run: python -m unittest -v test_cycle_report_v386 test_cycle_real_integration_v382
 
       - name: Audit certificate ledger hashes without modifying records
         run: python -m garmin_recovery.archive_report_cycles

@@ -12,8 +12,6 @@ Registro Garmin/Intervals + RPE de Google Sheets y resúmenes reproducibles. Zon
 | 4 | `crossfit-insights.yml` | Fuerza, WOD, informes y certificados de datos preparados |
 | Independiente | `monitor-monthly.yml` | Control de salud y vigilancia de sincronizaciones |
 | Independiente | `garmin-ci.yml` | Pruebas, sin sincronizar datos personales |
-| Auxiliar | `garmin-shadow-publish-v296.yml` | Espejo de publicación (V2.9.6), disparo manual o `repository_dispatch` |
-| Auxiliar | `garmin-certified-reports.yml` | Informes certificados bajo demanda (V3.9) |
 
 > Nota: en `.github/workflows` hay hoy **ocho** archivos: los seis permanentes y dos auxiliares sin `schedule` ni `workflow_run`.
 
