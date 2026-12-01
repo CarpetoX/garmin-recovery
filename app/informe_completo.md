@@ -1,6 +1,6 @@
-# Garmin Recovery · Informe de tarde
+# Garmin Recovery · Cierre nocturno
 
-Martes, 1 de diciembre de 2026 · 16:49 · `GR-2026-12-01-1649-7be8c7`
+Martes, 1 de diciembre de 2026 · 22:49 · `GR-2026-12-01-2249-34bdd5`
 
 ```cards
 Decisión|Entrenar con control|RPE máx. 7|yellow
@@ -13,7 +13,7 @@ Carga 7 días|11 sesiones|sRPE 2365|unavailable
 
 ## Resumen ejecutivo
 
-- 🟢 **Certificación:** ciclo 2026-12-01-1645 validado; 4 de 4 procesos finalizados correctamente.
+- 🟢 **Certificación:** ciclo 2026-12-01-2245 validado; 4 de 4 procesos finalizados correctamente.
 - 🟡 **Recuperación:** 88/100 (oficial, confianza high). Híbrido: 49/100. **Decisión: Entrenar con control**, RPE máx. 7.
 - 🌙 **Sueño:** 7 h 19 min, puntuación 78/100.
 - ❤️ **Principal alerta:** HRV 64 ms, 19,6 % por encima de tu mediana de 28 días.
@@ -23,18 +23,16 @@ Carga 7 días|11 sesiones|sRPE 2365|unavailable
 
 | Comprobación | Resultado |
 |---|---|
-| Ciclo | 2026-12-01-1645 |
+| Ciclo | 2026-12-01-2245 |
 | Estado del certificado | READY |
 | Sync | Correcto |
 | Heart Rate | Correcto |
 | Advanced Analytics | Correcto |
 | CrossFit Insights | Correcto (publicando en este mismo ciclo) |
-| Certificado generado | 16:49:37 |
+| Certificado generado | 22:49:51 |
 | Instantánea inmutable (SHA-256) | Disponible |
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
-
-⚠️ Franjas de Sync sin ejecutar o recuperadas tarde: 11-30 08:30.
 
 La calidad describe los datos disponibles, no el software. No se han incorporado mediciones posteriores al ciclo.
 
@@ -80,7 +78,7 @@ La HRV está 20 % por encima de su mediana; la FC en reposo está 0 lpm por deba
 | Modelo de compatibilidad | 🟢 91/100 | compatibilidad |
 | Garmin Training Readiness | ⚪ 24/100 | contexto |
 | Tiempo de recuperación Garmin | 75,7 h | contexto |
-| Índice personal experimental | 46/100 | provisional |
+| Índice personal experimental | 36/100 | provisional |
 
 _Divergencia entre modelos:_ El modelo experimental (verde) es más permisivo que la decisión (ámbar); se aplica la más conservadora. El híbrido (Garmin Training Readiness + local) baja la zona un nivel: de verde a ámbar.
 
@@ -135,7 +133,7 @@ No se incorporan siestas no confirmadas.
 
 | Ventana | FC diurna | FC nocturna |
 |---|---|---|
-| Hoy* | 76,3 lpm | 60,1 lpm |
+| Hoy* | 75,8 lpm | 60,1 lpm |
 | 3 días | 80,0 lpm | 59,1 lpm |
 | 7 días | 76,3 lpm | 59,0 lpm |
 | 28 días | 77,2 lpm | 60,5 lpm |
@@ -155,8 +153,8 @@ Cobertura histórica fusionada (días con dato de 28):
 
 ### Estrés y Body Battery
 
-- Estrés medio: 29, máximo 84.
-- Body Battery: último valor 42/100, medido a las 12:54 (hace 3 h 56 min: no es una medición nueva).
+- Estrés medio: 37, máximo 90.
+- Body Battery: último valor 14/100, medido a las 22:00.
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 24,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -335,12 +333,12 @@ No se atribuyen desgloses no confirmados ni se comparan récords no equivalentes
 
 Turno: hoy MT (08–22), mañana TN (15–08).
 - Señales favorables: duración del sueño igual o superior a tu referencia; HRV en rango respecto a tu historial.
-- Señales adversas: Training Readiness de Garmin bajo (24/100).
+- Señales adversas: Training Readiness de Garmin bajo (24/100); Body Battery bajo (14/100).
 
 ### Recomendaciones
 
 1. **Entrenar con control** — Mantén técnica y fuerza submáxima; reduce volumen un 20–30 % y evita series al fallo y WOD máximos.
-2. Ajusta la sesión de hoy con las reglas por tipo del informe del ciclo (`app/informe.md`).
+2. Prioriza el próximo sueño y comprueba al despertar si HRV, FC en reposo y puntuación de sueño se acercan a tus referencias.
 3. Registra sensaciones y fatiga percibida en Intervals: ayudan a contextualizar la recuperación tras varios entrenamientos exigentes.
 
 ## 8. Análisis de mejora física y recuperación
@@ -423,4 +421,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟡 E
 
 ---
 
-Traza: informe de tarde · ciclo 2026-12-01-1645 · generado 01/12/2026 16:49 Europe/Madrid · certificado READY · sync_run_id 46683421744.
+Traza: cierre nocturno · ciclo 2026-12-01-2245 · generado 01/12/2026 22:49 Europe/Madrid · certificado READY · sync_run_id 46752839723.

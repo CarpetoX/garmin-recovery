@@ -1,8 +1,6 @@
-# Informe de seguimiento · 01/12/2026
+# Cierre diario · 01/12/2026
 
-`GR-2026-12-01-1649-7be8c7` · cita este identificador al reenviar el informe.
-
-> ⚠️ Certificado con avisos: mediciones no recientes: heart_rate_live, body_battery_live; 1 franja(s) de Sync sin ejecutar ni recuperar.
+`GR-2026-12-01-2249-34bdd5` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟠 ámbar — Entrenar con control.** RPE ≤ 7 · volumen 70–80 %.
 >
@@ -57,26 +55,49 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-01-1443-8f21c6 (01/12 14:43):
-- **Decisión:** rojo → **ámbar**.
+Frente al informe GR-2026-12-01-1649-7be8c7 (01/12 16:49):
+- Sin cambios en los datos.
 
-## Actividad de hoy
+## Balance del día
 
 _Sin sesiones registradas._
 
-**¿Encaja con la decisión?** Sin sesiones registradas todavía hoy.
+## Balance de la semana
 
-**Carga 7 días:** 234 en 11 sesiones (+38 % vs. semana previa) · sRPE 2.365 · monotonía 0,88.
+- Carga 7 días: **234** en 11 sesiones (+38 % vs. semana previa).
+- sRPE 7 días 2.365 · monotonía 0,88 · strain 2.074.
+- Fatiga acumulada: ATL 28,4, CTL 15,4, TSB -13,1.
+
+## Previsión orientativa para mañana
+
+- Objetivo de sueño esta noche: **7,6 h** (necesidad + parte de la deuda de 0,2 h).
+- Mañana turno **TN**: si entrenas, antes del turno, corto y sin máximos.
+- La decisión de mañana dependerá del sueño y la HRV de esta noche; no se anticipa.
 
 ## Gráficas
 
 ![RPE frente al máximo del día](charts/rpe.svg)
 
+_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 4, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
+
 ![Carga](charts/load.svg)
 
-![Sesiones](charts/sessions.svg)
+![Disponibilidad](charts/readiness.svg)
 
-_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 4, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
+## Validación de modelos
+
+_¿La puntuación de la mañana anticipa cuánto te cuesta entrenar? Se compara con tu esfuerzo relativo (RPE × duración frente a la carga cardiaca, dentro de cada tipo de sesión). Un modelo útil tiene correlación negativa: puntuación baja → el mismo trabajo te cuesta más._
+
+**El v3 todavía no muestra relación clara con el esfuerzo: se mantiene el v2.**
+
+| Modelo | ρ esfuerzo | IC 90 % | Días |
+|---|--:|---|--:|
+| Oficial v2 | -0,09 | -0,42 a 0,26 | 24 |
+| Híbrido | -0,14 | -0,46 a 0,22 | 24 |
+| v3 (en pruebas) | -0,11 | -0,44 a 0,24 | 24 |
+| Decisión operativa | -0,11 | -0,44 a 0,24 | 24 |
+
+- Días entrenados con predicción: 25; por encima del RPE máximo del día: 16.
 
 ## Recuperación: tendencias de 28 días
 
@@ -120,16 +141,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-01-1649-7be8c7`
+- **Identificador del informe:** `GR-2026-12-01-2249-34bdd5`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-01-1645 · datos sincronizados a las 16:48
-- **Antigüedad:** fin del sueño hace 9,5 h ✓ · última HRV hace 9,5 h ✓ · última FC hace 3,9 h ! · último Body Battery hace 3,9 h !
+- **Ciclo:** 2026-12-01-2245 · datos sincronizados a las 22:48
+- **Antigüedad:** fin del sueño hace 15,5 h ✓ · última HRV hace 15,5 h ✓ · última FC hace 42 min ✓ · último Body Battery hace 50 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 18/18 (+4 sin RPE por diseño: calentamiento/técnica)
-- **Ejecución:** 1 franja(s) de Sync perdidas (30/11 08:30)
-- **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
+- **Ejecución:** 0 franja(s) de Sync perdidas
+- **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-01 16:49 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-01 22:49 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
