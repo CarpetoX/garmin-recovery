@@ -144,3 +144,53 @@ def observation(history: list[dict]) -> list[dict]:
             obs.append({"level": "warn", "text": f"Molestia en {g['label'].lower()} {g['days_7']} de los últimos 7 días: se repite. "
                                                  "Reduce lo que carga esa zona y, si sigue, consúltalo con un profesional."})
     return obs
+
+
+MOVE_LABELS = {"bulgara": "sentadilla búlgara", "lunge": "zancadas (lunge)", "zancada": "zancadas", "cuadriceps": "extensión de cuádriceps",
+               "jalon": "jalón", "muneca": "muñeca", "prensa": "prensa de piernas", "box": "box jump / step-up", "jump": "saltos"}
+CONTRAST_MIN_PAIN_DAYS = 4   # días con molestia mínimos para comparar
+CONTRAST_MIN_GAP = 0.25      # diferencia mínima de frecuencia (25 puntos) para señalar un movimiento
+
+
+def free_dates(entries: list[dict], today: str, days: int = 28) -> list[str]:
+    """Días de encuesta sin molestias (nivel 0) en la ventana: el grupo de comparación."""
+    since = (_date.fromisoformat(today) - timedelta(days=days - 1)).isoformat()
+    return sorted(d for d, e in sn.by_date(entries, today).items()
+                  if since <= d <= today and sn.level(e, "molestias") == 0)
+
+
+def _moves_before(joint: str, d: str, sessions: list[dict]) -> set[str]:
+    rx = re.compile(LOADS[joint])
+    t = _date.fromisoformat(d)
+    want = {(t - timedelta(days=i)).isoformat() for i in range(0, LOOKBACK_DAYS + 1)}
+    out: set[str] = set()
+    for s in sessions:
+        if str(s.get("date") or "")[:10] in want:
+            out.update(m.group(0) for m in rx.finditer(_session_text(s)))
+    return out
+
+
+def movement_contrast(joint: str, pain: list[str], free: list[str], sessions: list[dict]) -> list[dict]:
+    """V8.19: movimientos que aparecen más en los 2 días previos a una molestia que antes de los días sin ella.
+
+    Compara frecuencias (días con el movimiento / días del grupo). Solo describe coincidencias con pocos días:
+    no prueba causa. Devuelve [] si no hay suficientes días en alguno de los dos grupos.
+    """
+    if joint not in LOADS or len(pain) < CONTRAST_MIN_PAIN_DAYS or len(free) < CONTRAST_MIN_PAIN_DAYS:
+        return []
+    cp: dict[str, int] = {}
+    cf: dict[str, int] = {}
+    for d in pain:
+        for m in _moves_before(joint, d, sessions):
+            cp[m] = cp.get(m, 0) + 1
+    for d in free:
+        for m in _moves_before(joint, d, sessions):
+            cf[m] = cf.get(m, 0) + 1
+    out = []
+    for m, n in cp.items():
+        rp, rf = n / len(pain), cf.get(m, 0) / len(free)
+        if n >= 2 and rp - rf >= CONTRAST_MIN_GAP:
+            out.append({"move": MOVE_LABELS.get(m, m), "pain_days": n, "pain_n": len(pain), "free_days": cf.get(m, 0), "free_n": len(free),
+                        "pain_pct": round(rp * 100), "free_pct": round(rf * 100)})
+    out.sort(key=lambda x: (-(x["pain_pct"] - x["free_pct"]), x["move"]))
+    return out[:5]

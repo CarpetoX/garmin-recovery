@@ -528,8 +528,13 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
     # V9.7: molestias por zona, cruzadas con las sesiones que cargan esa zona
     z_html = ""
     zsess = dsc.sessions_from(cf, result.get("sessions_28d") or [])
+    zfree = dsc.free_dates(survey, today)
     for g in zhist[:4]:
         ls = dsc.loading_sessions(g["joint"], g["dates"], zsess)
+        ctr = dsc.movement_contrast(g["joint"], g["dates"], zfree, zsess)  # V8.19
+        ctr_html = ("".join(f'<li><span class="s-n">{esc(c["move"])}<small>antes de {c["pain_days"]} de {c["pain_n"]} días con molestia '
+                            f'({c["pain_pct"]} %) frente a {c["free_days"]} de {c["free_n"]} sin molestia ({c["free_pct"]} %)</small></span></li>'
+                            for c in ctr))
         items = "".join(f'<li><span class="s-t">{ddmm(x["date"])}</span><span class="s-n">{esc(x["label"])}'
                         f'<small>{esc(", ".join(x["moves"]))}</small></span>'
                         + (f'<span class="pill {"bad" if x["rpe"] >= 9 else "warn" if x["rpe"] >= 7.5 else "ok"}">RPE {num(x["rpe"], 1)}</span>'
@@ -538,6 +543,8 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                    f'máximo {esc(g["max_label"].lower())} · última {ddmm(g["last"])}'
                    + (f' · {g["unsided_days"]} {"día" if g["unsided_days"] == 1 else "días"} sin indicar lado' if g.get("unsided_days") else "")
                    + '</small>'
+                   + (f'<p class="muted">Lo que más se repite antes de los días con molestia (y menos antes de los días sin ella):</p>'
+                      f'<ul class="sess-l">{ctr_html}</ul>' if ctr_html else "")
                    + (f'<p class="muted">Sesiones de ese día o de los 2 anteriores que cargan la zona:</p><ul class="sess-l">{items}</ul>' if items else "")
                    + "</div>")
     zone_card = card("¿Dónde tengo molestias?",
