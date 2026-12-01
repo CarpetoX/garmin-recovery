@@ -388,8 +388,30 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
             f'<div class="big3"><div><span>RPE máximo</span><b>{num(gd.get("rpe_max"))}</b></div><div><span>Volumen</span><b>{esc(gd.get("volume") or "—")}</b></div>'
             f'<div><span>Modelos</span><b>{esc({"total": "coinciden", "partial": "parcial"}.get(dec.get("agreement"), dec.get("agreement") or "—"))}</b></div></div>'
             f'<p>{esc(gd.get("text") or "")}</p>'
+            + "".join(f'<p class="muted">{esc(x)}</p>' for x in dec.get("divergence") or [] if "híbrido" in str(x))
             + (('<details><summary>Pautas para el box</summary><ul>' + "".join(f"<li>{esc(x)}</li>" for x in dec.get("crossfit") or []) + "</ul></details>")
                if dec.get("crossfit") else "") + "</section>")
+
+    # V8.19: vistazo rápido (carga, molestias, récords, próxima sesión exigente)
+    try:
+        from . import pr_records as _rec
+        recs = _rec.load(root)
+    except Exception as exc:  # noqa: BLE001 — opcional
+        from .optional_blocks import failed
+        failed("web:records", exc)
+        recs = []
+    n_new = sum(len(r["recent_prs"]) for r in recs)
+    ratio = _fnum(load.get("acwr")) if isinstance(load, dict) else None
+    top_z = zhist[0] if zhist else None
+    nxt = next((r for r in ex.get("plan") or [] if isinstance(r, dict) and r.get("kind") == "hard"), None)
+    glance = ('<div class="glance">'
+              f'<div><span>Carga 7 días</span><b>{num(ratio, 1) + "×" if ratio is not None else num(load.get("week_sessions")) + " ses."}</b>'
+              f'<small>{"de tu media" if ratio is not None else "en 7 días"}</small></div>'
+              f'<div><span>Molestias</span><b>{esc(top_z["label"]) if top_z and top_z["days_7"] else "Ninguna"}</b>'
+              f'<small>{str(top_z["days_7"]) + " de 7 días" if top_z and top_z["days_7"] else "en 7 días"}</small></div>'
+              f'<div><span>Récords</span><b>{"🏆 " + str(n_new) if n_new else "—"}</b><small>en 7 días</small></div>'
+              f'<div><span>Próxima exigente</span><b>{esc(nxt["dow"] + " " + nxt["date"][8:]) if nxt else "—"}</b>'
+              f'<small>{"según turnos" if nxt else "sin hueco esta semana"}</small></div></div>')
 
     # cómo estás frente a tu normal (misma serie que el valor de hoy)
     wb_rows = [{"date": d, "wb": sn.wellbeing(e)} for d, e in s_by.items()]
@@ -466,7 +488,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                     + (f'<ul class="sess-l">{lines}</ul>' if lines else '<p class="muted">Sin sesiones registradas hoy.</p>')
                     + f'<div class="shifts"><div><span class="s-d">Hoy</span>{shift(t)}</div><div><span class="s-d">Mañana</span>{shift(t + timedelta(days=1))}</div>'
                       f'<div><span class="s-d">Pasado</span>{shift(t + timedelta(days=2))}</div></div>')
-    tab_hoy = hero + alerts + '<div class="grid">' + normal_card + '<div class="col">' + sens_card + load_card + "</div></div>" + day_card
+    tab_hoy = hero + glance + alerts + '<div class="grid">' + normal_card + '<div class="col">' + sens_card + load_card + "</div></div>" + day_card
 
     # =================== RECUPERACIÓN
     hyb, pri = aa.get("readiness_hybrid") or {}, aa.get("personal_recovery_index") or {}
@@ -475,10 +497,10 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
     def zcls(v):
         return "ok" if (v or 0) >= 70 else "warn" if (v or 0) >= 50 else "bad"
     v2, v3 = tday.get("v2_score"), (result.get("readiness") or {}).get("score")
-    models = card("¿Qué dicen los modelos?", takeaway(f'Decide el más prudente: <b>{esc(zc[0])}</b>.')
+    models = card("¿Qué dicen los modelos?", takeaway(f'Decisión: <b>{esc(zc[0])}</b>.')
                   + bars_h([("Oficial", v2, zcls(v2)), ("Híbrido", hyb.get("score"), zcls(hyb.get("score"))), ("Experimental", v3, zcls(v3)),
                             ("Índice personal", pri.get("score"), "s2"), ("Garmin Readiness", tr.get("score"), "s2")]),
-                  "0–100 · deciden oficial, híbrido y experimental (manda el más prudente); el resto es referencia")
+                  "0–100 · deciden oficial y experimental (el más prudente); el híbrido puede bajar un nivel; el resto es referencia")
     sd = ext.get("sleep_detail") or {}
     st_flag = sstages.check(tday.get("sleep_hours"), sd.get("deep_minutes"), sd.get("rem_minutes"))  # V9.7
     sl_rng = normal_range(trend, "sleep_hours", today, cal)
@@ -634,13 +656,6 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
 
     # =================== PROGRESO
     # V8.19: récords con cargas reales (no estimadas) por repeticiones
-    try:
-        from . import pr_records as _rec
-        recs = _rec.load(root)
-    except Exception as exc:  # noqa: BLE001 — opcional
-        from .optional_blocks import failed
-        failed("web:records", exc)
-        recs = []
     rec_rows = ""
     for r in [x for x in recs if x.get("best")][:10]:
         cells = " · ".join(f'{b["reps"]}×<b>{num(b["load"], 1)}</b>' for b in r["best"])
@@ -649,7 +664,6 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
         rec_rows += (f'<div class="sk"><b>{esc(str(r["exercise"]).capitalize())}</b>'
                      f'<small>{_ses(r["sessions"])} · última {ddmm(r["last"])} · {r["prs_total"]} '
                      f'{"récord batido" if r["prs_total"] == 1 else "récords batidos"}</small><p>{cells} kg</p>{new}</div>')
-    n_new = sum(len(r["recent_prs"]) for r in recs)
     records_card = card("Mis récords",
                         (takeaway(f'<b>{n_new}</b> {"récord nuevo" if n_new == 1 else "récords nuevos"} en los últimos 7 días.', "ok") if n_new else "")
                         + (rec_rows + '<p class="muted">Carga real más alta levantada para cada número de repeticiones (barra, kg totales). '
@@ -755,6 +769,9 @@ CSS = """
 .pane{display:flex;flex-direction:column;gap:14px}.pane[hidden]{display:none}
 .col{display:flex;flex-direction:column;gap:14px;min-width:0}
 .big3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.big3 div{background:var(--surface-2);border-radius:12px;padding:8px 10px}
+.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 14px}.glance div{background:var(--surface);border:1px solid var(--border, rgba(0,0,0,.08));border-radius:12px;padding:8px 10px;min-width:0}
+.glance span{display:block;font-size:12px;color:var(--text-2)}.glance b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.glance small{font-size:11px;color:var(--text-2)}
+@media (max-width:480px){.glance{grid-template-columns:repeat(2,1fr)}}
 .big3 span{display:block;font-size:12px;color:var(--text-2)}.big3 b{font-size:22px;font-variant-numeric:tabular-nums}
 .hero details{margin-top:6px;font-size:13px}.hero summary{cursor:pointer;color:var(--s1);font-weight:600}
 .tk{margin:0 0 12px;font-size:14px;font-weight:600;padding:8px 12px;border-radius:10px;background:var(--surface-2)}.tk.ok{background:var(--ok-w)}.tk.bad,.tk.warn{background:var(--warn-w)}
