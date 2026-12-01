@@ -118,6 +118,29 @@ def failure_message(run_url: str | None, now: datetime | None = None) -> dict:
             "click": run_url or SITE_URL}
 
 
+def watchdog_message(slot: str) -> dict:
+    """V8.19: el vigilante de Claude lanzó el Sync porque Apps Script no lo hizo a la hora de la franja."""
+    slot = (slot or "").strip()[:5] or "?"
+    body = ("Apps Script no lanzó el Sync de las " + slot + ". Lo ha lanzado el vigilante de respaldo, "
+            "así que el informe llegará igual. Si se repite, abre Apps Script y vuelve a autorizar los permisos "
+            "(ejecuta instalarActivadoresGarmin).")
+    return {"title": "Apps Script no lanzó el Sync de las " + slot, "message": body, "priority": 4,
+            "tags": ["warning"], "click": "https://script.google.com/home"}
+
+
+def main_watchdog(slot: str) -> int:
+    topic = (os.environ.get("NTFY_TOPIC") or "").strip()
+    if not topic:
+        print(json.dumps({"notify": "sin_tema"}))
+        return 0
+    try:
+        status = send(watchdog_message(slot), topic, os.environ.get("NTFY_SERVER") or "https://ntfy.sh")
+        print(json.dumps({"notify": "vigilante_enviado", "http": status}))
+    except Exception as exc:  # noqa: BLE001 — un aviso nunca bloquea la cadena
+        print(json.dumps({"notify": "error", "detail": f"{type(exc).__name__}"}))
+    return 0
+
+
 def main(root: str = ".") -> int:
     topic = (os.environ.get("NTFY_TOPIC") or "").strip()
     if not topic:

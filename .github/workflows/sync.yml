@@ -23,6 +23,10 @@ on:
         description: 'Opcional: prueba HMAC del respaldo'
         required: false
         type: string
+      watchdog_slot:
+        description: 'Opcional: franja HH:MM que lanza el vigilante de Claude porque Apps Script no lo hizo'
+        required: false
+        type: string
   # Backup independently triggered by Apps Script, once its Code.gs is configured.
   repository_dispatch:
     types: [garmin-sync]
@@ -67,6 +71,16 @@ jobs:
         run: |
           gh run cancel "${{ github.run_id }}" --repo "${{ github.repository }}"
           sleep 60
+
+      # V8.19: el vigilante de Claude lanza el Sync si Apps Script no lo hizo; se avisa al móvil para revisar permisos.
+      - name: V8.19 - Aviso de Apps Script caído (vigilante)
+        if: github.event_name == 'workflow_dispatch' && inputs.watchdog_slot != ''
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          WATCHDOG_SLOT: ${{ inputs.watchdog_slot }}
+        run: python -m garmin_recovery notify --watchdog "$WATCHDOG_SLOT"
 
       - name: V2.9.1 - Verificar origen antes de sincronizar
         env:

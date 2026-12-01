@@ -26,6 +26,7 @@ def main(argv=None) -> int:
     p_al.add_argument("--scope", choices=("chain", "watchdog"), default="chain")
     p_nt = sub.add_parser("notify", help="Envía el aviso ntfy del informe nuevo (si NTFY_TOPIC está configurado)")
     p_nt.add_argument("--root", default=".")
+    p_nt.add_argument("--watchdog", default=None, help="Franja HH:MM que lanzó el vigilante de respaldo")
     p_site = sub.add_parser("site", help="Genera la web publicada (GitHub Pages, instalable en el móvil)")
     p_site.add_argument("--root", default=".")
     p_site.add_argument("--out", default="_site")
@@ -36,6 +37,9 @@ def main(argv=None) -> int:
         print(json.dumps(build_site(args.root, args.out, history=not args.no_history), ensure_ascii=False))
         return 0
     if args.cmd == "notify":
+        if args.watchdog:
+            from .notify import main_watchdog
+            return main_watchdog(args.watchdog)
         from .notify import main as notify_main
         return notify_main(args.root)
     if args.cmd == "alert":
