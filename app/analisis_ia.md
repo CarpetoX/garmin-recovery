@@ -1,29 +1,27 @@
-<!-- cycle_id: 2026-11-30-2245 -->
-**En breve:** día de buena recuperación fisiológica, pero con carga alta esta semana; hoy conviene entrenar con control.
+<!-- cycle_id: 2026-12-01-0830 -->
+**En breve:** las señales fisiológicas son buenas, pero la carga reciente es alta y la decisión de hoy es recuperar.
 🟢 Recuperación oficial 88/100, confianza alta.
-🌙 Sueño 8,2 h, puntuación 89.
-🏋️ Carga 7 días: 270 en 13 sesiones (+63 % vs. semana previa).
-❤️ HRV 69 ms, media 7 días +20 % sobre tu base.
-Orientación: mañana turno MT; decisión ámbar (RPE ≤ 7, volumen 70–80 %), movilidad o suave.
+🌙 Sueño 7,3 h, puntuación 78.
+🏋️ Carga: 11 sesiones en 7 días (+38 % de carga frente a la semana anterior).
+❤️ HRV 64 ms, por encima de tu rango normal (47–60 ms).
+Orientación: turno MT; movilidad o zona 2 suave (30–40 min), RPE ≤ 4, volumen 0–50 %.
 
-## Qué explica la puntuación
-La HRV (63,8 ms de media a 7 días, por encima del rango normal 47,7–58,9) y la FC en reposo (53 lpm, −3 vs. mediana) son favorables; el estrés Garmin de ayer fue bajo (24 vs. 33). Lo que frena es la carga: forma −17,0 (ATL 32,8, CTL 15,7) y deuda de sueño de 5,0 h en 3 noches. El modelo experimental es más permisivo (verde, 78), pero se aplica la zona más conservadora (híbrido, 74, ámbar).
+**Qué explica la puntuación.** HRV (media 7 días 61,4 ms, +16 % sobre tu base), FC en reposo 54 lpm (−2 vs. mediana) y estrés Garmin 31 (mediana 33) son favorables. El sueño queda neutro (deuda 0,2 h en 3 noches). Lo que frena es la carga: forma −85 % (riesgo alto) y Garmin Training Readiness 24; el modelo híbrido (49, rojo) fija la decisión. El modelo experimental (75, verde) es más permisivo y se aplica el más conservador.
 
-## Carga reciente
-Hoy hubo 4 sesiones (halterofilia RPE 7, WOD EMOM RPE 8, técnica, fuerza RPE 5). Monotonía 0,97; ACWR 1,45. Según el análisis por reglas, 34 % de las sesiones fueron RPE ≥ 8 y hubo 5 veces dos días duros seguidos.
+**Carga reciente.** Carga 234 (semana previa 170), sRPE 2365, monotonía 0,88, ACWR 1,4. Hubo 5 ocasiones con dos días duros seguidos y 10 de 31 sesiones con RPE ≥ 8 (32 %).
 
-## 3 prioridades
-1. **Sueño:** acostarte 30–45 min antes; objetivo esta noche 8,5 h para saldar deuda.
-2. **Distribución de intensidad:** intercala RPE 5–6 entre sesiones duras, ≥ 48 h entre esfuerzos máximos.
-3. **Sensaciones:** registra fatiga, agujetas y ánimo en Intervals (0 de 14 días).
+**Prioridades**
+1. Sueño: adelanta 30–45 min la hora de acostarte, sobre todo antes de un TN (deuda acumulada 4,0 h).
+2. Distribución de la intensidad: intercala sesiones de RPE 5–6 y deja ≥ 48 h entre esfuerzos máximos.
+3. Sensaciones: registra fatiga, agujetas y ánimo en Intervals (0 de los últimos 14 días).
 
-## Plan de 7 días (orientativo)
-- Mar 01/12 (MT): movilidad o descanso.
-- Mié 02/12 (TN): si entrenas, por la mañana y moderado.
+**Plan de 7 días** (ajustable si cambia la decisión diaria)
+- Mar 01/12 (MT): suave/movilidad, RPE ≤ 4.
+- Mié 02/12 (TN): moderada por la mañana, RPE 5–6.
 - Jue 03/12 (tras TN): descanso, prioriza dormir.
-- Vie 04/12: sesión exigente solo si la decisión del día lo permite.
-- Sáb 05/12: moderada.
-- Dom 06/12 (MT): suave o movilidad.
-- Lun 07/12: decide según la recuperación del día.
+- Vie 04/12 (libre): sesión exigente solo si la decisión de ese día lo permite.
+- Sáb 05/12 (libre): moderada.
+- Dom 06/12 (MT): movilidad o descanso.
+- Lun 07/12: reevalúa con la decisión del día.
 
-_No es un diagnóstico médico._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico._
