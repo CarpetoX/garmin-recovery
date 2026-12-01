@@ -1,6 +1,6 @@
 # Garmin Recovery · Cierre matinal
 
-Martes, 1 de diciembre de 2026 · 08:34 · `GR-2026-12-01-0834-d8d813`
+Martes, 1 de diciembre de 2026 · 14:43 · `GR-2026-12-01-1443-8f21c6`
 
 ```cards
 Decisión|Prioriza recuperar|RPE máx. 4|red
@@ -34,9 +34,9 @@ Carga 7 días|11 sesiones|sRPE 2365|unavailable
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-⚠️ Franjas de Sync sin ejecutar o recuperadas tarde: 11-29 22:45, 11-30 08:30.
+⚠️ Franjas de Sync sin ejecutar o recuperadas tarde: 11-30 08:30.
 
-La calidad describe los datos disponibles, no el software. No se han incorporado mediciones posteriores al ciclo.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (14:42), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
@@ -77,10 +77,10 @@ La HRV está 20 % por encima de su mediana; la FC en reposo está 0 lpm por deba
 | Recuperación oficial | 🟢 88/100 | oficial |
 | Híbrido Garmin + local | 🔴 49/100 | salvaguarda |
 | Modelo experimental | 🟢 75/100 | sombra |
-| Modelo de compatibilidad | 🟢 81/100 | compatibilidad |
+| Modelo de compatibilidad | 🟢 91/100 | compatibilidad |
 | Garmin Training Readiness | ⚪ 24/100 | contexto |
 | Tiempo de recuperación Garmin | 75,7 h | contexto |
-| Índice personal experimental | 58/100 | provisional |
+| Índice personal experimental | 46/100 | provisional |
 
 _Divergencia entre modelos:_ El modelo experimental (verde) es más permisivo que la decisión (rojo); se aplica la más conservadora.
 
@@ -92,7 +92,6 @@ Modelo experimental: 78 → 75 (green → green). Cambios notables frente a ayer
 - FC nocturna: 57,1 → 60,1 lpm (desfavorable)
 - Sueño: 8,2 → 7,3 h (desfavorable)
 - Puntuación de sueño: 89 → 78 (desfavorable)
-- Estrés medio: 31 → 16 (favorable)
 
 Son diferencias observadas, no causas.
 
@@ -136,7 +135,7 @@ No se incorporan siestas no confirmadas.
 
 | Ventana | FC diurna | FC nocturna |
 |---|---|---|
-| Hoy* | 72,1 lpm | 60,1 lpm |
+| Hoy* | 76,3 lpm | 60,1 lpm |
 | 3 días | 80,0 lpm | 59,1 lpm |
 | 7 días | 76,3 lpm | 59,0 lpm |
 | 28 días | 77,2 lpm | 60,5 lpm |
@@ -156,8 +155,8 @@ Cobertura histórica fusionada (días con dato de 28):
 
 ### Estrés y Body Battery
 
-- Estrés medio: 16, máximo 68.
-- Body Battery: último valor 75/100, medido a las 07:27.
+- Estrés medio: 29, máximo 84.
+- Body Battery: último valor 42/100, medido a las 12:54 (hace 1 h 50 min: no es una medición nueva).
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 24,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -184,7 +183,7 @@ Solo descriptivo: sirve para ver si la zona se corresponde con tu recuperación 
 
 ## 5. Rendimiento CrossFit
 
-Última actividad registrada: 30 nov. Descansos confirmados por ti: 2 en 7 días y 9 en 28. Un día sin registro y sin confirmar no demuestra que fuera de descanso.
+Última actividad registrada: 30 nov. Descansos confirmados por ti: 3 en 7 días y 10 en 28. Un día sin registro y sin confirmar no demuestra que fuera de descanso.
 
 Contraste Garmin ↔ Intervals: las 11 actividades de Garmin de los últimos 7 días constan también en Intervals.
 
@@ -221,7 +220,7 @@ El volumen es un mínimo cuantificable, no un tonelaje comparable entre barra, m
 28 nov —             descanso
 29 nov ████          325
 30 nov ███████       588
-1 dic  —             sin registro
+1 dic  —             descanso
 ```
 
 El 25 nov concentra la mayor carga sRPE de la semana. La relación con las señales de recuperación es descriptiva, no causal.
@@ -424,4 +423,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🔴 P
 
 ---
 
-Traza: cierre matinal · ciclo 2026-12-01-0830 · generado 01/12/2026 08:34 Europe/Madrid · certificado READY · sync_run_id 46599255296.
+Traza: cierre matinal · ciclo 2026-12-01-0830 · generado 01/12/2026 14:43 Europe/Madrid · certificado READY · sync_run_id 46599255296.

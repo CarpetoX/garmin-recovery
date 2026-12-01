@@ -3,72 +3,72 @@
   "version": "2.9",
   "status": "exact_chain_verified",
   "stage": "crossfit",
-  "run_id": 46599424032,
-  "parent_run_id": 46599378313,
+  "run_id": 46659360789,
+  "parent_run_id": 46659285294,
   "root": {
-    "run_id": 46599255296,
+    "run_id": 46659108292,
     "event": "workflow_dispatch",
-    "origin_certainty": "apps_script_hmac_sha256_v291",
+    "origin_certainty": "dispatch_sender_unverified",
     "origin_v291": {
       "schema_version": 1,
       "version": "2.9.1",
       "github_event": "workflow_dispatch",
-      "source_verified": true,
-      "auth_method": "hmac_sha256_shared_secret_v291",
-      "origin_source": "apps_script_backup",
-      "cycle_id": "2026-12-01-0830",
-      "request_id": "68bab054-cd8e-4ff8-a68d-ca55a65d81a7",
-      "requested_at": "2026-12-01T07:32:54.972Z",
-      "checked_at": "2026-12-01T07:33:09.978778+00:00"
+      "source_verified": false,
+      "auth_method": null,
+      "origin_source": "workflow_dispatch_unattributed",
+      "cycle_id": null,
+      "request_id": null,
+      "requested_at": null,
+      "checked_at": "2026-12-01T13:42:05.020259+00:00"
     }
   },
   "stages": {
     "sync": {
-      "run_id": 46599255296,
+      "run_id": 46659108292,
       "event": "workflow_dispatch",
       "parent_run_id": null
     },
     "heart": {
-      "run_id": 46599317974,
+      "run_id": 46659162666,
       "event": "workflow_run",
-      "parent_run_id": 46599255296
+      "parent_run_id": 46659108292
     },
     "advanced": {
-      "run_id": 46599378313,
+      "run_id": 46659285294,
       "event": "workflow_run",
-      "parent_run_id": 46599317974
+      "parent_run_id": 46659162666
     },
     "crossfit": {
-      "run_id": 46599424032,
+      "run_id": 46659360789,
       "event": "workflow_run",
-      "parent_run_id": 46599378313
+      "parent_run_id": 46659285294
     }
   },
   "links": [
     {
       "from": "sync",
       "to": "heart",
-      "parent_run_id": 46599255296,
-      "child_run_id": 46599317974,
+      "parent_run_id": 46659108292,
+      "child_run_id": 46659162666,
       "evidence": "github_workflow_run_event"
     },
     {
       "from": "heart",
       "to": "advanced",
-      "parent_run_id": 46599317974,
-      "child_run_id": 46599378313,
+      "parent_run_id": 46659162666,
+      "child_run_id": 46659285294,
       "evidence": "github_workflow_run_event"
     },
     {
       "from": "advanced",
       "to": "crossfit",
-      "parent_run_id": 46599378313,
-      "child_run_id": 46599424032,
+      "parent_run_id": 46659285294,
+      "child_run_id": 46659360789,
       "evidence": "github_workflow_run_event"
     }
   ],
   "exact_link_count": 3,
   "complete_chain_verified": true,
   "note": "Exact parent link is from GITHUB_EVENT_PATH; further ancestors need matching previous-run artifact. No timestamp inference; no ChatGPT delivery acknowledgment.",
-  "generated_at": "2026-12-01T07:34:26.398260+00:00"
+  "generated_at": "2026-12-01T13:43:37.869844+00:00"
 }
