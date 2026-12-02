@@ -1,28 +1,28 @@
 # Informe matutino · 02/12/2026
 
-`GR-2026-12-02-0834-71f970` · cita este identificador al reenviar el informe.
+`GR-2026-12-02-0906-84ddb6` · cita este identificador al reenviar el informe.
 
-> **Hoy: 🔴 rojo — Prioriza recuperar.** RPE ≤ 4 · volumen 0–50 %.
+> **Hoy: 🟠 ámbar — Entrenar con control.** RPE ≤ 7 · volumen 70–80 %.
 >
-> **Por qué:** lo marca Híbrido Garmin + local (46); señales: Estrés Garmin ayer 36 de media (tu mediana 33).
+> **Por qué:** lo marca Híbrido Garmin + local (49); señales: Estrés Garmin ayer 36 de media (tu mediana 33).
 >
-> **Qué hacer:** Movilidad, zona 2 suave (30–40 min) o descanso. Sin cargas máximas ni WOD intensos.
+> **Qué hacer:** Mantén técnica y fuerza submáxima; reduce volumen un 20–30 % y evita series al fallo y WOD máximos.
 
-## 🔴 Decisión: rojo — Prioriza recuperar
+## 🟠 Decisión: ámbar — Entrenar con control
 
 | RPE máximo | Volumen | HRV | FC reposo | Sueño | Garmin Readiness |
 |--:|--:|--:|--:|--:|--:|
-| 4 | 0–50 % | — ms | 54 lpm | — h | 25/100 |
+| 7 | 70–80 % | 61 ms | 54 lpm | 8,00 h | 33/100 |
 
 <details><summary>Cómo se decide (modelos)</summary>
 
 | Modelo | Puntuación | Zona | Papel |
 |---|--:|---|---|
-| Recuperación oficial | — | pendiente | oficial |
-| Híbrido Garmin + local | 46 | rojo | salvaguarda |
-| Modelo experimental | — | pendiente | sombra |
-| Modelo de compatibilidad | 74 | ámbar | compatibilidad |
-| Garmin Training Readiness | 25 | — | contexto |
+| Recuperación oficial | 88 | verde | oficial |
+| Híbrido Garmin + local | 49 | rojo | salvaguarda |
+| Modelo experimental | 80 | verde | sombra |
+| Modelo de compatibilidad | 97 | verde | compatibilidad |
+| Garmin Training Readiness | 33 | — | contexto |
 
 _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conservadora entre el modelo oficial y el experimental; el híbrido (Garmin + local) puede bajarla un nivel, pero no impone un rojo él solo. Si algún modelo está pendiente, sin datos o es de otro día, queda pendiente. Un rojo de otro día sigue limitando hasta que llegue el dato de hoy._
 
@@ -30,8 +30,9 @@ _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conser
 
 ## En el box hoy
 
-- Sin WOD ni cargas pesadas: movilidad, técnica con PVC o barra vacía.
-- Si te mueves, zona 2 suave en remo, bici o caminata (30–40 min, poder hablar).
+- Halterofilia técnica al ≤ 80 % de tus cargas habituales, sin singles pesados.
+- Fuerza submáxima: deja 2–3 repeticiones en reserva, sin series al fallo.
+- WOD a ritmo controlado (sin all-out ni lucha contra el cap); recorta un 20–30 % de volumen.
 
 ## Cómo ajustar tu sesión de hoy
 
@@ -41,12 +42,12 @@ Aplica la regla del tipo de sesión que decidas hacer (sobre tu prescripción ha
 
 | Tipo | Ajuste de hoy | RPE máx. |
 |---|---|--:|
-| Fuerza | **Sustituir:** Técnica del patrón con barra vacía o PVC (15–20 min) + movilidad. Sin cargas. | 4 |
-| Halterofilia | **Sustituir:** Técnica con PVC o barra vacía (15–20 min): posiciones y recepciones. Sin cargas. | 4 |
-| WOD | **Sustituir:** Zona 2 suave 30–40 min (remo, bici o caminata), pudiendo hablar. | 4 |
-| Técnica | **Reducir:** Técnica ligera ≤ 15 min, sin fatiga. | 4 |
-| Aeróbico | **Reducir:** Zona 2 suave ≤ 40 min. | 4 |
-| Movilidad | **Mantener:** Movilidad tal como está planificada. | 4 |
+| Fuerza | **Reducir:** −25 % de series; cargas al 90 % de lo habitual; 2–3 repeticiones en reserva, sin fallo. | 7 |
+| Halterofilia | **Reducir:** −25 % de series; cargas al 80 % de lo habitual; técnica, sin singles pesados. | 7 |
+| WOD | **Reducir:** −20–30 % de volumen o tiempo; ritmo controlado, sin all-out; escala cargas un 10–20 %. | 7 |
+| Técnica | **Reducir:** según lo planificado, sin buscar intensidad. | 7 |
+| Aeróbico | **Reducir:** según lo planificado, sin buscar intensidad. | 7 |
+| Movilidad | **Reducir:** según lo planificado, sin buscar intensidad. | 7 |
 
 _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg. Para ajustar una sesión concreta, pregunta con este informe._
 
@@ -54,26 +55,30 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-02-0549-63593e (02/12 05:49):
-- Híbrido: 44 → 46 (+2).
+Frente al informe GR-2026-12-02-0834-71f970 (02/12 08:34):
+- **Decisión:** rojo → **ámbar**.
+- Híbrido: 46 → 49 (+3).
+- Nueva noche registrada: HRV — → 61 ms, sueño — → 8,00 h, FC reposo 54 → 54 lpm.
 
 ## Qué ha cambiado respecto a tu línea base
 
-- **FC:** reposo 54 lpm (-2 vs. mediana 56); nocturna — lpm (—).
+- **HRV:** 61 ms esta noche (+15 % vs. base 53 ms); media de 7 días 60,1 ms, por encima de tu rango normal (47–60 ms).
+- **FC:** reposo 54 lpm (-2 vs. mediana 56); nocturna 59,7 lpm (-1,9).
+- **Sueño:** 8,00 h, puntuación 89; deuda 0,2 h en 3 noches frente a 7,5 h de necesidad.
 - **Estrés Garmin ayer:** 36 de media (tu mediana 33).
 
-**Señales coincidentes:** 0 de 3 señales en contra; a favor: FC en reposo y nocturna. Sin datos: Variabilidad cardiaca (HRV), Sueño, Sensaciones (Intervals).
+**Señales coincidentes:** 0 de 5 señales en contra; a favor: Variabilidad cardiaca (HRV), FC en reposo y nocturna. Sin datos: Sensaciones (Intervals).
 
 ## Incertidumbre
 
-- Confianza de los datos: **baja** (faltan datos de hoy: hrv_ms, sleep_hours; sueño de hoy sin confirmar)
-- Confianza de la recomendación: **baja** (sin evaluación completa hoy)
-- El modelo experimental (pendiente) es más permisivo que la decisión (rojo); se aplica la más conservadora.
-- El híbrido (Garmin Training Readiness + local) baja la zona un nivel: de pendiente a rojo.
+- Confianza de los datos: **alta**
+- Confianza de la recomendación: **media** (modelo experimental aún sin validar frente a tu rendimiento real (modo sombra))
+- El modelo experimental (verde) es más permisivo que la decisión (ámbar); se aplica la más conservadora.
+- El híbrido (Garmin Training Readiness + local) baja la zona un nivel: de verde a ámbar.
 
 ## Plan del día
 
-- Movilidad, zona 2 suave (30–40 min) o descanso. Sin cargas máximas ni WOD intensos. RPE ≤ 4, volumen 0–50 %.
+- Mantén técnica y fuerza submáxima; reduce volumen un 20–30 % y evita series al fallo y WOD máximos. RPE ≤ 7, volumen 70–80 %.
 - Hoy turno de noche: si entrenas, que sea antes del turno, corto y sin máximos.
 
 ## Tendencias
@@ -122,16 +127,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-02-0834-71f970`
+- **Identificador del informe:** `GR-2026-12-02-0906-84ddb6`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-02-0830 · datos sincronizados a las 08:33
-- **Antigüedad:** fin del sueño sin marca ! · última HRV sin marca ! · última FC hace 78 min ✓ · último Body Battery hace 79 min ✓
+- **Ciclo:** 2026-12-02-0830 · datos sincronizados a las 09:05 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 31 min ✓ · última HRV hace 33 min ✓ · última FC hace 18 min ✓ · último Body Battery hace 54 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 16/16 (+3 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-02 08:34 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-02 09:06 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
