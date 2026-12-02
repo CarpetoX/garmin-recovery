@@ -1,10 +1,10 @@
 # Resumen semanal · 26/11–02/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-02-1203-ae8a2a`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-02-1649-ce1ad0`)._
 
 ## En una frase
 
-- 11 sesiones (+0); HRV de 7 días por encima de tu rango normal; 3 de 7 noches con datos por debajo de 7,5 h de sueño; 3 de 3 días comprobados por encima del RPE máximo.
+- 11 sesiones (+0); HRV de 7 días por encima de tu rango normal; 3 de 7 noches con datos por debajo de 7,5 h de sueño; 3 de 4 días comprobados por encima del RPE máximo.
 - Decisión registrada en 7/7 días: ámbar 3 · rojo 4.
 
 ## Gráficas de la semana
@@ -28,9 +28,9 @@ _Barras: RPE de la sesión más dura de cada día; raya gris: máximo que permit
 | Sesiones | 11 | 11 |
 | Minutos | 353 | 337 |
 | Carga (Intervals) | 207 | 215 |
-| sRPE (RPE × min) | 1335 | 1722 |
+| sRPE (RPE × min) | 1856 | 1722 |
 
-Monotonía — · strain — · ACWR 0,86 · RPE registrado en 7/11 sesiones.
+Monotonía 1,02 · strain 1885 · ACWR 1,10 · RPE registrado en 9/11 sesiones.
 
 **Días por encima del RPE máximo de la decisión:** 27/11 (RPE 7,5 > 4), 29/11 (RPE 6,0 > 4), 30/11 (RPE 8,0 > 7).
 
@@ -61,12 +61,14 @@ HRV de 7 días hoy: 60,1 ms (rango normal 47,2–59,5 ms). Turnos: MT, TN, MT, T
 | 30/11 | extensión de cuádriceps | 25,0 kg | — | — | 3/3 |
 | 30/11 | curl de bíceps sentado en banco a 45° con mancuernas | 30,0 kg | 30 × 8 | 38,0 kg | 3/3 |
 | 30/11 | clean pull + hang power clean + power clean | 90,0 kg | 90 × 3 | 99,0 kg | 6/6 |
+| 02/12 | 3-position squat snatch | 58,0 kg | 58 × 3 | 63,8 kg | 5/5 |
+| 02/12 | squat snatch | 76,0 kg | 73 × 2 | 77,9 kg | 6/6 |
 
 _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es igual o mayor. Solo es comparable con el mismo ejercicio e implemento._
 
 ## Puntualidad de los informes
 
-**16 de 19** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
+**17 de 20** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
 
 | Fecha | Franja | Sync | Informe listo | Margen |
 |---|---|--:|--:|--:|
@@ -89,11 +91,12 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 | 01/12 | 16:45 | 16:48 | 16:49 | 20 min ✓ |
 | 01/12 | 22:45 | 22:48 | 22:49 | 20 min ✓ |
 | 02/12 | 08:30 | 08:33 | 08:34 | 31 min ✓ |
+| 02/12 | 16:45 | 16:48 | 16:49 | 20 min ✓ |
 
 ## Calidad de los datos
 
 - Noches con HRV: 7/7 · con sueño: 7/7.
-- Sesiones con RPE: 7/11.
+- Sesiones con RPE: 9/11.
 
 ## Validación de modelos
 
