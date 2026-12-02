@@ -1,6 +1,6 @@
-# Informe de seguimiento · 02/12/2026
+# Cierre diario · 02/12/2026
 
-`GR-2026-12-02-1649-ce1ad0` · cita este identificador al reenviar el informe.
+`GR-2026-12-02-2249-9442c5` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟠 ámbar — Entrenar con control.** RPE ≤ 7 · volumen 70–80 %.
 >
@@ -55,10 +55,10 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-02-1203-ae8a2a (02/12 12:03):
-- Sesiones con RPE: 16 → 18.
+Frente al informe GR-2026-12-02-1649-ce1ad0 (02/12 16:49):
+- Sin cambios en los datos.
 
-## Actividad de hoy
+## Balance del día
 
 | Fecha | Tipo | Sesión | Min | Carga | FC media / máx. | RPE | sRPE |
 |---|---|---|--:|--:|--:|--:|--:|
@@ -66,19 +66,41 @@ Frente al informe GR-2026-12-02-1203-ae8a2a (02/12 12:03):
 | 2/12 09:35 | WOD | WOD 3' AMRAP x6 - cal Echo bike-SkiErg / DU-SU / burpee to plate | 24 | 26 | 154 / 192 | 7,0 | 168 |
 | 2/12 09:17 | Calentamiento | Calentamiento - WOD | 14 | 7 | 123 / 157 | — | — |
 
-**¿Encaja con la decisión?** La actividad de hoy (carga 64, RPE máx. 7,0) encaja con la decisión.
+## Balance de la semana
 
-**Carga 7 días:** 207 en 11 sesiones (-4 % vs. semana previa) · sRPE 1.856 · monotonía 1,02.
+- Carga 7 días: **207** en 11 sesiones (-4 % vs. semana previa).
+- sRPE 7 días 1.856 · monotonía 1,02 · strain 1.885.
+- Fatiga acumulada: ATL 33,2, CTL 16,5, TSB -16,6.
+
+## Previsión orientativa para mañana
+
+- Objetivo de sueño esta noche: **7,6 h** (necesidad + parte de la deuda de 0,2 h).
+- La decisión de mañana dependerá del sueño y la HRV de esta noche; no se anticipa.
 
 ## Gráficas
 
 ![RPE frente al máximo del día](charts/rpe.svg)
 
+_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 4, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
+
 ![Carga](charts/load.svg)
 
-![Sesiones](charts/sessions.svg)
+![Disponibilidad](charts/readiness.svg)
 
-_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 4, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
+## Validación de modelos
+
+_¿La puntuación de la mañana anticipa cuánto te cuesta entrenar? Se compara con tu esfuerzo relativo (RPE × duración frente a la carga cardiaca, dentro de cada tipo de sesión). Un modelo útil tiene correlación negativa: puntuación baja → el mismo trabajo te cuesta más._
+
+**El v3 todavía no muestra relación clara con el esfuerzo: se mantiene el v2.**
+
+| Modelo | ρ esfuerzo | IC 90 % | Días |
+|---|--:|---|--:|
+| Oficial v2 | -0,12 | -0,44 a 0,23 | 25 |
+| Híbrido | -0,11 | -0,43 a 0,24 | 25 |
+| v3 (en pruebas) | -0,13 | -0,45 a 0,22 | 25 |
+| Decisión operativa | -0,10 | -0,43 a 0,24 | 25 |
+
+- Días entrenados con predicción: 26; por encima del RPE máximo del día: 16.
 
 ## Recuperación: tendencias de 28 días
 
@@ -122,16 +144,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-02-1649-ce1ad0`
+- **Identificador del informe:** `GR-2026-12-02-2249-9442c5`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-02-1645 · datos sincronizados a las 16:48
-- **Antigüedad:** fin del sueño hace 8,2 h ✓ · última HRV hace 8,3 h ✓ · última FC hace 10 min ✓ · último Body Battery hace 20 min ✓
+- **Ciclo:** 2026-12-02-2245 · datos sincronizados a las 22:48
+- **Antigüedad:** fin del sueño hace 14,2 h ✓ · última HRV hace 14,3 h ✓ · última FC hace 68 min ✓ · último Body Battery hace 74 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 18/18 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-02 16:49 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-02 22:49 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
