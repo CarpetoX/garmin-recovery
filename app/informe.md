@@ -1,12 +1,10 @@
 # Informe matutino · 02/12/2026
 
-`GR-2026-12-02-0549-63593e` · cita este identificador al reenviar el informe.
-
-> ⚠️ Certificado con avisos: mediciones no recientes: confirmed_sleep, sleep_hrv.
+`GR-2026-12-02-0834-71f970` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🔴 rojo — Prioriza recuperar.** RPE ≤ 4 · volumen 0–50 %.
 >
-> **Por qué:** lo marca Híbrido Garmin + local (44); señales: Estrés Garmin ayer 36 de media (tu mediana 33).
+> **Por qué:** lo marca Híbrido Garmin + local (46); señales: Estrés Garmin ayer 36 de media (tu mediana 33).
 >
 > **Qué hacer:** Movilidad, zona 2 suave (30–40 min) o descanso. Sin cargas máximas ni WOD intensos.
 
@@ -14,14 +12,14 @@
 
 | RPE máximo | Volumen | HRV | FC reposo | Sueño | Garmin Readiness |
 |--:|--:|--:|--:|--:|--:|
-| 4 | 0–50 % | — ms | 56 lpm | — h | 25/100 |
+| 4 | 0–50 % | — ms | 54 lpm | — h | 25/100 |
 
 <details><summary>Cómo se decide (modelos)</summary>
 
 | Modelo | Puntuación | Zona | Papel |
 |---|--:|---|---|
 | Recuperación oficial | — | pendiente | oficial |
-| Híbrido Garmin + local | 44 | rojo | salvaguarda |
+| Híbrido Garmin + local | 46 | rojo | salvaguarda |
 | Modelo experimental | — | pendiente | sombra |
 | Modelo de compatibilidad | 74 | ámbar | compatibilidad |
 | Garmin Training Readiness | 25 | — | contexto |
@@ -56,18 +54,15 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-01-2249-34bdd5 (01/12 22:49):
-- **Decisión:** ámbar → **rojo**.
-- Híbrido: 49 → 44 (-5).
-- Nueva noche registrada: HRV 64 → — ms, sueño 7,31 → — h, FC reposo 54 → 56 lpm.
-- Sesiones con RPE: 18 → 16.
+Frente al informe GR-2026-12-02-0549-63593e (02/12 05:49):
+- Híbrido: 44 → 46 (+2).
 
 ## Qué ha cambiado respecto a tu línea base
 
-- **FC:** reposo 56 lpm (0 vs. mediana 56); nocturna — lpm (—).
+- **FC:** reposo 54 lpm (-2 vs. mediana 56); nocturna — lpm (—).
 - **Estrés Garmin ayer:** 36 de media (tu mediana 33).
 
-**Señales coincidentes:** 0 de 3 señales en contra. Sin datos: Variabilidad cardiaca (HRV), Sueño, Sensaciones (Intervals).
+**Señales coincidentes:** 0 de 3 señales en contra; a favor: FC en reposo y nocturna. Sin datos: Variabilidad cardiaca (HRV), Sueño, Sensaciones (Intervals).
 
 ## Incertidumbre
 
@@ -127,16 +122,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-02-0549-63593e`
+- **Identificador del informe:** `GR-2026-12-02-0834-71f970`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-01-2245 · datos sincronizados a las 05:48 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 22,5 h ! · última HRV hace 22,5 h ! · última FC hace 2,1 h ✓ · último Body Battery hace 2,1 h ✓
+- **Ciclo:** 2026-12-02-0830 · datos sincronizados a las 08:33
+- **Antigüedad:** fin del sueño sin marca ! · última HRV sin marca ! · última FC hace 78 min ✓ · último Body Battery hace 79 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 16/16 (+3 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
-- **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
+- **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-02 05:49 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-02 08:34 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
