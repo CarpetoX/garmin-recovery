@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-02T09:06:09.093900+01:00",
+  "generated_at": "2026-12-02T12:03:16.853072+01:00",
   "source_measurement_note": "La generación del JSON no es hora de medición",
   "sheet_source": "cycle_snapshot",
   "sheet_error": null,
   "sheet_rows_loaded": 92,
   "sheet_fetch_policy": "same_advanced_run_sha256_snapshot",
   "sheet_latest_date": "2026-11-30",
-  "latest_activity_date": "2026-11-30",
+  "latest_activity_date": "2026-12-02",
   "sheet_has_detail_json": true,
   "manual_source_rule": "Advanced RPE snapshot para workflow encadenado; CSV en vivo para ejecución manual.",
   "quality": {
@@ -26,46 +26,6 @@
     "post-TN": 5
   },
   "response_24_48h": [
-    {
-      "date": "2026-10-09",
-      "sessions": 2,
-      "loads": {
-        "intervals_training_load": 12.0,
-        "garmin_activity_load": 56.2,
-        "trimp": 19.8,
-        "session_rpe_load": 209.9
-      },
-      "baseline_previous_3d": {
-        "hrv": 51.94,
-        "nighttime_hr": 63.7,
-        "resting_hr": 58.0,
-        "sleep_hours": 7.1,
-        "sleep_score": 77.0
-      },
-      "response": {
-        "24h": {
-          "hrv_pct": 1.6,
-          "nighttime_hr_delta": -2.2,
-          "resting_hr_delta": -1.0,
-          "sleep_hours_delta": 1.83,
-          "sleep_score_delta": 7.0,
-          "adverse_signals": [],
-          "physiological_cost_signal": "none"
-        },
-        "48h": {
-          "hrv_pct": -24.9,
-          "nighttime_hr_delta": 3.6,
-          "resting_hr_delta": 1.0,
-          "sleep_hours_delta": -0.05,
-          "sleep_score_delta": -15.0,
-          "adverse_signals": [
-            "hrv_down",
-            "sleep_score_down"
-          ],
-          "physiological_cost_signal": "moderate"
-        }
-      }
-    },
     {
       "date": "2026-10-10",
       "sessions": 1,
@@ -1455,17 +1415,54 @@
           "physiological_cost_signal": "none"
         }
       }
+    },
+    {
+      "date": "2026-12-02",
+      "sessions": 3,
+      "loads": {
+        "intervals_training_load": 64.0,
+        "garmin_activity_load": 362.7,
+        "trimp": 107.0,
+        "session_rpe_load": 0
+      },
+      "baseline_previous_3d": {
+        "hrv": 67.84,
+        "nighttime_hr": 60.1,
+        "resting_hr": 53.0,
+        "sleep_hours": 8.58,
+        "sleep_score": 89.0
+      },
+      "response": {
+        "24h": {
+          "hrv_pct": null,
+          "nighttime_hr_delta": null,
+          "resting_hr_delta": null,
+          "sleep_hours_delta": null,
+          "sleep_score_delta": null,
+          "adverse_signals": [],
+          "physiological_cost_signal": "none"
+        },
+        "48h": {
+          "hrv_pct": null,
+          "nighttime_hr_delta": null,
+          "resting_hr_delta": null,
+          "sleep_hours_delta": null,
+          "sleep_score_delta": null,
+          "adverse_signals": [],
+          "physiological_cost_signal": "none"
+        }
+      }
     }
   ],
   "readiness_hybrid": {
     "score": 49,
-    "raw_score_before_guardrails": 71,
+    "raw_score_before_guardrails": 68,
     "status": "red",
     "recommended_volume": "priorizar recuperación y reevaluar sensaciones",
     "recommendation": "recovery",
     "garmin_score": 33,
     "garmin_level": "LOW",
-    "local_score": 97,
+    "local_score": 91,
     "local_confidence": "high",
     "weights": {
       "garmin": 0.4,
@@ -1485,7 +1482,7 @@
     "recovery_assessment_state": "assessed"
   },
   "recovery_assessment_v2": {
-    "generated_at": "2026-12-02T09:05:44.957308+01:00",
+    "generated_at": "2026-12-02T12:02:48.516167+01:00",
     "methodology_version": "recovery-reliability-v2.3.1",
     "state": "assessed",
     "status": "green",
@@ -1594,7 +1591,9 @@
       "subjective_checkin": "not_provided",
       "subjective_values_exported": false,
       "intensity_guardrail": "use_v22_guidance",
-      "reason_codes": [],
+      "reason_codes": [
+        "live_measurement_uncertain"
+      ],
       "baseline_caution": "standard",
       "note": "V2.3.1 reliability overlay; the V2.2 baseline score is retained unless invalid measurements or a restrictive private guardrail block clearance.",
       "measurement_provenance": {
@@ -1602,26 +1601,26 @@
           "confirmed_sleep": {
             "state": "recent",
             "measured_at": "2026-12-02T08:35:18+01:00",
-            "age_minutes": 30.4,
+            "age_minutes": 207.5,
             "basis": "confirmed_sleep_end",
             "garmin_episode_confirmed": true
           },
           "sleep_hrv": {
             "state": "recent",
             "measured_at": "2026-12-02T08:33:01+01:00",
-            "age_minutes": 32.7,
+            "age_minutes": 209.8,
             "basis": "actual_sleep_hrv_sample"
           },
           "heart_rate_live": {
-            "state": "recent",
-            "measured_at": "2026-12-02T08:48:00+01:00",
-            "age_minutes": 17.7,
+            "state": "delayed",
+            "measured_at": "2026-12-02T10:16:00+01:00",
+            "age_minutes": 106.8,
             "basis": "actual_hr_sample"
           },
           "body_battery_live": {
-            "state": "recent",
-            "measured_at": "2026-12-02T08:12:00+01:00",
-            "age_minutes": 53.7,
+            "state": "delayed",
+            "measured_at": "2026-12-02T10:00:00+01:00",
+            "age_minutes": 122.8,
             "basis": "actual_body_battery_sample"
           },
           "resting_hr_summary": {
@@ -1632,8 +1631,11 @@
           }
         },
         "invalid_core_episode": false,
-        "live_data_limited": false,
-        "limited_live_metrics": [],
+        "live_data_limited": true,
+        "limited_live_metrics": [
+          "heart_rate_live",
+          "body_battery_live"
+        ],
         "note": "Measurement timestamps are independent from file generation times. Nightly HRV is expected during sleep, not continuously."
       },
       "sleep_fragmentation": {
@@ -1665,6 +1667,99 @@
     }
   },
   "activities": [
+    {
+      "activity_id": "i217280546",
+      "date": "2026-12-02",
+      "context": "TN",
+      "name": "HIIT",
+      "manual_match": "unmatched",
+      "manual_blocks": [],
+      "manual_rpe_conflict": false,
+      "rpe_used": null,
+      "rpe_interval": null,
+      "rpe_disagreement": false,
+      "recorded_minutes": 50.33,
+      "srpe_using_recorded_minutes": null,
+      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
+      "external_work": {
+        "distance_m": null,
+        "reps": null,
+        "strength_volume_kg": null
+      },
+      "internal_load_not_additive": {
+        "trimp": 52.308617,
+        "intervals_load": 31.0,
+        "hr_load": 31.0
+      },
+      "heart_rate": {
+        "average": 132.0,
+        "max": 171.0
+      },
+      "efficiency": "insufficient_matched_repeated_workouts",
+      "neuromuscular_fatigue": "not_directly_measured"
+    },
+    {
+      "activity_id": "i217264060",
+      "date": "2026-12-02",
+      "context": "TN",
+      "name": "HIIT",
+      "manual_match": "unmatched",
+      "manual_blocks": [],
+      "manual_rpe_conflict": false,
+      "rpe_used": null,
+      "rpe_interval": null,
+      "rpe_disagreement": false,
+      "recorded_minutes": 24.02,
+      "srpe_using_recorded_minutes": null,
+      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
+      "external_work": {
+        "distance_m": null,
+        "reps": null,
+        "strength_volume_kg": null
+      },
+      "internal_load_not_additive": {
+        "trimp": 43.26817,
+        "intervals_load": 26.0,
+        "hr_load": 26.0
+      },
+      "heart_rate": {
+        "average": 154.0,
+        "max": 192.0
+      },
+      "efficiency": "insufficient_matched_repeated_workouts",
+      "neuromuscular_fatigue": "not_directly_measured"
+    },
+    {
+      "activity_id": "i217258426",
+      "date": "2026-12-02",
+      "context": "TN",
+      "name": "HIIT",
+      "manual_match": "unmatched",
+      "manual_blocks": [],
+      "manual_rpe_conflict": false,
+      "rpe_used": null,
+      "rpe_interval": null,
+      "rpe_disagreement": false,
+      "recorded_minutes": 14.05,
+      "srpe_using_recorded_minutes": null,
+      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
+      "external_work": {
+        "distance_m": null,
+        "reps": null,
+        "strength_volume_kg": null
+      },
+      "internal_load_not_additive": {
+        "trimp": 11.41679,
+        "intervals_load": 7.0,
+        "hr_load": 7.0
+      },
+      "heart_rate": {
+        "average": 123.0,
+        "max": 157.0
+      },
+      "efficiency": "insufficient_matched_repeated_workouts",
+      "neuromuscular_fatigue": "not_directly_measured"
+    },
     {
       "activity_id": "i216533622",
       "date": "2026-11-30",
@@ -15037,46 +15132,6 @@
     "recovery_context": {
       "existing_24_48h": [
         {
-          "date": "2026-10-09",
-          "sessions": 2,
-          "loads": {
-            "intervals_training_load": 12.0,
-            "garmin_activity_load": 56.2,
-            "trimp": 19.8,
-            "session_rpe_load": 209.9
-          },
-          "baseline_previous_3d": {
-            "hrv": 51.94,
-            "nighttime_hr": 63.7,
-            "resting_hr": 58.0,
-            "sleep_hours": 7.1,
-            "sleep_score": 77.0
-          },
-          "response": {
-            "24h": {
-              "hrv_pct": 1.6,
-              "nighttime_hr_delta": -2.2,
-              "resting_hr_delta": -1.0,
-              "sleep_hours_delta": 1.83,
-              "sleep_score_delta": 7.0,
-              "adverse_signals": [],
-              "physiological_cost_signal": "none"
-            },
-            "48h": {
-              "hrv_pct": -24.9,
-              "nighttime_hr_delta": 3.6,
-              "resting_hr_delta": 1.0,
-              "sleep_hours_delta": -0.05,
-              "sleep_score_delta": -15.0,
-              "adverse_signals": [
-                "hrv_down",
-                "sleep_score_down"
-              ],
-              "physiological_cost_signal": "moderate"
-            }
-          }
-        },
-        {
           "date": "2026-10-10",
           "sessions": 1,
           "loads": {
@@ -16465,6 +16520,43 @@
               "physiological_cost_signal": "none"
             }
           }
+        },
+        {
+          "date": "2026-12-02",
+          "sessions": 3,
+          "loads": {
+            "intervals_training_load": 64.0,
+            "garmin_activity_load": 362.7,
+            "trimp": 107.0,
+            "session_rpe_load": 0
+          },
+          "baseline_previous_3d": {
+            "hrv": 67.84,
+            "nighttime_hr": 60.1,
+            "resting_hr": 53.0,
+            "sleep_hours": 8.58,
+            "sleep_score": 89.0
+          },
+          "response": {
+            "24h": {
+              "hrv_pct": null,
+              "nighttime_hr_delta": null,
+              "resting_hr_delta": null,
+              "sleep_hours_delta": null,
+              "sleep_score_delta": null,
+              "adverse_signals": [],
+              "physiological_cost_signal": "none"
+            },
+            "48h": {
+              "hrv_pct": null,
+              "nighttime_hr_delta": null,
+              "resting_hr_delta": null,
+              "sleep_hours_delta": null,
+              "sleep_score_delta": null,
+              "adverse_signals": [],
+              "physiological_cost_signal": "none"
+            }
+          }
         }
       ],
       "available_context_baseline_days": {
@@ -16475,8 +16567,8 @@
         "post-TN": 5
       },
       "recorded_activities_by_shift_context": {
+        "TN": 22,
         "free": 47,
-        "TN": 19,
         "post-TN": 21
       },
       "confidence": "descriptive_only",
@@ -16491,20 +16583,20 @@
       "as_of_date": "2026-12-02",
       "window_summaries": {
         "recent_7d": {
-          "sessions": 8,
+          "sessions": 11,
           "sessions_with_rpe": 7,
           "high_rpe_sessions": 1,
-          "recorded_duration_minutes": 264.3,
-          "sessions_with_duration": 8,
+          "recorded_duration_minutes": 352.7,
+          "sessions_with_duration": 11,
           "srpe_from_recorded_duration": 1335.7,
           "srpe_sessions": 7,
           "minimum_recorded_external_volume_kg": 14515.0,
           "strength_blocks_with_quantified_weight": 4,
           "strength_blocks_missing_quantified_weight": 4,
-          "garmin_intervals_load_separate": 143.0,
-          "intervals_load_sessions": 8,
-          "trimp_separate": 237.6,
-          "trimp_sessions": 8,
+          "garmin_intervals_load_separate": 207.0,
+          "intervals_load_sessions": 11,
+          "trimp_separate": 344.6,
+          "trimp_sessions": 11,
           "mean_recorded_rpe": 6.5
         },
         "previous_7d": {
@@ -16525,20 +16617,20 @@
           "mean_recorded_rpe": 7.22
         },
         "recent_28d": {
-          "sessions": 37,
+          "sessions": 40,
           "sessions_with_rpe": 29,
           "high_rpe_sessions": 10,
-          "recorded_duration_minutes": 1199.2,
-          "sessions_with_duration": 37,
+          "recorded_duration_minutes": 1287.6,
+          "sessions_with_duration": 40,
           "srpe_from_recorded_duration": 6237.8,
           "srpe_sessions": 29,
           "minimum_recorded_external_volume_kg": 54387.0,
           "strength_blocks_with_quantified_weight": 13,
           "strength_blocks_missing_quantified_weight": 26,
-          "garmin_intervals_load_separate": 668.0,
-          "intervals_load_sessions": 37,
-          "trimp_separate": 1094.7,
-          "trimp_sessions": 37,
+          "garmin_intervals_load_separate": 732.0,
+          "intervals_load_sessions": 40,
+          "trimp_separate": 1201.7,
+          "trimp_sessions": 40,
           "mean_recorded_rpe": 7.19
         }
       },
@@ -16587,27 +16679,27 @@
         },
         {
           "date": "2026-12-02",
-          "sessions": 0,
+          "sessions": 3,
           "mean_recorded_rpe": null,
-          "recorded_minutes": 0,
-          "srpe_from_recorded_duration": 0
+          "recorded_minutes": 88.4,
+          "srpe_from_recorded_duration": 0.0
         }
       ],
       "latest_session": {
-        "date": "2026-11-30",
-        "activity_id": "i216533622",
-        "name": "Fuerza",
-        "rpe": 5.0,
-        "recorded_minutes": 45.17,
+        "date": "2026-12-02",
+        "activity_id": "i217280546",
+        "name": "HIIT",
+        "rpe": null,
+        "recorded_minutes": 50.33,
         "heart_rate": {
-          "average": 116.0,
-          "max": 149.0
+          "average": 132.0,
+          "max": 171.0
         },
-        "manual_blocks_recorded": 1
+        "manual_blocks_recorded": 0
       },
       "previous_week_context": {
         "sufficient_for_descriptive_comparison": true,
-        "session_count_change": -3,
+        "session_count_change": 0,
         "mean_rpe_change": -0.72,
         "note": "El cambio de número de sesiones o RPE no demuestra mejora física ni equivalencia de entrenamiento."
       },
@@ -16641,21 +16733,32 @@
   },
   "data_quality": {
     "status": "ok",
-    "checked_at": "2026-12-02T09:06:09.093900+01:00",
+    "checked_at": "2026-12-02T12:03:16.853072+01:00",
     "advanced_age_hours": 0.0,
-    "latest_activity_date": "2026-11-30",
-    "latest_activity_age_days": 2,
+    "latest_activity_date": "2026-12-02",
+    "latest_activity_age_days": 0,
     "sheet_rows": 92,
-    "manual_coverage_7d_pct": 100.0,
-    "flags": [],
+    "manual_coverage_7d_pct": 72.7,
+    "flags": [
+      {
+        "severity": "info",
+        "code": "activities_without_manual_rpe",
+        "count": 3,
+        "ids": [
+          "i217280546",
+          "i217264060",
+          "i217258426"
+        ]
+      }
+    ],
     "scope_note": "No activity for 3+ days may reflect rest; freshness of Garmin raw measurements is not verified from this summary alone."
   },
   "weekly_report": {
     "window_start": "2026-11-26",
     "window_end": "2026-12-02",
-    "activities": 8,
+    "activities": 11,
     "activities_with_manual_sheet_match": 8,
-    "activities_missing_manual_match": 0,
+    "activities_missing_manual_match": 3,
     "mean_rpe": 6.5,
     "recorded_srpe_sum": 1335.7,
     "recorded_srpe_note": "Only recorded duration x RPE; not equivalent to effective WOD duration, and not comparable with TRIMP.",
@@ -16663,13 +16766,13 @@
     "strength_blocks_with_missing_weights": 0,
     "readiness_latest": {
       "score": 49,
-      "raw_score_before_guardrails": 71,
+      "raw_score_before_guardrails": 68,
       "status": "red",
       "recommended_volume": "priorizar recuperación y reevaluar sensaciones",
       "recommendation": "recovery",
       "garmin_score": 33,
       "garmin_level": "LOW",
-      "local_score": 97,
+      "local_score": 91,
       "local_confidence": "high",
       "weights": {
         "garmin": 0.4,
@@ -16693,19 +16796,19 @@
     "not_a_diagnosis": true
   },
   "report_audit": {
-    "checked_at": "2026-12-02T09:06:09.093900+01:00",
+    "checked_at": "2026-12-02T12:03:16.853072+01:00",
     "status": "ok",
     "sources": {
       "daily_summary.json": {
         "state": "ok",
-        "generated_at": "2026-12-02T09:04:40.658927+01:00",
+        "generated_at": "2026-12-02T12:01:52.602353+01:00",
         "age_hours": 0.02,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "garmin_status.json": {
         "state": "ok",
-        "generated_at": "2026-12-02T09:05:08.647411+01:00",
+        "generated_at": "2026-12-02T12:02:14.238593+01:00",
         "age_hours": 0.02,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit",
@@ -16719,28 +16822,28 @@
       },
       "data_quality.json": {
         "state": "ok",
-        "generated_at": "2026-12-02T09:05:43.461873+01:00",
+        "generated_at": "2026-12-02T12:02:45.556528+01:00",
         "age_hours": 0.01,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "advanced_analytics.json": {
         "state": "ok",
-        "generated_at": "2026-12-02T09:05:43.461873+01:00",
+        "generated_at": "2026-12-02T12:02:45.556528+01:00",
         "age_hours": 0.01,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "weekly_summary.json": {
         "state": "ok",
-        "generated_at": "2026-12-02T09:04:40.658927+01:00",
+        "generated_at": "2026-12-02T12:01:52.602353+01:00",
         "age_hours": 0.02,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "garmin_heart_rate.json": {
         "state": "ok",
-        "generated_at": "2026-12-02T09:05:08.647411+01:00",
+        "generated_at": "2026-12-02T12:02:14.238593+01:00",
         "age_hours": 0.02,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
@@ -16760,7 +16863,7 @@
         "measurement_note": "No verified per-sample timestamp in this audit"
       }
     },
-    "generation_skew_minutes": 1.0,
+    "generation_skew_minutes": 0.9,
     "flags": [],
     "chain_verification": "timestamps_only; GitHub Actions run conclusions not checked",
     "measurement_timestamp_verified": false
