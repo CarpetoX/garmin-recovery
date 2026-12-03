@@ -1,6 +1,6 @@
 # Garmin Recovery · Cierre matinal
 
-Jueves, 3 de diciembre de 2026 · 12:26 · `GR-2026-12-03-1226-505ecb`
+Jueves, 3 de diciembre de 2026 · 13:31 · `GR-2026-12-03-1331-e96627`
 
 ```cards
 Decisión|Prioriza recuperar|RPE máx. 4|red
@@ -14,7 +14,7 @@ Carga 7 días|11 sesiones|sRPE 1856|unavailable
 ## Resumen ejecutivo
 
 - 🟢 **Certificación:** ciclo 2026-12-03-0830 validado; 4 de 4 procesos finalizados correctamente.
-- 🔴 **Recuperación:** 51/100 (oficial, confianza high). Híbrido: 33/100. **Decisión: Prioriza recuperar**, RPE máx. 4.
+- 🔴 **Recuperación:** 51/100 (oficial, confianza high). Híbrido: 29/100. **Decisión: Prioriza recuperar**, RPE máx. 4.
 - 🌙 **Sueño:** 48 min, puntuación 29/100.
 - ❤️ **Principal alerta:** HRV 62 ms, 11,7 % por encima de tu mediana de 28 días.
 - 🏋️ **Qué hacer:** Movilidad, zona 2 suave (30–40 min) o descanso. Sin cargas máximas ni WOD intensos.
@@ -34,7 +34,7 @@ Carga 7 días|11 sesiones|sRPE 1856|unavailable
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 74/100 (usable) |
 
-La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (12:24), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (13:30), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
@@ -73,12 +73,12 @@ La HRV está 12 % por encima de su mediana; la FC en reposo está 1 lpm por enci
 | Modelo | Resultado | Papel |
 |---|---|---|
 | Recuperación oficial | 🟡 51/100 | oficial |
-| Híbrido Garmin + local | 🔴 33/100 | salvaguarda |
+| Híbrido Garmin + local | 🔴 29/100 | salvaguarda |
 | Modelo experimental | — | sombra |
-| Modelo de compatibilidad | 🟡 52/100 | compatibilidad |
+| Modelo de compatibilidad | 🔴 45/100 | compatibilidad |
 | Garmin Training Readiness | ⚪ 4/100 | contexto |
 | Tiempo de recuperación Garmin | 90,3 h | contexto |
-| Índice personal experimental | 29/100 | provisional |
+| Índice personal experimental | 35/100 | provisional |
 
 _Divergencia entre modelos:_ El modelo experimental (pendiente) es más permisivo que la decisión (rojo); se aplica la más conservadora. El híbrido (Garmin Training Readiness + local) baja la zona un nivel: de pendiente a rojo.
 
@@ -90,7 +90,6 @@ Hoy dormiste de día tras el turno de noche: se compara con tu último sueño tr
 - FC en reposo: 52 → 55 lpm (desfavorable)
 - FC nocturna: 64,0 → 56,1 lpm (favorable)
 - Sueño: 2,5 → 0,8 h (desfavorable)
-- Estrés medio: 28 → 37 (desfavorable)
 
 Son diferencias observadas, no causas.
 
@@ -133,7 +132,7 @@ No se incorporan siestas no confirmadas.
 
 | Ventana | FC diurna | FC nocturna |
 |---|---|---|
-| Hoy* | 73,0 lpm | 56,1 lpm |
+| Hoy* | 69,9 lpm | 56,1 lpm |
 | 3 días | 80,3 lpm | 59,7 lpm |
 | 7 días | 77,7 lpm | 59,2 lpm |
 | 28 días | 76,7 lpm | 60,0 lpm |
@@ -153,8 +152,8 @@ Cobertura histórica fusionada (días con dato de 28):
 
 ### Estrés y Body Battery
 
-- Estrés medio: 37, máximo 90.
-- Body Battery: último valor 9/100, medido a las 07:24 (hace 5 h 02 min: no es una medición nueva).
+- Estrés medio: 34, máximo 91.
+- Body Battery: último valor 36/100, medido a las 12:36.
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 24,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -332,7 +331,7 @@ No se atribuyen desgloses no confirmados ni se comparan récords no equivalentes
 
 Turno: hoy libre tras la noche, mañana libre.
 - Señales favorables: HRV en rango respecto a tu historial.
-- Señales adversas: Training Readiness de Garmin bajo (4/100); Body Battery bajo (9/100).
+- Señales adversas: Training Readiness de Garmin bajo (4/100).
 
 ### Recomendaciones
 
@@ -420,4 +419,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🔴 P
 
 ---
 
-Traza: cierre matinal · ciclo 2026-12-03-0830 · generado 03/12/2026 12:26 Europe/Madrid · certificado READY · sync_run_id 47058825105.
+Traza: cierre matinal · ciclo 2026-12-03-0830 · generado 03/12/2026 13:31 Europe/Madrid · certificado READY · sync_run_id 47058825105.
