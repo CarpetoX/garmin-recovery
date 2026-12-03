@@ -2,7 +2,7 @@
   "schema_version": 1,
   "app_version": "6.1.0",
   "model_version": "readiness-v3.2",
-  "generated_at": "2026-12-03T09:36:07.444816+01:00",
+  "generated_at": "2026-12-03T11:20:55.453039+01:00",
   "timezone": "Europe/Madrid",
   "date": "2026-12-03",
   "decision": {
@@ -281,7 +281,7 @@
     "notes": []
   },
   "certificate": {
-    "generated_at": "2026-12-03T09:36:07.444816+01:00",
+    "generated_at": "2026-12-03T11:20:55.453039+01:00",
     "cycle": {
       "cycle_id": "2026-12-03-0830",
       "slot_at": "2026-12-03T08:30:00+01:00",
@@ -289,7 +289,7 @@
       "verified_at": "2026-12-03T08:34:42.582649+01:00",
       "scheduled_cycle_today": true,
       "data_newer_than_certified_cycle": true,
-      "data_synced_at": "2026-12-03T09:35:07.191368+01:00",
+      "data_synced_at": "2026-12-03T11:19:56.328855+01:00",
       "note": "Datos de un Sync posterior al último ciclo programado (p. ej. manual): válidos, sin certificado de franja propio.",
       "chain": {
         "sync": {
@@ -317,51 +317,51 @@
     "data_age": {
       "confirmed_sleep": {
         "measured_at": "2026-12-03T07:27:39+01:00",
-        "age_minutes": 128.0,
+        "age_minutes": 233.0,
         "state": "reciente",
         "basis": "fuente"
       },
       "sleep_hrv": {
         "measured_at": "2026-12-03T07:26:59+01:00",
-        "age_minutes": 129.0,
+        "age_minutes": 234.0,
         "state": "reciente",
         "basis": "fuente"
       },
       "heart_rate_live": {
         "measured_at": "2026-12-03T07:56:00+01:00",
-        "age_minutes": 100.0,
-        "state": "reciente",
+        "age_minutes": 205.0,
+        "state": "antigua",
         "basis": "fuente"
       },
       "body_battery_live": {
         "measured_at": "2026-12-03T07:24:00+01:00",
-        "age_minutes": 132.0,
-        "state": "reciente",
+        "age_minutes": 237.0,
+        "state": "antigua",
         "basis": "fuente"
       }
     },
     "rpe_source": {
-      "fetched_at": "2026-12-03T08:35:34.544550+00:00",
+      "fetched_at": "2026-12-03T10:20:20.966913+00:00",
       "latest_date": "2026-12-02",
       "rows_sha256": "74cdf2c86c20af81",
-      "advanced_run_id": "47067877273"
+      "advanced_run_id": "47085011858"
     },
     "source_sha256": {
       "wellness.json": "600b8abead5afb0b",
-      "garmin_hrv_timeline.json": "cdd7b907dd993423",
-      "garmin_sleep_history.json": "bb1e13dcf00ce7eb",
-      "garmin_extended.json": "81a4c78947c3309e",
-      "garmin_heart_rate.json": "e4677d2c4529f3e0",
-      "garmin_stress.json": "bbbe247d57b66731",
-      "garmin_body_battery.json": "ef45e88512389b38",
+      "garmin_hrv_timeline.json": "75736ea037382047",
+      "garmin_sleep_history.json": "fe165b8b0a96d5b5",
+      "garmin_extended.json": "c5c5e18a32065dba",
+      "garmin_heart_rate.json": "c34183265673358b",
+      "garmin_stress.json": "14af43c6fcbb770d",
+      "garmin_body_battery.json": "1dc0a6bd1d89e0c1",
       "activities.json": "5f77e540176a6122",
-      "training_feedback.json": "fa98e4789bd82b40",
+      "training_feedback.json": "8a4783f2045ac6a7",
       "shift_calendar.json": "218a0b4ac784d7db",
-      "morning_sleep_status.json": "fadab742b004816a",
-      "recovery_assessment.json": "e00dff81b547b417",
+      "morning_sleep_status.json": "862e87582919c4a1",
+      "recovery_assessment.json": "d31ff419936b7f4a",
       "report_ready.json": "7821ca234988d313",
-      "garmin_hr_timeline.json": "e9e8519a7dbcd960",
-      "daily_summary.json": "d6742a3130069f35",
+      "garmin_hr_timeline.json": "d19d2879d21f902c",
+      "daily_summary.json": "407a29b95738742b",
       "workflow_health.json": "1dd3100cdfe57870",
       "recovery.csv": "040641d09c0092be"
     },
@@ -410,8 +410,10 @@
       "status": "no_verificable_en_etapa_de_datos",
       "detail": "Este certificado acredita datos preparados, no la recepción del informe. ChatGPT no devuelve acuse; la rutina de Claude registra el ID de sesión en el paso V5.1."
     },
-    "status": "ok",
-    "issues": []
+    "status": "con_avisos",
+    "issues": [
+      "mediciones no recientes: heart_rate_live, body_battery_live"
+    ]
   },
   "training_integrity": {
     "window_days": 14,
