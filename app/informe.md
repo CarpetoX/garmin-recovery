@@ -1,10 +1,10 @@
 # Informe de seguimiento · 03/12/2026
 
-`GR-2026-12-03-1331-e96627` · cita este identificador al reenviar el informe.
+`GR-2026-12-03-1436-a4dea4` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🔴 rojo — Prioriza recuperar.** RPE ≤ 4 · volumen 0–50 %.
 >
-> **Por qué:** lo marca Híbrido Garmin + local (29); señales: Sueño 0,8 h, puntuación 29, deuda 6,9 h en 3 noches · Forma -78 % (riesgo_alto).
+> **Por qué:** lo marcan Recuperación oficial (26) y Híbrido Garmin + local (17); señales: Forma -78 % (riesgo_alto) · Sueño 4,7 h, puntuación 56, deuda 3,0 h en 3 noches.
 >
 > **Qué hacer:** Movilidad, zona 2 suave (30–40 min) o descanso. Sin cargas máximas ni WOD intensos.
 
@@ -12,17 +12,17 @@
 
 | RPE máximo | Volumen | HRV | FC reposo | Sueño | Garmin Readiness |
 |--:|--:|--:|--:|--:|--:|
-| 4 | 0–50 % | 62 ms | 55 lpm | 0,80 h | 4/100 |
+| 4 | 0–50 % | 41 ms | 55 lpm | 4,70 h | 3/100 |
 
 <details><summary>Cómo se decide (modelos)</summary>
 
 | Modelo | Puntuación | Zona | Papel |
 |---|--:|---|---|
-| Recuperación oficial | 51 | ámbar | oficial |
-| Híbrido Garmin + local | 29 | rojo | salvaguarda |
-| Modelo experimental | — | pendiente | sombra |
-| Modelo de compatibilidad | 45 | rojo | compatibilidad |
-| Garmin Training Readiness | 4 | — | contexto |
+| Recuperación oficial | 26 | rojo | oficial |
+| Híbrido Garmin + local | 17 | rojo | salvaguarda |
+| Modelo experimental | 62 | ámbar | sombra |
+| Modelo de compatibilidad | 27 | rojo | compatibilidad |
+| Garmin Training Readiness | 3 | — | contexto |
 
 _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conservadora entre el modelo oficial y el experimental; el híbrido (Garmin + local) puede bajarla un nivel, pero no impone un rojo él solo. Si algún modelo está pendiente, sin datos o es de otro día, queda pendiente. Un rojo de otro día sigue limitando hasta que llegue el dato de hoy._
 
@@ -54,8 +54,10 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-03-1226-505ecb (03/12 12:26):
-- Híbrido: 33 → 29 (-4).
+Frente al informe GR-2026-12-03-1331-e96627 (03/12 13:31):
+- Oficial v2: 51 → 26 (-25).
+- Híbrido: 29 → 17 (-12).
+- Nueva noche registrada: HRV 62 → 41 ms, sueño 0,80 → 4,70 h, FC reposo 55 → 55 lpm.
 
 ## Actividad de hoy
 
@@ -117,16 +119,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-03-1331-e96627`
+- **Identificador del informe:** `GR-2026-12-03-1436-a4dea4`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-03-0830 · datos sincronizados a las 13:30 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 6,1 h ✓ · última HRV hace 6,1 h ✓ · última FC hace 35 min ✓ · último Body Battery hace 55 min ✓
+- **Ciclo:** 2026-12-03-0830-post-sleep · datos sincronizados a las 14:35
+- **Antigüedad:** fin del sueño hace 1,6 h ✓ · última HRV hace 1,7 h ✓ · última FC hace 46 min ✓ · último Body Battery hace 57 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 16/16 (+3 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-03 13:31 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-03 14:36 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
