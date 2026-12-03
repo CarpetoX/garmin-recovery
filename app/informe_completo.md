@@ -1,6 +1,6 @@
 # Garmin Recovery · Cierre matinal
 
-Jueves, 3 de diciembre de 2026 · 08:34 · `GR-2026-12-03-0834-6f4424`
+Jueves, 3 de diciembre de 2026 · 09:36 · `GR-2026-12-03-0936-6d6c0f`
 
 ```cards
 Decisión|Prioriza recuperar|RPE máx. 4|red
@@ -14,7 +14,7 @@ Carga 7 días|11 sesiones|sRPE 1856|unavailable
 ## Resumen ejecutivo
 
 - 🟢 **Certificación:** ciclo 2026-12-03-0830 validado; 4 de 4 procesos finalizados correctamente.
-- 🔴 **Recuperación:** 51/100 (oficial, confianza high). Híbrido: 31/100. **Decisión: Prioriza recuperar**, RPE máx. 4.
+- 🔴 **Recuperación:** 51/100 (oficial, confianza high). Híbrido: 33/100. **Decisión: Prioriza recuperar**, RPE máx. 4.
 - 🌙 **Sueño:** 48 min, puntuación 29/100.
 - ❤️ **Principal alerta:** HRV 62 ms, 11,7 % por encima de tu mediana de 28 días.
 - 🏋️ **Qué hacer:** Movilidad, zona 2 suave (30–40 min) o descanso. Sin cargas máximas ni WOD intensos.
@@ -34,7 +34,7 @@ Carga 7 días|11 sesiones|sRPE 1856|unavailable
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 74/100 (usable) |
 
-La calidad describe los datos disponibles, no el software. No se han incorporado mediciones posteriores al ciclo.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (09:35), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
@@ -73,12 +73,12 @@ La HRV está 12 % por encima de su mediana; la FC en reposo está 1 lpm por enci
 | Modelo | Resultado | Papel |
 |---|---|---|
 | Recuperación oficial | 🟡 51/100 | oficial |
-| Híbrido Garmin + local | 🔴 31/100 | salvaguarda |
+| Híbrido Garmin + local | 🔴 33/100 | salvaguarda |
 | Modelo experimental | — | sombra |
-| Modelo de compatibilidad | 🔴 49/100 | compatibilidad |
+| Modelo de compatibilidad | 🟡 52/100 | compatibilidad |
 | Garmin Training Readiness | ⚪ 4/100 | contexto |
 | Tiempo de recuperación Garmin | 90,3 h | contexto |
-| Índice personal experimental | 27/100 | provisional |
+| Índice personal experimental | 29/100 | provisional |
 
 _Divergencia entre modelos:_ El modelo experimental (pendiente) es más permisivo que la decisión (rojo); se aplica la más conservadora. El híbrido (Garmin Training Readiness + local) baja la zona un nivel: de pendiente a rojo.
 
@@ -154,7 +154,7 @@ Cobertura histórica fusionada (días con dato de 28):
 ### Estrés y Body Battery
 
 - Estrés medio: 37, máximo 90.
-- Body Battery: último valor 9/100, medido a las 07:24.
+- Body Battery: último valor 9/100, medido a las 07:24 (hace 2 h 12 min: no es una medición nueva).
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 24,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -420,4 +420,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🔴 P
 
 ---
 
-Traza: cierre matinal · ciclo 2026-12-03-0830 · generado 03/12/2026 08:34 Europe/Madrid · certificado READY · sync_run_id 47058825105.
+Traza: cierre matinal · ciclo 2026-12-03-0830 · generado 03/12/2026 09:36 Europe/Madrid · certificado READY · sync_run_id 47058825105.

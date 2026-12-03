@@ -1,10 +1,10 @@
 # Informe matutino · 03/12/2026
 
-`GR-2026-12-03-0834-6f4424` · cita este identificador al reenviar el informe.
+`GR-2026-12-03-0936-6d6c0f` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🔴 rojo — Prioriza recuperar.** RPE ≤ 4 · volumen 0–50 %.
 >
-> **Por qué:** lo marca Híbrido Garmin + local (31); señales: Sueño 0,8 h, puntuación 29, deuda 6,9 h en 3 noches · Forma -78 % (riesgo_alto).
+> **Por qué:** lo marca Híbrido Garmin + local (33); señales: Sueño 0,8 h, puntuación 29, deuda 6,9 h en 3 noches · Forma -78 % (riesgo_alto).
 >
 > **Qué hacer:** Movilidad, zona 2 suave (30–40 min) o descanso. Sin cargas máximas ni WOD intensos.
 
@@ -19,9 +19,9 @@
 | Modelo | Puntuación | Zona | Papel |
 |---|--:|---|---|
 | Recuperación oficial | 51 | ámbar | oficial |
-| Híbrido Garmin + local | 31 | rojo | salvaguarda |
+| Híbrido Garmin + local | 33 | rojo | salvaguarda |
 | Modelo experimental | — | pendiente | sombra |
-| Modelo de compatibilidad | 49 | rojo | compatibilidad |
+| Modelo de compatibilidad | 52 | ámbar | compatibilidad |
 | Garmin Training Readiness | 4 | — | contexto |
 
 _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conservadora entre el modelo oficial y el experimental; el híbrido (Garmin + local) puede bajarla un nivel, pero no impone un rojo él solo. Si algún modelo está pendiente, sin datos o es de otro día, queda pendiente. Un rojo de otro día sigue limitando hasta que llegue el dato de hoy._
@@ -54,12 +54,8 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-02-2249-9442c5 (02/12 22:49):
-- **Decisión:** ámbar → **rojo**.
-- Oficial v2: 88 → 51 (-37).
-- Híbrido: 49 → 31 (-18).
-- Nueva noche registrada: HRV 61 → 62 ms, sueño 8,00 → 0,80 h, FC reposo 54 → 55 lpm.
-- Sesiones con RPE: 18 → 16.
+Frente al informe GR-2026-12-03-0834-6f4424 (03/12 08:34):
+- Híbrido: 31 → 33 (+2).
 
 ## Qué ha cambiado respecto a tu línea base
 
@@ -128,16 +124,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-03-0834-6f4424`
+- **Identificador del informe:** `GR-2026-12-03-0936-6d6c0f`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-03-0830 · datos sincronizados a las 08:33
-- **Antigüedad:** fin del sueño hace 67 min ✓ · última HRV hace 68 min ✓ · última FC hace 39 min ✓ · último Body Battery hace 71 min ✓
+- **Ciclo:** 2026-12-03-0830 · datos sincronizados a las 09:35 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 2,1 h ✓ · última HRV hace 2,1 h ✓ · última FC hace 1,7 h ✓ · último Body Battery hace 2,2 h ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 16/16 (+3 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-03 08:34 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-03 09:36 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
