@@ -1,10 +1,10 @@
 # Resumen semanal · 27/11–03/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-03-1944-1017d7`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-03-2249-a40074`)._
 
 ## En una frase
 
-- 14 sesiones (+6); HRV de 7 días dentro de tu rango normal; 3 de 7 noches con datos por debajo de 7,5 h de sueño; 3 de 4 días comprobados por encima del RPE máximo.
+- 14 sesiones (+6); HRV de 7 días dentro de tu rango normal; 3 de 7 noches con datos por debajo de 7,5 h de sueño; 4 de 5 días comprobados por encima del RPE máximo.
 - Decisión registrada en 7/7 días: ámbar 3 · rojo 4.
 
 ## Gráficas de la semana
@@ -28,11 +28,11 @@ _Barras: RPE de la sesión más dura de cada día; raya gris: máximo que permit
 | Sesiones | 14 | 8 |
 | Minutos | 395 | 300 |
 | Carga (Intervals) | 228 | 192 |
-| sRPE (RPE × min) | 1856 | 1565 |
+| sRPE (RPE × min) | 2062 | 1565 |
 
-Monotonía 1,02 · strain 1885 · ACWR 1,10 · RPE registrado en 9/14 sesiones.
+Monotonía 1,25 · strain 2568 · ACWR 1,18 · RPE registrado en 11/14 sesiones.
 
-**Días por encima del RPE máximo de la decisión:** 27/11 (RPE 7,5 > 4), 29/11 (RPE 6,0 > 4), 30/11 (RPE 8,0 > 7).
+**Días por encima del RPE máximo de la decisión:** 27/11 (RPE 7,5 > 4), 29/11 (RPE 6,0 > 4), 30/11 (RPE 8,0 > 7), 03/12 (RPE 8,5 > 4).
 
 ## Recuperación
 
@@ -63,12 +63,14 @@ HRV de 7 días hoy: 58,1 ms (rango normal 47,2–59,5 ms). Turnos: TN, MT, TN.
 | 30/11 | clean pull + hang power clean + power clean | 90,0 kg | 90 × 3 | 99,0 kg | 6/6 |
 | 02/12 | 3-position squat snatch | 58,0 kg | 58 × 3 | 63,8 kg | 5/5 |
 | 02/12 | squat snatch | 76,0 kg | 73 × 2 | 77,9 kg | 6/6 |
+| 03/12 | shoulder press con mancuernas | 45,0 kg | 45 × 4 | 51,0 kg | 4/4 |
+| 03/12 | push press con mancuernas | 45,0 kg | 45 × 6 | 54,0 kg | 4/4 |
 
 _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es igual o mayor. Solo es comparable con el mismo ejercicio e implemento._
 
 ## Puntualidad de los informes
 
-**17 de 20** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
+**18 de 21** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
 
 | Fecha | Franja | Sync | Informe listo | Margen |
 |---|---|--:|--:|--:|
@@ -92,11 +94,12 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 | 02/12 | 22:45 | 22:48 | 22:49 | 20 min ✓ |
 | 03/12 | 08:30 | 08:33 | 08:34 | 30 min ✓ |
 | 03/12 | 16:45 | 16:48 | 16:49 | 20 min ✓ |
+| 03/12 | 22:45 | 22:48 | 22:49 | 21 min ✓ |
 
 ## Calidad de los datos
 
 - Noches con HRV: 7/7 · con sueño: 7/7.
-- Sesiones con RPE: 9/14.
+- Sesiones con RPE: 11/14.
 
 ## Validación de modelos
 
