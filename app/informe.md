@@ -1,6 +1,6 @@
 # Informe matutino · 03/12/2026
 
-`GR-2026-12-03-1120-d45e01` · cita este identificador al reenviar el informe.
+`GR-2026-12-03-1226-505ecb` · cita este identificador al reenviar el informe.
 
 > ⚠️ Certificado con avisos: mediciones no recientes: heart_rate_live, body_battery_live.
 
@@ -56,7 +56,7 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-03-0936-6d6c0f (03/12 09:36):
+Frente al informe GR-2026-12-03-1120-d45e01 (03/12 11:20):
 - Sin cambios en los datos.
 
 ## Qué ha cambiado respecto a tu línea base
@@ -126,16 +126,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-03-1120-d45e01`
+- **Identificador del informe:** `GR-2026-12-03-1226-505ecb`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-03-0830 · datos sincronizados a las 11:19 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 3,9 h ✓ · última HRV hace 3,9 h ✓ · última FC hace 3,4 h ! · último Body Battery hace 4,0 h !
+- **Ciclo:** 2026-12-03-0830 · datos sincronizados a las 12:24 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 5,0 h ✓ · última HRV hace 5,0 h ✓ · última FC hace 4,5 h ! · último Body Battery hace 5,0 h !
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 16/16 (+3 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-03 11:20 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-03 12:26 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
