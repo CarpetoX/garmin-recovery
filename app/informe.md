@@ -1,10 +1,10 @@
 # Informe matutino · 04/12/2026
 
-`GR-2026-12-04-1001-230ba9` · cita este identificador al reenviar el informe.
+`GR-2026-12-04-1217-c48f16` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🔴 rojo — Prioriza recuperar.** RPE ≤ 4 · volumen 0–50 %.
 >
-> **Por qué:** lo marca Híbrido Garmin + local (42); señales: Forma -68 % (riesgo_alto) · Estrés Garmin ayer 36 de media (tu mediana 33).
+> **Por qué:** lo marca Híbrido Garmin + local (38); señales: Forma -89 % (riesgo_alto) · Estrés Garmin ayer 36 de media (tu mediana 33).
 >
 > **Qué hacer:** Movilidad, zona 2 suave (30–40 min) o descanso. Sin cargas máximas ni WOD intensos.
 
@@ -19,9 +19,9 @@
 | Modelo | Puntuación | Zona | Papel |
 |---|--:|---|---|
 | Recuperación oficial | 73 | ámbar | oficial |
-| Híbrido Garmin + local | 42 | rojo | salvaguarda |
+| Híbrido Garmin + local | 38 | rojo | salvaguarda |
 | Modelo experimental | 69 | ámbar | sombra |
-| Modelo de compatibilidad | 67 | ámbar | compatibilidad |
+| Modelo de compatibilidad | 61 | ámbar | compatibilidad |
 | Garmin Training Readiness | 4 | — | contexto |
 
 _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conservadora entre el modelo oficial y el experimental; el híbrido (Garmin + local) puede bajarla un nivel, pero no impone un rojo él solo. Si algún modelo está pendiente, sin datos o es de otro día, queda pendiente. Un rojo de otro día sigue limitando hasta que llegue el dato de hoy._
@@ -54,8 +54,9 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-04-0941-c2030a (04/12 09:41):
-- Sin cambios en los datos.
+Frente al informe GR-2026-12-04-1001-230ba9 (04/12 10:01):
+- Híbrido: 42 → 38 (-4).
+- Sesiones nuevas desde entonces: **2** (carga +37).
 
 ## Qué ha cambiado respecto a tu línea base
 
@@ -95,6 +96,8 @@ Frente al informe GR-2026-12-04-0941-c2030a (04/12 09:41):
 
 ## Acciones pendientes
 
+- Añade el RPE de la actividad **i218132525** (4/12 10:23, Sin detalle, 36 min, carga 20) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
+- Añade el RPE de la actividad **i218140660** (4/12 10:59, Sin detalle, 15 min, carga 17) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
 - Registra en Intervals.icu fatiga, agujetas, estrés, ánimo y motivación (1 = mejor, 4 = peor).
 
 ## Fuerza (últimos 28 días)
@@ -123,16 +126,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-04-1001-230ba9`
+- **Identificador del informe:** `GR-2026-12-04-1217-c48f16`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-04-0830-post-sleep · datos sincronizados a las 10:00
-- **Antigüedad:** fin del sueño hace 33 min ✓ · última HRV hace 34 min ✓ · última FC hace 21 min ✓ · último Body Battery hace 40 min ✓
-- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 17/17 (+4 sin RPE por diseño: calentamiento/técnica)
+- **Ciclo:** 2026-12-04-0830-post-sleep · datos sincronizados a las 12:16 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 2,8 h ✓ · última HRV hace 2,9 h ✓ · última FC hace 56 min ✓ · último Body Battery hace 60 min ✓
+- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 17/19 (+4 sin RPE por diseño: calentamiento/técnica) (sin RPE: 4/12 10:23, 4/12 10:59)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-04 10:01 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-04 12:17 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
