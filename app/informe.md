@@ -1,6 +1,6 @@
 # Informe de seguimiento · 04/12/2026
 
-`GR-2026-12-04-1553-71810d` · cita este identificador al reenviar el informe.
+`GR-2026-12-04-1649-93d6b8` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🔴 rojo — Prioriza recuperar.** RPE ≤ 4 · volumen 0–50 %.
 >
@@ -54,9 +54,8 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-04-1217-c48f16 (04/12 12:17):
-- Sesiones nuevas desde entonces: **1** (carga +19).
-- Sesiones con RPE: 17 → 20.
+Frente al informe GR-2026-12-04-1553-71810d (04/12 15:53):
+- Sin cambios en los datos.
 
 ## Actividad de hoy
 
@@ -122,16 +121,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-04-1553-71810d`
+- **Identificador del informe:** `GR-2026-12-04-1649-93d6b8`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-04-0830-post-sleep · datos sincronizados a las 15:52 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 6,4 h ✓ · última HRV hace 6,4 h ✓ · última FC hace 5 min ✓ · último Body Battery hace 23 min ✓
+- **Ciclo:** 2026-12-04-1645 · datos sincronizados a las 16:48
+- **Antigüedad:** fin del sueño hace 7,4 h ✓ · última HRV hace 7,4 h ✓ · última FC hace 62 min ✓ · último Body Battery hace 80 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 20/20 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-04 15:53 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-04 16:49 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._

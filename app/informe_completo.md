@@ -1,6 +1,6 @@
 # Garmin Recovery · Informe de tarde
 
-Viernes, 4 de diciembre de 2026 · 15:53 · `GR-2026-12-04-1553-71810d`
+Viernes, 4 de diciembre de 2026 · 16:49 · `GR-2026-12-04-1649-93d6b8`
 
 ```cards
 Decisión|Prioriza recuperar|RPE máx. 4|red
@@ -13,7 +13,7 @@ Carga 7 días|14 sesiones|sRPE 2367|unavailable
 
 ## Resumen ejecutivo
 
-- 🟢 **Certificación:** ciclo 2026-12-04-0830-post-sleep validado; 4 de 4 procesos finalizados correctamente.
+- 🟢 **Certificación:** ciclo 2026-12-04-1645 validado; 4 de 4 procesos finalizados correctamente.
 - 🔴 **Recuperación:** 73/100 (oficial, confianza high). Híbrido: 38/100. **Decisión: Prioriza recuperar**, RPE máx. 4.
 - 🌙 **Sueño:** 8 h 16 min, puntuación 80/100.
 - ❤️ **Principal alerta:** HRV 49 ms, 11,7 % por debajo de tu mediana de 28 días; FC nocturna 63,4 lpm (3,3 sobre la mediana).
@@ -23,18 +23,18 @@ Carga 7 días|14 sesiones|sRPE 2367|unavailable
 
 | Comprobación | Resultado |
 |---|---|
-| Ciclo | 2026-12-04-0830-post-sleep |
+| Ciclo | 2026-12-04-1645 |
 | Estado del certificado | READY |
 | Sync | Correcto |
 | Heart Rate | Correcto |
 | Advanced Analytics | Correcto |
 | CrossFit Insights | Correcto (publicando en este mismo ciclo) |
-| Certificado generado | 10:01:13 |
+| Certificado generado | 16:49:33 |
 | Instantánea inmutable (SHA-256) | Disponible |
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (15:52), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
+La calidad describe los datos disponibles, no el software. No se han incorporado mediciones posteriores al ciclo.
 
 ### Fuentes de datos
 
@@ -412,4 +412,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🔴 P
 
 ---
 
-Traza: informe de tarde · ciclo 2026-12-04-0830-post-sleep · generado 04/12/2026 15:53 Europe/Madrid · certificado READY · sync_run_id 47302340222.
+Traza: informe de tarde · ciclo 2026-12-04-1645 · generado 04/12/2026 16:49 Europe/Madrid · certificado READY · sync_run_id 47368800397.
