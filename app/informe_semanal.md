@@ -1,10 +1,10 @@
 # Resumen semanal · 28/11–04/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-04-1217-c48f16`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-04-1553-71810d`)._
 
 ## En una frase
 
-- 13 sesiones (+3); HRV de 7 días dentro de tu rango normal; 3 de 7 noches con datos por debajo de 7,5 h de sueño; 3 de 4 días comprobados por encima del RPE máximo.
+- 14 sesiones (+4); HRV de 7 días dentro de tu rango normal; 3 de 7 noches con datos por debajo de 7,5 h de sueño; 4 de 5 días comprobados por encima del RPE máximo.
 - Decisión registrada en 7/7 días: ámbar 3 · rojo 4.
 
 ## Gráficas de la semana
@@ -25,14 +25,14 @@ _Barras: RPE de la sesión más dura de cada día; raya gris: máximo que permit
 
 | | Esta semana | Semana previa |
 |---|--:|--:|
-| Sesiones | 13 | 10 |
-| Minutos | 380 | 322 |
-| Carga (Intervals) | 231 | 192 |
-| sRPE (RPE × min) | 1640 | 1903 |
+| Sesiones | 14 | 10 |
+| Minutos | 431 | 322 |
+| Carga (Intervals) | 250 | 192 |
+| sRPE (RPE × min) | 2367 | 1903 |
 
-Monotonía 0,93 · strain 1525 · ACWR 0,94 · RPE registrado en 8/13 sesiones.
+Monotonía 1,18 · strain 2792 · ACWR 1,23 · RPE registrado en 11/14 sesiones.
 
-**Días por encima del RPE máximo de la decisión:** 29/11 (RPE 6,0 > 4), 30/11 (RPE 8,0 > 7), 03/12 (RPE 8,5 > 4).
+**Días por encima del RPE máximo de la decisión:** 29/11 (RPE 6,0 > 4), 30/11 (RPE 8,0 > 7), 03/12 (RPE 8,5 > 4), 04/12 (RPE 9,0 > 4).
 
 ## Recuperación
 
@@ -62,6 +62,12 @@ HRV de 7 días hoy: 55,1 ms (rango normal 47,2–59,5 ms). Turnos: MT, TN.
 | 02/12 | squat snatch | 76,0 kg | 73 × 2 | 77,9 kg | 6/6 |
 | 03/12 | shoulder press con mancuernas | 45,0 kg | 45 × 4 | 51,0 kg | 4/4 |
 | 03/12 | push press con mancuernas | 45,0 kg | 45 × 6 | 54,0 kg | 4/4 |
+| 04/12 | press banca | 80,0 kg | 80 × 8 | 101,3 kg | 5/5 |
+| 04/12 | press inclinado con mancuernas | 62,0 kg | 62 × 8 | 78,5 kg | 4/4 |
+| 04/12 | press superinclinado isolateral | 50,0 kg | — | — | 4/4 |
+| 04/12 | aperturas de pecho en máquina sentado | 50,0 kg | — | — | 4/4 |
+| 04/12 | curl de bíceps sentado a 45° con mancuernas | 32,0 kg | 32 × 8 | 40,5 kg | 4/4 |
+| 04/12 | front squat | 130,0 kg | 130 × 3 | 143,0 kg | 5/5 |
 
 _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es igual o mayor. Solo es comparable con el mismo ejercicio e implemento._
 
@@ -94,7 +100,7 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 ## Calidad de los datos
 
 - Noches con HRV: 7/7 · con sueño: 7/7.
-- Sesiones con RPE: 8/13.
+- Sesiones con RPE: 11/14.
 
 ## Validación de modelos
 
