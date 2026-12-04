@@ -1,27 +1,27 @@
-<!-- cycle_id: 2026-12-04-0830 -->
-**En breve:** hoy toca recuperar: la recuperación oficial es aceptable, pero la señal combinada con Garmin pide frenar.
+<!-- cycle_id: 2026-12-04-0830-post-sleep -->
+**En breve:** recuperación media con sueño largo, pero la decisión del día es recuperar.
+🟢 Recuperación oficial 73/100, confianza alta.
+🌙 Sueño 8 h 16 min, puntuación 80.
+🏋️ Carga 7 días: 11 sesiones, carga 194 (+1 % vs. semana previa).
+❤️ HRV 49 ms esta noche (-8 % vs. tu base); media de 7 días 55,1 ms, dentro de tu rango normal.
+Orientación: día libre; movilidad o zona 2 suave (30–40 min), RPE ≤ 4, volumen 0–50 %.
 
-🟢 Recuperación oficial 73/100, confianza de los datos baja (sueño de hoy aún sin confirmar en el modelo experimental).
-🌙 Sueño 8 h 16 min, puntuación 80/100.
-🏋️ Carga: 11 sesiones en 7 días, carga 194 (semana anterior 192).
-❤️ Alerta: Garmin Training Readiness 4/100 y forma −68 % (riesgo alto).
-Orientación: día libre; movilidad, zona 2 suave (30–40 min) o descanso, RPE ≤ 4.
+**Qué explica la puntuación.** La HRV de hoy (49 ms) baja respecto a tu base (53 ms) aunque la media semanal (55,1 ms) sigue normal. La FC en reposo (56 lpm) coincide con tu mediana y la nocturna (63,4 lpm) está 1,6 lpm por encima. El sueño es largo (8,26 h) pero arrastra 2,8 h de deuda en 3 noches. El estrés de ayer fue 36 (mediana 33). La salvaguarda híbrida (42, Garmin Training Readiness 4) rebaja la zona a rojo; el modelo experimental (69) y el oficial (73) quedan en ámbar.
 
-**Qué explica la puntuación.** La decisión de rojo la marca el híbrido (42) por la carga acumulada y el Training Readiness bajo. HRV de 7 días 55,1 ms, dentro del rango normal (47,2–59,5 ms); FC en reposo 56 lpm, igual a la mediana; FC nocturna 63,4 lpm (+1,6); deuda de sueño 2,8 h en 3 noches; estrés de Garmin ayer 36 (mediana 33). El modelo experimental sigue pendiente, así que no se autoriza intensidad alta.
-
-**Carga reciente.** sRPE semanal 1639,9, monotonía 0,93, ACWR 0,94. Últimas sesiones: WOD 3 RFT (RPE 8,5), EMOM de fuerza (RPE 6) y halterofilia (RPE 7).
+**Carga reciente.** 11 sesiones en 4 días con actividad, RPE medio 6,81, 2 sesiones de RPE ≥ 8, sRPE 1640, monotonía 0,93, ACWR 0,94. La forma es -68 % (riesgo alto).
 
 **Prioridades**
-1. Sueño: acostarte 30–45 min antes, sobre todo antes de un turno (media 7 noches 8,1 h, deuda 5,4 h).
-2. Intensidad: intercalar sesiones de RPE 5–6 y dejar ≥ 48 h entre esfuerzos máximos (11 de 33 sesiones con RPE ≥ 8).
-3. Sensaciones: anotar fatiga, agujetas y ánimo en Intervals cada mañana (0 de 14 días).
+1. **Sueño:** media de 7 noches 8,1 h, deuda acumulada 5,4 h; adelanta la hora de acostarte 30–45 min, sobre todo antes de un turno.
+2. **Distribución de la intensidad:** 11 de 33 sesiones con RPE ≥ 8 (33 %) y 5 veces dos días duros seguidos; intercala RPE 5–6 y deja ≥ 48 h entre esfuerzos máximos.
+3. **Sensaciones:** 0 de los últimos 14 días registradas en Intervals; anota fatiga, agujetas y ánimo cada mañana.
 
-**Plan de 7 días**
-- Vie 04/12 (libre): 🟢 suave/movilidad, RPE ≤ 4.
-- Sáb 05/12 (libre): 🟡 moderada, solo si la recuperación mejora.
-- Dom 06/12 (MT): 🟢 movilidad o descanso.
-- Lun 07/12 (TN): 🟡 moderada por la mañana, si entrenas.
-- Mar 08/12 (tras TN): 🛌 descanso, prioriza dormir.
-- Mié 09/12 (libre): 🔥 sesión exigente solo si la decisión del día lo permite.
+**Plan de 7 días** (la decisión del día manda)
+- vie 04/12 (libre): suave/movilidad, RPE ≤ 4.
+- sáb 05/12 (libre): moderada, solo si la HRV mejora.
+- dom 06/12 (MT): movilidad o descanso.
+- lun 07/12 (TN): si entrenas, por la mañana y moderado; siesta corta antes del turno.
+- mar 08/12 (tras TN): descanso y sueño.
+- mié 09/12 (libre): única sesión exigente, si la recuperación acompaña.
+- jue 10/12 (libre): moderada.
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico._
+No es un diagnóstico médico.
