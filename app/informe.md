@@ -1,6 +1,6 @@
 # Informe matutino · 04/12/2026
 
-`GR-2026-12-04-0941-c2030a` · cita este identificador al reenviar el informe.
+`GR-2026-12-04-1001-230ba9` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🔴 rojo — Prioriza recuperar.** RPE ≤ 4 · volumen 0–50 %.
 >
@@ -20,7 +20,7 @@
 |---|--:|---|---|
 | Recuperación oficial | 73 | ámbar | oficial |
 | Híbrido Garmin + local | 42 | rojo | salvaguarda |
-| Modelo experimental | — | pendiente | sombra |
+| Modelo experimental | 69 | ámbar | sombra |
 | Modelo de compatibilidad | 67 | ámbar | compatibilidad |
 | Garmin Training Readiness | 4 | — | contexto |
 
@@ -54,10 +54,8 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-04-0905-26fa14 (04/12 09:05):
-- **Decisión:** pendiente → **rojo**.
-- Híbrido: 74 → 42 (-32).
-- Nueva noche registrada: HRV — → 49 ms, sueño — → 8,26 h, FC reposo 57 → 56 lpm.
+Frente al informe GR-2026-12-04-0941-c2030a (04/12 09:41):
+- Sin cambios en los datos.
 
 ## Qué ha cambiado respecto a tu línea base
 
@@ -70,10 +68,10 @@ Frente al informe GR-2026-12-04-0905-26fa14 (04/12 09:05):
 
 ## Incertidumbre
 
-- Confianza de los datos: **baja** (sueño de hoy sin confirmar)
-- Confianza de la recomendación: **baja** (sin evaluación completa hoy)
-- El modelo experimental (pendiente) es más permisivo que la decisión (rojo); se aplica la más conservadora.
-- El híbrido (Garmin Training Readiness + local) baja la zona un nivel: de pendiente a rojo.
+- Confianza de los datos: **alta**
+- Confianza de la recomendación: **media** (modelo experimental aún sin validar frente a tu rendimiento real (modo sombra))
+- El modelo experimental (ámbar) es más permisivo que la decisión (rojo); se aplica la más conservadora.
+- El híbrido (Garmin Training Readiness + local) baja la zona un nivel: de ámbar a rojo.
 
 ## Plan del día
 
@@ -125,16 +123,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-04-0941-c2030a`
+- **Identificador del informe:** `GR-2026-12-04-1001-230ba9`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-04-0830 · datos sincronizados a las 09:40 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 13 min ✓ · última HRV hace 14 min ✓ · última FC hace 7 min ✓ · último Body Battery hace 20 min ✓
+- **Ciclo:** 2026-12-04-0830-post-sleep · datos sincronizados a las 10:00
+- **Antigüedad:** fin del sueño hace 33 min ✓ · última HRV hace 34 min ✓ · última FC hace 21 min ✓ · último Body Battery hace 40 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 17/17 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-04 09:41 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-04 10:01 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._

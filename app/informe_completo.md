@@ -1,6 +1,6 @@
 # Garmin Recovery · Cierre matinal
 
-Viernes, 4 de diciembre de 2026 · 09:41 · `GR-2026-12-04-0941-c2030a`
+Viernes, 4 de diciembre de 2026 · 10:01 · `GR-2026-12-04-1001-230ba9`
 
 ```cards
 Decisión|Prioriza recuperar|RPE máx. 4|red
@@ -13,7 +13,7 @@ Carga 7 días|11 sesiones|sRPE 1640|unavailable
 
 ## Resumen ejecutivo
 
-- 🟢 **Certificación:** ciclo 2026-12-04-0830 validado; 4 de 4 procesos finalizados correctamente.
+- 🟢 **Certificación:** ciclo 2026-12-04-0830-post-sleep validado; 4 de 4 procesos finalizados correctamente.
 - 🔴 **Recuperación:** 73/100 (oficial, confianza high). Híbrido: 42/100. **Decisión: Prioriza recuperar**, RPE máx. 4.
 - 🌙 **Sueño:** 8 h 16 min, puntuación 80/100.
 - ❤️ **Principal alerta:** HRV 49 ms, 11,7 % por debajo de tu mediana de 28 días; FC nocturna 63,4 lpm (3,3 sobre la mediana).
@@ -23,18 +23,18 @@ Carga 7 días|11 sesiones|sRPE 1640|unavailable
 
 | Comprobación | Resultado |
 |---|---|
-| Ciclo | 2026-12-04-0830 |
+| Ciclo | 2026-12-04-0830-post-sleep |
 | Estado del certificado | READY |
 | Sync | Correcto |
 | Heart Rate | Correcto |
 | Advanced Analytics | Correcto |
 | CrossFit Insights | Correcto (publicando en este mismo ciclo) |
-| Certificado generado | 08:34:38 |
+| Certificado generado | 10:01:13 |
 | Instantánea inmutable (SHA-256) | Disponible |
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (09:40), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
+La calidad describe los datos disponibles, no el software. No se han incorporado mediciones posteriores al ciclo.
 
 ### Fuentes de datos
 
@@ -74,13 +74,13 @@ La HRV está 12 % por debajo de su mediana; la FC en reposo está 2 lpm por enci
 |---|---|---|
 | Recuperación oficial | 🟡 73/100 | oficial |
 | Híbrido Garmin + local | 🔴 42/100 | salvaguarda |
-| Modelo experimental | — | sombra |
+| Modelo experimental | 🟡 69/100 | sombra |
 | Modelo de compatibilidad | 🟡 67/100 | compatibilidad |
 | Garmin Training Readiness | ⚪ 4/100 | contexto |
 | Tiempo de recuperación Garmin | 65,7 h | contexto |
 | Índice personal experimental | 29/100 | provisional |
 
-_Divergencia entre modelos:_ El modelo experimental (pendiente) es más permisivo que la decisión (rojo); se aplica la más conservadora. El híbrido (Garmin Training Readiness + local) baja la zona un nivel: de pendiente a rojo.
+_Divergencia entre modelos:_ El modelo experimental (ámbar) es más permisivo que la decisión (rojo); se aplica la más conservadora. El híbrido (Garmin Training Readiness + local) baja la zona un nivel: de ámbar a rojo.
 
 **Qué ha cambiado frente a tu última noche comparable (02/12)**
 
@@ -134,7 +134,7 @@ No se incorporan siestas no confirmadas.
 
 | Ventana | FC diurna | FC nocturna |
 |---|---|---|
-| Hoy* | 73,1 lpm | 63,4 lpm |
+| Hoy* | 74,3 lpm | 63,4 lpm |
 | 3 días | 80,6 lpm | 62,4 lpm |
 | 7 días | 76,6 lpm | 60,9 lpm |
 | 28 días | 77,0 lpm | 60,2 lpm |
@@ -412,4 +412,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🔴 P
 
 ---
 
-Traza: cierre matinal · ciclo 2026-12-04-0830 · generado 04/12/2026 09:41 Europe/Madrid · certificado READY · sync_run_id 47290095492.
+Traza: cierre matinal · ciclo 2026-12-04-0830-post-sleep · generado 04/12/2026 10:01 Europe/Madrid · certificado READY · sync_run_id 47302340222.
