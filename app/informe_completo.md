@@ -1,6 +1,6 @@
 # Garmin Recovery · Cierre matinal
 
-Viernes, 4 de diciembre de 2026 · 08:34 · `GR-2026-12-04-0834-96ce90`
+Viernes, 4 de diciembre de 2026 · 09:05 · `GR-2026-12-04-0905-26fa14`
 
 ```cards
 Decisión|Pendiente de datos|RPE máx. 6|unavailable
@@ -33,7 +33,7 @@ Carga 7 días|11 sesiones|sRPE 1640|unavailable
 | Confianza de recuperación | low |
 | Calidad fisiológica de los datos | 74/100 (usable) |
 
-La calidad describe los datos disponibles, no el software. No se han incorporado mediciones posteriores al ciclo.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (09:04), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
@@ -147,7 +147,7 @@ Cobertura histórica fusionada (días con dato de 28):
 ### Estrés y Body Battery
 
 - Estrés medio: 39, máximo 85.
-- Body Battery: último valor 14/100, medido a las 00:45 (hace 7 h 50 min: no es una medición nueva).
+- Body Battery: último valor 14/100, medido a las 00:45 (hace 8 h 21 min: no es una medición nueva).
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 28,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -403,4 +403,4 @@ Datos insuficientes para evaluar la recuperación de hoy: la decisión es **⚪ 
 
 ---
 
-Traza: cierre matinal · ciclo 2026-12-04-0830 · generado 04/12/2026 08:34 Europe/Madrid · certificado READY · sync_run_id 47290095492.
+Traza: cierre matinal · ciclo 2026-12-04-0830 · generado 04/12/2026 09:05 Europe/Madrid · certificado READY · sync_run_id 47290095492.

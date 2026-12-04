@@ -2,7 +2,7 @@
   "schema_version": 1,
   "app_version": "6.1.0",
   "model_version": "readiness-v3.2",
-  "generated_at": "2026-12-04T08:34:40.393382+01:00",
+  "generated_at": "2026-12-04T09:05:57.792002+01:00",
   "timezone": "Europe/Madrid",
   "date": "2026-12-04",
   "decision": {
@@ -264,16 +264,16 @@
     "notes": []
   },
   "certificate": {
-    "generated_at": "2026-12-04T08:34:40.393382+01:00",
+    "generated_at": "2026-12-04T09:05:57.792002+01:00",
     "cycle": {
       "cycle_id": "2026-12-04-0830",
       "slot_at": "2026-12-04T08:30:00+01:00",
       "status": "ready",
       "verified_at": "2026-12-04T08:34:38.434934+01:00",
       "scheduled_cycle_today": true,
-      "data_newer_than_certified_cycle": false,
-      "data_synced_at": "2026-12-04T08:33:42.061477+01:00",
-      "note": null,
+      "data_newer_than_certified_cycle": true,
+      "data_synced_at": "2026-12-04T09:04:56.854370+01:00",
+      "note": "Datos de un Sync posterior al último ciclo programado (p. ej. manual): válidos, sin certificado de franja propio.",
       "chain": {
         "sync": {
           "run_id": 47290095492,
@@ -312,40 +312,40 @@
       },
       "heart_rate_live": {
         "measured_at": "2026-12-04T00:56:00+01:00",
-        "age_minutes": 459.0,
+        "age_minutes": 490.0,
         "state": "antigua",
         "basis": "fuente"
       },
       "body_battery_live": {
         "measured_at": "2026-12-04T00:45:00+01:00",
-        "age_minutes": 470.0,
+        "age_minutes": 501.0,
         "state": "antigua",
         "basis": "fuente"
       }
     },
     "rpe_source": {
-      "fetched_at": "2026-12-04T07:34:13.177023+00:00",
+      "fetched_at": "2026-12-04T08:05:25.310175+00:00",
       "latest_date": "2026-12-03",
       "rows_sha256": "343b98bc9aaca249",
-      "advanced_run_id": "47290243289"
+      "advanced_run_id": "47294485170"
     },
     "source_sha256": {
       "wellness.json": "7ab6b3131641dad0",
-      "garmin_hrv_timeline.json": "648521010e6c037c",
-      "garmin_sleep_history.json": "1b6193017a844c9e",
-      "garmin_extended.json": "1b7ddc668c4b5b62",
-      "garmin_heart_rate.json": "dbea3f66b7172195",
-      "garmin_stress.json": "29c560e47db211b2",
-      "garmin_body_battery.json": "73cfee9286e370e2",
+      "garmin_hrv_timeline.json": "f9b9910444c9b6d5",
+      "garmin_sleep_history.json": "b7b570b62cacbee1",
+      "garmin_extended.json": "3f0e30bfb0821380",
+      "garmin_heart_rate.json": "626034b5058c9332",
+      "garmin_stress.json": "4912c8922f78c618",
+      "garmin_body_battery.json": "feef1fc5a308ea28",
       "activities.json": "05610ac6261a21a3",
-      "training_feedback.json": "9d5e00e34b698b43",
+      "training_feedback.json": "e4a94f13ed559ff5",
       "shift_calendar.json": "218a0b4ac784d7db",
-      "morning_sleep_status.json": "c77257fdbf386b7c",
-      "recovery_assessment.json": "1c6ab963dfbf3ee4",
+      "morning_sleep_status.json": "7158b418bb899fed",
+      "recovery_assessment.json": "67c11a0632cd3668",
       "report_ready.json": "42923c47933698f2",
-      "garmin_hr_timeline.json": "f88fa0926fdc9e78",
-      "daily_summary.json": "ba17990db4d3ff36",
-      "workflow_health.json": "0705431b2330d01f",
+      "garmin_hr_timeline.json": "37ca23e570f9c205",
+      "daily_summary.json": "3910927c878f3a25",
+      "workflow_health.json": "aed63f2c8de245dc",
       "recovery.csv": "32871fa8638737fa"
     },
     "consistency_v3_v2": {
@@ -370,13 +370,12 @@
     },
     "execution_health": {
       "status": "ok",
-      "checked_at": "2026-12-04T02:05:55.036814+01:00",
+      "checked_at": "2026-12-04T08:35:02.731702+01:00",
       "alerts": [
         {
           "code": "cron_missed_dispatch_recovered",
           "severity": "info",
           "slots": [
-            "2026-12-02T22:45:00+01:00",
             "2026-12-03T08:30:00+01:00",
             "2026-12-03T16:45:00+01:00",
             "2026-12-03T22:45:00+01:00"
@@ -385,7 +384,6 @@
       ],
       "missed_slots": [],
       "recovered_slots": [
-        "2026-12-02T22:45:00+01:00",
         "2026-12-03T08:30:00+01:00",
         "2026-12-03T16:45:00+01:00",
         "2026-12-03T22:45:00+01:00"
