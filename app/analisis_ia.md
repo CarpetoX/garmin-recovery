@@ -1,29 +1,26 @@
-<!-- cycle_id: 2026-12-03-2245 -->
-**En breve:** día de recuperación: sueño corto y carga acumulada alta tras un WOD duro.
+<!-- cycle_id: 2026-12-04-0830 -->
+**En breve:** hoy aún no hay recuperación oficial: faltan HRV y sueño de esta noche. Sin intensidad alta.
+🟢 Recuperación oficial: pendiente (confianza baja)
+🏋️ Carga: 11 sesiones y carga 194 en 7 días; ayer WOD con RPE 8,5
+❤️ FC en reposo 57 lpm (+1 sobre tu mediana de 56)
+Orientación: hoy no figura turno en el calendario; solo técnica ligera, movilidad o Zona 2 suave, RPE ≤ 6.
 
-🟢 Recuperación oficial 26/100 (confianza alta).
-🌙 Sueño 4,7 h, puntuación 56.
-🏋️ Carga 7 días 228 en 14 sesiones (+19 % vs. semana previa).
-❤️ Alerta: deuda de sueño de 3,0 h en 3 noches.
-Orientación: mañana (sin turno) solo movilidad o zona 2 suave, RPE ≤ 4; prioriza dormir.
+**Qué explica la puntuación.** No hay puntuación oficial: faltan HRV y horas de sueño de hoy y el sueño no está confirmado. Lo disponible: FC en reposo +1 lpm, estrés de ayer 36 (mediana 33), deuda de sueño de 2,8 h en el modelo experimental (5,4 h en el análisis de mejora). La forma de carga es -68 % (riesgo alto), con ACWR 0,94 y monotonía 0,93.
 
-## Qué explica la puntuación
-La decisión es **rojo** (oficial 26, híbrido 14; el modelo experimental, 62, es más permisivo y no prevalece). Pesan el sueño (4,7 h, deuda 3,0 h) y la forma (-90 %, riesgo alto). HRV 41 ms hoy, con media de 7 días +10 % sobre tu base (dentro del rango normal); FC reposo 55 lpm (-1 vs. mediana); estrés Garmin 35 (mediana 33). Garmin Training Readiness: 3.
+**Carga reciente.** 11 sesiones, carga 194 (semana previa 192), sRPE 1.640. Última sesión: WOD 3 RFT, RPE 8,5; antes, fuerza EMOM RPE 6 y halterofilia RPE 7 (2/12). La semana anterior completa sumó 1.315 de sRPE en 3 días de actividad.
 
-## Carga reciente
-Hoy: WOD RFT 15' a RPE 8,5 (sRPE 153) y EMOM de press a RPE 6. Semana: sRPE 2.062, monotonía 1,25, ATL 31,5 / CTL 16,6, ACWR 1,18. El análisis por reglas marca 33 % de sesiones con RPE ≥ 8 y dos días duros seguidos en 5 ocasiones.
+**3 prioridades**
+1. **Sueño:** media de 7 noches 7,9 h frente a 7,5 h necesarias, pero con deuda acumulada; adelanta 30–45 min la hora de acostarte, sobre todo antes de un TN.
+2. **Intensidad:** 11 de 33 sesiones con RPE ≥ 8 (33 %) y 5 veces dos días duros seguidos; intercala RPE 5–6 y deja ≥ 48 h entre esfuerzos máximos.
+3. **Sensaciones:** 0 de 14 días registrados en Intervals; anótalas cada mañana.
 
-## 3 prioridades
-1. **Sueño:** adelanta la hora de acostarte 30–45 min; esta noche, objetivo 8,5 h.
-2. **Distribución de intensidad:** intercala RPE 5–6 entre sesiones duras, ≥ 48 h entre esfuerzos máximos.
-3. **Sensaciones:** registra fatiga, agujetas y ánimo en Intervals (0 de 14 días).
+**Plan de 7 días** (la intensidad alta solo tras confirmar el sueño de hoy)
+- Vie 4: técnica ligera/movilidad o Zona 2 ≤ 40 min, RPE ≤ 6; acostarte pronto.
+- Sáb 5: si el sueño y la HRV llegan normales, fuerza moderada (RPE ≤ 7); si no, repetir suave.
+- Dom 6 (MT): solo movilidad o descanso.
+- Lun 7: sesión dura (RPE 8) solo si la decisión es verde.
+- Mar 8: Zona 2 o técnica, RPE 5–6.
+- Mié 9: fuerza/halterofilia RPE 7.
+- Jue 10: descanso o movilidad.
 
-## Plan 7 días (sujeto a la decisión de cada mañana)
-- **Vie 4:** movilidad o zona 2 30–40 min, RPE ≤ 4 (guía actual).
-- **Sáb 5:** solo si el sueño y la HRV mejoran: fuerza o técnica RPE 5–6.
-- **Dom 6 (MT):** descanso o movilidad; protege el sueño antes del TN del lunes.
-- **Lun 7 (TN):** descanso activo.
-- **Mar 8–Mié 9:** una sesión dura (RPE 7–8) si la zona no es roja; la otra, suave.
-- **Jue 10:** zona 2 o técnica, RPE ≤ 6.
-
-_Herramienta basada en tendencias personales; no es un diagnóstico médico._
+_No es un diagnóstico médico._ Informe: https://github.com/CarpetoX/garmin-recovery/blob/main/app/informe.md
