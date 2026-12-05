@@ -1,6 +1,6 @@
-# Garmin Recovery · Informe de tarde
+# Garmin Recovery · Cierre nocturno
 
-Sábado, 5 de diciembre de 2026 · 16:49 · `GR-2026-12-05-1649-3c1657`
+Sábado, 5 de diciembre de 2026 · 22:49 · `GR-2026-12-05-2249-60f2b6`
 
 ```cards
 Decisión|Entrenar con control|RPE máx. 7|yellow
@@ -13,7 +13,7 @@ Carga 7 días|15 sesiones|sRPE 3046|unavailable
 
 ## Resumen ejecutivo
 
-- 🟢 **Certificación:** ciclo 2026-12-05-1645 validado; 4 de 4 procesos finalizados correctamente.
+- 🟢 **Certificación:** ciclo 2026-12-05-2245 validado; 4 de 4 procesos finalizados correctamente.
 - 🟡 **Recuperación:** 85/100 (oficial, confianza high). Híbrido: 49/100. **Decisión: Entrenar con control**, RPE máx. 7.
 - 🌙 **Sueño:** 8 h 43 min, puntuación 79/100.
 - ❤️ **Principal alerta:** HRV 53 ms, 4,5 % por debajo de tu mediana de 28 días.
@@ -23,13 +23,13 @@ Carga 7 días|15 sesiones|sRPE 3046|unavailable
 
 | Comprobación | Resultado |
 |---|---|
-| Ciclo | 2026-12-05-1645 |
+| Ciclo | 2026-12-05-2245 |
 | Estado del certificado | READY |
 | Sync | Correcto |
 | Heart Rate | Correcto |
 | Advanced Analytics | Correcto |
 | CrossFit Insights | Correcto (publicando en este mismo ciclo) |
-| Certificado generado | 16:49:35 |
+| Certificado generado | 22:49:35 |
 | Instantánea inmutable (SHA-256) | Disponible |
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
@@ -130,7 +130,7 @@ No se incorporan siestas no confirmadas.
 
 | Ventana | FC diurna | FC nocturna |
 |---|---|---|
-| Hoy* | 86,3 lpm | 62,4 lpm |
+| Hoy* | 76,5 lpm | 62,4 lpm |
 | 3 días | 79,4 lpm | 63,4 lpm |
 | 7 días | 79,9 lpm | 60,9 lpm |
 | 28 días | 77,2 lpm | 60,4 lpm |
@@ -150,8 +150,8 @@ Cobertura histórica fusionada (días con dato de 28):
 
 ### Estrés y Body Battery
 
-- Estrés medio: 27, máximo 84.
-- Body Battery: último valor 46/100, medido a las 15:48.
+- Estrés medio: 27, máximo 85.
+- Body Battery: último valor 42/100, medido a las 16:39 (hace 6 h 11 min: no es una medición nueva).
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 28,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -326,7 +326,7 @@ Turno: hoy libre, mañana MT (08–22).
 ### Recomendaciones
 
 1. **Entrenar con control** — Mantén técnica y fuerza submáxima; reduce volumen un 20–30 % y evita series al fallo y WOD máximos.
-2. Ajusta la sesión de hoy con las reglas por tipo del informe del ciclo (`app/informe.md`).
+2. Prioriza el próximo sueño y comprueba al despertar si HRV, FC en reposo y puntuación de sueño se acercan a tus referencias.
 3. Registra sensaciones y fatiga percibida en Intervals: ayudan a contextualizar la recuperación tras varios entrenamientos exigentes.
 
 ## 8. Análisis de mejora física y recuperación
@@ -408,4 +408,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟡 E
 
 ---
 
-Traza: informe de tarde · ciclo 2026-12-05-1645 · generado 05/12/2026 16:49 Europe/Madrid · certificado READY · sync_run_id 47538267498.
+Traza: cierre nocturno · ciclo 2026-12-05-2245 · generado 05/12/2026 22:49 Europe/Madrid · certificado READY · sync_run_id 47573205101.
