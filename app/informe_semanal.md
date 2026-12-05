@@ -1,11 +1,11 @@
-# Resumen semanal · 28/11–04/12
+# Resumen semanal · 29/11–05/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-04-2249-63dd80`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-05-0834-c8bbaa`)._
 
 ## En una frase
 
-- 14 sesiones (+4); HRV de 7 días dentro de tu rango normal; 3 de 7 noches con datos por debajo de 7,5 h de sueño; 4 de 5 días comprobados por encima del RPE máximo.
-- Decisión registrada en 7/7 días: ámbar 3 · rojo 4.
+- 14 sesiones (+4); 2 de 6 noches con datos por debajo de 7,5 h de sueño; 4 de 5 días comprobados por encima del RPE máximo.
+- Decisión registrada en 7/7 días: ámbar 3 · rojo 3 · pendiente 1.
 
 ## Gráficas de la semana
 
@@ -30,7 +30,7 @@ _Barras: RPE de la sesión más dura de cada día; raya gris: máximo que permit
 | Carga (Intervals) | 250 | 192 |
 | sRPE (RPE × min) | 2367 | 1903 |
 
-Monotonía 1,18 · strain 2792 · ACWR 1,23 · RPE registrado en 11/14 sesiones.
+Monotonía 1,18 · strain 2792 · ACWR 1,30 · RPE registrado en 11/14 sesiones.
 
 **Días por encima del RPE máximo de la decisión:** 29/11 (RPE 6,0 > 4), 30/11 (RPE 8,0 > 7), 03/12 (RPE 8,5 > 4), 04/12 (RPE 9,0 > 4).
 
@@ -38,11 +38,9 @@ Monotonía 1,18 · strain 2792 · ACWR 1,23 · RPE registrado en 11/14 sesiones.
 
 | | Esta semana | Semana previa |
 |---|--:|--:|
-| HRV media | 55,9 ms | 68,3 ms |
-| FC en reposo media | 53,9 lpm | 51,7 lpm |
-| Sueño medio | 7,07 h | 7,23 h |
-
-HRV de 7 días hoy: 55,1 ms (rango normal 47,2–59,5 ms). Turnos: MT, TN.
+| HRV media | 56,7 ms | 64,4 ms |
+| FC en reposo media | 54,7 lpm | 51,9 lpm |
+| Sueño medio | 7,82 h | 6,56 h |
 
 ## Fuerza de la semana
 
@@ -73,13 +71,10 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 
 ## Puntualidad de los informes
 
-**18 de 21** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
+**16 de 19** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
 
 | Fecha | Franja | Sync | Informe listo | Margen |
 |---|---|--:|--:|--:|
-| 28/11 | 08:30 | 08:31 | 08:32 | 33 min ✓ |
-| 28/11 | 16:45 | 16:46 | 16:47 | 23 min ✓ |
-| 28/11 | 22:45 | 22:46 | 22:46 | 23 min ✓ |
 | 29/11 | 08:30 | 08:31 | 08:32 | 32 min ✓ |
 | 29/11 | 16:45 | — | sin informe | — |
 | 29/11 | 22:45 | — | sin informe | — |
@@ -98,10 +93,11 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 | 04/12 | 08:30 | 08:33 | 08:34 | 30 min ✓ |
 | 04/12 | 16:45 | 16:48 | 16:49 | 20 min ✓ |
 | 04/12 | 22:45 | 22:48 | 22:49 | 20 min ✓ |
+| 05/12 | 08:30 | 08:33 | 08:34 | 30 min ✓ |
 
 ## Calidad de los datos
 
-- Noches con HRV: 7/7 · con sueño: 7/7.
+- Noches con HRV: 6/7 · con sueño: 6/7.
 - Sesiones con RPE: 11/14.
 
 ## Validación de modelos
