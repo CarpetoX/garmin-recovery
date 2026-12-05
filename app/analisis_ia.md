@@ -1,27 +1,27 @@
 <!-- cycle_id: 2026-12-05-0830-post-sleep -->
-**En breve:** sueño confirmado y buena recuperación oficial, pero la carga reciente pide entrenar con control.
+**En breve:** recuperación buena en las señales del cuerpo, pero la carga reciente pide control.
 🟢 Recuperación oficial 85/100, confianza alta.
-🌙 Sueño 8 h 43 min, puntuación 79/100.
-🏋️ Carga: 14 sesiones en 7 días, carga 250 (+30 % vs. semana previa).
-❤️ HRV 53 ms (media de 7 días 55,4 ms, dentro de tu rango normal 47–60 ms).
-Orientación: día libre; RPE máx. 7, volumen 70–80 %, sin series al fallo ni WOD máximo. Mañana turno MT y el lunes TN.
+🌙 Sueño 8,7 h, puntuación 79.
+🏋️ Carga: 15 sesiones en 7 días (+52 % vs. semana previa).
+❤️ HRV 7 días 55,4 ms, dentro de tu rango normal (47–60 ms).
+Orientación: hoy día libre de turno; entrena con control (RPE ≤ 7, volumen 70–80 %). Mañana MT y el lunes TN.
 
-**Qué explica la puntuación.** La recuperación oficial (85) y el modelo experimental (70) salen verdes: HRV estable, FC en reposo 56 lpm (igual a tu mediana), estrés de ayer 34 (mediana 33). La zona ámbar la marca el híbrido con Garmin (49; Training Readiness 19), por la carga: forma −81 %, ACWR 1,3 y deuda de sueño de 2,8 h en 3 noches. Se aplica la más conservadora.
+**Qué explica la puntuación.** HRV (media 7 días 55,4 ms, base 53), FC en reposo 56 lpm (= mediana) y estrés de Garmin (34 vs. mediana 33) están en su línea. El sueño es bueno (8,72 h) aunque arrastra 2,8 h de deuda en 3 noches. Lo que frena es la carga: forma −113 % (riesgo alto), ATL 35,6 frente a CTL 16,7. El modelo experimental (70, verde) es más permisivo; la decisión (ámbar) la fija el híbrido Garmin + local (49), con Garmin Training Readiness en 19.
 
-**Carga reciente.** sRPE semanal 2.367, monotonía 1,18. El 4/12 fue el día más duro (front squat RPE 8). Según el análisis por reglas, 13 de 35 sesiones con RPE fueron ≥ 8 (37 %) y hubo 6 veces dos días duros seguidos.
+**Carga reciente.** 15 sesiones, carga 291, sRPE 2.367, monotonía 1,18, 4 días seguidos entrenando. Esta mañana hay una sesión de fuerza (97 min, carga 41) sin RPE: anótalo. Faltan sensaciones en Intervals.
 
 **3 prioridades**
-1. Repartir la intensidad: sesiones de RPE 5–6 entre las duras y ≥ 48 h entre esfuerzos máximos.
-2. Sueño: mantener ≥ 7,5 h y proteger el descanso antes del TN del lunes para saldar la deuda de 2,8 h.
-3. Registrar sensaciones en Intervals (0 de los últimos 14 días): sin ellas el modelo solo ve datos del reloj.
+1. Distribución de la intensidad: 13 de 35 sesiones fueron RPE ≥ 8 (37 %) y 6 veces hubo dos días duros seguidos. Intercala RPE 5–6 y deja ≥ 48 h entre esfuerzos máximos.
+2. Sueño: protege la hora de despertar y anticipa dormir antes del TN del lunes; hoy no recortes la noche.
+3. Registro: RPE de cada sesión y sensaciones diarias (0 de 14 días registrados).
 
-**Plan de 7 días** (parte del plan por reglas; hoy manda el ámbar)
-- Sáb 05: moderada controlada, RPE ≤ 7, 70–80 % del volumen.
-- Dom 06 (MT): movilidad o descanso.
-- Lun 07 (TN): si entrenas, por la mañana y suave; siesta antes del turno.
-- Mar 08 (tras TN): descanso, priorizar dormir.
-- Mié 09: sesión exigente solo si la decisión de ese día es verde.
-- Jue 10: moderada.
-- Vie 11 (MT): movilidad o descanso.
+**Plan de 7 días** (turnos conocidos: dom 6 MT, lun 7 TN; resto por confirmar)
+- Sáb 5: ya entrenado; sin más intensidad. Movilidad si acaso.
+- Dom 6 (MT): descanso o movilidad/aeróbico suave, RPE ≤ 5.
+- Lun 7 (TN): sin entrenar; prioriza dormir antes del turno.
+- Mar 8: recuperar sueño; solo técnica ligera, RPE ≤ 6.
+- Mié 9: si HRV y sueño siguen normales, fuerza moderada, RPE 7.
+- Jue 10: aeróbico suave o técnica, RPE 5–6.
+- Vie 11 (MT): una sesión dura solo si el informe del día lo permite.
 
 _Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico._
