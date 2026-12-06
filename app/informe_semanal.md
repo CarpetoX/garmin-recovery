@@ -1,11 +1,11 @@
-# Resumen semanal · 29/11–05/12
+# Resumen semanal · 30/11–06/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-05-2249-60f2b6`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-06-0834-875382`)._
 
 ## En una frase
 
-- 15 sesiones (+5); HRV de 7 días dentro de tu rango normal; 2 de 7 noches con datos por debajo de 7,5 h de sueño; 4 de 6 días comprobados por encima del RPE máximo.
-- Decisión registrada en 7/7 días: ámbar 4 · rojo 3.
+- 14 sesiones (+3); HRV de 7 días dentro de tu rango normal; 3 de 7 noches con datos por debajo de 7,5 h de sueño; 3 de 5 días comprobados por encima del RPE máximo.
+- Decisión registrada en 7/7 días: ámbar 5 · rojo 2.
 
 ## Gráficas de la semana
 
@@ -25,33 +25,29 @@ _Barras: RPE de la sesión más dura de cada día; raya gris: máximo que permit
 
 | | Esta semana | Semana previa |
 |---|--:|--:|
-| Sesiones | 15 | 10 |
-| Minutos | 528 | 322 |
-| Carga (Intervals) | 291 | 192 |
-| sRPE (RPE × min) | 3046 | 1903 |
+| Sesiones | 14 | 11 |
+| Minutos | 474 | 376 |
+| Carga (Intervals) | 263 | 220 |
+| sRPE (RPE × min) | 2721 | 2228 |
 
-Monotonía 1,63 · strain 4957 · ACWR 1,53 · RPE registrado en 12/15 sesiones.
+Monotonía 1,24 · strain 3369 · ACWR 1,36 · RPE registrado en 11/14 sesiones.
 
-**Días por encima del RPE máximo de la decisión:** 29/11 (RPE 6,0 > 4), 30/11 (RPE 8,0 > 7), 03/12 (RPE 8,5 > 4), 04/12 (RPE 9,0 > 4).
+**Días por encima del RPE máximo de la decisión:** 30/11 (RPE 8,0 > 7), 03/12 (RPE 8,5 > 4), 04/12 (RPE 9,0 > 4).
 
 ## Recuperación
 
 | | Esta semana | Semana previa |
 |---|--:|--:|
-| HRV media | 56,1 ms | 64,4 ms |
-| FC en reposo media | 54,4 lpm | 51,9 lpm |
-| Sueño medio | 7,95 h | 6,56 h |
+| HRV media | 55,4 ms | 62,7 ms |
+| FC en reposo media | 53,9 lpm | 52,3 lpm |
+| Sueño medio | 7,44 h | 6,81 h |
 
-HRV de 7 días hoy: 55,4 ms (rango normal 47,2–59,5 ms). Turnos: MT, TN.
+HRV de 7 días hoy: 54,7 ms (rango normal 47,2–59,5 ms). Turnos: MT, TN, MT.
 
 ## Fuerza de la semana
 
 | Fecha | Ejercicio | Carga máx. declarada | Mejor serie | 1RM mín. | Series |
 |---|---|--:|--:|--:|--:|
-| 29/11 | sentadilla con safety bar | 153,0 kg | 143 × 6 | 171,6 kg | 8/8 |
-| 29/11 | sentadilla péndulo | 70,0 kg | — | — | 4/4 |
-| 29/11 | extensión de cuádriceps sentado unilateral | 35,0 kg | — | — | 3/3 |
-| 29/11 | curl femoral tumbado | 74,0 kg | — | — | 4/4 |
 | 30/11 | jalón frontal isolateral | 80,0 kg | — | — | 4/4 |
 | 30/11 | remo isolateral | 120,0 kg | — | — | 5/5 |
 | 30/11 | remo en polea sentado | 70,0 kg | — | — | 4/4 |
@@ -79,13 +75,10 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 
 ## Puntualidad de los informes
 
-**18 de 21** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
+**18 de 19** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
 
 | Fecha | Franja | Sync | Informe listo | Margen |
 |---|---|--:|--:|--:|
-| 29/11 | 08:30 | 08:31 | 08:32 | 32 min ✓ |
-| 29/11 | 16:45 | — | sin informe | — |
-| 29/11 | 22:45 | — | sin informe | — |
 | 30/11 | 08:30 | 11:56 | 11:56 | -172 min ⚠️ tarde |
 | 30/11 | 16:45 | 16:48 | 16:49 | 20 min ✓ |
 | 30/11 | 22:45 | 22:48 | 22:49 | 20 min ✓ |
@@ -104,11 +97,12 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 | 05/12 | 08:30 | 08:33 | 08:34 | 30 min ✓ |
 | 05/12 | 16:45 | 16:48 | 16:49 | 20 min ✓ |
 | 05/12 | 22:45 | 22:48 | 22:49 | 20 min ✓ |
+| 06/12 | 08:30 | 08:33 | 08:34 | 30 min ✓ |
 
 ## Calidad de los datos
 
 - Noches con HRV: 7/7 · con sueño: 7/7.
-- Sesiones con RPE: 12/15.
+- Sesiones con RPE: 11/14.
 
 ## Validación de modelos
 
