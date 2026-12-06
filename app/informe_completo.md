@@ -1,6 +1,6 @@
-# Garmin Recovery · Cierre matinal
+# Garmin Recovery · Informe de tarde
 
-Domingo, 6 de diciembre de 2026 · 08:34 · `GR-2026-12-06-0834-875382`
+Domingo, 6 de diciembre de 2026 · 16:49 · `GR-2026-12-06-1649-2d7df3`
 
 ```cards
 Decisión|Entrenar con control|RPE máx. 7|yellow
@@ -13,7 +13,7 @@ Carga 7 días|14 sesiones|sRPE 2721|unavailable
 
 ## Resumen ejecutivo
 
-- 🟢 **Certificación:** ciclo 2026-12-06-0830 validado; 4 de 4 procesos finalizados correctamente.
+- 🟢 **Certificación:** ciclo 2026-12-06-1645 validado; 4 de 4 procesos finalizados correctamente.
 - 🟡 **Recuperación:** 78/100 (oficial, confianza high). Híbrido: 57/100. **Decisión: Entrenar con control**, RPE máx. 7.
 - 🌙 **Sueño:** 6 h 51 min, puntuación 76/100.
 - ❤️ **Principal alerta:** HRV 51 ms, 6,4 % por debajo de tu mediana de 28 días; FC nocturna 64,0 lpm (3,8 sobre la mediana).
@@ -23,13 +23,13 @@ Carga 7 días|14 sesiones|sRPE 2721|unavailable
 
 | Comprobación | Resultado |
 |---|---|
-| Ciclo | 2026-12-06-0830 |
+| Ciclo | 2026-12-06-1645 |
 | Estado del certificado | READY |
 | Sync | Correcto |
 | Heart Rate | Correcto |
 | Advanced Analytics | Correcto |
 | CrossFit Insights | Correcto (publicando en este mismo ciclo) |
-| Certificado generado | 08:34:36 |
+| Certificado generado | 16:49:37 |
 | Instantánea inmutable (SHA-256) | Disponible |
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
@@ -78,7 +78,7 @@ La HRV está 6 % por debajo de su mediana; la FC en reposo está 5 lpm por debaj
 | Modelo de compatibilidad | 🟡 59/100 | compatibilidad |
 | Garmin Training Readiness | ⚪ 53/100 | contexto |
 | Tiempo de recuperación Garmin | 30,9 h | contexto |
-| Índice personal experimental | 30/100 | provisional |
+| Índice personal experimental | 22/100 | provisional |
 
 _Divergencia entre modelos:_ El modelo experimental (verde) es más permisivo que la decisión (ámbar); se aplica la más conservadora. El híbrido (Garmin Training Readiness + local) baja la zona un nivel: de verde a ámbar.
 
@@ -88,6 +88,7 @@ Modelo experimental: 70 → 73 (green → green). Cambios notables frente a ayer
 
 - FC en reposo: 56 → 49 lpm (favorable)
 - Sueño: 8,7 → 6,8 h (desfavorable)
+- Estrés medio: 27 → 39 (desfavorable)
 
 Son diferencias observadas, no causas.
 
@@ -130,7 +131,7 @@ No se incorporan siestas no confirmadas.
 
 | Ventana | FC diurna | FC nocturna |
 |---|---|---|
-| Hoy* | 76,8 lpm | 64,0 lpm |
+| Hoy* | 78,2 lpm | 64,0 lpm |
 | 3 días | 79,5 lpm | 63,2 lpm |
 | 7 días | 80,2 lpm | 61,5 lpm |
 | 28 días | 77,5 lpm | 60,4 lpm |
@@ -150,8 +151,8 @@ Cobertura histórica fusionada (días con dato de 28):
 
 ### Estrés y Body Battery
 
-- Estrés medio: 28, máximo 83.
-- Body Battery: último valor 70/100, medido a las 07:27.
+- Estrés medio: 39, máximo 89.
+- Body Battery: último valor 36/100, medido a las 14:36 (hace 2 h 14 min: no es una medición nueva).
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 28,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -178,7 +179,7 @@ Solo descriptivo: sirve para ver si la zona se corresponde con tu recuperación 
 
 ## 5. Rendimiento CrossFit
 
-Última actividad registrada: 5 dic. Descansos confirmados por ti: 1 en 7 días y 8 en 28. Un día sin registro y sin confirmar no demuestra que fuera de descanso.
+Última actividad registrada: 5 dic. Descansos confirmados por ti: 2 en 7 días y 9 en 28. Un día sin registro y sin confirmar no demuestra que fuera de descanso.
 
 Contraste Garmin ↔ Intervals: las 14 actividades de Garmin de los últimos 7 días constan también en Intervals.
 
@@ -215,7 +216,7 @@ El volumen es un mínimo cuantificable, no un tonelaje comparable entre barra, m
 3 dic  ███           206
 4 dic  ████████████  727
 5 dic  ███████████   680
-6 dic  —             sin registro
+6 dic  —             descanso
 ```
 
 El 4 dic concentra la mayor carga sRPE de la semana. La relación con las señales de recuperación es descriptiva, no causal.
@@ -406,4 +407,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟡 E
 
 ---
 
-Traza: cierre matinal · ciclo 2026-12-06-0830 · generado 06/12/2026 08:34 Europe/Madrid · certificado READY · sync_run_id 47623404585.
+Traza: informe de tarde · ciclo 2026-12-06-1645 · generado 06/12/2026 16:49 Europe/Madrid · certificado READY · sync_run_id 47669103896.

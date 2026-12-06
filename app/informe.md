@@ -1,6 +1,6 @@
-# Informe matutino · 06/12/2026
+# Informe de seguimiento · 06/12/2026
 
-`GR-2026-12-06-0834-875382` · cita este identificador al reenviar el informe.
+`GR-2026-12-06-1649-2d7df3` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟠 ámbar — Entrenar con control.** RPE ≤ 7 · volumen 70–80 %.
 >
@@ -36,7 +36,7 @@ _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conser
 
 ## Cómo ajustar tu sesión de hoy
 
-<details open><summary>Reglas por tipo de sesión</summary>
+<details><summary>Reglas por tipo de sesión</summary>
 
 Aplica la regla del tipo de sesión que decidas hacer (sobre tu prescripción habitual):
 
@@ -55,40 +55,30 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-05-2249-60f2b6 (05/12 22:49):
-- Oficial v2: 85 → 78 (-7).
-- Híbrido: 49 → 57 (+8).
-- v3: 70 → 73 (+3).
-- Nueva noche registrada: HRV 53 → 51 ms, sueño 8,72 → 6,85 h, FC reposo 56 → 49 lpm.
+Frente al informe GR-2026-12-06-0834-875382 (06/12 08:34):
+- Sin cambios en los datos.
 
-## Qué ha cambiado respecto a tu línea base
+## Actividad de hoy
 
-- **HRV:** 51 ms esta noche (-4 % vs. base 53 ms); media de 7 días 54,7 ms, dentro de tu rango normal (47–60 ms).
-- **FC:** reposo 49 lpm (-7 vs. mediana 56); nocturna 64,0 lpm (+2,2).
-- **Sueño:** 6,85 h, puntuación 76; deuda 0,7 h en 3 noches frente a 7,5 h de necesidad.
-- **Estrés Garmin ayer:** 27 de media (tu mediana 33).
+_Sin sesiones registradas._
 
-**Señales coincidentes:** 1 de 5 señales en contra (Carga de entrenamiento); a favor: FC en reposo y nocturna, Estrés del día anterior (Garmin). Sin datos: Sensaciones (Intervals).
+**¿Encaja con la decisión?** Sin sesiones registradas todavía hoy.
 
-## Incertidumbre
+**Carga 7 días:** 263 en 14 sesiones (+20 % vs. semana previa) · sRPE 2.721 · monotonía 1,24.
 
-- Confianza de los datos: **alta**
-- Confianza de la recomendación: **media** (modelo experimental aún sin validar frente a tu rendimiento real (modo sombra))
-- El modelo experimental (verde) es más permisivo que la decisión (ámbar); se aplica la más conservadora.
-- El híbrido (Garmin Training Readiness + local) baja la zona un nivel: de verde a ámbar.
+## Gráficas
 
-## Plan del día
+![RPE frente al máximo del día](charts/rpe.svg)
 
-- Mantén técnica y fuerza submáxima; reduce volumen un 20–30 % y evita series al fallo y WOD máximos. RPE ≤ 7, volumen 70–80 %.
-- Turno de hoy: MT.
+![Carga](charts/load.svg)
 
-## Tendencias
+![Sesiones](charts/sessions.svg)
 
-![Disponibilidad](charts/readiness.svg)
+_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 4, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
 
 ## Recuperación: tendencias de 28 días
 
-<details open><summary>HRV, FC y sueño</summary>
+<details><summary>HRV, FC y sueño</summary>
 
 ![HRV](charts/hrv.svg)
 
@@ -128,16 +118,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-06-0834-875382`
+- **Identificador del informe:** `GR-2026-12-06-1649-2d7df3`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-06-0830 · datos sincronizados a las 08:33
-- **Antigüedad:** fin del sueño hace 59 min ✓ · última HRV hace 63 min ✓ · última FC hace 35 min ✓ · último Body Battery hace 68 min ✓
+- **Ciclo:** 2026-12-06-1645 · datos sincronizados a las 16:48
+- **Antigüedad:** fin del sueño hace 9,2 h ✓ · última HRV hace 9,3 h ✓ · última FC hace 2,1 h ✓ · último Body Battery hace 2,2 h ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 21/21 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-06 08:34 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-06 16:49 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
