@@ -1,18 +1,18 @@
 # Informe matutino · 07/12/2026
 
-`GR-2026-12-07-0834-ca14d5` · cita este identificador al reenviar el informe.
+`GR-2026-12-07-0901-ecf867` · cita este identificador al reenviar el informe.
 
-> **Hoy: ⚪ pendiente — Pendiente de datos.** RPE ≤ 6 · volumen según sensaciones.
+> **Hoy: 🟢 verde — Listo para entrenar.** RPE ≤ 9 · volumen 100 %.
 >
-> **Por qué:** faltan datos de hoy.
+> **Por qué:** lo marcan Recuperación oficial (85) y Híbrido Garmin + local (79) y Modelo experimental (70); señales: Forma -68 % (riesgo_alto) · Estrés Garmin ayer 40 de media (tu mediana 33).
 >
-> **Qué hacer:** Faltan datos de hoy: no se autoriza intensidad alta. Reevaluar tras sincronizar el sueño.
+> **Qué hacer:** Entrena según lo planificado. Intensidad alta permitida si el calentamiento responde bien.
 
-## ⚪ Decisión: pendiente — Pendiente de datos
+## 🟢 Decisión: verde — Listo para entrenar
 
 | RPE máximo | Volumen | HRV | FC reposo | Sueño | Garmin Readiness |
 |--:|--:|--:|--:|--:|--:|
-| 6 | según sensaciones | 58 ms | 56 lpm | 7,45 h | 67/100 |
+| 9 | 100 % | 58 ms | 56 lpm | 7,45 h | 67/100 |
 
 <details><summary>Cómo se decide (modelos)</summary>
 
@@ -20,7 +20,7 @@
 |---|--:|---|---|
 | Recuperación oficial | 85 | verde | oficial |
 | Híbrido Garmin + local | 79 | verde | salvaguarda |
-| Modelo experimental | — | pendiente | sombra |
+| Modelo experimental | 70 | verde | sombra |
 | Modelo de compatibilidad | 87 | verde | compatibilidad |
 | Garmin Training Readiness | 67 | — | contexto |
 
@@ -30,7 +30,8 @@ _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conser
 
 ## En el box hoy
 
-- Hasta tener datos: solo técnica ligera y movilidad; nada de intensidad alta.
+- Sesión planificada completa: halterofilia pesada, fuerza y WOD a intensidad alta si el calentamiento responde.
+- Calentamiento progresivo; si la barra va lenta en las aproximaciones, baja a la pauta ámbar.
 
 ## Cómo ajustar tu sesión de hoy
 
@@ -40,12 +41,12 @@ Aplica la regla del tipo de sesión que decidas hacer (sobre tu prescripción ha
 
 | Tipo | Ajuste de hoy | RPE máx. |
 |---|---|--:|
-| Fuerza | **Sustituir:** Técnica del patrón con barra vacía o PVC (15–20 min) + movilidad. Sin cargas. | 6 |
-| Halterofilia | **Sustituir:** Técnica con PVC o barra vacía (15–20 min): posiciones y recepciones. Sin cargas. | 6 |
-| WOD | **Sustituir:** Zona 2 suave 30–40 min (remo, bici o caminata), pudiendo hablar. | 6 |
-| Técnica | **Reducir:** Técnica ligera ≤ 15 min, sin fatiga. Revisa de nuevo cuando se confirme el sueño. | 6 |
-| Aeróbico | **Reducir:** Zona 2 suave ≤ 40 min. Revisa de nuevo cuando se confirme el sueño. | 6 |
-| Movilidad | **Mantener:** Movilidad tal como está planificada. Revisa de nuevo cuando se confirme el sueño. | 6 |
+| Fuerza | **Mantener:** Según lo planificado. | 9 |
+| Halterofilia | **Mantener:** Según lo planificado. | 9 |
+| WOD | **Mantener:** Según lo planificado. | 9 |
+| Técnica | **Mantener:** Según lo planificado. | 9 |
+| Aeróbico | **Mantener:** Según lo planificado. | 9 |
+| Movilidad | **Mantener:** Según lo planificado. | 9 |
 
 _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg. Para ajustar una sesión concreta, pregunta con este informe._
 
@@ -53,12 +54,8 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-06-2249-13f4f2 (06/12 22:49):
-- **Decisión:** ámbar → **pendiente**.
-- Oficial v2: 78 → 85 (+7).
-- Híbrido: 54 → 79 (+25).
-- Nueva noche registrada: HRV 51 → 58 ms, sueño 6,85 → 7,45 h, FC reposo 49 → 56 lpm.
-- Sesiones con RPE: 21 → 19.
+Frente al informe GR-2026-12-07-0834-ca14d5 (07/12 08:34):
+- **Decisión:** pendiente → **verde**.
 
 ## Qué ha cambiado respecto a tu línea base
 
@@ -71,12 +68,12 @@ Frente al informe GR-2026-12-06-2249-13f4f2 (06/12 22:49):
 
 ## Incertidumbre
 
-- Confianza de los datos: **baja** (sueño de hoy sin confirmar)
-- Confianza de la recomendación: **baja** (sin evaluación completa hoy)
+- Confianza de los datos: **alta**
+- Confianza de la recomendación: **media** (modelo experimental aún sin validar frente a tu rendimiento real (modo sombra))
 
 ## Plan del día
 
-- Faltan datos de hoy: no se autoriza intensidad alta. Reevaluar tras sincronizar el sueño. RPE ≤ 6, volumen según sensaciones.
+- Entrena según lo planificado. Intensidad alta permitida si el calentamiento responde bien. RPE ≤ 9, volumen 100 %.
 - Hoy turno de noche: si entrenas, que sea antes del turno, corto y sin máximos.
 
 ## Tendencias
@@ -125,16 +122,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-07-0834-ca14d5`
+- **Identificador del informe:** `GR-2026-12-07-0901-ecf867`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-07-0830 · datos sincronizados a las 08:33
-- **Antigüedad:** fin del sueño hace 9 min ✓ · última HRV hace 12 min ✓ · última FC hace 6 min ✓ · último Body Battery hace 16 min ✓
+- **Ciclo:** 2026-12-07-0830-post-sleep · datos sincronizados a las 09:00
+- **Antigüedad:** fin del sueño hace 36 min ✓ · última HRV hace 39 min ✓ · última FC hace 33 min ✓ · último Body Battery hace 43 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 19/19 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-07 08:34 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-07 09:01 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._

@@ -1,9 +1,9 @@
 # Garmin Recovery · Cierre matinal
 
-Lunes, 7 de diciembre de 2026 · 08:34 · `GR-2026-12-07-0834-ca14d5`
+Lunes, 7 de diciembre de 2026 · 09:01 · `GR-2026-12-07-0901-ecf867`
 
 ```cards
-Decisión|Pendiente de datos|RPE máx. 6|unavailable
+Decisión|Listo para entrenar|RPE máx. 9|green
 Recuperación oficial|85/100|confianza high|green
 HRV|58 ms|+6 % vs mediana|green
 Sueño|7 h 27 min|puntuación 76|unavailable
@@ -13,23 +13,23 @@ Carga 7 días|10 sesiones|sRPE 2133|unavailable
 
 ## Resumen ejecutivo
 
-- 🟢 **Certificación:** ciclo 2026-12-07-0830 validado; 4 de 4 procesos finalizados correctamente.
-- ⚪ **Recuperación:** 85/100 (oficial, confianza high). Híbrido: 79/100. **Decisión: Pendiente de datos**, RPE máx. 6.
+- 🟢 **Certificación:** ciclo 2026-12-07-0830-post-sleep validado; 4 de 4 procesos finalizados correctamente.
+- 🟢 **Recuperación:** 85/100 (oficial, confianza high). Híbrido: 79/100. **Decisión: Listo para entrenar**, RPE máx. 9.
 - 🌙 **Sueño:** 7 h 27 min, puntuación 76/100.
 - ❤️ **Principal alerta:** HRV 58 ms, 6,4 % por encima de tu mediana de 28 días.
-- 🏋️ **Qué hacer:** Faltan datos de hoy: no se autoriza intensidad alta. Reevaluar tras sincronizar el sueño.
+- 🏋️ **Qué hacer:** Entrena según lo planificado. Intensidad alta permitida si el calentamiento responde bien.
 
 ## 1. Certificación y calidad
 
 | Comprobación | Resultado |
 |---|---|
-| Ciclo | 2026-12-07-0830 |
+| Ciclo | 2026-12-07-0830-post-sleep |
 | Estado del certificado | READY |
 | Sync | Correcto |
 | Heart Rate | Correcto |
 | Advanced Analytics | Correcto |
 | CrossFit Insights | Correcto (publicando en este mismo ciclo) |
-| Certificado generado | 08:34:20 |
+| Certificado generado | 09:01:15 |
 | Instantánea inmutable (SHA-256) | Disponible |
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
@@ -74,7 +74,7 @@ La HRV está 6 % por encima de su mediana; la FC en reposo está 2 lpm por encim
 |---|---|---|
 | Recuperación oficial | 🟢 85/100 | oficial |
 | Híbrido Garmin + local | 🟢 79/100 | salvaguarda |
-| Modelo experimental | — | sombra |
+| Modelo experimental | 🟢 70/100 | sombra |
 | Modelo de compatibilidad | 🟢 87/100 | compatibilidad |
 | Garmin Training Readiness | ⚪ 67/100 | contexto |
 | Tiempo de recuperación Garmin | 6,2 h | contexto |
@@ -315,7 +315,7 @@ Turno: hoy TN (15–08), mañana libre tras la noche.
 
 ### Recomendaciones
 
-1. **Pendiente de datos** — Faltan datos de hoy: no se autoriza intensidad alta. Reevaluar tras sincronizar el sueño.
+1. **Listo para entrenar** — Entrena según lo planificado. Intensidad alta permitida si el calentamiento responde bien.
 2. Ajusta la sesión de hoy con las reglas por tipo del informe del ciclo (`app/informe.md`).
 3. Registra sensaciones y fatiga percibida en Intervals: ayudan a contextualizar la recuperación tras varios entrenamientos exigentes.
 
@@ -373,7 +373,7 @@ _Barras: ▁ valor más bajo, █ más alto de las últimas 4 semanas; «·» si
 
 | Día | Turno | Sesión sugerida | Motivo |
 |---|---|---|---|
-| lun 07/12 | TN | 🟢 Suave / movilidad | la decisión de hoy limita la intensidad |
+| lun 07/12 | TN | 🟡 Moderada | TN por la tarde: si entrenas, por la mañana y moderado |
 | mar 08/12 | tras TN | 🛌 Descanso | día posterior a una TN: prioriza dormir |
 | mié 09/12 | libre | 🔥 Exigente | día libre con margen para una sesión exigente |
 | jue 10/12 | libre | 🟡 Moderada | día libre; sesión moderada para respetar el espaciado |
@@ -385,7 +385,7 @@ Plan orientativo por reglas (máx. 3 sesiones con RPE ≥ 8 por semana, separada
 
 ### Reglas para los próximos 7 días
 
-1. **Hoy:** respeta la decisión del día (Pendiente de datos, RPE máx. 6).
+1. **Hoy:** respeta la decisión del día (Listo para entrenar, RPE máx. 9).
 2. **Esfuerzos máximos:** como mucho 2–3 sesiones de RPE ≥ 8 en la semana y separadas ≥ 48 h.
 3. **Sueño:** suma 30–45 min cada noche en lugar de una sola noche larga; antes de un turno de noche, siesta corta.
 4. **Registro:** fatiga, agujetas y ánimo cada mañana en Intervals; RPE de cada sesión el mismo día.
@@ -395,8 +395,8 @@ _Los puntos 2 y 3 son criterios generales de entrenamiento y descanso, no una pr
 
 ## Conclusión
 
-Datos insuficientes para evaluar la recuperación de hoy: la decisión es **⚪ Pendiente de datos**. No es un diagnóstico médico. Que el informe esté publicado no prueba que se haya leído una notificación.
+Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟢 Listo para entrenar**. No es un diagnóstico médico. Que el informe esté publicado no prueba que se haya leído una notificación.
 
 ---
 
-Traza: cierre matinal · ciclo 2026-12-07-0830 · generado 07/12/2026 08:34 Europe/Madrid · certificado READY · sync_run_id 47772696127.
+Traza: cierre matinal · ciclo 2026-12-07-0830-post-sleep · generado 07/12/2026 09:01 Europe/Madrid · certificado READY · sync_run_id 47776326016.
