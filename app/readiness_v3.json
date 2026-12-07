@@ -2,7 +2,7 @@
   "schema_version": 1,
   "app_version": "6.1.0",
   "model_version": "readiness-v3.2",
-  "generated_at": "2026-12-07T09:01:17.491954+01:00",
+  "generated_at": "2026-12-07T16:15:59.373040+01:00",
   "timezone": "Europe/Madrid",
   "date": "2026-12-07",
   "decision": {
@@ -48,7 +48,7 @@
         "version": "V2.2",
         "role": "salvaguarda",
         "used_in_decision": true,
-        "score": 79,
+        "score": 75,
         "zone": "green",
         "state": null,
         "confidence": "high",
@@ -72,7 +72,7 @@
         "version": "V2.2",
         "role": "compatibilidad",
         "used_in_decision": false,
-        "score": 87,
+        "score": 81,
         "zone": "green",
         "state": null,
         "confidence": "high",
@@ -133,7 +133,7 @@
       {
         "component": "load",
         "z": -3.0,
-        "text": "Forma -68 % (riesgo_alto)"
+        "text": "Forma -92 % (riesgo_alto)"
       },
       {
         "component": "stress",
@@ -211,25 +211,25 @@
       "load": {
         "source": "intervals_icu",
         "coverage_days": 63,
-        "ctl": 15.9,
-        "atl": 26.8,
-        "tsb": -10.9,
-        "form_pct": -68.2,
+        "ctl": 16.9,
+        "atl": 32.5,
+        "tsb": -15.6,
+        "form_pct": -92.0,
         "form_zone": "riesgo_alto",
         "form_interpretable": true,
-        "week_load": 182.0,
+        "week_load": 225.0,
         "prev_week_load": 270.0,
-        "week_change_pct": -32.6,
+        "week_change_pct": -16.7,
         "week_srpe": 2133.0,
-        "week_sessions": 10,
-        "monotony": 0.92,
-        "strain": 1969.6,
+        "week_sessions": 13,
+        "monotony": null,
+        "strain": null,
         "internal_load_basis": "srpe_foster",
-        "srpe_coverage_7d_pct": 100.0,
-        "srpe_coverage_28d_pct": 100.0,
+        "srpe_coverage_7d_pct": 73.0,
+        "srpe_coverage_28d_pct": 92.0,
         "acwr": 1.12,
         "acwr_basis": "srpe_media_7_vs_28",
-        "consecutive_training_days": 0,
+        "consecutive_training_days": 1,
         "component_z": -3.0,
         "component_basis": "forma_tsb",
         "notes": [],
@@ -252,40 +252,40 @@
   "load": {
     "source": "intervals_icu",
     "coverage_days": 63,
-    "ctl": 15.9,
-    "atl": 26.8,
-    "tsb": -10.9,
-    "form_pct": -68.2,
+    "ctl": 16.9,
+    "atl": 32.5,
+    "tsb": -15.6,
+    "form_pct": -92.0,
     "form_zone": "riesgo_alto",
     "form_interpretable": true,
-    "week_load": 182.0,
+    "week_load": 225.0,
     "prev_week_load": 270.0,
-    "week_change_pct": -32.6,
+    "week_change_pct": -16.7,
     "week_srpe": 2133.0,
-    "week_sessions": 10,
-    "monotony": 0.92,
-    "strain": 1969.6,
+    "week_sessions": 13,
+    "monotony": null,
+    "strain": null,
     "internal_load_basis": "srpe_foster",
-    "srpe_coverage_7d_pct": 100.0,
-    "srpe_coverage_28d_pct": 100.0,
+    "srpe_coverage_7d_pct": 73.0,
+    "srpe_coverage_28d_pct": 92.0,
     "acwr": 1.12,
     "acwr_basis": "srpe_media_7_vs_28",
-    "consecutive_training_days": 0,
+    "consecutive_training_days": 1,
     "component_z": -3.0,
     "component_basis": "forma_tsb",
     "notes": []
   },
   "certificate": {
-    "generated_at": "2026-12-07T09:01:17.491954+01:00",
+    "generated_at": "2026-12-07T16:15:59.373040+01:00",
     "cycle": {
       "cycle_id": "2026-12-07-0830-post-sleep",
       "slot_at": "2026-12-07T08:30:00+01:00",
       "status": "ready",
       "verified_at": "2026-12-07T09:01:15.836131+01:00",
       "scheduled_cycle_today": true,
-      "data_newer_than_certified_cycle": false,
-      "data_synced_at": "2026-12-07T09:00:04.969145+01:00",
-      "note": null,
+      "data_newer_than_certified_cycle": true,
+      "data_synced_at": "2026-12-07T16:14:39.671946+01:00",
+      "note": "Datos de un Sync posterior al último ciclo programado (p. ej. manual): válidos, sin certificado de franja propio.",
       "chain": {
         "sync": {
           "run_id": 47776326016,
@@ -312,53 +312,53 @@
     "data_age": {
       "confirmed_sleep": {
         "measured_at": "2026-12-07T08:24:56+01:00",
-        "age_minutes": 36.0,
+        "age_minutes": 471.0,
         "state": "reciente",
         "basis": "fuente"
       },
       "sleep_hrv": {
         "measured_at": "2026-12-07T08:22:01+01:00",
-        "age_minutes": 39.0,
+        "age_minutes": 474.0,
         "state": "reciente",
         "basis": "fuente"
       },
       "heart_rate_live": {
-        "measured_at": "2026-12-07T08:28:00+01:00",
-        "age_minutes": 33.0,
-        "state": "reciente",
+        "measured_at": "2026-12-07T12:40:00+01:00",
+        "age_minutes": 216.0,
+        "state": "antigua",
         "basis": "fuente"
       },
       "body_battery_live": {
-        "measured_at": "2026-12-07T08:18:00+01:00",
-        "age_minutes": 43.0,
-        "state": "reciente",
+        "measured_at": "2026-12-07T12:30:00+01:00",
+        "age_minutes": 226.0,
+        "state": "antigua",
         "basis": "fuente"
       }
     },
     "rpe_source": {
-      "fetched_at": "2026-12-07T08:00:45.684840+00:00",
+      "fetched_at": "2026-12-07T15:15:20.056128+00:00",
       "latest_date": "2026-12-05",
       "rows_sha256": "0f349afaf84b3bea",
-      "advanced_run_id": "47776501813"
+      "advanced_run_id": "47851708876"
     },
     "source_sha256": {
-      "wellness.json": "3e56ef43eb3a48b4",
-      "garmin_hrv_timeline.json": "614c016be6c5849a",
-      "garmin_sleep_history.json": "fecf792de15e9507",
-      "garmin_extended.json": "554c183e537ee6cd",
-      "garmin_heart_rate.json": "bceba2934b05b1ae",
-      "garmin_stress.json": "7abc2f1239a5e11f",
-      "garmin_body_battery.json": "625a0e8f1422b8c1",
-      "activities.json": "e165651e9df85831",
-      "training_feedback.json": "da0d6a02e110ce2d",
+      "wellness.json": "cf11313ab75bd7fb",
+      "garmin_hrv_timeline.json": "e6d6e162808c94eb",
+      "garmin_sleep_history.json": "891d16269f046637",
+      "garmin_extended.json": "d5593487003c7072",
+      "garmin_heart_rate.json": "44c20a45d4acb48b",
+      "garmin_stress.json": "9bf156a55a8cd370",
+      "garmin_body_battery.json": "8f3d3964e724ed49",
+      "activities.json": "09ffeacdb68c7e1b",
+      "training_feedback.json": "a0ef4c6ae3c4355d",
       "shift_calendar.json": "218a0b4ac784d7db",
-      "morning_sleep_status.json": "1206a247cd9e8f06",
-      "recovery_assessment.json": "2362c2c5dc6dcd8b",
+      "morning_sleep_status.json": "f5ae645a01d7ad28",
+      "recovery_assessment.json": "a5f0a185fff2d23f",
       "report_ready.json": "e14a1d59cf5aa7a0",
-      "garmin_hr_timeline.json": "9a74b3aadde6ed86",
-      "daily_summary.json": "768cdfabacfd04d7",
-      "workflow_health.json": "c02f31daa9b51f6a",
-      "recovery.csv": "64c97ba64c676aa3"
+      "garmin_hr_timeline.json": "23d395e0dba058a3",
+      "daily_summary.json": "e875fb3bc9a53021",
+      "workflow_health.json": "049ef1658538537e",
+      "recovery.csv": "4d08544c383f64d0"
     },
     "consistency_v3_v2": {
       "status": "ok",
@@ -382,7 +382,7 @@
     },
     "execution_health": {
       "status": "ok",
-      "checked_at": "2026-12-07T08:34:38.024304+01:00",
+      "checked_at": "2026-12-07T09:11:14.842289+01:00",
       "alerts": [
         {
           "code": "no_recent_successful_scheduled_run",
@@ -410,16 +410,18 @@
       "status": "no_verificable_en_etapa_de_datos",
       "detail": "Este certificado acredita datos preparados, no la recepción del informe. ChatGPT no devuelve acuse; la rutina de Claude registra el ID de sesión en el paso V5.1."
     },
-    "status": "ok",
-    "issues": []
+    "status": "con_avisos",
+    "issues": [
+      "mediciones no recientes: heart_rate_live, body_battery_live"
+    ]
   },
   "training_integrity": {
     "window_days": 14,
     "from": "2026-11-24",
     "to": "2026-12-07",
-    "sessions": 23,
+    "sessions": 26,
     "with_rpe": 19,
-    "rpe_coverage_pct": 100.0,
+    "rpe_coverage_pct": 86.0,
     "rpe_not_applicable": [
       {
         "id": "i214004300",
@@ -442,10 +444,32 @@
         "label": "Calentamiento"
       }
     ],
-    "without_rpe": [],
+    "without_rpe": [
+      {
+        "id": "i219378320",
+        "start_local": "2026-12-07T09:16:35",
+        "type": "HighIntensityIntervalTraining",
+        "duration_min": 36.3,
+        "load": 17.0
+      },
+      {
+        "id": "i219384409",
+        "start_local": "2026-12-07T09:53:53",
+        "type": "HighIntensityIntervalTraining",
+        "duration_min": 11.4,
+        "load": 7.0
+      },
+      {
+        "id": "i219408376",
+        "start_local": "2026-12-07T10:23:00",
+        "type": "HighIntensityIntervalTraining",
+        "duration_min": 57.7,
+        "load": 19.0
+      }
+    ],
     "rpe_without_activity": [],
     "date_mismatch": [],
-    "status": "ok",
+    "status": "revisar",
     "rule": "Emparejado por ID exacto de actividad; las sesiones sin RPE no se rellenan ni se estiman."
   },
   "planned": {
@@ -465,7 +489,7 @@
     "days": 75,
     "first_date": "2026-09-24",
     "last_date": "2026-12-07",
-    "sessions": 97
+    "sessions": 100
   },
   "trend_28d": [
     {
@@ -1318,26 +1342,74 @@
       "night_hr": 60.4,
       "sleep_hours": 7.45,
       "sleep_score": 76.0,
-      "load": 0.0,
+      "load": 43.0,
       "srpe": null,
-      "sessions": 0,
-      "stress_avg": 18.0,
+      "sessions": 3,
+      "stress_avg": 23.0,
       "garmin_readiness": 67.0,
       "shift": "TN",
-      "ctl": 15.9,
-      "atl": 26.8,
+      "ctl": 16.9,
+      "atl": 32.5,
       "v2_score": 85,
-      "hybrid_score": 79,
+      "hybrid_score": 75,
       "decision_zone": "green",
       "deep_min": 72.0,
       "rem_min": 33.0,
       "stages_flag": null,
       "sleep_context": "night_sleep",
-      "stress_avg_full": 18.0,
+      "stress_avg_full": 23.0,
       "rest_confirmed": false
     }
   ],
   "recent_sessions": [
+    {
+      "id": "i219408376",
+      "date": "2026-12-07",
+      "start_local": "2026-12-07T10:23:00",
+      "type": "HighIntensityIntervalTraining",
+      "name": "HIIT",
+      "label": null,
+      "duration_min": 57.7,
+      "load": 19.0,
+      "trimp": 33.70082,
+      "avg_hr": 113.0,
+      "max_hr": 146.0,
+      "rpe": null,
+      "srpe": null,
+      "removed": 0
+    },
+    {
+      "id": "i219384409",
+      "date": "2026-12-07",
+      "start_local": "2026-12-07T09:53:53",
+      "type": "HighIntensityIntervalTraining",
+      "name": "HIIT",
+      "label": null,
+      "duration_min": 11.4,
+      "load": 7.0,
+      "trimp": 11.849126,
+      "avg_hr": 133.0,
+      "max_hr": 171.0,
+      "rpe": null,
+      "srpe": null,
+      "removed": 0
+    },
+    {
+      "id": "i219378320",
+      "date": "2026-12-07",
+      "start_local": "2026-12-07T09:16:35",
+      "type": "HighIntensityIntervalTraining",
+      "name": "HIIT",
+      "label": null,
+      "duration_min": 36.3,
+      "load": 17.0,
+      "trimp": 27.857729,
+      "avg_hr": 122.0,
+      "max_hr": 176.0,
+      "rpe": null,
+      "srpe": null,
+      "removed": 0
+    },
     {
       "id": "i218575745",
       "date": "2026-12-05",
@@ -1482,56 +1554,6 @@
       "rpe": 7.0,
       "srpe": 168.0,
       "removed": 0
-    },
-    {
-      "id": "i217258426",
-      "date": "2026-12-02",
-      "start_local": "2026-12-02T09:17:11",
-      "type": "HighIntensityIntervalTraining",
-      "name": "HIIT",
-      "label": "Calentamiento - WOD",
-      "duration_min": 14.1,
-      "load": 7.0,
-      "trimp": 11.41679,
-      "avg_hr": 123.0,
-      "max_hr": 157.0,
-      "rpe": null,
-      "srpe": null,
-      "removed": 0,
-      "rpe_na": true
-    },
-    {
-      "id": "i216533622",
-      "date": "2026-11-30",
-      "start_local": "2026-11-30T15:33:19",
-      "type": "WeightTraining",
-      "name": "Fuerza",
-      "label": "Fuerza - espalda: dominadas estrictas, jalón y remo isolateral, remo en polea + extensión de cuádriceps",
-      "duration_min": 45.2,
-      "load": 18.0,
-      "trimp": 30.45711,
-      "avg_hr": 116.0,
-      "max_hr": 149.0,
-      "rpe": 5.0,
-      "srpe": 226.0,
-      "removed": 0
-    },
-    {
-      "id": "i216441198",
-      "date": "2026-11-30",
-      "start_local": "2026-11-30T10:29:40",
-      "type": "HighIntensityIntervalTraining",
-      "name": "HIIT",
-      "label": "Técnica - butterfly pull-up + curl de bíceps sentado a 45°",
-      "duration_min": 49.3,
-      "load": 23.0,
-      "trimp": 40.646057,
-      "avg_hr": 123.0,
-      "max_hr": 153.0,
-      "rpe": null,
-      "srpe": null,
-      "removed": 0,
-      "rpe_na": true
     }
   ],
   "rest_days": {
@@ -2251,6 +2273,54 @@
       "max_hr": 154.0,
       "rpe": 7.0,
       "srpe": 679.7,
+      "removed": 0
+    },
+    {
+      "id": "i219378320",
+      "date": "2026-12-07",
+      "start_local": "2026-12-07T09:16:35",
+      "type": "HighIntensityIntervalTraining",
+      "name": "HIIT",
+      "label": null,
+      "duration_min": 36.3,
+      "load": 17.0,
+      "trimp": 27.857729,
+      "avg_hr": 122.0,
+      "max_hr": 176.0,
+      "rpe": null,
+      "srpe": null,
+      "removed": 0
+    },
+    {
+      "id": "i219384409",
+      "date": "2026-12-07",
+      "start_local": "2026-12-07T09:53:53",
+      "type": "HighIntensityIntervalTraining",
+      "name": "HIIT",
+      "label": null,
+      "duration_min": 11.4,
+      "load": 7.0,
+      "trimp": 11.849126,
+      "avg_hr": 133.0,
+      "max_hr": 171.0,
+      "rpe": null,
+      "srpe": null,
+      "removed": 0
+    },
+    {
+      "id": "i219408376",
+      "date": "2026-12-07",
+      "start_local": "2026-12-07T10:23:00",
+      "type": "HighIntensityIntervalTraining",
+      "name": "HIIT",
+      "label": null,
+      "duration_min": 57.7,
+      "load": 19.0,
+      "trimp": 33.70082,
+      "avg_hr": 113.0,
+      "max_hr": 146.0,
+      "rpe": null,
+      "srpe": null,
       "removed": 0
     }
   ],
