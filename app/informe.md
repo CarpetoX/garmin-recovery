@@ -1,28 +1,30 @@
-# Cierre diario · 07/12/2026
+# Informe matutino · 08/12/2026
 
-`GR-2026-12-07-2254-60d678` · cita este identificador al reenviar el informe.
+`GR-2026-12-08-0835-0d8cb7` · cita este identificador al reenviar el informe.
 
-> **Hoy: 🟢 verde — Listo para entrenar.** RPE ≤ 9 · volumen 100 %.
+> ⚠️ Certificado con avisos: mediciones no recientes: body_battery_live.
+
+> **Hoy: ⚪ pendiente — Pendiente de datos.** RPE ≤ 6 · volumen según sensaciones.
 >
-> **Por qué:** lo marcan Recuperación oficial (85) y Híbrido Garmin + local (75) y Modelo experimental (70); señales: Forma -92 % (riesgo_alto) · Estrés Garmin ayer 40 de media (tu mediana 33).
+> **Por qué:** faltan datos de hoy (hrv_ms, sleep_hours).
 >
-> **Qué hacer:** Entrena según lo planificado. Intensidad alta permitida si el calentamiento responde bien.
+> **Qué hacer:** Faltan datos de hoy: no se autoriza intensidad alta. Reevaluar tras sincronizar el sueño.
 
-## 🟢 Decisión: verde — Listo para entrenar
+## ⚪ Decisión: pendiente — Pendiente de datos
 
 | RPE máximo | Volumen | HRV | FC reposo | Sueño | Garmin Readiness |
 |--:|--:|--:|--:|--:|--:|
-| 9 | 100 % | 58 ms | 56 lpm | 7,45 h | 67/100 |
+| 6 | según sensaciones | — ms | 58 lpm | — h | —/100 |
 
 <details><summary>Cómo se decide (modelos)</summary>
 
 | Modelo | Puntuación | Zona | Papel |
 |---|--:|---|---|
-| Recuperación oficial | 85 | verde | oficial |
-| Híbrido Garmin + local | 75 | verde | salvaguarda |
-| Modelo experimental | 70 | verde | sombra |
-| Modelo de compatibilidad | 81 | verde | compatibilidad |
-| Garmin Training Readiness | 67 | — | contexto |
+| Recuperación oficial | — | pendiente | oficial |
+| Híbrido Garmin + local | 74 | ámbar | salvaguarda |
+| Modelo experimental | — | pendiente | sombra |
+| Modelo de compatibilidad | 74 | ámbar | compatibilidad |
+| Garmin Training Readiness | — | — | contexto |
 
 _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conservadora entre el modelo oficial y el experimental; el híbrido (Garmin + local) puede bajarla un nivel, pero no impone un rojo él solo. Si algún modelo está pendiente, sin datos o es de otro día, queda pendiente. Un rojo de otro día sigue limitando hasta que llegue el dato de hoy._
 
@@ -30,23 +32,22 @@ _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conser
 
 ## En el box hoy
 
-- Sesión planificada completa: halterofilia pesada, fuerza y WOD a intensidad alta si el calentamiento responde.
-- Calentamiento progresivo; si la barra va lenta en las aproximaciones, baja a la pauta ámbar.
+- Hasta tener datos: solo técnica ligera y movilidad; nada de intensidad alta.
 
 ## Cómo ajustar tu sesión de hoy
 
-<details><summary>Reglas por tipo de sesión</summary>
+<details open><summary>Reglas por tipo de sesión</summary>
 
 Aplica la regla del tipo de sesión que decidas hacer (sobre tu prescripción habitual):
 
 | Tipo | Ajuste de hoy | RPE máx. |
 |---|---|--:|
-| Fuerza | **Mantener:** Según lo planificado. | 9 |
-| Halterofilia | **Mantener:** Según lo planificado. | 9 |
-| WOD | **Mantener:** Según lo planificado. | 9 |
-| Técnica | **Mantener:** Según lo planificado. | 9 |
-| Aeróbico | **Mantener:** Según lo planificado. | 9 |
-| Movilidad | **Mantener:** Según lo planificado. | 9 |
+| Fuerza | **Sustituir:** Técnica del patrón con barra vacía o PVC (15–20 min) + movilidad. Sin cargas. | 6 |
+| Halterofilia | **Sustituir:** Técnica con PVC o barra vacía (15–20 min): posiciones y recepciones. Sin cargas. | 6 |
+| WOD | **Sustituir:** Zona 2 suave 30–40 min (remo, bici o caminata), pudiendo hablar. | 6 |
+| Técnica | **Reducir:** Técnica ligera ≤ 15 min, sin fatiga. Revisa de nuevo cuando se confirme el sueño. | 6 |
+| Aeróbico | **Reducir:** Zona 2 suave ≤ 40 min. Revisa de nuevo cuando se confirme el sueño. | 6 |
+| Movilidad | **Mantener:** Movilidad tal como está planificada. Revisa de nuevo cuando se confirme el sueño. | 6 |
 
 _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg. Para ajustar una sesión concreta, pregunta con este informe._
 
@@ -54,60 +55,36 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-07-1655-9bca60 (07/12 16:55):
-- Sin cambios en los datos.
+Frente al informe GR-2026-12-07-2254-60d678 (07/12 22:54):
+- **Decisión:** verde → **pendiente**.
+- Híbrido: 75 → 74 (-1).
+- Nueva noche registrada: HRV 58 → — ms, sueño 7,45 → — h, FC reposo 56 → 58 lpm.
+- Sesiones con RPE: 21 → 20.
 
-## Balance del día
+## Qué ha cambiado respecto a tu línea base
 
-| Fecha | Tipo | Sesión | Min | Carga | FC media / máx. | RPE | sRPE |
-|---|---|---|--:|--:|--:|--:|--:|
-| 7/12 10:23 | Técnica | Técnica - chest to bar | 58 | 19 | 113 / 146 | — | — |
-| 7/12 09:53 | WOD | WOD For Time 25-20-15-10-5 - sit-ups / power snatch / push-ups | 11 | 7 | 133 / 171 | 7,0 | 80 |
-| 7/12 09:16 | Halterofilia | Halterofilia - power snatch EMOM 90" 5/4/3/2/1 (+ calentamiento) | 36 | 17 | 122 / 176 | 7,0 | 254 |
+- **FC:** reposo 58 lpm (+2 vs. mediana 56); nocturna — lpm (—).
+- **Estrés Garmin ayer:** 38 de media (tu mediana 33).
 
-- ⚠️ WOD For Time 25-20-15-10-5 - sit-ups / power snatch / push-ups: RPE alto para tu FC: te costó más de lo habitual en este tipo de sesión.
+**Señales coincidentes:** 3 de 3 señales en contra (FC en reposo y nocturna, Estrés del día anterior (Garmin), Carga de entrenamiento). Sin datos: Variabilidad cardiaca (HRV), Sueño, Sensaciones (Intervals).
 
-_RPE frente a FC: esfuerzo relativo frente a tu historial del mismo tipo de sesión; descriptivo, no cambia la decisión._
+## Incertidumbre
 
-## Balance de la semana
+- Confianza de los datos: **baja** (faltan datos de hoy: hrv_ms, sleep_hours; sueño de hoy sin confirmar)
+- Confianza de la recomendación: **baja** (sin evaluación completa hoy)
 
-- Carga 7 días: **225** en 13 sesiones (-17 % vs. semana previa).
-- sRPE 7 días 2.467 · monotonía 1,17 · strain 2.883.
-- Fatiga acumulada: ATL 32,5, CTL 16,9, TSB -15,6.
+## Plan del día
 
-## Previsión orientativa para mañana
+- Faltan datos de hoy: no se autoriza intensidad alta. Reevaluar tras sincronizar el sueño. RPE ≤ 6, volumen según sensaciones.
+- Post-turno de noche: prioriza dormir; cualquier sesión, suave.
 
-- Objetivo de sueño esta noche: **7,7 h** (necesidad + parte de la deuda de 0,7 h).
-- La decisión de mañana dependerá del sueño y la HRV de esta noche; no se anticipa.
-
-## Gráficas
-
-![RPE frente al máximo del día](charts/rpe.svg)
-
-_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 4, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
-
-![Carga](charts/load.svg)
+## Tendencias
 
 ![Disponibilidad](charts/readiness.svg)
 
-## Validación de modelos
-
-_¿La puntuación de la mañana anticipa cuánto te cuesta entrenar? Se compara con tu esfuerzo relativo (RPE × duración frente a la carga cardiaca, dentro de cada tipo de sesión). Un modelo útil tiene correlación negativa: puntuación baja → el mismo trabajo te cuesta más._
-
-**El v3 todavía no muestra relación clara con el esfuerzo: se mantiene el v2.**
-
-| Modelo | ρ esfuerzo | IC 90 % | Días |
-|---|--:|---|--:|
-| Oficial v2 | -0,20 | -0,48 a 0,12 | 29 |
-| Híbrido | -0,17 | -0,46 a 0,16 | 29 |
-| v3 (en pruebas) | -0,28 | -0,55 a 0,04 | 29 |
-| Decisión operativa | -0,06 | -0,37 a 0,25 | 29 |
-
-- Días entrenados con predicción: 30; por encima del RPE máximo del día: 18.
-
 ## Recuperación: tendencias de 28 días
 
-<details><summary>HRV, FC y sueño</summary>
+<details open><summary>HRV, FC y sueño</summary>
 
 ![HRV](charts/hrv.svg)
 
@@ -147,16 +124,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-07-2254-60d678`
+- **Identificador del informe:** `GR-2026-12-08-0835-0d8cb7`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-07-2245 · datos sincronizados a las 22:53
-- **Antigüedad:** fin del sueño hace 14,5 h ✓ · última HRV hace 14,6 h ✓ · última FC hace 87 min ✓ · último Body Battery hace 88 min ✓
-- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 21/21 (+5 sin RPE por diseño: calentamiento/técnica)
+- **Ciclo:** 2026-12-08-0830 · datos sincronizados a las 08:34
+- **Antigüedad:** fin del sueño sin marca ! · última HRV sin marca ! · última FC hace 2,1 h ✓ · último Body Battery hace 4,2 h !
+- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 20/20 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
-- **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
+- **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-07 22:54 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-08 08:35 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
