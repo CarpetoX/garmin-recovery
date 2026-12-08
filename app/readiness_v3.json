@@ -2,7 +2,7 @@
   "schema_version": 1,
   "app_version": "6.1.0",
   "model_version": "readiness-v3.2",
-  "generated_at": "2026-12-08T08:35:40.155832+01:00",
+  "generated_at": "2026-12-08T09:40:32.130351+01:00",
   "timezone": "Europe/Madrid",
   "date": "2026-12-08",
   "decision": {
@@ -265,16 +265,16 @@
     "notes": []
   },
   "certificate": {
-    "generated_at": "2026-12-08T08:35:40.155832+01:00",
+    "generated_at": "2026-12-08T09:40:32.130351+01:00",
     "cycle": {
       "cycle_id": "2026-12-08-0830",
       "slot_at": "2026-12-08T08:30:00+01:00",
       "status": "ready",
       "verified_at": "2026-12-08T08:35:38.571614+01:00",
       "scheduled_cycle_today": true,
-      "data_newer_than_certified_cycle": false,
-      "data_synced_at": "2026-12-08T08:34:32.179962+01:00",
-      "note": null,
+      "data_newer_than_certified_cycle": true,
+      "data_synced_at": "2026-12-08T09:39:29.138680+01:00",
+      "note": "Datos de un Sync posterior al último ciclo programado (p. ej. manual): válidos, sin certificado de franja propio.",
       "chain": {
         "sync": {
           "run_id": 48011736126,
@@ -313,40 +313,40 @@
       },
       "heart_rate_live": {
         "measured_at": "2026-12-08T06:28:00+01:00",
-        "age_minutes": 128.0,
-        "state": "reciente",
+        "age_minutes": 193.0,
+        "state": "antigua",
         "basis": "fuente"
       },
       "body_battery_live": {
         "measured_at": "2026-12-08T04:24:00+01:00",
-        "age_minutes": 252.0,
+        "age_minutes": 317.0,
         "state": "antigua",
         "basis": "fuente"
       }
     },
     "rpe_source": {
-      "fetched_at": "2026-12-08T07:35:04.285248+00:00",
+      "fetched_at": "2026-12-08T08:39:56.862838+00:00",
       "latest_date": "2026-12-07",
       "rows_sha256": "69c0d7c59337da30",
-      "advanced_run_id": "48011847648"
+      "advanced_run_id": "48021717454"
     },
     "source_sha256": {
       "wellness.json": "1ce84a28b6148f9e",
-      "garmin_hrv_timeline.json": "c174e0df7c92b5d7",
-      "garmin_sleep_history.json": "d7cf86fde19cf284",
-      "garmin_extended.json": "0acce333172f0a1d",
-      "garmin_heart_rate.json": "1f45c05cbc897bbd",
-      "garmin_stress.json": "2fb6908b1cb51235",
-      "garmin_body_battery.json": "4fcace6601b306d3",
+      "garmin_hrv_timeline.json": "3d33b38796682c49",
+      "garmin_sleep_history.json": "549776e58f871ecf",
+      "garmin_extended.json": "129f30334fed1482",
+      "garmin_heart_rate.json": "931d1657c9ec357a",
+      "garmin_stress.json": "c715c3beb8fe866e",
+      "garmin_body_battery.json": "e97d7df36e31f399",
       "activities.json": "09ffeacdb68c7e1b",
-      "training_feedback.json": "bf4286f85246b71b",
+      "training_feedback.json": "a05fc3b27f132179",
       "shift_calendar.json": "218a0b4ac784d7db",
-      "morning_sleep_status.json": "8b297c535005519f",
-      "recovery_assessment.json": "5584d69a841ec300",
+      "morning_sleep_status.json": "9eb72320240081c3",
+      "recovery_assessment.json": "04246e334b0b1ae8",
       "report_ready.json": "3d6fa8e4ee043e17",
-      "garmin_hr_timeline.json": "c339561ff2fb0ed1",
-      "daily_summary.json": "5f3142ea76bc4c37",
-      "workflow_health.json": "60c2293c4054c1ca",
+      "garmin_hr_timeline.json": "0be7d62ae83f30d7",
+      "daily_summary.json": "c6c13b7483ebafa2",
+      "workflow_health.json": "d2fa1d37c1bf6a4a",
       "recovery.csv": "49d2a65ea0834038"
     },
     "consistency_v3_v2": {
@@ -371,7 +371,7 @@
     },
     "execution_health": {
       "status": "attention",
-      "checked_at": "2026-12-08T07:07:19.320859+01:00",
+      "checked_at": "2026-12-08T08:35:57.858950+01:00",
       "alerts": [
         {
           "code": "no_recent_successful_scheduled_run",
@@ -401,7 +401,7 @@
     },
     "status": "con_avisos",
     "issues": [
-      "mediciones no recientes: body_battery_live"
+      "mediciones no recientes: heart_rate_live, body_battery_live"
     ]
   },
   "training_integrity": {
