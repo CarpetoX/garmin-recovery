@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T10:45:08.590199+01:00",
+  "generated_at": "2026-12-08T11:50:10.526160+01:00",
   "methodology_version": "recovery-reliability-v2.3.1",
   "state": "pending",
   "status": "unavailable",
@@ -94,8 +94,7 @@
     "subjective_values_exported": false,
     "intensity_guardrail": "use_v22_guidance",
     "reason_codes": [
-      "post_night_shift",
-      "live_measurement_uncertain"
+      "post_night_shift"
     ],
     "baseline_caution": "standard",
     "note": "V2.3.1 reliability overlay; the V2.2 baseline score is retained unless invalid measurements or a restrictive private guardrail block clearance.",
@@ -115,15 +114,15 @@
           "basis": "actual_sleep_hrv_sample"
         },
         "heart_rate_live": {
-          "state": "old_measurement",
-          "measured_at": "2026-12-08T06:28:00+01:00",
-          "age_minutes": 257.1,
+          "state": "recent",
+          "measured_at": "2026-12-08T11:46:00+01:00",
+          "age_minutes": 4.2,
           "basis": "actual_hr_sample"
         },
         "body_battery_live": {
-          "state": "old_measurement",
-          "measured_at": "2026-12-08T04:24:00+01:00",
-          "age_minutes": 381.1,
+          "state": "recent",
+          "measured_at": "2026-12-08T11:30:00+01:00",
+          "age_minutes": 20.2,
           "basis": "actual_body_battery_sample"
         },
         "resting_hr_summary": {
@@ -134,11 +133,8 @@
         }
       },
       "invalid_core_episode": false,
-      "live_data_limited": true,
-      "limited_live_metrics": [
-        "heart_rate_live",
-        "body_battery_live"
-      ],
+      "live_data_limited": false,
+      "limited_live_metrics": [],
       "note": "Measurement timestamps are independent from file generation times. Nightly HRV is expected during sleep, not continuously."
     },
     "sleep_fragmentation": {
