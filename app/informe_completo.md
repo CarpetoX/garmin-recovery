@@ -1,6 +1,6 @@
 # Garmin Recovery · Cierre matinal
 
-Martes, 8 de diciembre de 2026 · 10:45 · `GR-2026-12-08-1045-288aab`
+Martes, 8 de diciembre de 2026 · 11:50 · `GR-2026-12-08-1150-56108a`
 
 ```cards
 Decisión|Pendiente de datos|RPE máx. 6|unavailable
@@ -33,7 +33,7 @@ Carga 7 días|13 sesiones|sRPE 2467|unavailable
 | Confianza de recuperación | low |
 | Calidad fisiológica de los datos | 74/100 (usable) |
 
-La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (10:44), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (11:49), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
@@ -77,7 +77,7 @@ la FC en reposo está 4 lpm por encima.
 | Modelo de compatibilidad | 🟡 74/100 | compatibilidad |
 | Garmin Training Readiness | — | contexto |
 | Tiempo de recuperación Garmin | — | contexto |
-| Índice personal experimental | 34/100 | provisional |
+| Índice personal experimental | 39/100 | provisional |
 
 **Qué ha cambiado desde ayer**
 
@@ -126,7 +126,7 @@ No se incorporan siestas no confirmadas.
 
 | Ventana | FC diurna | FC nocturna |
 |---|---|---|
-| Hoy* | 70,2 lpm | — |
+| Hoy* | 69,6 lpm | — |
 | 3 días | 79,4 lpm | 62,1 lpm |
 | 7 días | 79,9 lpm | 62,3 lpm |
 | 28 días | 77,2 lpm | 60,2 lpm |
@@ -146,8 +146,8 @@ Cobertura histórica fusionada (días con dato de 28):
 
 ### Estrés y Body Battery
 
-- Estrés medio: 35, máximo 82.
-- Body Battery: último valor 5/100, medido a las 04:24 (hace 6 h 22 min: no es una medición nueva).
+- Estrés medio: 38, máximo 88.
+- Body Battery: último valor 26/100, medido a las 11:30.
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 29,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -306,7 +306,6 @@ No se atribuyen desgloses no confirmados ni se comparan récords no equivalentes
 ## 7. Balance y orientación
 
 Turno: hoy libre tras la noche, mañana libre.
-- Señales adversas: Body Battery bajo (5/100).
 
 ### Recomendaciones
 
@@ -394,4 +393,4 @@ Datos insuficientes para evaluar la recuperación de hoy: la decisión es **⚪ 
 
 ---
 
-Traza: cierre matinal · ciclo 2026-12-08-0830 · generado 08/12/2026 10:45 Europe/Madrid · certificado READY · sync_run_id 48011736126.
+Traza: cierre matinal · ciclo 2026-12-08-0830 · generado 08/12/2026 11:50 Europe/Madrid · certificado READY · sync_run_id 48011736126.
