@@ -1,6 +1,6 @@
 # Informe matutino · 08/12/2026
 
-`GR-2026-12-08-0940-1cccf2` · cita este identificador al reenviar el informe.
+`GR-2026-12-08-1045-288aab` · cita este identificador al reenviar el informe.
 
 > ⚠️ Certificado con avisos: mediciones no recientes: heart_rate_live, body_battery_live.
 
@@ -55,7 +55,7 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-08-0835-0d8cb7 (08/12 08:35):
+Frente al informe GR-2026-12-08-0940-1cccf2 (08/12 09:40):
 - Sin cambios en los datos.
 
 ## Qué ha cambiado respecto a tu línea base
@@ -121,16 +121,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-08-0940-1cccf2`
+- **Identificador del informe:** `GR-2026-12-08-1045-288aab`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-08-0830 · datos sincronizados a las 09:39 · Sync fuera de franja
-- **Antigüedad:** fin del sueño sin marca ! · última HRV sin marca ! · última FC hace 3,2 h ! · último Body Battery hace 5,3 h !
+- **Ciclo:** 2026-12-08-0830 · datos sincronizados a las 10:44 · Sync fuera de franja
+- **Antigüedad:** fin del sueño sin marca ! · última HRV sin marca ! · última FC hace 4,3 h ! · último Body Battery hace 6,4 h !
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 20/20 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-08 09:40 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-08 10:45 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
