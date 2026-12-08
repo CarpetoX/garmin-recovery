@@ -1,6 +1,6 @@
 # Informe de seguimiento · 08/12/2026
 
-`GR-2026-12-08-1255-a29123` · cita este identificador al reenviar el informe.
+`GR-2026-12-08-1650-006899` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🔴 rojo — Prioriza recuperar.** RPE ≤ 4 · volumen 0–50 %.
 >
@@ -54,10 +54,8 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-08-1150-56108a (08/12 11:50):
-- **Decisión:** pendiente → **rojo**.
-- Híbrido: 74 → 16 (-58).
-- Nueva noche registrada: HRV — → 31 ms, sueño — → 4,03 h, FC reposo 58 → 58 lpm.
+Frente al informe GR-2026-12-08-1255-a29123 (08/12 12:55):
+- Sin cambios en los datos.
 
 ## Actividad de hoy
 
@@ -119,16 +117,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-08-1255-a29123`
+- **Identificador del informe:** `GR-2026-12-08-1650-006899`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-08-0830-post-sleep · datos sincronizados a las 12:54
-- **Antigüedad:** fin del sueño hace 76 min ✓ · última HRV hace 79 min ✓ · última FC hace 42 min ✓ · último Body Battery hace 86 min ✓
+- **Ciclo:** 2026-12-08-1645 · datos sincronizados a las 16:49
+- **Antigüedad:** fin del sueño hace 5,2 h ✓ · última HRV hace 5,2 h ✓ · última FC hace 49 min ✓ · último Body Battery hace 2,1 h ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 20/20 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-08 12:55 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-08 16:50 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
