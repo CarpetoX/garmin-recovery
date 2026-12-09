@@ -1,26 +1,27 @@
-<!-- cycle_id: 2026-12-08-2245 -->
-**En breve:** día de recuperar; el sueño corto y la fatiga acumulada pesan más que el resto.
-🟢 Recuperación oficial 19/100 (confianza alta).
-🌙 Sueño 4,0 h, puntuación 42; deuda de 4,2 h en 3 noches.
-🏋️ Carga 7 días: 225 en 13 sesiones (−4 % vs. semana previa).
-❤️ Alerta principal: forma −70 % (fatiga acumulada alta); HRV media 7 días 48,1 ms, dentro del rango normal.
-Orientación: sin intensidad; movilidad o zona 2 suave y priorizar dormir (objetivo 8,5 h esta noche).
+<!-- cycle_id: 2026-12-09-0830 -->
+**En breve:** hoy faltan datos para confirmar la recuperación; el sueño aún no está validado, así que nada de intensidad alta.
+🟢 Recuperación oficial 88/100, confianza alta (ayer 19/100).
+🌙 Sueño 7 h 26 min, puntuación 84.
+🏋️ Carga: 10 sesiones en 7 días, sRPE 1947.
+❤️ HRV 63 ms esta noche, +14 % sobre tu mediana; FC en reposo 55 lpm.
+Orientación: día libre, RPE máx. 6 (técnica ligera, Zona 2 o movilidad) hasta confirmar el sueño.
 
-**Qué explica la puntuación.** Sueño corto tras turno de noche (4,03 h, necesidad 7,5 h) y forma −70 % (ATL 28,2, CTL 16,5, TSB −11,6). HRV de hoy 31 ms, pero la media de 7 días (−9 % vs. base 53 ms) sigue en rango normal (46,2–60,8). FC en reposo 55 lpm (−1 vs. mediana); FC nocturna 67,8 vs. 61,6. Estrés Garmin ayer 38 (mediana 33). El modelo experimental da 54 (ámbar), pero se aplica la decisión más conservadora: rojo, RPE ≤ 4, volumen 0–50 %.
+**Qué explica la puntuación.** La HRV de esta noche (63 ms) está por encima de tu base (53 ms), pero la media de 7 días (48,3 ms) queda en el límite bajo de tu rango normal (47,2–59,5 ms). La FC en reposo (55 lpm) y la nocturna (59,2 lpm) son favorables. El sueño es bueno, pero arrastra una deuda de 3,6 h en 3 noches. El estrés de ayer (30) está por debajo de tu mediana (33). El único factor en contra es la carga: forma −51 %.
 
-**Carga reciente.** sRPE 2.467, monotonía 1,17, strain 2.883. Última sesión dura: power snatch y WOD a RPE 7 (7/12). El informe detecta 33 % de sesiones con RPE ≥ 8 y 5 veces dos días duros seguidos.
+**Carga reciente.** 10 sesiones, RPE medio 7,31, 3 sesiones de RPE ≥ 8, monotonía 0,88. Las últimas, el 7/12 (RPE 7), el 5/12 (RPE 7) y el 4/12 (RPE 6). La semana en curso es corta (334 de sRPE).
 
-**3 prioridades**
-1. Sueño: recuperar deuda; acostarse 30–45 min antes, sobre todo antes de un turno.
-2. Distribución de intensidad: intercalar RPE 5–6 entre sesiones duras, ≥ 48 h entre esfuerzos máximos.
-3. Registrar sensaciones en Intervals (0 de 14 días): sin ellas el modelo ve solo lo objetivo.
+**Prioridades**
+1. **Sueño:** recuperar la deuda (7,0 h en 7 noches) sumando 30–45 min cada noche, no con una sola noche larga.
+2. **HRV:** no encadenar días duros; mantener ≥ 48 h entre esfuerzos de RPE ≥ 8 (el 33 % de tus sesiones lo fueron).
+3. **Sensaciones:** registrarlas en Intervals; hoy no constan y el modelo experimental queda pendiente.
 
-**Plan 7 días** (sujeto a la decisión diaria y al turno)
-- Mañana: movilidad o zona 2 de 30–40 min (RPE ≤ 4); dormir 8,5 h.
-- Días 2–3: técnica ligera o fuerza submáxima, RPE ≤ 6, solo si la decisión mejora.
-- Día 4: una sesión dura (RPE 7–8) solo con verde/ámbar y sueño ≥ 7 h.
-- Día 5: suave (RPE 5–6) o descanso.
-- Día 6: segunda sesión de calidad, sin encadenar con la anterior.
-- Día 7: descanso o movilidad.
+**Plan de 7 días** (respeta la decisión de hoy)
+- Mié 9: suave/movilidad, RPE ≤ 6; revisar tras confirmar el sueño.
+- Jue 10 (libre): sesión exigente solo si el sueño se confirma y la decisión lo permite.
+- Vie 11 (MT): movilidad o descanso.
+- Sáb 12 (TN): si entrenas, por la mañana y moderado; siesta corta antes del turno.
+- Dom 13: descanso, prioriza dormir.
+- Lun 14 (libre): sesión exigente.
+- Mar 15: moderada.
 
-_Herramienta basada en tendencias personales; no es un diagnóstico médico._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico._
