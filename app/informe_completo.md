@@ -1,6 +1,6 @@
 # Garmin Recovery · Informe de tarde
 
-Miércoles, 9 de diciembre de 2026 · 13:48 · `GR-2026-12-09-1348-89e591`
+Miércoles, 9 de diciembre de 2026 · 16:54 · `GR-2026-12-09-1654-279273`
 
 ```cards
 Decisión|Listo para entrenar|RPE máx. 9|green
@@ -8,12 +8,12 @@ Recuperación oficial|88/100|confianza high|green
 HRV|63 ms|+14 % vs mediana|green
 Sueño|7 h 52 min|puntuación 82|unavailable
 FC en reposo|55 lpm|mediana 54|unavailable
-Carga 7 días|14 sesiones|sRPE 1947|unavailable
+Carga 7 días|14 sesiones|sRPE 2881|unavailable
 ```
 
 ## Resumen ejecutivo
 
-- 🟢 **Certificación:** ciclo 2026-12-09-0830-post-sleep validado; 4 de 4 procesos finalizados correctamente.
+- 🟢 **Certificación:** ciclo 2026-12-09-1645 validado; 4 de 4 procesos finalizados correctamente.
 - 🟢 **Recuperación:** 88/100 (oficial, confianza high). Híbrido: 77/100. **Decisión: Listo para entrenar**, RPE máx. 9.
 - 🌙 **Sueño:** 7 h 52 min, puntuación 82/100.
 - ❤️ **Principal alerta:** HRV 63 ms, 13,5 % por encima de tu mediana de 28 días.
@@ -23,18 +23,18 @@ Carga 7 días|14 sesiones|sRPE 1947|unavailable
 
 | Comprobación | Resultado |
 |---|---|
-| Ciclo | 2026-12-09-0830-post-sleep |
+| Ciclo | 2026-12-09-1645 |
 | Estado del certificado | READY |
 | Sync | Correcto |
 | Heart Rate | Correcto |
 | Advanced Analytics | Correcto |
 | CrossFit Insights | Correcto (publicando en este mismo ciclo) |
-| Certificado generado | 09:20:37 |
+| Certificado generado | 16:54:29 |
 | Instantánea inmutable (SHA-256) | Disponible |
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (13:47), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
+La calidad describe los datos disponibles, no el software. No se han incorporado mediciones posteriores al ciclo.
 
 ### Fuentes de datos
 
@@ -78,14 +78,14 @@ La HRV está 14 % por encima de su mediana; la FC en reposo está 1 lpm por enci
 | Modelo de compatibilidad | 🟢 91/100 | compatibilidad |
 | Garmin Training Readiness | ⚪ 56/100 | contexto |
 | Tiempo de recuperación Garmin | 7,7 h | contexto |
-| Índice personal experimental | 69/100 | provisional |
+| Índice personal experimental | 66/100 | provisional |
 
 **Qué ha cambiado frente a tu última noche comparable (07/12)**
 
 Modelo experimental: 70 → 72 (green → green). Cambios notables frente a tu última noche comparable (07/12):
 
 - HRV: 58 → 63 ms (favorable)
-- Estrés medio: 38 → 18 (favorable)
+- Estrés medio: 38 → 24 (favorable)
 
 Son diferencias observadas, no causas.
 
@@ -128,7 +128,7 @@ No se incorporan siestas no confirmadas.
 
 | Ventana | FC diurna | FC nocturna |
 |---|---|---|
-| Hoy* | 105,6 lpm | 59,7 lpm |
+| Hoy* | 102,4 lpm | 59,7 lpm |
 | 3 días | 74,6 lpm | 61,6 lpm |
 | 7 días | 76,5 lpm | 62,8 lpm |
 | 28 días | 76,9 lpm | 60,4 lpm |
@@ -148,8 +148,8 @@ Cobertura histórica fusionada (días con dato de 28):
 
 ### Estrés y Body Battery
 
-- Estrés medio: 18, máximo 92.
-- Body Battery: último valor 54/100, medido a las 13:09.
+- Estrés medio: 24, máximo 96.
+- Body Battery: último valor 44/100, medido a las 14:57 (hace 1 h 58 min: no es una medición nueva).
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 29,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -191,34 +191,34 @@ Contraste Garmin ↔ Intervals: las 14 actividades de Garmin de los últimos 7 d
 | Métrica | Resultado |
 |---|---|
 | Sesiones registradas | 14 |
-| Días con actividad | 4 |
-| RPE medio | 7,31 |
-| Sesiones de RPE ≥ 8 | 3 |
+| Días con actividad | 5 |
+| RPE medio | 7,36 |
+| Sesiones de RPE ≥ 8 | 4 |
 | Minutos grabados (Garmin) | 483,2 min |
-| sRPE por duración registrada | 1946 |
+| sRPE por duración registrada | 2880 |
 | TRIMP | 401,3 |
 | Carga de actividades (Intervals) | 241 |
-| Volumen externo mínimo verificado | 15.097 kg |
+| Volumen externo mínimo verificado | 24.152 kg |
 
 El volumen es un mínimo cuantificable, no un tonelaje comparable entre barra, mancuernas y máquinas.
 
-Últimos 28 días: 46 sesiones, RPE medio 7,18, TRIMP 1341,6 y 1456,1 minutos grabados.
+Últimos 28 días: 46 sesiones, RPE medio 7,21, TRIMP 1341,6 y 1456,1 minutos grabados.
 
 ### sRPE diario registrado
 
 ```
 3 dic  ███           206
-4 dic  ████████████  727
-5 dic  ███████████   680
+4 dic  █████████     727
+5 dic  █████████     680
 6 dic  —             descanso
-7 dic  ██████        334
+7 dic  ████          334
 8 dic  —             sin registro
-9 dic  —             sin registro
+9 dic  ████████████  934
 ```
 
-El 4 dic concentra la mayor carga sRPE de la semana. La relación con las señales de recuperación es descriptiva, no causal.
+El 9 dic concentra la mayor carga sRPE de la semana. La relación con las señales de recuperación es descriptiva, no causal.
 
-Monotonía 0,95 · strain 1850 (descriptores de contexto, sin umbral médico).
+Monotonía 1,11 · strain 3186 (descriptores de contexto, sin umbral médico).
 
 ### Carrera
 
@@ -245,12 +245,12 @@ No hay sesiones con detalle registrado en los últimos 7 días.
 | Bisagra de cadera | — | — | 2 · 14 | 8.800 |
 | Tirón horizontal | — | — | 4 · 17 | — |
 | Empuje horizontal | 3 · 13 | 4.480 | 5 · 21 | 8.320 |
-| Flexión de rodilla | 3 · 11 | — | 7 · 26 | — |
-| Halterofilia | 1 · 5 | 887 | 9 · 43 | 8.341 |
-| Otros | 2 · 7 | — | 5 · 16 | — |
-| Sentadilla | 4 · 22 | 9.730 | 12 · 63 | 25.231 |
+| Flexión de rodilla | 4 · 14 | — | 8 · 29 | — |
+| Halterofilia | 3 · 12 | 2.512 | 11 · 50 | 9.966 |
+| Otros | 3 · 10 | — | 6 · 19 | — |
+| Sentadilla | 6 · 33 | 16.110 | 14 · 74 | 31.611 |
 | Tirón vertical | — | — | 5 · 27 | — |
-| Empuje vertical | 2 · 8 | — | 3 · 11 | 1.115 |
+| Empuje vertical | 3 · 11 | 1.050 | 4 · 14 | 2.165 |
 
 Solo series declaradas; «+» indica bloques sin número de series. El volumen en kg cuenta únicamente barra con carga total y volumen completo; no se suma entre equipos. Un patrón sin registros no demuestra que no se entrenara.
 
@@ -263,6 +263,7 @@ Solo series declaradas; «+» indica bloques sin número de series. El volumen e
 | clean pull | 2026-S45 | 90 kg × 1 | 90 kg | 1 |
 | clean pull + hang power clean + power clean | 2026-S48 | 75 kg × 3 | 82,5 kg | 1 |
 | clean pull + hang power clean + power clean | 2026-S49 | 90 kg × 3 | 99 kg | 1 |
+| clean pull + hang power clean + power clean | 2026-S50 | 90 kg × 3 | 99 kg | 1 |
 | front squat | 2026-S44 | 70 kg × 1 | 70 kg | 1 |
 | front squat | 2026-S48 | 125 kg × 3 | 137,5 kg | 1 |
 | front squat | 2026-S49 | 130 kg × 3 | 143 kg | 1 |
@@ -270,6 +271,7 @@ Solo series declaradas; «+» indica bloques sin número de series. El volumen e
 | peso muerto | 2026-S46 | 180 kg × 3 | 198 kg | 1 |
 | power clean | 2026-S45 | 90 kg × 1 | 90 kg | 1 |
 | power clean | 2026-S48 | 90 kg × 3 | 99 kg | 1 |
+| power clean | 2026-S50 | 100 kg × 2 | 106,7 kg | 1 |
 | power clean + squat clean (complex 1+1) | 2026-S43 | 90 kg × 1 | 90 kg | 1 |
 | power snatch | 2026-S46 | 60 kg × 5 | 70 kg | 1 |
 | power snatch | 2026-S48 | 60 kg × 5 | 70 kg | 1 |
@@ -279,12 +281,13 @@ Solo series declaradas; «+» indica bloques sin número de series. El volumen e
 | press banca | 2026-S48 | 80 kg × 8 | 101,3 kg | 1 |
 | press banca | 2026-S49 | 80 kg × 8 | 101,3 kg | 1 |
 | push press | 2026-S48 | 78 kg × 5 | 91 kg | 1 |
+| push press | 2026-S50 | 75 kg × 5 | 87,5 kg | 1 |
 | sentadilla con safety bar | 2026-S45 | 133 kg × 8 | 168,5 kg | 1 |
 | sentadilla con safety bar | 2026-S48 | 143 kg × 6 | 171,6 kg | 1 |
-| sentadilla trasera | 2026-S42 | 185 kg × 1 | 185 kg | 1 |
 | sentadilla trasera | 2026-S46 | 140 kg × 6 | 168 kg | 1 |
 | sentadilla trasera | 2026-S48 | 140 kg × 6 | 168 kg | 1 |
 | sentadilla trasera | 2026-S49 | 160 kg × 3 | 176 kg | 1 |
+| sentadilla trasera | 2026-S50 | 140 kg × 4 | 158,7 kg | 1 |
 | split jerk | 2026-S44 | 100 kg × 1 | 100 kg | 1 |
 | split jerk | 2026-S45 | 103 kg × 1 | 103 kg | 1 |
 | squat clean | 2026-S43 | 110 kg × 1 | 110 kg | 1 |
@@ -294,7 +297,7 @@ Solo series declaradas; «+» indica bloques sin número de series. El volumen e
 | squat snatch | 2026-S47 | 63 kg × 3 | 69,3 kg | 1 |
 | squat snatch | 2026-S49 | 73 kg × 2 | 77,9 kg | 1 |
 
-Diferencias entre las dos últimas semanas con datos: 3-position squat snatch: 1RM mínimo +11 kg entre 2026-S47 y 2026-S49; clean pull + hang power clean + power clean: 1RM mínimo +16,5 kg entre 2026-S48 y 2026-S49; front squat: 1RM mínimo +5,5 kg entre 2026-S48 y 2026-S49; power clean: 1RM mínimo +9 kg entre 2026-S45 y 2026-S48; power snatch: 1RM mínimo 0 kg entre 2026-S48 y 2026-S50; press banca: 1RM mínimo 0 kg entre 2026-S48 y 2026-S49; sentadilla con safety bar: 1RM mínimo +3,1 kg entre 2026-S45 y 2026-S48; sentadilla trasera: 1RM mínimo +8 kg entre 2026-S48 y 2026-S49; split jerk: 1RM mínimo +3 kg entre 2026-S44 y 2026-S45; squat clean: 1RM mínimo +3 kg entre 2026-S44 y 2026-S45; squat snatch: 1RM mínimo +8,6 kg entre 2026-S47 y 2026-S49.
+Diferencias entre las dos últimas semanas con datos: 3-position squat snatch: 1RM mínimo +11 kg entre 2026-S47 y 2026-S49; clean pull + hang power clean + power clean: 1RM mínimo 0 kg entre 2026-S49 y 2026-S50; front squat: 1RM mínimo +5,5 kg entre 2026-S48 y 2026-S49; power clean: 1RM mínimo +7,7 kg entre 2026-S48 y 2026-S50; power snatch: 1RM mínimo 0 kg entre 2026-S48 y 2026-S50; press banca: 1RM mínimo 0 kg entre 2026-S48 y 2026-S49; push press: 1RM mínimo -3,5 kg entre 2026-S48 y 2026-S50; sentadilla con safety bar: 1RM mínimo +3,1 kg entre 2026-S45 y 2026-S48; sentadilla trasera: 1RM mínimo -17,3 kg entre 2026-S49 y 2026-S50; split jerk: 1RM mínimo +3 kg entre 2026-S44 y 2026-S45; squat clean: 1RM mínimo +3 kg entre 2026-S44 y 2026-S45; squat snatch: 1RM mínimo +8,6 kg entre 2026-S47 y 2026-S49.
 
 Solo barra con carga total. El 1RM es un límite inferior (Epley sin RIR) y no se deduce del RPE; las semanas sin registro no implican que no se entrenara ese ejercicio.
 
@@ -321,7 +324,7 @@ Reglas explícitas sobre tus últimos 28 días, sin IA. Son criterios generales 
 |---|---|---|---|
 | 1 | HRV | HRV media de los últimos 7 días: 48,3 ms frente a tu base de 53 ms (-9 %); tu rango normal es 47,2–59,5 ms. Es la misma media (logarítmica) que usa la puntuación. | Evita acumular días muy exigentes seguidos y vigila el sueño. |
 | 2 | Sueño | Media de 7 noches: 7,8 h (necesidad configurada 7,5 h); 1 de 7 noches más de media hora por debajo; deuda acumulada 7,0 h (cuenta también el sueño diurno tras turno y descuenta las siestas registradas). | Adelanta la hora de acostarte 30–45 min esta semana, sobre todo antes de un turno. |
-| 3 | Distribución de la intensidad | 11 de 33 sesiones con RPE registrado fueron de RPE ≥ 8 (33 %); 5 veces hubo dos días duros seguidos. | Intercala sesiones de RPE 5–6 entre las duras y deja ≥ 48 h entre dos esfuerzos máximos. |
+| 3 | Distribución de la intensidad | 12 de 36 sesiones con RPE registrado fueron de RPE ≥ 8 (33 %); 5 veces hubo dos días duros seguidos. | Intercala sesiones de RPE 5–6 entre las duras y deja ≥ 48 h entre dos esfuerzos máximos. |
 
 ### Detalle por área
 
@@ -329,10 +332,10 @@ Reglas explícitas sobre tus últimos 28 días, sin IA. Son criterios generales 
 - ✅ **FC en reposo.** FC en reposo de los últimos 7 días: 54,6 lpm frente a 53,0 de referencia (+1,6 lpm). En línea con tu referencia.
 - ⚠️ **Sueño.** Media de 7 noches: 7,8 h (necesidad configurada 7,5 h); 1 de 7 noches más de media hora por debajo; deuda acumulada 7,0 h (cuenta también el sueño diurno tras turno y descuenta las siestas registradas). El sueño es el principal factor de recuperación y de adaptación al entrenamiento.
 - ✅ **Regularidad del sueño.** Hora de acostarte (mediana 00:36) con una variación típica de ±34 min en 14 noches; 3 turnos TN en los últimos 14 días. Un horario irregular reduce la calidad del sueño; con turnos rotativos es difícil, pero el ancla (hora de despertar o de la siesta) ayuda.
-- ⚠️ **Distribución de la intensidad.** 11 de 33 sesiones con RPE registrado fueron de RPE ≥ 8 (33 %); 5 veces hubo dos días duros seguidos. Una parte alta de sesiones muy duras, sobre todo en días consecutivos, deja poco margen de recuperación y limita la mejora.
+- ⚠️ **Distribución de la intensidad.** 12 de 36 sesiones con RPE registrado fueron de RPE ≥ 8 (33 %); 5 veces hubo dos días duros seguidos. Una parte alta de sesiones muy duras, sobre todo en días consecutivos, deja poco margen de recuperación y limita la mejora.
 - ✅ **Respuesta a las sesiones duras.** HRV la mañana siguiente: 59 ms tras sesión de RPE ≥ 8 (n=10) frente a 48 ms tras las demás (n=8); diferencia +10 ms. Es una relación descriptiva con pocos días, no demuestra causa.
 - ✅ **Fuerza.** Mejor valor registrado en 28 días: peso muerto 198 kg; sentadilla trasera 185 kg; sentadilla con safety bar 172 kg. Es un mínimo estimado (Epley sin RIR) o la carga máxima declarada: solo se comparan series con las mismas repeticiones.
-- ⚠️ **Registro de sensaciones.** Sensaciones (fatiga, agujetas, estrés, ánimo, motivación) registradas en 0 de los últimos 14 días. Las sensaciones son el contraste más barato frente a los números del reloj: sin ellas, la app solo ve la parte objetiva. Además: 4 sesiones de 28 días sin RPE y HRV con dato en 14 de 14 días.
+- ⚠️ **Registro de sensaciones.** Sensaciones (fatiga, agujetas, estrés, ánimo, motivación) registradas en 0 de los últimos 14 días. Las sensaciones son el contraste más barato frente a los números del reloj: sin ellas, la app solo ve la parte objetiva. Además: 0 sesiones de 28 días sin RPE y HRV con dato en 14 de 14 días.
 
 ### Constancia semanal (últimas 4 semanas)
 
@@ -341,7 +344,7 @@ Reglas explícitas sobre tus últimos 28 días, sin IA. Son criterios generales 
 | 16/11 | 9 | 4 | 889 |
 | 23/11 | 11 | 5 | 2228 |
 | 30/11 | 14 | 5 | 2721 |
-| 07/12 | 7 | 2 | 334 |
+| 07/12 | 7 | 2 | 1268 |
 
 _La semana en curso está incompleta; compara solo semanas completas._
 
@@ -357,7 +360,7 @@ _La semana en curso está incompleta; compara solo semanas completas._
 | Puntuación de sueño | 73 (7 d) | 78 (7 d) | ✅ +5 | 67 (3 d) | `▄▅█▁` |
 | Sesiones | 11 | 14 | +3 | 7 |  |
 | Días con actividad | 5 | 5 | ±0 | 2 |  |
-| sRPE total | 2228 | 2721 | +493 (+22 %) | 334 | `▃▇█▁` |
+| sRPE total | 2228 | 2721 | +493 (+22 %) | 1268 | `▁▆█▂` |
 
 _Barras: ▁ valor más bajo, █ más alto de las últimas 4 semanas; «·» sin datos suficientes._
 
@@ -366,7 +369,7 @@ _Barras: ▁ valor más bajo, █ más alto de las últimas 4 semanas; «·» si
 | Día | Turno | Sesión sugerida | Motivo |
 |---|---|---|---|
 | mié 09/12 | libre | 🟢 Suave / movilidad | ya has entrenado hoy |
-| jue 10/12 | libre | 🔥 Exigente | día libre con margen para una sesión exigente |
+| jue 10/12 | libre | 🟡 Moderada | día libre; sesión moderada para respetar el espaciado |
 | vie 11/12 | MT | 🟢 Suave / movilidad | turno largo: movilidad o descanso |
 | sáb 12/12 | TN | 🟡 Moderada | TN por la tarde: si entrenas, por la mañana y moderado |
 | dom 13/12 | tras TN | 🛌 Descanso | día posterior a una TN: prioriza dormir |
@@ -391,4 +394,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟢 L
 
 ---
 
-Traza: informe de tarde · ciclo 2026-12-09-0830-post-sleep · generado 09/12/2026 13:48 Europe/Madrid · certificado READY · sync_run_id 48259687260.
+Traza: informe de tarde · ciclo 2026-12-09-1645 · generado 09/12/2026 16:54 Europe/Madrid · certificado READY · sync_run_id 48341847641.
