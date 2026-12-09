@@ -1,27 +1,27 @@
-# Informe de seguimiento · 09/12/2026
+# Cierre diario · 09/12/2026
 
-`GR-2026-12-09-1654-279273` · cita este identificador al reenviar el informe.
+`GR-2026-12-09-2248-a563fc` · cita este identificador al reenviar el informe.
 
-> **Hoy: 🟢 verde — Listo para entrenar.** RPE ≤ 9 · volumen 100 %.
+> **Hoy: 🟠 ámbar — Entrenar con control.** RPE ≤ 7 · volumen 70–80 %.
 >
-> **Por qué:** lo marcan Recuperación oficial (88) y Híbrido Garmin + local (77) y Modelo experimental (72); señales: Forma -101 % (riesgo_alto) · Sueño 7,9 h, puntuación 82, deuda 3,5 h en 3 noches.
+> **Por qué:** lo marca Híbrido Garmin + local (73); señales: Forma -101 % (riesgo_alto) · Sueño 7,9 h, puntuación 82, deuda 3,5 h en 3 noches.
 >
-> **Qué hacer:** Entrena según lo planificado. Intensidad alta permitida si el calentamiento responde bien.
+> **Qué hacer:** Mantén técnica y fuerza submáxima; reduce volumen un 20–30 % y evita series al fallo y WOD máximos.
 
-## 🟢 Decisión: verde — Listo para entrenar
+## 🟠 Decisión: ámbar — Entrenar con control
 
 | RPE máximo | Volumen | HRV | FC reposo | Sueño | Garmin Readiness |
 |--:|--:|--:|--:|--:|--:|
-| 9 | 100 % | 63 ms | 55 lpm | 7,87 h | 56/100 |
+| 7 | 70–80 % | 63 ms | 55 lpm | 7,87 h | 56/100 |
 
 <details><summary>Cómo se decide (modelos)</summary>
 
 | Modelo | Puntuación | Zona | Papel |
 |---|--:|---|---|
 | Recuperación oficial | 88 | verde | oficial |
-| Híbrido Garmin + local | 77 | verde | salvaguarda |
+| Híbrido Garmin + local | 73 | ámbar | salvaguarda |
 | Modelo experimental | 72 | verde | sombra |
-| Modelo de compatibilidad | 91 | verde | compatibilidad |
+| Modelo de compatibilidad | 84 | verde | compatibilidad |
 | Garmin Training Readiness | 56 | — | contexto |
 
 _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conservadora entre el modelo oficial y el experimental; el híbrido (Garmin + local) puede bajarla un nivel, pero no impone un rojo él solo. Si algún modelo está pendiente, sin datos o es de otro día, queda pendiente. Un rojo de otro día sigue limitando hasta que llegue el dato de hoy._
@@ -30,8 +30,9 @@ _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conser
 
 ## En el box hoy
 
-- Sesión planificada completa: halterofilia pesada, fuerza y WOD a intensidad alta si el calentamiento responde.
-- Calentamiento progresivo; si la barra va lenta en las aproximaciones, baja a la pauta ámbar.
+- Halterofilia técnica al ≤ 80 % de tus cargas habituales, sin singles pesados.
+- Fuerza submáxima: deja 2–3 repeticiones en reserva, sin series al fallo.
+- WOD a ritmo controlado (sin all-out ni lucha contra el cap); recorta un 20–30 % de volumen.
 
 ## Cómo ajustar tu sesión de hoy
 
@@ -41,12 +42,12 @@ Aplica la regla del tipo de sesión que decidas hacer (sobre tu prescripción ha
 
 | Tipo | Ajuste de hoy | RPE máx. |
 |---|---|--:|
-| Fuerza | **Mantener:** Según lo planificado. | 9 |
-| Halterofilia | **Mantener:** Según lo planificado. | 9 |
-| WOD | **Mantener:** Según lo planificado. | 9 |
-| Técnica | **Mantener:** Según lo planificado. | 9 |
-| Aeróbico | **Mantener:** Según lo planificado. | 9 |
-| Movilidad | **Mantener:** Según lo planificado. | 9 |
+| Fuerza | **Reducir:** −25 % de series; cargas al 90 % de lo habitual; 2–3 repeticiones en reserva, sin fallo. | 7 |
+| Halterofilia | **Reducir:** −25 % de series; cargas al 80 % de lo habitual; técnica, sin singles pesados. | 7 |
+| WOD | **Reducir:** −20–30 % de volumen o tiempo; ritmo controlado, sin all-out; escala cargas un 10–20 %. | 7 |
+| Técnica | **Reducir:** según lo planificado, sin buscar intensidad. | 7 |
+| Aeróbico | **Reducir:** según lo planificado, sin buscar intensidad. | 7 |
+| Movilidad | **Reducir:** según lo planificado, sin buscar intensidad. | 7 |
 
 _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg. Para ajustar una sesión concreta, pregunta con este informe._
 
@@ -54,10 +55,11 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-09-1348-89e591 (09/12 13:48):
-- Sesiones con RPE: 17 → 20.
+Frente al informe GR-2026-12-09-1654-279273 (09/12 16:54):
+- **Decisión:** verde → **ámbar**.
+- Híbrido: 77 → 73 (-4).
 
-## Actividad de hoy
+## Balance del día
 
 | Fecha | Tipo | Sesión | Min | Carga | FC media / máx. | RPE | sRPE |
 |---|---|---|--:|--:|--:|--:|--:|
@@ -66,19 +68,41 @@ Frente al informe GR-2026-12-09-1348-89e591 (09/12 13:48):
 | 9/12 09:32 | WOD | WOD EMOM 24' - wall ball / swing americano / burpee-DU | 26 | 28 | 155 / 185 | 8,0 | 207 |
 | 9/12 09:21 | Calentamiento | Calentamiento - WOD | 11 | 5 | 124 / 167 | — | — |
 
-**¿Encaja con la decisión?** La actividad de hoy (carga 80, RPE máx. 8,0) encaja con la decisión.
+## Balance de la semana
 
-**Carga 7 días:** 241 en 14 sesiones (+16 % vs. semana previa) · sRPE 2.881 · monotonía 1,11.
+- Carga 7 días: **241** en 14 sesiones (+16 % vs. semana previa).
+- sRPE 7 días 2.881 · monotonía 1,11 · strain 3.186.
+- Fatiga acumulada: ATL 35,1, CTL 17,5, TSB -17,6.
+
+## Previsión orientativa para mañana
+
+- Objetivo de sueño esta noche: **8,5 h** (necesidad + parte de la deuda de 3,5 h).
+- La decisión de mañana dependerá del sueño y la HRV de esta noche; no se anticipa.
 
 ## Gráficas
 
 ![RPE frente al máximo del día](charts/rpe.svg)
 
+_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 4, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
+
 ![Carga](charts/load.svg)
 
-![Sesiones](charts/sessions.svg)
+![Disponibilidad](charts/readiness.svg)
 
-_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 4, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
+## Validación de modelos
+
+_¿La puntuación de la mañana anticipa cuánto te cuesta entrenar? Se compara con tu esfuerzo relativo (RPE × duración frente a la carga cardiaca, dentro de cada tipo de sesión). Un modelo útil tiene correlación negativa: puntuación baja → el mismo trabajo te cuesta más._
+
+**El v3 todavía no muestra relación clara con el esfuerzo: se mantiene el v2.**
+
+| Modelo | ρ esfuerzo | IC 90 % | Días |
+|---|--:|---|--:|
+| Oficial v2 | -0,17 | -0,45 a 0,15 | 30 |
+| Híbrido | -0,14 | -0,43 a 0,17 | 30 |
+| v3 (en pruebas) | -0,30 | -0,56 a 0,02 | 30 |
+| Decisión operativa | -0,02 | -0,32 a 0,29 | 30 |
+
+- Días entrenados con predicción: 31; por encima del RPE máximo del día: 18.
 
 ## Recuperación: tendencias de 28 días
 
@@ -122,16 +146,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-09-1654-279273`
+- **Identificador del informe:** `GR-2026-12-09-2248-a563fc`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-09-1645 · datos sincronizados a las 16:53
-- **Antigüedad:** fin del sueño hace 8,2 h ✓ · última HRV hace 8,6 h ✓ · última FC hace 1,9 h ✓ · último Body Battery hace 2,0 h ✓
+- **Ciclo:** 2026-12-09-2245 · datos sincronizados a las 22:47
+- **Antigüedad:** fin del sueño hace 14,1 h ✓ · última HRV hace 14,5 h ✓ · última FC hace 43 min ✓ · último Body Battery hace 49 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 20/20 (+5 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-09 16:54 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-09 22:48 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._

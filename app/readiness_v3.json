@@ -2,33 +2,35 @@
   "schema_version": 1,
   "app_version": "6.1.0",
   "model_version": "readiness-v3.2",
-  "generated_at": "2026-12-09T16:54:30.883241+01:00",
+  "generated_at": "2026-12-09T22:48:46.037003+01:00",
   "timezone": "Europe/Madrid",
   "date": "2026-12-09",
   "decision": {
-    "zone": "green",
-    "zone_es": "verde",
+    "zone": "yellow",
+    "zone_es": "ámbar",
     "guidance": {
-      "label": "Listo para entrenar",
-      "rpe_max": 9,
-      "volume": "100 %",
-      "text": "Entrena según lo planificado. Intensidad alta permitida si el calentamiento responde bien."
+      "label": "Entrenar con control",
+      "rpe_max": 7,
+      "volume": "70–80 %",
+      "text": "Mantén técnica y fuerza submáxima; reduce volumen un 20–30 % y evita series al fallo y WOD máximos."
     },
     "crossfit": [
-      "Sesión planificada completa: halterofilia pesada, fuerza y WOD a intensidad alta si el calentamiento responde.",
-      "Calentamiento progresivo; si la barra va lenta en las aproximaciones, baja a la pauta ámbar."
+      "Halterofilia técnica al ≤ 80 % de tus cargas habituales, sin singles pesados.",
+      "Fuerza submáxima: deja 2–3 repeticiones en reserva, sin series al fallo.",
+      "WOD a ritmo controlado (sin all-out ni lucha contra el cap); recorta un 20–30 % de volumen."
     ],
     "official_model": "recovery_assessment_v2",
     "rule": "Zona operativa = la más conservadora entre el modelo oficial y el experimental; el híbrido (Garmin + local) puede bajarla un nivel, pero no impone un rojo él solo. Si algún modelo está pendiente, sin datos o es de otro día, queda pendiente. Un rojo de otro día sigue limitando hasta que llegue el dato de hoy.",
     "base_zone": "green",
     "decided_by": [
-      "recovery_assessment_v2",
-      "readiness_hybrid",
-      "readiness_v3"
+      "readiness_hybrid"
     ],
     "missing_models": [],
-    "agreement": "total",
-    "divergence": [],
+    "agreement": "parcial",
+    "divergence": [
+      "El modelo experimental (verde) es más permisivo que la decisión (ámbar); se aplica la más conservadora.",
+      "El híbrido (Garmin Training Readiness + local) baja la zona un nivel: de verde a ámbar."
+    ],
     "registry": [
       {
         "id": "recovery_assessment_v2",
@@ -48,8 +50,8 @@
         "version": "V2.2",
         "role": "salvaguarda",
         "used_in_decision": true,
-        "score": 77,
-        "zone": "green",
+        "score": 73,
+        "zone": "yellow",
         "state": null,
         "confidence": "high",
         "rule": "55 % Garmin Training Readiness + 45 % local; Garmin < 35 fuerza rojo."
@@ -72,7 +74,7 @@
         "version": "V2.2",
         "role": "compatibilidad",
         "used_in_decision": false,
-        "score": 91,
+        "score": 84,
         "zone": "green",
         "state": null,
         "confidence": "high",
@@ -275,34 +277,34 @@
     "notes": []
   },
   "certificate": {
-    "generated_at": "2026-12-09T16:54:30.883241+01:00",
+    "generated_at": "2026-12-09T22:48:46.037003+01:00",
     "cycle": {
-      "cycle_id": "2026-12-09-1645",
-      "slot_at": "2026-12-09T16:45:00+01:00",
+      "cycle_id": "2026-12-09-2245",
+      "slot_at": "2026-12-09T22:45:00+01:00",
       "status": "ready",
-      "verified_at": "2026-12-09T16:54:29.321381+01:00",
+      "verified_at": "2026-12-09T22:48:44.383770+01:00",
       "scheduled_cycle_today": true,
       "data_newer_than_certified_cycle": false,
-      "data_synced_at": "2026-12-09T16:53:17.823318+01:00",
+      "data_synced_at": "2026-12-09T22:47:32.215646+01:00",
       "note": null,
       "chain": {
         "sync": {
-          "run_id": 48341847641,
+          "run_id": 48412958555,
           "event": "workflow_dispatch",
           "conclusion": "success"
         },
         "heart": {
-          "run_id": 48341916820,
+          "run_id": 48413045663,
           "event": "workflow_run",
           "conclusion": "success"
         },
         "advanced": {
-          "run_id": 48342069515,
+          "run_id": 48413166998,
           "event": "workflow_run",
           "conclusion": "success"
         },
         "crossfit": {
-          "run_id": 48342158115,
+          "run_id": 48413238904,
           "event": "workflow_run",
           "conclusion": "publishing_in_same_job"
         }
@@ -311,53 +313,53 @@
     "data_age": {
       "confirmed_sleep": {
         "measured_at": "2026-12-09T08:45:00+01:00",
-        "age_minutes": 490.0,
+        "age_minutes": 844.0,
         "state": "reciente",
         "basis": "fuente"
       },
       "sleep_hrv": {
         "measured_at": "2026-12-09T08:17:02+01:00",
-        "age_minutes": 517.0,
+        "age_minutes": 872.0,
         "state": "reciente",
         "basis": "fuente"
       },
       "heart_rate_live": {
-        "measured_at": "2026-12-09T15:02:00+01:00",
-        "age_minutes": 113.0,
+        "measured_at": "2026-12-09T22:06:00+01:00",
+        "age_minutes": 43.0,
         "state": "reciente",
         "basis": "fuente"
       },
       "body_battery_live": {
-        "measured_at": "2026-12-09T14:57:00+01:00",
-        "age_minutes": 118.0,
+        "measured_at": "2026-12-09T22:00:00+01:00",
+        "age_minutes": 49.0,
         "state": "reciente",
         "basis": "fuente"
       }
     },
     "rpe_source": {
-      "fetched_at": "2026-12-09T15:53:51.140331+00:00",
+      "fetched_at": "2026-12-09T21:48:04.837531+00:00",
       "latest_date": "2026-12-09",
       "rows_sha256": "7585c5d4a3a780fc",
-      "advanced_run_id": "48342069515"
+      "advanced_run_id": "48413166998"
     },
     "source_sha256": {
-      "wellness.json": "cce3e9f20ff6ea9e",
-      "garmin_hrv_timeline.json": "d7d8dd32c1a7e76c",
-      "garmin_sleep_history.json": "22a83d44daba88e9",
-      "garmin_extended.json": "aa9a013ae6aef15a",
-      "garmin_heart_rate.json": "1d1080a0ab7cd651",
-      "garmin_stress.json": "1bb968aa2f8e7138",
-      "garmin_body_battery.json": "71314919ea54a954",
-      "activities.json": "c28c08ab794d2f1f",
-      "training_feedback.json": "c010aeb3d94d7f1c",
-      "shift_calendar.json": "218a0b4ac784d7db",
-      "morning_sleep_status.json": "ddee0072aebb61c7",
-      "recovery_assessment.json": "f284ade70d2abf68",
-      "report_ready.json": "29d85847f1f7b424",
-      "garmin_hr_timeline.json": "8402e3b88ac8043a",
-      "daily_summary.json": "fa7b29e35127fabf",
-      "workflow_health.json": "8e1b3cfd650a278c",
-      "recovery.csv": "b165e5dffe3d762f"
+      "wellness.json": "4875d92e6ba82594",
+      "garmin_hrv_timeline.json": "bb5eaffdaf5d1442",
+      "garmin_sleep_history.json": "36c78adeadaa205b",
+      "garmin_extended.json": "53e70a53b5de8097",
+      "garmin_heart_rate.json": "73b9f81472f2f2f5",
+      "garmin_stress.json": "b316d01d5cbcae13",
+      "garmin_body_battery.json": "103b38e8c8556276",
+      "activities.json": "ca1d04d3bd8e637f",
+      "training_feedback.json": "dfa434adc3ae1e2c",
+      "shift_calendar.json": "6b41614655c4830d",
+      "morning_sleep_status.json": "121dd148c126f8d4",
+      "recovery_assessment.json": "dc7591cad4265906",
+      "report_ready.json": "c81bb381d6a813aa",
+      "garmin_hr_timeline.json": "5f021585c6514c3f",
+      "daily_summary.json": "933f46d2da4a0d4b",
+      "workflow_health.json": "ac03c4b349ad73ed",
+      "recovery.csv": "6ab18dc6a4f45172"
     },
     "consistency_v3_v2": {
       "status": "ok",
@@ -381,7 +383,7 @@
     },
     "execution_health": {
       "status": "ok",
-      "checked_at": "2026-12-09T13:48:35.790985+01:00",
+      "checked_at": "2026-12-09T16:54:49.096438+01:00",
       "alerts": [
         {
           "code": "no_recent_successful_scheduled_run",
@@ -1325,19 +1327,19 @@
       "load": 80.0,
       "srpe": 934.0,
       "sessions": 4,
-      "stress_avg": 24.0,
+      "stress_avg": 35.0,
       "garmin_readiness": 56.0,
       "shift": null,
       "ctl": 17.5,
       "atl": 35.1,
       "v2_score": 88,
-      "hybrid_score": 77,
-      "decision_zone": "green",
+      "hybrid_score": 73,
+      "decision_zone": "yellow",
       "deep_min": 86.0,
       "rem_min": 42.0,
       "stages_flag": null,
       "sleep_context": "night_sleep",
-      "stress_avg_full": 24.0,
+      "stress_avg_full": 35.0,
       "rest_confirmed": false
     }
   ],
