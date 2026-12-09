@@ -1,27 +1,32 @@
-<!-- cycle_id: 2026-12-09-0830 -->
-**En breve:** el sueño de hoy aún no está confirmado, así que no se autoriza intensidad alta; las señales fisiológicas son favorables.
-🟢 Recuperación oficial 88/100, confianza alta.
-🌙 Sueño 7 h 52 min, puntuación 82.
-🏋️ Carga: 10 sesiones en 7 días, sRPE 1947.
-❤️ HRV 63 ms esta noche, +19 % sobre tu base (53 ms); FC en reposo 55 lpm.
-Orientación: día libre, RPE máx. 6 (técnica ligera, Zona 2 o movilidad) hasta confirmar el sueño.
+<!-- cycle_id: 2026-12-09-0830-post-sleep -->
+**En breve:** día libre y señales favorables; puedes entrenar según lo planificado.
 
-**Qué explica la puntuación.** La HRV de hoy (63 ms) supera tu base, aunque la media de 7 días (48,3 ms) está cerca del límite bajo del rango normal (47,2–59,5 ms). FC en reposo (55 lpm) y nocturna (59,7 lpm) por debajo de tu mediana. El sueño es bueno, con deuda de 3,5 h en 3 noches. Estrés de ayer 30 (mediana 33). Lo único en contra es la carga: forma −51 %.
+🟢 Recuperación oficial 88/100 (confianza alta)
+🌙 Sueño 7,9 h, puntuación 82
+🏋️ Carga: 10 sesiones en 7 días, forma −51 % (riesgo alto)
+❤️ HRV de anoche 63 ms, dentro de tu rango normal
+Orientación: hoy libre y mañana también; sesión completa, RPE ≤ 9, si el calentamiento responde.
 
-**Carga reciente.** 10 sesiones en 7 días, monotonía 0,88, ACWR 1,13; carga semanal 161 frente a 207 la anterior (−22 %). Últimas sesiones: 7/12 (RPE 7), 5/12 (RPE 7), 4/12 (RPE 6). Sin sensaciones registradas en Intervals.
+## Qué explica la puntuación
+- ↑ HRV de anoche 63 ms (base 53 ms); la media de 7 días, 48,3 ms, está dentro del rango normal (47,2–59,5 ms).
+- ↑ FC en reposo 55 lpm (−1 vs. mediana); nocturna 59,7 lpm.
+- → Sueño 7,87 h, pero deuda de 3,5 h en 3 noches.
+- ↑ Estrés Garmin ayer 30 (mediana 33). Lo que más resta es la carga (forma −51 %).
 
-**Prioridades**
-1. Evitar acumular días duros seguidos: 11 de 33 sesiones fueron RPE ≥ 8 y hubo 5 veces dos días duros seguidos.
-2. Sueño: adelanta 30–45 min la hora de acostarte, sobre todo antes del TN del 12/12.
-3. Registrar sensaciones cada mañana en Intervals (0 de 14 días).
+## Carga reciente
+Semana: 10 sesiones, sRPE 1946,8, monotonía 0,88, ACWR 1,13. Carga −22 % frente a la semana previa. Todas las sesiones tienen RPE. Faltan sensaciones en Intervals.
 
-**Plan de 7 días** (orientativo; manda la decisión del día)
-- mié 9: técnica ligera/movilidad, RPE ≤ 6.
-- jue 10 (libre): sesión exigente solo si se confirma el sueño.
-- vie 11 (MT): movilidad o descanso.
-- sáb 12 (TN): si entrenas, por la mañana y moderado.
-- dom 13: descanso, prioriza dormir.
-- lun 14 (libre): sesión exigente, ≥ 48 h tras la anterior.
-- mar 15: moderada.
+## Prioridades
+1. **Intensidad:** 33 % de las sesiones fueron RPE ≥ 8 y hubo 5 casos de dos días duros seguidos; intercala RPE 5–6.
+2. **Sueño:** adelanta 30–45 min la hora de acostarte, sobre todo antes del TN del sábado.
+3. **HRV/sensaciones:** vigila la HRV de 7 días (−9 % vs. base) y registra sensaciones.
 
-_Herramienta de entrenamiento; no es un diagnóstico médico._
+## Plan de 7 días
+- Mié 09: exigente (RPE ≤ 9), libre.
+- Jue 10: moderada, libre.
+- Vie 11 (MT): movilidad suave o descanso.
+- Sáb 12 (TN): moderada por la mañana, si entrenas.
+- Dom 13 (tras TN): descanso, prioriza dormir.
+- Lun 14: exigente.
+
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico._
