@@ -46,12 +46,12 @@
     "avg_sleeping_hr": 62.7
   },
   "current_readiness": {
-    "score": 82,
-    "status": "green",
+    "score": 74,
+    "status": "yellow",
     "confidence": "high",
-    "recommendation": "normal",
-    "recommended_volume": "90-100%",
-    "intensity_guidance": "Entrenamiento previsto; mantén intensidad normal si las sensaciones acompañan.",
+    "recommendation": "moderate",
+    "recommended_volume": "individualizar; evitar sesión máxima sin confirmar",
+    "intensity_guidance": "Evaluación provisional o limitada: adaptar carga a síntomas, calentamiento y RPE.",
     "reasons": [
       "FC reposo algo elevada"
     ],
@@ -59,7 +59,12 @@
       "acute_load_high"
     ],
     "coincident_alert_count": 1,
-    "note": "Score orientativo para decisiones de entrenamiento; no es una métrica médica ni sustituye síntomas/sensaciones."
+    "note": "V2.2: score compatible, no indicador fisiológico independiente. Para decidir usar recovery_assessment_v2.state, status y confidence.",
+    "score_before_recovery_guardrail": 82,
+    "recovery_assessment_state": "assessed",
+    "guardrails_applied": [
+      "recovery_reliability_gate"
+    ]
   },
   "garmin": {
     "source": "Garmin Connect",
@@ -3711,5 +3716,2644 @@
     },
     "activity_metrics_generated_at": "2026-12-10T16:53:38.966641+01:00",
     "activity_metrics_days_present": 7
+  },
+  "current_readiness_hybrid": {
+    "score": 72,
+    "raw_score_before_guardrails": 72,
+    "status": "yellow",
+    "recommended_volume": "individualizar; evitar sesión máxima sin confirmar",
+    "recommendation": "moderate",
+    "garmin_score": 56,
+    "garmin_level": "MODERATE",
+    "local_score": 82,
+    "local_confidence": "high",
+    "weights": {
+      "garmin": 0.4,
+      "local": 0.6
+    },
+    "source_mode": "hybrid",
+    "recovery_time_hours": 16.8,
+    "guardrails_applied": [
+      "recovery_reliability_gate"
+    ],
+    "note": "V2.2: score compatible, no indicador fisiológico independiente. Para decidir usar recovery_assessment_v2.state, status y confidence.",
+    "score_before_recovery_guardrail": 72,
+    "intensity_guidance": "Evaluación provisional o limitada: adaptar carga a síntomas, calentamiento y RPE.",
+    "confidence": "high",
+    "recovery_assessment_state": "assessed"
+  },
+  "advanced_analytics": {
+    "generated_at": "2026-12-10T16:54:35.188423+01:00",
+    "data_quality": {
+      "generated_at": "2026-12-10T16:54:35.188423+01:00",
+      "score": 100,
+      "status": "good",
+      "confidence": "high",
+      "baseline_maturity": "mature",
+      "key_history_days": 28,
+      "issues": [],
+      "pending_today": [],
+      "today_availability_state": "evaluated",
+      "coverage_28d": {
+        "hrv": {
+          "days_present": 28,
+          "days_expected": 28,
+          "pct": 100.0
+        },
+        "resting_hr": {
+          "days_present": 28,
+          "days_expected": 28,
+          "pct": 100.0
+        },
+        "sleep_hours": {
+          "days_present": 28,
+          "days_expected": 28,
+          "pct": 100.0
+        },
+        "sleep_score": {
+          "days_present": 28,
+          "days_expected": 28,
+          "pct": 100.0
+        },
+        "respiration": {
+          "days_present": 28,
+          "days_expected": 28,
+          "pct": 100.0
+        },
+        "daytime_hr": {
+          "days_present": 28,
+          "days_expected": 28,
+          "pct": 100.0
+        },
+        "nighttime_hr": {
+          "days_present": 28,
+          "days_expected": 28,
+          "pct": 100.0
+        },
+        "stress_avg": {
+          "days_present": 28,
+          "days_expected": 28,
+          "pct": 100.0
+        },
+        "body_battery_latest": {
+          "days_present": 28,
+          "days_expected": 28,
+          "pct": 100.0
+        }
+      },
+      "today": {
+        "heart_rate_partial_day": true,
+        "day_hr_samples": 223,
+        "night_hr_samples": 231,
+        "sleep_window_available": true
+      },
+      "source_generated_at": {
+        "heart_rate": "2026-12-10T16:53:35.330199+01:00",
+        "extended": "2026-12-10T16:53:38.966641+01:00",
+        "daily": "2026-12-10T16:53:05.279872+01:00",
+        "weekly": "2026-12-10T16:53:05.279872+01:00"
+      }
+    },
+    "readiness_hybrid": {
+      "score": 72,
+      "raw_score_before_guardrails": 72,
+      "status": "yellow",
+      "recommended_volume": "individualizar; evitar sesión máxima sin confirmar",
+      "recommendation": "moderate",
+      "garmin_score": 56,
+      "garmin_level": "MODERATE",
+      "local_score": 82,
+      "local_confidence": "high",
+      "weights": {
+        "garmin": 0.4,
+        "local": 0.6
+      },
+      "source_mode": "hybrid",
+      "recovery_time_hours": 16.8,
+      "guardrails_applied": [
+        "recovery_reliability_gate"
+      ],
+      "note": "V2.2: score compatible, no indicador fisiológico independiente. Para decidir usar recovery_assessment_v2.state, status y confidence.",
+      "score_before_recovery_guardrail": 72,
+      "intensity_guidance": "Evaluación provisional o limitada: adaptar carga a síntomas, calentamiento y RPE.",
+      "confidence": "high",
+      "recovery_assessment_state": "assessed"
+    },
+    "baselines_by_context": {
+      "overall": {
+        "days": 28,
+        "metrics": {
+          "hrv": {
+            "n": 28,
+            "median": 58.98,
+            "mean": 57.79,
+            "p10": 37.2,
+            "p90": 72.82,
+            "mad": 9.54
+          },
+          "resting_hr": {
+            "n": 28,
+            "median": 54.0,
+            "mean": 53.5,
+            "p10": 49.7,
+            "p90": 56.0,
+            "mad": 2.0
+          },
+          "sleep_hours": {
+            "n": 28,
+            "median": 7.26,
+            "mean": 6.97,
+            "p10": 4.49,
+            "p90": 8.7,
+            "mad": 0.94
+          },
+          "sleep_score": {
+            "n": 28,
+            "median": 78.5,
+            "mean": 72.11,
+            "p10": 41.1,
+            "p90": 89.3,
+            "mad": 7.0
+          },
+          "respiration": {
+            "n": 28,
+            "median": 13.98,
+            "mean": 14.23,
+            "p10": 12.14,
+            "p90": 17.0,
+            "mad": 1.51
+          },
+          "daytime_hr": {
+            "n": 28,
+            "median": 76.0,
+            "mean": 77.52,
+            "p10": 68.06,
+            "p90": 86.13,
+            "mad": 6.7
+          },
+          "nighttime_hr": {
+            "n": 28,
+            "median": 60.1,
+            "mean": 60.96,
+            "p10": 55.47,
+            "p90": 65.82,
+            "mad": 3.15
+          },
+          "stress_avg": {
+            "n": 28,
+            "median": 33.0,
+            "mean": 31.07,
+            "p10": 19.0,
+            "p90": 38.6,
+            "mad": 3.0
+          },
+          "body_battery_latest": {
+            "n": 28,
+            "median": 19.0,
+            "mean": 24.39,
+            "p10": 11.4,
+            "p90": 42.9,
+            "mad": 7.0
+          }
+        }
+      },
+      "TN": {
+        "days": 6,
+        "metrics": {
+          "hrv": {
+            "n": 6,
+            "median": 66.02,
+            "mean": 68.22,
+            "p10": 59.84,
+            "p90": 78.81,
+            "mad": 4.35
+          },
+          "resting_hr": {
+            "n": 6,
+            "median": 53.0,
+            "mean": 52.5,
+            "p10": 49.0,
+            "p90": 55.5,
+            "mad": 2.5
+          },
+          "sleep_hours": {
+            "n": 6,
+            "median": 7.98,
+            "mean": 8.02,
+            "p10": 7.69,
+            "p90": 8.38,
+            "mad": 0.08
+          },
+          "sleep_score": {
+            "n": 6,
+            "median": 85.0,
+            "mean": 83.83,
+            "p10": 74.0,
+            "p90": 92.5,
+            "mad": 7.0
+          },
+          "respiration": {
+            "n": 6,
+            "median": 13.74,
+            "mean": 13.28,
+            "p10": 11.06,
+            "p90": 15.04,
+            "mad": 0.74
+          },
+          "daytime_hr": {
+            "n": 6,
+            "median": 83.4,
+            "mean": 81.15,
+            "p10": 74.1,
+            "p90": 85.95,
+            "mad": 1.45
+          },
+          "nighttime_hr": {
+            "n": 6,
+            "median": 58.2,
+            "mean": 57.87,
+            "p10": 55.35,
+            "p90": 60.05,
+            "mad": 1.5
+          },
+          "stress_avg": {
+            "n": 6,
+            "median": 34.0,
+            "mean": 31.5,
+            "p10": 24.0,
+            "p90": 36.5,
+            "mad": 1.0
+          },
+          "body_battery_latest": {
+            "n": 6,
+            "median": 16.5,
+            "mean": 19.83,
+            "p10": 13.0,
+            "p90": 30.0,
+            "mad": 2.0
+          }
+        }
+      },
+      "post-TN": {
+        "days": 6,
+        "metrics": {
+          "hrv": {
+            "n": 6,
+            "median": 42.87,
+            "mean": 43.04,
+            "p10": 32.41,
+            "p90": 53.84,
+            "mad": 9.01
+          },
+          "resting_hr": {
+            "n": 6,
+            "median": 55.0,
+            "mean": 54.17,
+            "p10": 52.0,
+            "p90": 55.5,
+            "mad": 0.5
+          },
+          "sleep_hours": {
+            "n": 6,
+            "median": 4.76,
+            "mean": 4.76,
+            "p10": 3.95,
+            "p90": 5.57,
+            "mad": 0.58
+          },
+          "sleep_score": {
+            "n": 6,
+            "median": 54.5,
+            "mean": 51.33,
+            "p10": 32.0,
+            "p90": 67.5,
+            "mad": 8.0
+          },
+          "respiration": {
+            "n": 6,
+            "median": 15.29,
+            "mean": 15.48,
+            "p10": 13.66,
+            "p90": 17.5,
+            "mad": 1.64
+          },
+          "daytime_hr": {
+            "n": 6,
+            "median": 72.4,
+            "mean": 71.9,
+            "p10": 66.5,
+            "p90": 76.8,
+            "mad": 4.4
+          },
+          "nighttime_hr": {
+            "n": 6,
+            "median": 64.05,
+            "mean": 64.07,
+            "p10": 61.55,
+            "p90": 66.6,
+            "mad": 0.95
+          },
+          "stress_avg": {
+            "n": 6,
+            "median": 30.0,
+            "mean": 29.33,
+            "p10": 23.5,
+            "p90": 34.5,
+            "mad": 2.5
+          },
+          "body_battery_latest": {
+            "n": 6,
+            "median": 27.5,
+            "mean": 28.67,
+            "p10": 15.5,
+            "p90": 43.0,
+            "mad": 12.0
+          }
+        }
+      },
+      "free": {
+        "days": 11,
+        "metrics": {
+          "hrv": {
+            "n": 11,
+            "median": 60.13,
+            "mean": 57.71,
+            "p10": 38.28,
+            "p90": 68.65,
+            "mad": 8.33
+          },
+          "resting_hr": {
+            "n": 11,
+            "median": 55.0,
+            "mean": 54.09,
+            "p10": 50.0,
+            "p90": 57.0,
+            "mad": 2.0
+          },
+          "sleep_hours": {
+            "n": 11,
+            "median": 7.86,
+            "mean": 7.65,
+            "p10": 5.42,
+            "p90": 8.98,
+            "mad": 0.72
+          },
+          "sleep_score": {
+            "n": 11,
+            "median": 82.0,
+            "mean": 74.55,
+            "p10": 39.0,
+            "p90": 89.0,
+            "mad": 4.0
+          },
+          "respiration": {
+            "n": 11,
+            "median": 15.49,
+            "mean": 14.52,
+            "p10": 11.6,
+            "p90": 16.86,
+            "mad": 1.37
+          },
+          "daytime_hr": {
+            "n": 11,
+            "median": 81.2,
+            "mean": 81.07,
+            "p10": 72.7,
+            "p90": 87.4,
+            "mad": 5.4
+          },
+          "nighttime_hr": {
+            "n": 11,
+            "median": 60.1,
+            "mean": 61.28,
+            "p10": 55.4,
+            "p90": 66.8,
+            "mad": 3.0
+          },
+          "stress_avg": {
+            "n": 11,
+            "median": 33.0,
+            "mean": 32.45,
+            "p10": 21.0,
+            "p90": 45.0,
+            "mad": 6.0
+          },
+          "body_battery_latest": {
+            "n": 11,
+            "median": 20.0,
+            "mean": 24.55,
+            "p10": 7.0,
+            "p90": 49.0,
+            "mad": 10.0
+          }
+        }
+      },
+      "MT": {
+        "days": 5,
+        "metrics": {
+          "hrv": {
+            "n": 5,
+            "median": 67.84,
+            "mean": 63.13,
+            "p10": 50.28,
+            "p90": 74.35,
+            "mad": 10.31
+          },
+          "resting_hr": {
+            "n": 5,
+            "median": 53.0,
+            "mean": 52.6,
+            "p10": 49.8,
+            "p90": 55.2,
+            "mad": 2.0
+          },
+          "sleep_hours": {
+            "n": 5,
+            "median": 6.85,
+            "mean": 6.86,
+            "p10": 6.45,
+            "p90": 7.27,
+            "mad": 0.35
+          },
+          "sleep_score": {
+            "n": 5,
+            "median": 78.0,
+            "mean": 77.6,
+            "p10": 72.4,
+            "p90": 82.2,
+            "mad": 3.0
+          },
+          "respiration": {
+            "n": 5,
+            "median": 12.62,
+            "mean": 13.22,
+            "p10": 12.44,
+            "p90": 14.38,
+            "mad": 0.25
+          },
+          "daytime_hr": {
+            "n": 5,
+            "median": 70.7,
+            "mean": 72.1,
+            "p10": 69.4,
+            "p90": 75.32,
+            "mad": 2.1
+          },
+          "nighttime_hr": {
+            "n": 5,
+            "median": 60.1,
+            "mean": 60.24,
+            "p10": 57.06,
+            "p90": 63.28,
+            "mad": 2.1
+          },
+          "stress_avg": {
+            "n": 5,
+            "median": 31.0,
+            "mean": 29.6,
+            "p10": 20.2,
+            "p90": 38.4,
+            "mad": 9.0
+          },
+          "body_battery_latest": {
+            "n": 5,
+            "median": 25.0,
+            "mean": 24.4,
+            "p10": 13.2,
+            "p90": 35.4,
+            "mad": 10.0
+          }
+        }
+      }
+    },
+    "weekly_load": {
+      "period": {
+        "from": "2026-12-04",
+        "to": "2026-12-10"
+      },
+      "source": "session_rpe_load",
+      "daily_load": {
+        "2026-12-04": 726.8,
+        "2026-12-05": 679.7,
+        "2026-12-06": 0.0,
+        "2026-12-07": 333.9,
+        "2026-12-08": 0.0,
+        "2026-12-09": 934.0,
+        "2026-12-10": 223.4
+      },
+      "active_days": 5,
+      "sessions_with_rpe": 11,
+      "total_load": 2897.8,
+      "monotony": 1.21,
+      "strain": 3506.3,
+      "valid_for_interpretation": true,
+      "note": "Monotony/strain are contextual training-load descriptors, not medical thresholds."
+    },
+    "training_response_24_48h": [
+      {
+        "date": "2026-10-19",
+        "sessions": 4,
+        "loads": {
+          "intervals_training_load": 47.0,
+          "garmin_activity_load": 142.3,
+          "trimp": 79.9,
+          "session_rpe_load": 195.8
+        },
+        "baseline_previous_3d": {
+          "hrv": 57.1,
+          "nighttime_hr": 68.1,
+          "resting_hr": 60.0,
+          "sleep_hours": 7.83,
+          "sleep_score": 74.5
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": -8.8,
+            "nighttime_hr_delta": -5.5,
+            "resting_hr_delta": -1.0,
+            "sleep_hours_delta": 2.32,
+            "sleep_score_delta": 7.5,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          },
+          "48h": {
+            "hrv_pct": -47.2,
+            "nighttime_hr_delta": 7.7,
+            "resting_hr_delta": 1.0,
+            "sleep_hours_delta": -2.12,
+            "sleep_score_delta": -35.5,
+            "adverse_signals": [
+              "hrv_down",
+              "night_hr_up",
+              "sleep_duration_down",
+              "sleep_score_down"
+            ],
+            "physiological_cost_signal": "high"
+          }
+        }
+      },
+      {
+        "date": "2026-10-20",
+        "sessions": 2,
+        "loads": {
+          "intervals_training_load": 24.0,
+          "garmin_activity_load": 126.4,
+          "trimp": 37.0,
+          "session_rpe_load": 105.6
+        },
+        "baseline_previous_3d": {
+          "hrv": 46.64,
+          "nighttime_hr": 61.2,
+          "resting_hr": 56.0,
+          "sleep_hours": 7.83,
+          "sleep_score": 74.5
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": -35.3,
+            "nighttime_hr_delta": 14.6,
+            "resting_hr_delta": 5.0,
+            "sleep_hours_delta": -2.12,
+            "sleep_score_delta": -35.5,
+            "adverse_signals": [
+              "hrv_down",
+              "night_hr_up",
+              "resting_hr_up",
+              "sleep_duration_down",
+              "sleep_score_down"
+            ],
+            "physiological_cost_signal": "high"
+          },
+          "48h": {
+            "hrv_pct": 6.5,
+            "nighttime_hr_delta": 5.4,
+            "resting_hr_delta": 1.0,
+            "sleep_hours_delta": -1.45,
+            "sleep_score_delta": -11.5,
+            "adverse_signals": [
+              "night_hr_up",
+              "sleep_duration_down",
+              "sleep_score_down"
+            ],
+            "physiological_cost_signal": "high"
+          }
+        }
+      },
+      {
+        "date": "2026-10-23",
+        "sessions": 2,
+        "loads": {
+          "intervals_training_load": 26.0,
+          "garmin_activity_load": 121.7,
+          "trimp": 38.6,
+          "session_rpe_load": 94.3
+        },
+        "baseline_previous_3d": {
+          "hrv": 49.69,
+          "nighttime_hr": 66.6,
+          "resting_hr": 59.0,
+          "sleep_hours": 6.38,
+          "sleep_score": 63.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": 9.5,
+            "nighttime_hr_delta": -4.7,
+            "resting_hr_delta": -3.0,
+            "sleep_hours_delta": -0.92,
+            "sleep_score_delta": -3.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          },
+          "48h": {
+            "hrv_pct": -63.7,
+            "nighttime_hr_delta": 12.8,
+            "resting_hr_delta": -1.0,
+            "sleep_hours_delta": 1.25,
+            "sleep_score_delta": -21.0,
+            "adverse_signals": [
+              "hrv_down",
+              "night_hr_up",
+              "sleep_score_down"
+            ],
+            "physiological_cost_signal": "high"
+          }
+        }
+      },
+      {
+        "date": "2026-10-26",
+        "sessions": 4,
+        "loads": {
+          "intervals_training_load": 75.0,
+          "garmin_activity_load": 210.5,
+          "trimp": 125.3,
+          "session_rpe_load": 820.0
+        },
+        "baseline_previous_3d": {
+          "hrv": 54.42,
+          "nighttime_hr": 61.9,
+          "resting_hr": 56.0,
+          "sleep_hours": 7.26,
+          "sleep_score": 60.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": -70.6,
+            "nighttime_hr_delta": -3.2,
+            "resting_hr_delta": 0.0,
+            "sleep_hours_delta": 0.97,
+            "sleep_score_delta": 29.0,
+            "adverse_signals": [
+              "hrv_down"
+            ],
+            "physiological_cost_signal": "mild"
+          },
+          "48h": {
+            "hrv_pct": -21.4,
+            "nighttime_hr_delta": 3.8,
+            "resting_hr_delta": 4.0,
+            "sleep_hours_delta": 1.29,
+            "sleep_score_delta": 15.0,
+            "adverse_signals": [
+              "hrv_down"
+            ],
+            "physiological_cost_signal": "mild"
+          }
+        }
+      },
+      {
+        "date": "2026-10-27",
+        "sessions": 2,
+        "loads": {
+          "intervals_training_load": 27.0,
+          "garmin_activity_load": 124.5,
+          "trimp": 44.3,
+          "session_rpe_load": 123.2
+        },
+        "baseline_previous_3d": {
+          "hrv": 42.0,
+          "nighttime_hr": 61.9,
+          "resting_hr": 56.0,
+          "sleep_hours": 7.63,
+          "sleep_score": 60.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": 1.8,
+            "nighttime_hr_delta": 3.8,
+            "resting_hr_delta": 4.0,
+            "sleep_hours_delta": 0.92,
+            "sleep_score_delta": 15.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          },
+          "48h": {
+            "hrv_pct": -18.7,
+            "nighttime_hr_delta": 9.1,
+            "resting_hr_delta": 4.0,
+            "sleep_hours_delta": -0.08,
+            "sleep_score_delta": -18.0,
+            "adverse_signals": [
+              "hrv_down",
+              "night_hr_up",
+              "sleep_score_down"
+            ],
+            "physiological_cost_signal": "high"
+          }
+        }
+      },
+      {
+        "date": "2026-10-28",
+        "sessions": 4,
+        "loads": {
+          "intervals_training_load": 104.0,
+          "garmin_activity_load": 397.3,
+          "trimp": 173.9,
+          "session_rpe_load": 929.0
+        },
+        "baseline_previous_3d": {
+          "hrv": 18.03,
+          "nighttime_hr": 58.7,
+          "resting_hr": 56.0,
+          "sleep_hours": 8.23,
+          "sleep_score": 89.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": 89.5,
+            "nighttime_hr_delta": 12.3,
+            "resting_hr_delta": 4.0,
+            "sleep_hours_delta": -0.68,
+            "sleep_score_delta": -47.0,
+            "adverse_signals": [
+              "night_hr_up",
+              "sleep_score_down"
+            ],
+            "physiological_cost_signal": "moderate"
+          },
+          "48h": {
+            "hrv_pct": 84.5,
+            "nighttime_hr_delta": 10.4,
+            "resting_hr_delta": -2.0,
+            "sleep_hours_delta": -3.06,
+            "sleep_score_delta": -36.0,
+            "adverse_signals": [
+              "night_hr_up",
+              "sleep_duration_down",
+              "sleep_score_down"
+            ],
+            "physiological_cost_signal": "high"
+          }
+        }
+      },
+      {
+        "date": "2026-10-29",
+        "sessions": 1,
+        "loads": {
+          "intervals_training_load": 12.0,
+          "garmin_activity_load": 48.2,
+          "trimp": 15.7,
+          "session_rpe_load": 19.7
+        },
+        "baseline_previous_3d": {
+          "hrv": 42.0,
+          "nighttime_hr": 58.7,
+          "resting_hr": 56.0,
+          "sleep_hours": 8.36,
+          "sleep_score": 89.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": -20.8,
+            "nighttime_hr_delta": 10.4,
+            "resting_hr_delta": -2.0,
+            "sleep_hours_delta": -3.19,
+            "sleep_score_delta": -36.0,
+            "adverse_signals": [
+              "hrv_down",
+              "night_hr_up",
+              "sleep_duration_down",
+              "sleep_score_down"
+            ],
+            "physiological_cost_signal": "high"
+          },
+          "48h": {
+            "hrv_pct": 16.7,
+            "nighttime_hr_delta": 5.9,
+            "resting_hr_delta": 3.0,
+            "sleep_hours_delta": 0.99,
+            "sleep_score_delta": -10.0,
+            "adverse_signals": [
+              "night_hr_up",
+              "sleep_score_down"
+            ],
+            "physiological_cost_signal": "moderate"
+          }
+        }
+      },
+      {
+        "date": "2026-10-30",
+        "sessions": 2,
+        "loads": {
+          "intervals_training_load": 22.0,
+          "garmin_activity_load": 100.2,
+          "trimp": 35.3,
+          "session_rpe_load": 88.0
+        },
+        "baseline_previous_3d": {
+          "hrv": 34.16,
+          "nighttime_hr": 65.7,
+          "resting_hr": 60.0,
+          "sleep_hours": 8.23,
+          "sleep_score": 75.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": 43.5,
+            "nighttime_hr_delta": -1.1,
+            "resting_hr_delta": -1.0,
+            "sleep_hours_delta": 1.12,
+            "sleep_score_delta": 4.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          },
+          "48h": {
+            "hrv_pct": 76.7,
+            "nighttime_hr_delta": -4.9,
+            "resting_hr_delta": -5.0,
+            "sleep_hours_delta": -0.81,
+            "sleep_score_delta": 6.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          }
+        }
+      },
+      {
+        "date": "2026-10-31",
+        "sessions": 3,
+        "loads": {
+          "intervals_training_load": 35.0,
+          "garmin_activity_load": 199.9,
+          "trimp": 56.5,
+          "session_rpe_load": 215.1
+        },
+        "baseline_previous_3d": {
+          "hrv": 34.16,
+          "nighttime_hr": 69.1,
+          "resting_hr": 60.0,
+          "sleep_hours": 7.55,
+          "sleep_score": 53.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": 76.7,
+            "nighttime_hr_delta": -8.3,
+            "resting_hr_delta": -5.0,
+            "sleep_hours_delta": -0.13,
+            "sleep_score_delta": 28.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          },
+          "48h": {
+            "hrv_pct": 43.5,
+            "nighttime_hr_delta": -5.8,
+            "resting_hr_delta": -3.0,
+            "sleep_hours_delta": -0.09,
+            "sleep_score_delta": 22.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          }
+        }
+      },
+      {
+        "date": "2026-11-02",
+        "sessions": 2,
+        "loads": {
+          "intervals_training_load": 44.0,
+          "garmin_activity_load": 111.6,
+          "trimp": 66.3,
+          "session_rpe_load": 82.5
+        },
+        "baseline_previous_3d": {
+          "hrv": 49.0,
+          "nighttime_hr": 64.6,
+          "resting_hr": 55.0,
+          "sleep_hours": 7.42,
+          "sleep_score": 79.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": -68.2,
+            "nighttime_hr_delta": 3.6,
+            "resting_hr_delta": 5.0,
+            "sleep_hours_delta": -2.27,
+            "sleep_score_delta": -30.0,
+            "adverse_signals": [
+              "hrv_down",
+              "resting_hr_up",
+              "sleep_duration_down",
+              "sleep_score_down"
+            ],
+            "physiological_cost_signal": "high"
+          },
+          "48h": {
+            "hrv_pct": -22.4,
+            "nighttime_hr_delta": 2.7,
+            "resting_hr_delta": 5.0,
+            "sleep_hours_delta": 1.68,
+            "sleep_score_delta": -4.0,
+            "adverse_signals": [
+              "hrv_down",
+              "resting_hr_up"
+            ],
+            "physiological_cost_signal": "moderate"
+          }
+        }
+      },
+      {
+        "date": "2026-11-03",
+        "sessions": 2,
+        "loads": {
+          "intervals_training_load": 32.0,
+          "garmin_activity_load": 209.7,
+          "trimp": 50.5,
+          "session_rpe_load": 143.6
+        },
+        "baseline_previous_3d": {
+          "hrv": 49.02,
+          "nighttime_hr": 63.3,
+          "resting_hr": 57.0,
+          "sleep_hours": 7.46,
+          "sleep_score": 79.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": -22.5,
+            "nighttime_hr_delta": 4.0,
+            "resting_hr_delta": 3.0,
+            "sleep_hours_delta": 1.64,
+            "sleep_score_delta": -4.0,
+            "adverse_signals": [
+              "hrv_down"
+            ],
+            "physiological_cost_signal": "mild"
+          },
+          "48h": {
+            "hrv_pct": 16.3,
+            "nighttime_hr_delta": 0.7,
+            "resting_hr_delta": 0.0,
+            "sleep_hours_delta": 0.74,
+            "sleep_score_delta": 2.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          }
+        }
+      },
+      {
+        "date": "2026-11-04",
+        "sessions": 4,
+        "loads": {
+          "intervals_training_load": 76.0,
+          "garmin_activity_load": 193.3,
+          "trimp": 125.1,
+          "session_rpe_load": 496.3
+        },
+        "baseline_previous_3d": {
+          "hrv": 49.02,
+          "nighttime_hr": 63.3,
+          "resting_hr": 57.0,
+          "sleep_hours": 7.42,
+          "sleep_score": 75.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": 16.3,
+            "nighttime_hr_delta": 0.7,
+            "resting_hr_delta": 0.0,
+            "sleep_hours_delta": 0.78,
+            "sleep_score_delta": 6.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          },
+          "48h": {
+            "hrv_pct": 6.0,
+            "nighttime_hr_delta": -2.1,
+            "resting_hr_delta": 1.0,
+            "sleep_hours_delta": 0.16,
+            "sleep_score_delta": 9.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          }
+        }
+      },
+      {
+        "date": "2026-11-07",
+        "sessions": 1,
+        "loads": {
+          "intervals_training_load": 20.0,
+          "garmin_activity_load": 17.0,
+          "trimp": 34.3,
+          "session_rpe_load": 391.3
+        },
+        "baseline_previous_3d": {
+          "hrv": 51.96,
+          "nighttime_hr": 64.0,
+          "resting_hr": 58.0,
+          "sleep_hours": 8.2,
+          "sleep_score": 81.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": -36.2,
+            "nighttime_hr_delta": -1.4,
+            "resting_hr_delta": -2.0,
+            "sleep_hours_delta": -2.45,
+            "sleep_score_delta": -26.0,
+            "adverse_signals": [
+              "hrv_down",
+              "sleep_duration_down",
+              "sleep_score_down"
+            ],
+            "physiological_cost_signal": "high"
+          },
+          "48h": {
+            "hrv_pct": -37.1,
+            "nighttime_hr_delta": -0.4,
+            "resting_hr_delta": -4.0,
+            "sleep_hours_delta": 0.55,
+            "sleep_score_delta": 2.0,
+            "adverse_signals": [
+              "hrv_down"
+            ],
+            "physiological_cost_signal": "mild"
+          }
+        }
+      },
+      {
+        "date": "2026-11-09",
+        "sessions": 3,
+        "loads": {
+          "intervals_training_load": 47.0,
+          "garmin_activity_load": 215.3,
+          "trimp": 75.7,
+          "session_rpe_load": 350.1
+        },
+        "baseline_previous_3d": {
+          "hrv": 51.96,
+          "nighttime_hr": 61.2,
+          "resting_hr": 56.0,
+          "sleep_hours": 7.58,
+          "sleep_score": 84.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": -2.1,
+            "nighttime_hr_delta": 0.6,
+            "resting_hr_delta": 1.0,
+            "sleep_hours_delta": 1.15,
+            "sleep_score_delta": -5.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          },
+          "48h": {
+            "hrv_pct": 5.7,
+            "nighttime_hr_delta": -0.9,
+            "resting_hr_delta": 1.0,
+            "sleep_hours_delta": -0.4,
+            "sleep_score_delta": -4.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          }
+        }
+      },
+      {
+        "date": "2026-11-10",
+        "sessions": 4,
+        "loads": {
+          "intervals_training_load": 88.0,
+          "garmin_activity_load": 312.1,
+          "trimp": 151.4,
+          "session_rpe_load": 1062.8
+        },
+        "baseline_previous_3d": {
+          "hrv": 33.17,
+          "nighttime_hr": 62.6,
+          "resting_hr": 54.0,
+          "sleep_hours": 8.6,
+          "sleep_score": 83.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": 65.6,
+            "nighttime_hr_delta": -2.3,
+            "resting_hr_delta": 3.0,
+            "sleep_hours_delta": -1.42,
+            "sleep_score_delta": -3.0,
+            "adverse_signals": [
+              "sleep_duration_down"
+            ],
+            "physiological_cost_signal": "mild"
+          },
+          "48h": {
+            "hrv_pct": 94.6,
+            "nighttime_hr_delta": -3.3,
+            "resting_hr_delta": 1.0,
+            "sleep_hours_delta": -0.52,
+            "sleep_score_delta": 7.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          }
+        }
+      },
+      {
+        "date": "2026-11-12",
+        "sessions": 2,
+        "loads": {
+          "intervals_training_load": 29.0,
+          "garmin_activity_load": 148.1,
+          "trimp": 45.8,
+          "session_rpe_load": 104.8
+        },
+        "baseline_previous_3d": {
+          "hrv": 50.86,
+          "nighttime_hr": 61.8,
+          "resting_hr": 57.0,
+          "sleep_hours": 8.73,
+          "sleep_score": 80.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": 3.6,
+            "nighttime_hr_delta": 1.7,
+            "resting_hr_delta": -1.0,
+            "sleep_hours_delta": -3.9,
+            "sleep_score_delta": -22.0,
+            "adverse_signals": [
+              "sleep_duration_down",
+              "sleep_score_down"
+            ],
+            "physiological_cost_signal": "moderate"
+          },
+          "48h": {
+            "hrv_pct": 18.2,
+            "nighttime_hr_delta": -1.7,
+            "resting_hr_delta": -2.0,
+            "sleep_hours_delta": 0.25,
+            "sleep_score_delta": 3.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          }
+        }
+      },
+      {
+        "date": "2026-11-13",
+        "sessions": 2,
+        "loads": {
+          "intervals_training_load": 21.0,
+          "garmin_activity_load": 116.4,
+          "trimp": 33.7,
+          "session_rpe_load": 240.9
+        },
+        "baseline_previous_3d": {
+          "hrv": 54.91,
+          "nighttime_hr": 60.3,
+          "resting_hr": 57.0,
+          "sleep_hours": 8.08,
+          "sleep_score": 80.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": 9.5,
+            "nighttime_hr_delta": -0.2,
+            "resting_hr_delta": -2.0,
+            "sleep_hours_delta": 0.9,
+            "sleep_score_delta": 3.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          },
+          "48h": {
+            "hrv_pct": -47.1,
+            "nighttime_hr_delta": 13.9,
+            "resting_hr_delta": 1.0,
+            "sleep_hours_delta": -4.07,
+            "sleep_score_delta": -49.0,
+            "adverse_signals": [
+              "hrv_down",
+              "night_hr_up",
+              "sleep_duration_down",
+              "sleep_score_down"
+            ],
+            "physiological_cost_signal": "high"
+          }
+        }
+      },
+      {
+        "date": "2026-11-14",
+        "sessions": 1,
+        "loads": {
+          "intervals_training_load": 27.0,
+          "garmin_activity_load": 56.2,
+          "trimp": 45.4,
+          "session_rpe_load": 381.6
+        },
+        "baseline_previous_3d": {
+          "hrv": 54.91,
+          "nighttime_hr": 60.3,
+          "resting_hr": 56.0,
+          "sleep_hours": 7.18,
+          "sleep_score": 80.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": -47.1,
+            "nighttime_hr_delta": 13.9,
+            "resting_hr_delta": 2.0,
+            "sleep_hours_delta": -3.17,
+            "sleep_score_delta": -49.0,
+            "adverse_signals": [
+              "hrv_down",
+              "night_hr_up",
+              "sleep_duration_down",
+              "sleep_score_down"
+            ],
+            "physiological_cost_signal": "high"
+          },
+          "48h": {
+            "hrv_pct": 25.0,
+            "nighttime_hr_delta": -0.9,
+            "resting_hr_delta": -3.0,
+            "sleep_hours_delta": -0.63,
+            "sleep_score_delta": 1.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          }
+        }
+      },
+      {
+        "date": "2026-11-17",
+        "sessions": 2,
+        "loads": {
+          "intervals_training_load": 32.0,
+          "garmin_activity_load": 126.8,
+          "trimp": 51.8,
+          "session_rpe_load": 92.7
+        },
+        "baseline_previous_3d": {
+          "hrv": 60.13,
+          "nighttime_hr": 60.1,
+          "resting_hr": 55.0,
+          "sleep_hours": 6.55,
+          "sleep_score": 81.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": -24.0,
+            "nighttime_hr_delta": 4.0,
+            "resting_hr_delta": -3.0,
+            "sleep_hours_delta": -1.36,
+            "sleep_score_delta": -28.0,
+            "adverse_signals": [
+              "hrv_down",
+              "sleep_duration_down",
+              "sleep_score_down"
+            ],
+            "physiological_cost_signal": "high"
+          },
+          "48h": {
+            "hrv_pct": -9.3,
+            "nighttime_hr_delta": 1.2,
+            "resting_hr_delta": -1.0,
+            "sleep_hours_delta": 0.95,
+            "sleep_score_delta": -4.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          }
+        }
+      },
+      {
+        "date": "2026-11-18",
+        "sessions": 3,
+        "loads": {
+          "intervals_training_load": 46.0,
+          "garmin_activity_load": 264.6,
+          "trimp": 70.7,
+          "session_rpe_load": 555.6
+        },
+        "baseline_previous_3d": {
+          "hrv": 68.65,
+          "nighttime_hr": 59.4,
+          "resting_hr": 53.0,
+          "sleep_hours": 6.55,
+          "sleep_score": 81.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": -20.5,
+            "nighttime_hr_delta": 1.9,
+            "resting_hr_delta": 1.0,
+            "sleep_hours_delta": 0.95,
+            "sleep_score_delta": -4.0,
+            "adverse_signals": [
+              "hrv_down"
+            ],
+            "physiological_cost_signal": "mild"
+          },
+          "48h": {
+            "hrv_pct": -44.2,
+            "nighttime_hr_delta": 7.4,
+            "resting_hr_delta": 4.0,
+            "sleep_hours_delta": -1.13,
+            "sleep_score_delta": -42.0,
+            "adverse_signals": [
+              "hrv_down",
+              "night_hr_up",
+              "sleep_duration_down",
+              "sleep_score_down"
+            ],
+            "physiological_cost_signal": "high"
+          }
+        }
+      },
+      {
+        "date": "2026-11-19",
+        "sessions": 3,
+        "loads": {
+          "intervals_training_load": 23.0,
+          "garmin_activity_load": 168.8,
+          "trimp": 34.5,
+          "session_rpe_load": 157.0
+        },
+        "baseline_previous_3d": {
+          "hrv": 68.65,
+          "nighttime_hr": 59.4,
+          "resting_hr": 52.0,
+          "sleep_hours": 6.55,
+          "sleep_score": 81.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": -44.2,
+            "nighttime_hr_delta": 7.4,
+            "resting_hr_delta": 5.0,
+            "sleep_hours_delta": -1.13,
+            "sleep_score_delta": -42.0,
+            "adverse_signals": [
+              "hrv_down",
+              "night_hr_up",
+              "resting_hr_up",
+              "sleep_duration_down",
+              "sleep_score_down"
+            ],
+            "physiological_cost_signal": "high"
+          },
+          "48h": {
+            "hrv_pct": 13.8,
+            "nighttime_hr_delta": -3.9,
+            "resting_hr_delta": -1.0,
+            "sleep_hours_delta": 0.65,
+            "sleep_score_delta": 2.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          }
+        }
+      },
+      {
+        "date": "2026-11-20",
+        "sessions": 1,
+        "loads": {
+          "intervals_training_load": 34.0,
+          "garmin_activity_load": 150.5,
+          "trimp": 48.5,
+          "session_rpe_load": 84.0
+        },
+        "baseline_previous_3d": {
+          "hrv": 54.56,
+          "nighttime_hr": 61.3,
+          "resting_hr": 52.0,
+          "sleep_hours": 7.5,
+          "sleep_score": 77.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": 43.2,
+            "nighttime_hr_delta": -5.8,
+            "resting_hr_delta": -1.0,
+            "sleep_hours_delta": -0.3,
+            "sleep_score_delta": 6.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          },
+          "48h": {
+            "hrv_pct": 23.7,
+            "nighttime_hr_delta": -4.2,
+            "resting_hr_delta": -2.0,
+            "sleep_hours_delta": 1.19,
+            "sleep_score_delta": -5.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          }
+        }
+      },
+      {
+        "date": "2026-11-23",
+        "sessions": 2,
+        "loads": {
+          "intervals_training_load": 31.0,
+          "garmin_activity_load": 236.4,
+          "trimp": 48.1,
+          "session_rpe_load": 319.8
+        },
+        "baseline_previous_3d": {
+          "hrv": 67.49,
+          "nighttime_hr": 57.1,
+          "resting_hr": 51.0,
+          "sleep_hours": 7.2,
+          "sleep_score": 72.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": 23.8,
+            "nighttime_hr_delta": -3.5,
+            "resting_hr_delta": -3.0,
+            "sleep_hours_delta": -0.02,
+            "sleep_score_delta": 14.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          },
+          "48h": {
+            "hrv_pct": 1.7,
+            "nighttime_hr_delta": -1.7,
+            "resting_hr_delta": -1.0,
+            "sleep_hours_delta": 0.01,
+            "sleep_score_delta": 12.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          }
+        }
+      },
+      {
+        "date": "2026-11-24",
+        "sessions": 2,
+        "loads": {
+          "intervals_training_load": 36.0,
+          "garmin_activity_load": 237.7,
+          "trimp": 62.4,
+          "session_rpe_load": 131.4
+        },
+        "baseline_previous_3d": {
+          "hrv": 67.49,
+          "nighttime_hr": 57.1,
+          "resting_hr": 51.0,
+          "sleep_hours": 7.2,
+          "sleep_score": 77.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": 1.7,
+            "nighttime_hr_delta": -1.7,
+            "resting_hr_delta": -1.0,
+            "sleep_hours_delta": 0.01,
+            "sleep_score_delta": 7.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          },
+          "48h": {
+            "hrv_pct": -23.5,
+            "nighttime_hr_delta": 5.1,
+            "resting_hr_delta": 5.0,
+            "sleep_hours_delta": -0.82,
+            "sleep_score_delta": -7.0,
+            "adverse_signals": [
+              "hrv_down",
+              "night_hr_up",
+              "resting_hr_up"
+            ],
+            "physiological_cost_signal": "high"
+          }
+        }
+      },
+      {
+        "date": "2026-11-25",
+        "sessions": 3,
+        "loads": {
+          "intervals_training_load": 91.0,
+          "garmin_activity_load": 314.3,
+          "trimp": 154.6,
+          "session_rpe_load": 1029.6
+        },
+        "baseline_previous_3d": {
+          "hrv": 67.49,
+          "nighttime_hr": 57.1,
+          "resting_hr": 50.0,
+          "sleep_hours": 7.18,
+          "sleep_score": 77.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": -23.5,
+            "nighttime_hr_delta": 5.1,
+            "resting_hr_delta": 6.0,
+            "sleep_hours_delta": -0.8,
+            "sleep_score_delta": -7.0,
+            "adverse_signals": [
+              "hrv_down",
+              "night_hr_up",
+              "resting_hr_up"
+            ],
+            "physiological_cost_signal": "high"
+          },
+          "48h": {
+            "hrv_pct": 4.5,
+            "nighttime_hr_delta": -0.4,
+            "resting_hr_delta": 2.0,
+            "sleep_hours_delta": 0.79,
+            "sleep_score_delta": 4.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          }
+        }
+      },
+      {
+        "date": "2026-11-27",
+        "sessions": 3,
+        "loads": {
+          "intervals_training_load": 34.0,
+          "garmin_activity_load": 167.8,
+          "trimp": 56.2,
+          "session_rpe_load": 422.0
+        },
+        "baseline_previous_3d": {
+          "hrv": 68.65,
+          "nighttime_hr": 55.4,
+          "resting_hr": 50.0,
+          "sleep_hours": 7.18,
+          "sleep_score": 84.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": -49.5,
+            "nighttime_hr_delta": 8.6,
+            "resting_hr_delta": 2.0,
+            "sleep_hours_delta": -3.31,
+            "sleep_score_delta": -62.0,
+            "adverse_signals": [
+              "hrv_down",
+              "night_hr_up",
+              "sleep_duration_down",
+              "sleep_score_down"
+            ],
+            "physiological_cost_signal": "high"
+          },
+          "48h": {
+            "hrv_pct": -5.0,
+            "nighttime_hr_delta": 4.7,
+            "resting_hr_delta": 3.0,
+            "sleep_hours_delta": 3.25,
+            "sleep_score_delta": 6.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          }
+        }
+      },
+      {
+        "date": "2026-11-29",
+        "sessions": 1,
+        "loads": {
+          "intervals_training_load": 28.0,
+          "garmin_activity_load": 74.0,
+          "trimp": 45.9,
+          "session_rpe_load": 325.2
+        },
+        "baseline_previous_3d": {
+          "hrv": 51.61,
+          "nighttime_hr": 62.2,
+          "resting_hr": 52.0,
+          "sleep_hours": 6.38,
+          "sleep_score": 70.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": 32.7,
+            "nighttime_hr_delta": -5.1,
+            "resting_hr_delta": 1.0,
+            "sleep_hours_delta": 2.2,
+            "sleep_score_delta": 19.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          },
+          "48h": {
+            "hrv_pct": 31.4,
+            "nighttime_hr_delta": -2.1,
+            "resting_hr_delta": 2.0,
+            "sleep_hours_delta": 0.93,
+            "sleep_score_delta": 8.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          }
+        }
+      },
+      {
+        "date": "2026-11-30",
+        "sessions": 4,
+        "loads": {
+          "intervals_training_load": 81.0,
+          "garmin_activity_load": 336.3,
+          "trimp": 135.5,
+          "session_rpe_load": 588.2
+        },
+        "baseline_previous_3d": {
+          "hrv": 65.25,
+          "nighttime_hr": 60.1,
+          "resting_hr": 52.0,
+          "sleep_hours": 7.97,
+          "sleep_score": 81.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": 4.0,
+            "nighttime_hr_delta": 0.0,
+            "resting_hr_delta": 2.0,
+            "sleep_hours_delta": -0.66,
+            "sleep_score_delta": -3.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          },
+          "48h": {
+            "hrv_pct": -5.2,
+            "nighttime_hr_delta": -0.4,
+            "resting_hr_delta": 2.0,
+            "sleep_hours_delta": 0.03,
+            "sleep_score_delta": 8.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          }
+        }
+      },
+      {
+        "date": "2026-12-02",
+        "sessions": 3,
+        "loads": {
+          "intervals_training_load": 64.0,
+          "garmin_activity_load": 362.7,
+          "trimp": 107.0,
+          "session_rpe_load": 520.1
+        },
+        "baseline_previous_3d": {
+          "hrv": 67.84,
+          "nighttime_hr": 60.1,
+          "resting_hr": 53.0,
+          "sleep_hours": 8.58,
+          "sleep_score": 89.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": -41.0,
+            "nighttime_hr_delta": 5.3,
+            "resting_hr_delta": 2.0,
+            "sleep_hours_delta": -3.89,
+            "sleep_score_delta": -33.0,
+            "adverse_signals": [
+              "hrv_down",
+              "night_hr_up",
+              "sleep_duration_down",
+              "sleep_score_down"
+            ],
+            "physiological_cost_signal": "high"
+          },
+          "48h": {
+            "hrv_pct": -27.3,
+            "nighttime_hr_delta": 3.3,
+            "resting_hr_delta": 3.0,
+            "sleep_hours_delta": -0.32,
+            "sleep_score_delta": -9.0,
+            "adverse_signals": [
+              "hrv_down"
+            ],
+            "physiological_cost_signal": "mild"
+          }
+        }
+      },
+      {
+        "date": "2026-12-03",
+        "sessions": 3,
+        "loads": {
+          "intervals_training_load": 21.0,
+          "garmin_activity_load": 106.0,
+          "trimp": 33.8,
+          "session_rpe_load": 206.4
+        },
+        "baseline_previous_3d": {
+          "hrv": 67.84,
+          "nighttime_hr": 59.7,
+          "resting_hr": 54.0,
+          "sleep_hours": 8.0,
+          "sleep_score": 89.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": -27.3,
+            "nighttime_hr_delta": 3.7,
+            "resting_hr_delta": 2.0,
+            "sleep_hours_delta": 0.26,
+            "sleep_score_delta": -9.0,
+            "adverse_signals": [
+              "hrv_down"
+            ],
+            "physiological_cost_signal": "mild"
+          },
+          "48h": {
+            "hrv_pct": -20.5,
+            "nighttime_hr_delta": 2.7,
+            "resting_hr_delta": 2.0,
+            "sleep_hours_delta": 0.72,
+            "sleep_score_delta": -10.0,
+            "adverse_signals": [
+              "hrv_down",
+              "sleep_score_down"
+            ],
+            "physiological_cost_signal": "moderate"
+          }
+        }
+      },
+      {
+        "date": "2026-12-04",
+        "sessions": 3,
+        "loads": {
+          "intervals_training_load": 56.0,
+          "garmin_activity_load": 287.7,
+          "trimp": 93.8,
+          "session_rpe_load": 726.8
+        },
+        "baseline_previous_3d": {
+          "hrv": 61.85,
+          "nighttime_hr": 60.1,
+          "resting_hr": 54.0,
+          "sleep_hours": 7.31,
+          "sleep_score": 78.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": -12.8,
+            "nighttime_hr_delta": 2.3,
+            "resting_hr_delta": 2.0,
+            "sleep_hours_delta": 1.41,
+            "sleep_score_delta": 1.0,
+            "adverse_signals": [
+              "hrv_down"
+            ],
+            "physiological_cost_signal": "mild"
+          },
+          "48h": {
+            "hrv_pct": -20.1,
+            "nighttime_hr_delta": 3.9,
+            "resting_hr_delta": -5.0,
+            "sleep_hours_delta": -0.46,
+            "sleep_score_delta": -2.0,
+            "adverse_signals": [
+              "hrv_down"
+            ],
+            "physiological_cost_signal": "mild"
+          }
+        }
+      },
+      {
+        "date": "2026-12-05",
+        "sessions": 1,
+        "loads": {
+          "intervals_training_load": 41.0,
+          "garmin_activity_load": 60.5,
+          "trimp": 68.2,
+          "session_rpe_load": 679.7
+        },
+        "baseline_previous_3d": {
+          "hrv": 49.3,
+          "nighttime_hr": 63.4,
+          "resting_hr": 55.0,
+          "sleep_hours": 8.0,
+          "sleep_score": 80.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": 0.2,
+            "nighttime_hr_delta": 0.6,
+            "resting_hr_delta": -6.0,
+            "sleep_hours_delta": -1.15,
+            "sleep_score_delta": -4.0,
+            "adverse_signals": [
+              "sleep_duration_down"
+            ],
+            "physiological_cost_signal": "mild"
+          },
+          "48h": {
+            "hrv_pct": 17.3,
+            "nighttime_hr_delta": -3.0,
+            "resting_hr_delta": 1.0,
+            "sleep_hours_delta": -0.55,
+            "sleep_score_delta": -4.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          }
+        }
+      },
+      {
+        "date": "2026-12-07",
+        "sessions": 3,
+        "loads": {
+          "intervals_training_load": 43.0,
+          "garmin_activity_load": 176.8,
+          "trimp": 73.4,
+          "session_rpe_load": 333.9
+        },
+        "baseline_previous_3d": {
+          "hrv": 49.39,
+          "nighttime_hr": 63.4,
+          "resting_hr": 56.0,
+          "sleep_hours": 8.26,
+          "sleep_score": 79.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": -38.9,
+            "nighttime_hr_delta": 4.4,
+            "resting_hr_delta": -1.0,
+            "sleep_hours_delta": -4.23,
+            "sleep_score_delta": -37.0,
+            "adverse_signals": [
+              "hrv_down",
+              "sleep_duration_down",
+              "sleep_score_down"
+            ],
+            "physiological_cost_signal": "high"
+          },
+          "48h": {
+            "hrv_pct": 29.0,
+            "nighttime_hr_delta": -3.7,
+            "resting_hr_delta": -1.0,
+            "sleep_hours_delta": -0.4,
+            "sleep_score_delta": 3.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          }
+        }
+      },
+      {
+        "date": "2026-12-09",
+        "sessions": 4,
+        "loads": {
+          "intervals_training_load": 80.0,
+          "garmin_activity_load": 301.0,
+          "trimp": 132.1,
+          "session_rpe_load": 934.0
+        },
+        "baseline_previous_3d": {
+          "hrv": 49.39,
+          "nighttime_hr": 64.0,
+          "resting_hr": 55.0,
+          "sleep_hours": 6.85,
+          "sleep_score": 76.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": 0.8,
+            "nighttime_hr_delta": -0.1,
+            "resting_hr_delta": 3.0,
+            "sleep_hours_delta": 0.75,
+            "sleep_score_delta": 5.0,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          },
+          "48h": {
+            "hrv_pct": null,
+            "nighttime_hr_delta": null,
+            "resting_hr_delta": null,
+            "sleep_hours_delta": null,
+            "sleep_score_delta": null,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          }
+        }
+      },
+      {
+        "date": "2026-12-10",
+        "sessions": 2,
+        "loads": {
+          "intervals_training_load": 11.0,
+          "garmin_activity_load": 127.0,
+          "trimp": 19.3,
+          "session_rpe_load": 223.4
+        },
+        "baseline_previous_3d": {
+          "hrv": 57.83,
+          "nighttime_hr": 60.4,
+          "resting_hr": 55.0,
+          "sleep_hours": 7.45,
+          "sleep_score": 76.0
+        },
+        "response": {
+          "24h": {
+            "hrv_pct": null,
+            "nighttime_hr_delta": null,
+            "resting_hr_delta": null,
+            "sleep_hours_delta": null,
+            "sleep_score_delta": null,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          },
+          "48h": {
+            "hrv_pct": null,
+            "nighttime_hr_delta": null,
+            "resting_hr_delta": null,
+            "sleep_hours_delta": null,
+            "sleep_score_delta": null,
+            "adverse_signals": [],
+            "physiological_cost_signal": "none"
+          }
+        }
+      }
+    ],
+    "heart_rate_recovery": {
+      "activities_with_hrr": 19,
+      "activities_with_extended_hrr": 15,
+      "stream_calls_this_run": 4,
+      "history_file": "activity_hr_recovery.json",
+      "trends": {
+        "last_7_sessions": {
+          "sessions": 7,
+          "metrics": {
+            "hrr_1min": {
+              "n": 7,
+              "median": 24.0,
+              "mean": 33.86,
+              "p10": 21.0,
+              "p90": 58.2,
+              "mad": 3.0,
+              "slope_per_session": -0.571
+            },
+            "hrr_2min": {
+              "n": 5,
+              "median": 40.0,
+              "mean": 45.4,
+              "p10": 17.6,
+              "p90": 76.6,
+              "mad": 26.0,
+              "slope_per_session": -2.919
+            },
+            "hrr_3min": {
+              "n": 4,
+              "median": 42.5,
+              "mean": 54.5,
+              "p10": 27.7,
+              "p90": 90.9,
+              "mad": 11.0,
+              "slope_per_session": -10.5
+            },
+            "hrr_5min": {
+              "n": 3,
+              "median": 46.0,
+              "mean": 42.0,
+              "p10": 21.2,
+              "p90": 61.2,
+              "mad": 19.0,
+              "slope_per_session": -15.643
+            }
+          }
+        },
+        "last_28_sessions": {
+          "sessions": 19,
+          "metrics": {
+            "hrr_1min": {
+              "n": 19,
+              "median": 23.0,
+              "mean": 28.84,
+              "p10": 18.4,
+              "p90": 53.6,
+              "mad": 4.0,
+              "slope_per_session": 0.798
+            },
+            "hrr_2min": {
+              "n": 15,
+              "median": 23.0,
+              "mean": 31.0,
+              "p10": 10.2,
+              "p90": 63.8,
+              "mad": 11.0,
+              "slope_per_session": 2.026
+            },
+            "hrr_3min": {
+              "n": 12,
+              "median": 25.0,
+              "mean": 31.42,
+              "p10": 9.1,
+              "p90": 43.7,
+              "mad": 13.0,
+              "slope_per_session": 2.301
+            },
+            "hrr_5min": {
+              "n": 10,
+              "median": 22.5,
+              "mean": 31.2,
+              "p10": 7.9,
+              "p90": 62.3,
+              "mad": 15.0,
+              "slope_per_session": 1.653
+            }
+          }
+        }
+      }
+    },
+    "personal_calibration": {
+      "status": "mature",
+      "observations": 34,
+      "minimum_for_correlations": 8,
+      "recommended_for_stable_model": 30,
+      "correlations_with_next_day_recovery_cost": {
+        "pre_hrv_z": {
+          "r": 0.208,
+          "n": 34
+        },
+        "pre_night_hr_z": {
+          "r": -0.127,
+          "n": 34
+        },
+        "pre_sleep_hours_z": {
+          "r": 0.236,
+          "n": 34
+        },
+        "pre_stress_z": {
+          "r": 0.407,
+          "n": 34
+        },
+        "intervals_training_load": {
+          "r": -0.104,
+          "n": 34
+        },
+        "garmin_activity_load": {
+          "r": -0.134,
+          "n": 34
+        },
+        "session_rpe_load": {
+          "r": -0.064,
+          "n": 34
+        }
+      },
+      "learned_relative_weights": {
+        "pre_hrv_z": 0.162,
+        "pre_night_hr_z": -0.099,
+        "pre_sleep_hours_z": 0.184,
+        "pre_stress_z": 0.318,
+        "intervals_training_load": -0.081,
+        "garmin_activity_load": -0.105,
+        "session_rpe_load": -0.05
+      },
+      "note": "Personal calibration learns associations with next-day recovery cost. It remains descriptive, not diagnostic, and is not allowed to override data-quality guardrails."
+    },
+    "rpe_feedback": {
+      "feedback_activities": 80,
+      "matched_activities": 80,
+      "used_as_primary_rpe": 80,
+      "remote_csv_configured": true,
+      "remote_rows_loaded": 111,
+      "remote_latest_date": "2026-12-10",
+      "remote_fetch_policy": "cache_bust_query + no_cache_headers",
+      "advanced_run_id": "48585972110",
+      "source_rows_sha256": "522033f1f4be02d0591cede8a5c6c2064b56db0ad9a60247d3c33d1ec1a9ad8f",
+      "remote_fetch_error": null,
+      "discrepancies": [],
+      "policy": "Intervals RPE has priority when present; external feedback fills missing RPE. Differences >=0.5 are reported."
+    },
+    "recovery_assessment_v2": {
+      "generated_at": "2026-12-10T16:54:36.700168+01:00",
+      "methodology_version": "recovery-reliability-v2.3.1",
+      "state": "assessed",
+      "status": "yellow",
+      "score": 68,
+      "confidence": "high",
+      "reason": null,
+      "missing_essential": [],
+      "fresh_sources": true,
+      "context": "night_sleep",
+      "work_shift_context": "free",
+      "sleep_context": "night_sleep",
+      "current": {
+        "date": "2026-12-10",
+        "hrv_ms": 49.0,
+        "sleep_hours": 7.6,
+        "sleep_score": 81.0,
+        "resting_hr": 58.0,
+        "night_hr": 63.9,
+        "sleep_context": "night_sleep",
+        "sleep_start_local": "2026-12-10T00:32:10+01:00",
+        "sleep_end_local": "2026-12-10T08:15:10+01:00",
+        "sources": {
+          "hrv_ms": "garmin_hrv_timeline",
+          "sleep_hours": "garmin_sleep_history",
+          "sleep_score": "garmin_sleep_history",
+          "resting_hr": "garmin_heart_rate",
+          "night_hr": "garmin_heart_rate"
+        }
+      },
+      "baseline_28d": {
+        "hrv_ms": {
+          "n": 28,
+          "median": 57.0,
+          "last7_mean": 49.43,
+          "scope": "overall"
+        },
+        "sleep_hours": {
+          "n": 28,
+          "median": 7.26,
+          "last7_mean": 6.84,
+          "scope": "overall"
+        },
+        "sleep_score": {
+          "n": 28,
+          "median": 78.5,
+          "last7_mean": 70.14,
+          "scope": "overall"
+        },
+        "resting_hr": {
+          "n": 28,
+          "median": 54.0,
+          "last7_mean": 54.57,
+          "scope": "overall"
+        },
+        "night_hr": {
+          "n": 28,
+          "median": 60.1,
+          "last7_mean": 63.3,
+          "scope": "overall"
+        }
+      },
+      "metrics_used": [
+        {
+          "metric": "hrv_ms",
+          "value": 49.0,
+          "reference": 57.0,
+          "change_pct": -14.0
+        },
+        {
+          "metric": "resting_hr",
+          "value": 58.0,
+          "reference": 54.0,
+          "delta_bpm": 4.0
+        },
+        {
+          "metric": "sleep_hours",
+          "value": 7.6,
+          "reference": 7.26
+        }
+      ],
+      "warnings": [
+        "hrv_baja_10pct"
+      ],
+      "recommendation": "Interpretar junto con dolor, sensaciones, RPE y rendimiento; no es un diagnóstico.",
+      "limitations": [
+        "No mide fatiga neuromuscular directamente.",
+        "Puntuación heurística no validada clínicamente.",
+        "No suma valores Garmin + Intervals del mismo día."
+      ],
+      "v23": {
+        "version": "2.3.1",
+        "shift_context": "free",
+        "sleep_integrity": {
+          "main_sleep_confirmed": true,
+          "main_sleep_minutes": 456,
+          "unconfirmed_separate_events": 0,
+          "unconfirmed_separate_minutes": 0,
+          "overlapping_body_battery_events": 1,
+          "minutes_added_to_sleep": 0,
+          "policy": "Body Battery sleep events are candidates only; never add to confirmed Garmin sleep."
+        },
+        "sleep_score_provenance": {
+          "confirmed_sleep_score": 81.0,
+          "readiness_sleep_field": 81.0,
+          "status": "close_values",
+          "policy": "Use the confirmed sleep-detail score for the recovery model, not the training-readiness component."
+        },
+        "subjective_checkin": "not_provided",
+        "subjective_values_exported": false,
+        "intensity_guardrail": "use_v22_guidance",
+        "reason_codes": [
+          "live_measurement_uncertain"
+        ],
+        "baseline_caution": "standard",
+        "note": "V2.3.1 reliability overlay; the V2.2 baseline score is retained unless invalid measurements or a restrictive private guardrail block clearance.",
+        "measurement_provenance": {
+          "sources": {
+            "confirmed_sleep": {
+              "state": "recent",
+              "measured_at": "2026-12-10T08:15:10+01:00",
+              "age_minutes": 519.4,
+              "basis": "confirmed_sleep_end",
+              "garmin_episode_confirmed": true
+            },
+            "sleep_hrv": {
+              "state": "recent",
+              "measured_at": "2026-12-10T08:12:02+01:00",
+              "age_minutes": 522.6,
+              "basis": "actual_sleep_hrv_sample"
+            },
+            "heart_rate_live": {
+              "state": "delayed",
+              "measured_at": "2026-12-10T15:16:00+01:00",
+              "age_minutes": 98.6,
+              "basis": "actual_hr_sample"
+            },
+            "body_battery_live": {
+              "state": "delayed",
+              "measured_at": "2026-12-10T14:57:00+01:00",
+              "age_minutes": 117.6,
+              "basis": "actual_body_battery_sample"
+            },
+            "resting_hr_summary": {
+              "state": "daily_summary_not_instantaneous",
+              "measured_at": null,
+              "age_minutes": null,
+              "basis": "daily_resting_hr_summary"
+            }
+          },
+          "invalid_core_episode": false,
+          "live_data_limited": true,
+          "limited_live_metrics": [
+            "heart_rate_live",
+            "body_battery_live"
+          ],
+          "note": "Measurement timestamps are independent from file generation times. Nightly HRV is expected during sleep, not continuously."
+        },
+        "sleep_fragmentation": {
+          "main_sleep_is_score_source": true,
+          "reported_naps_private": false,
+          "reported_naps_excluded_from_core_score": true,
+          "uncertain_events_remain_unconfirmed": true,
+          "validation": "not_supplied_or_not_verified",
+          "note": "User-confirmed extra naps may inform discussion but are not merged with Garmin HRV, stages or sleep-score baselines."
+        },
+        "training_guidance": {
+          "guidance_level": "conservative",
+          "session_types": {
+            "heavy_strength": "submaximal_technique_no_maximum",
+            "olympic_lifting": "controlled_technique_only",
+            "high_intensity_metcon": "scale_and_verify_warmup",
+            "easy_aerobic": "light_to_moderate_by_perceived_effort",
+            "mobility": "usual_light_mobility"
+          },
+          "recent_sessions_with_declared_rpe": 5,
+          "recent_high_rpe_sessions": 2,
+          "note": "Guidance only; no direct measure of neuromuscular readiness, and sleepiness can affect coordination independently of muscle fatigue."
+        }
+      },
+      "input_freshness": {
+        "hrv": true,
+        "sleep": true,
+        "heart_rate": true
+      }
+    },
+    "convergence_alert": {
+      "severity": "none",
+      "signal_count": 1,
+      "signals": [
+        {
+          "signal": "resting_hr_high",
+          "value": 58.0,
+          "robust_z": 1.35,
+          "baseline_n": 28,
+          "baseline_source": "fused_recovery_history",
+          "baseline_scope": "overall",
+          "domain": "cardiovascular"
+        }
+      ],
+      "skipped_for_short_baseline": [],
+      "baseline_source": "fused_recovery_history_v2.4",
+      "baseline_scope": "overall",
+      "baseline_metrics": {
+        "hrv_ms": {
+          "n": 28,
+          "median": 57.0,
+          "mad": 8.5,
+          "scope": "overall"
+        },
+        "night_hr": {
+          "n": 28,
+          "median": 60.1,
+          "mad": 3.15,
+          "scope": "overall"
+        },
+        "resting_hr": {
+          "n": 28,
+          "median": 54.0,
+          "mad": 2.0,
+          "scope": "overall"
+        },
+        "sleep_hours": {
+          "n": 28,
+          "median": 7.26,
+          "mad": 0.93,
+          "scope": "overall"
+        },
+        "sleep_score": {
+          "n": 28,
+          "median": 78.5,
+          "mad": 7.0,
+          "scope": "overall"
+        }
+      },
+      "rule": "Alerts require converging signals and at least 7 historical observations per metric. HRV/sleep/resting/night HR use fused recovery history; stress/body battery/recovery time retain Advanced Analytics sources. Thresholds are unchanged and isolated changes are not diagnostic.",
+      "raw_metric_signal_count": 1,
+      "domain_count": 1,
+      "active_domains": [
+        "cardiovascular"
+      ],
+      "domain_summary": {
+        "cardiovascular": {
+          "signal_count": 1,
+          "signals": [
+            "resting_hr_high"
+          ],
+          "strong": false,
+          "strongest_abs_robust_z": 1.35
+        }
+      },
+      "aggregation_version": "domain_convergence_v2.4.2",
+      "aggregation_rule": "Severity is based on independent physiological domains, not raw metric count. Sleep duration + sleep score count once; resting HR + night HR count once; stress + Body Battery count once. Signal thresholds are unchanged."
+    }
+  },
+  "recovery_assessment_v2": {
+    "generated_at": "2026-12-10T16:54:36.700168+01:00",
+    "methodology_version": "recovery-reliability-v2.3.1",
+    "state": "assessed",
+    "status": "yellow",
+    "score": 68,
+    "confidence": "high",
+    "reason": null,
+    "missing_essential": [],
+    "fresh_sources": true,
+    "context": "night_sleep",
+    "work_shift_context": "free",
+    "sleep_context": "night_sleep",
+    "current": {
+      "date": "2026-12-10",
+      "hrv_ms": 49.0,
+      "sleep_hours": 7.6,
+      "sleep_score": 81.0,
+      "resting_hr": 58.0,
+      "night_hr": 63.9,
+      "sleep_context": "night_sleep",
+      "sleep_start_local": "2026-12-10T00:32:10+01:00",
+      "sleep_end_local": "2026-12-10T08:15:10+01:00",
+      "sources": {
+        "hrv_ms": "garmin_hrv_timeline",
+        "sleep_hours": "garmin_sleep_history",
+        "sleep_score": "garmin_sleep_history",
+        "resting_hr": "garmin_heart_rate",
+        "night_hr": "garmin_heart_rate"
+      }
+    },
+    "baseline_28d": {
+      "hrv_ms": {
+        "n": 28,
+        "median": 57.0,
+        "last7_mean": 49.43,
+        "scope": "overall"
+      },
+      "sleep_hours": {
+        "n": 28,
+        "median": 7.26,
+        "last7_mean": 6.84,
+        "scope": "overall"
+      },
+      "sleep_score": {
+        "n": 28,
+        "median": 78.5,
+        "last7_mean": 70.14,
+        "scope": "overall"
+      },
+      "resting_hr": {
+        "n": 28,
+        "median": 54.0,
+        "last7_mean": 54.57,
+        "scope": "overall"
+      },
+      "night_hr": {
+        "n": 28,
+        "median": 60.1,
+        "last7_mean": 63.3,
+        "scope": "overall"
+      }
+    },
+    "metrics_used": [
+      {
+        "metric": "hrv_ms",
+        "value": 49.0,
+        "reference": 57.0,
+        "change_pct": -14.0
+      },
+      {
+        "metric": "resting_hr",
+        "value": 58.0,
+        "reference": 54.0,
+        "delta_bpm": 4.0
+      },
+      {
+        "metric": "sleep_hours",
+        "value": 7.6,
+        "reference": 7.26
+      }
+    ],
+    "warnings": [
+      "hrv_baja_10pct"
+    ],
+    "recommendation": "Interpretar junto con dolor, sensaciones, RPE y rendimiento; no es un diagnóstico.",
+    "limitations": [
+      "No mide fatiga neuromuscular directamente.",
+      "Puntuación heurística no validada clínicamente.",
+      "No suma valores Garmin + Intervals del mismo día."
+    ],
+    "v23": {
+      "version": "2.3.1",
+      "shift_context": "free",
+      "sleep_integrity": {
+        "main_sleep_confirmed": true,
+        "main_sleep_minutes": 456,
+        "unconfirmed_separate_events": 0,
+        "unconfirmed_separate_minutes": 0,
+        "overlapping_body_battery_events": 1,
+        "minutes_added_to_sleep": 0,
+        "policy": "Body Battery sleep events are candidates only; never add to confirmed Garmin sleep."
+      },
+      "sleep_score_provenance": {
+        "confirmed_sleep_score": 81.0,
+        "readiness_sleep_field": 81.0,
+        "status": "close_values",
+        "policy": "Use the confirmed sleep-detail score for the recovery model, not the training-readiness component."
+      },
+      "subjective_checkin": "not_provided",
+      "subjective_values_exported": false,
+      "intensity_guardrail": "use_v22_guidance",
+      "reason_codes": [
+        "live_measurement_uncertain"
+      ],
+      "baseline_caution": "standard",
+      "note": "V2.3.1 reliability overlay; the V2.2 baseline score is retained unless invalid measurements or a restrictive private guardrail block clearance.",
+      "measurement_provenance": {
+        "sources": {
+          "confirmed_sleep": {
+            "state": "recent",
+            "measured_at": "2026-12-10T08:15:10+01:00",
+            "age_minutes": 519.4,
+            "basis": "confirmed_sleep_end",
+            "garmin_episode_confirmed": true
+          },
+          "sleep_hrv": {
+            "state": "recent",
+            "measured_at": "2026-12-10T08:12:02+01:00",
+            "age_minutes": 522.6,
+            "basis": "actual_sleep_hrv_sample"
+          },
+          "heart_rate_live": {
+            "state": "delayed",
+            "measured_at": "2026-12-10T15:16:00+01:00",
+            "age_minutes": 98.6,
+            "basis": "actual_hr_sample"
+          },
+          "body_battery_live": {
+            "state": "delayed",
+            "measured_at": "2026-12-10T14:57:00+01:00",
+            "age_minutes": 117.6,
+            "basis": "actual_body_battery_sample"
+          },
+          "resting_hr_summary": {
+            "state": "daily_summary_not_instantaneous",
+            "measured_at": null,
+            "age_minutes": null,
+            "basis": "daily_resting_hr_summary"
+          }
+        },
+        "invalid_core_episode": false,
+        "live_data_limited": true,
+        "limited_live_metrics": [
+          "heart_rate_live",
+          "body_battery_live"
+        ],
+        "note": "Measurement timestamps are independent from file generation times. Nightly HRV is expected during sleep, not continuously."
+      },
+      "sleep_fragmentation": {
+        "main_sleep_is_score_source": true,
+        "reported_naps_private": false,
+        "reported_naps_excluded_from_core_score": true,
+        "uncertain_events_remain_unconfirmed": true,
+        "validation": "not_supplied_or_not_verified",
+        "note": "User-confirmed extra naps may inform discussion but are not merged with Garmin HRV, stages or sleep-score baselines."
+      },
+      "training_guidance": {
+        "guidance_level": "conservative",
+        "session_types": {
+          "heavy_strength": "submaximal_technique_no_maximum",
+          "olympic_lifting": "controlled_technique_only",
+          "high_intensity_metcon": "scale_and_verify_warmup",
+          "easy_aerobic": "light_to_moderate_by_perceived_effort",
+          "mobility": "usual_light_mobility"
+        },
+        "recent_sessions_with_declared_rpe": 5,
+        "recent_high_rpe_sessions": 2,
+        "note": "Guidance only; no direct measure of neuromuscular readiness, and sleepiness can affect coordination independently of muscle fatigue."
+      }
+    },
+    "input_freshness": {
+      "hrv": true,
+      "sleep": true,
+      "heart_rate": true
+    }
+  },
+  "readiness_hybrid": {
+    "score": 72,
+    "raw_score_before_guardrails": 72,
+    "status": "yellow",
+    "recommended_volume": "individualizar; evitar sesión máxima sin confirmar",
+    "recommendation": "moderate",
+    "garmin_score": 56,
+    "garmin_level": "MODERATE",
+    "local_score": 82,
+    "local_confidence": "high",
+    "weights": {
+      "garmin": 0.4,
+      "local": 0.6
+    },
+    "source_mode": "hybrid",
+    "recovery_time_hours": 16.8,
+    "guardrails_applied": [
+      "recovery_reliability_gate"
+    ],
+    "note": "V2.2: score compatible, no indicador fisiológico independiente. Para decidir usar recovery_assessment_v2.state, status y confidence.",
+    "score_before_recovery_guardrail": 72,
+    "intensity_guidance": "Evaluación provisional o limitada: adaptar carga a síntomas, calentamiento y RPE.",
+    "confidence": "high",
+    "recovery_assessment_state": "assessed"
+  },
+  "recovery_fused_baseline_28d": {
+    "hrv_ms": {
+      "n": 28,
+      "median": 57.0,
+      "last7_mean": 49.43,
+      "scope": "overall"
+    },
+    "sleep_hours": {
+      "n": 28,
+      "median": 7.26,
+      "last7_mean": 6.84,
+      "scope": "overall"
+    },
+    "sleep_score": {
+      "n": 28,
+      "median": 78.5,
+      "last7_mean": 70.14,
+      "scope": "overall"
+    },
+    "resting_hr": {
+      "n": 28,
+      "median": 54.0,
+      "last7_mean": 54.57,
+      "scope": "overall"
+    },
+    "night_hr": {
+      "n": 28,
+      "median": 60.1,
+      "last7_mean": 63.3,
+      "scope": "overall"
+    }
+  },
+  "recovery_baseline_policy": {
+    "version": "2.4.2",
+    "canonical_for_recovery_reports": "recovery_assessment.baseline_28d",
+    "convergence_history": "fused_recovery_history_v2.4",
+    "convergence_aggregation": "independent_domains",
+    "aggregation_version": "domain_convergence_v2.4.2",
+    "source": "fused Garmin timelines + Intervals fallback",
+    "excludes_current_day": true,
+    "scoring_changed": false,
+    "thresholds_changed": false,
+    "aggregation_changed": true,
+    "note": "Recovery-sensitive signals still use fused history with the same thresholds, but convergence severity is now based on independent domains so correlated metrics are not double-counted. Recovery Score and Hybrid Readiness scoring are unchanged."
+  },
+  "recovery_data_coverage": {
+    "hrv_ms": {
+      "days_present": 28,
+      "days_expected": 28,
+      "pct": 100.0
+    },
+    "sleep_hours": {
+      "days_present": 28,
+      "days_expected": 28,
+      "pct": 100.0
+    },
+    "sleep_score": {
+      "days_present": 28,
+      "days_expected": 28,
+      "pct": 100.0
+    },
+    "resting_hr": {
+      "days_present": 28,
+      "days_expected": 28,
+      "pct": 100.0
+    }
   }
 }
