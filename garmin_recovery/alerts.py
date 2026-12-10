@@ -11,6 +11,9 @@ Un único issue abierto a la vez («⚠️ Garmin Recovery: atención necesaria�
   activos en una marca oculta, comenta solo si cambian y se cierra cuando no queda ninguno.
 
 GitHub notifica los issues nuevos al propietario (mención). Nunca bloquea la cadena.
+
+V9.10: en la vigilancia programada, un problema nuevo (franja perdida, informe atrasado, Garmin o Intervals
+desconectados) también avisa al móvil por ntfy si hay tema configurado, una sola vez por problema.
 """
 from __future__ import annotations
 
@@ -173,12 +176,21 @@ def _active_keys(api, repo, token, issue) -> set[str]:
 
 
 def sync_issue(found: list[dict], repo: str, token: str, owner: str, scope: str = "chain",
-               api=None, run_url: str = "") -> str:
-    """Abre, comenta o cierra el issue de aviso. Devuelve la acción realizada."""
+               api=None, run_url: str = "", on_new=None) -> str:
+    """Abre, comenta o cierra el issue de aviso. Devuelve la acción realizada.
+
+    ``on_new`` (V9.10) recibe los textos de los problemas que no estaban activos antes.
+    """
     api = api or _api
     current = _find_issue(api, repo, token)
     previous = _active_keys(api, repo, token, current) if current else set()
     texts = {p["key"]: p["text"] for p in found}
+    fresh = [texts[k] for k in sorted(texts) if k not in previous]
+    if fresh and on_new is not None:
+        try:
+            on_new(fresh)
+        except Exception as exc:  # noqa: BLE001 — el aviso al móvil nunca impide actualizar el issue
+            print(json.dumps({"notify": "error", "detail": type(exc).__name__}))
     active = {k for k in previous if not _in_scope(k, scope)} | set(texts)
     tail = f"\n\n[Ejecución]({run_url})" if run_url else ""
     marker = f"\n\n<!-- garmin-keys:{','.join(sorted(active))} -->"
@@ -204,6 +216,18 @@ def sync_issue(found: list[dict], repo: str, token: str, owner: str, scope: str 
     return "ok"
 
 
+def phone_message(texts: list[str]) -> dict:
+    """V9.10: aviso al móvil con los problemas nuevos de la vigilancia (sin datos fisiológicos)."""
+    clean = [re.sub(r"[*`]", "", t) for t in texts][:4]
+    return {"title": "Garmin Recovery necesita atención", "message": "\n".join("• " + t for t in clean)[:900],
+            "priority": 4, "tags": ["warning"], "click": "https://github.com/CarpetoX/garmin-recovery/issues"}
+
+
+def _phone_sender(topic: str, server: str):
+    from .notify import send
+    return lambda texts: send(phone_message(texts), topic, server)
+
+
 def main(root: str = ".", scope: str = "chain") -> int:
     token, repo = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
     owner = os.environ.get("GITHUB_REPOSITORY_OWNER") or (repo or "/").split("/")[0]
@@ -214,7 +238,10 @@ def main(root: str = ".", scope: str = "chain") -> int:
         if not token or not repo:
             print(json.dumps({"alert": "sin_credenciales", "problems": [p["key"] for p in found]}))
             return 0
-        action = sync_issue(found, repo, token, owner, scope=scope, run_url=run_url)
+        topic = (os.environ.get("NTFY_TOPIC") or "").strip()
+        on_new = (_phone_sender(topic, os.environ.get("NTFY_SERVER") or "https://ntfy.sh")
+                  if scope == "watchdog" and topic else None)
+        action = sync_issue(found, repo, token, owner, scope=scope, run_url=run_url, on_new=on_new)
     except Exception as exc:  # noqa: BLE001 — un aviso nunca bloquea la cadena
         print(json.dumps({"alert": "error", "detail": f"{type(exc).__name__}: {exc}"[:200]}))
         return 0

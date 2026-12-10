@@ -127,6 +127,7 @@ jobs:
         timeout-minutes: 2
         env:
           GH_TOKEN: ${{ github.token }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python -m garmin_recovery alert --scope watchdog
 
       - name: Commit diagnostics and report
