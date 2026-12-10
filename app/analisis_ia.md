@@ -1,36 +1,27 @@
-<!-- cycle_id: 2026-12-09-2245 -->
-**En breve:** Recuperación buena según el modelo oficial, pero la carga acumulada pide controlar la intensidad.
-🟢 Recuperación oficial 88/100 (confianza alta)
-🌙 Sueño 7,9 h, puntuación 82
-🏋️ Carga 7 días: 241 en 14 sesiones (+16 % vs. semana previa)
-❤️ HRV de hoy 63 ms (media 7 días 48,3 ms, dentro de tu rango normal 47,2–59,5)
-Orientación: mañana sin turno registrado; entrena con control (RPE ≤ 7, volumen 70–80 %) y prioriza dormir.
+<!-- cycle_id: 2026-12-10-0830 -->
+**En breve:** Datos de hoy aún incompletos: el sueño no está confirmado, así que no se autoriza intensidad alta.
+🟢 Recuperación oficial 63/100 (confianza baja), 25 puntos menos que ayer (88)
+🌙 Sueño 7,6 h, puntuación 81
+🏋️ Carga 7 días: 220 en 11 sesiones (-3,5 % vs. semana previa)
+❤️ Alerta: FC en reposo 59 lpm, +3 sobre tu mediana
+Orientación: hoy libre de turno; técnica ligera o movilidad, RPE ≤ 6. Mañana turno M.
 
-## Qué explica la puntuación
-- ↑ HRV de hoy 63 ms; media 7 días −9 % vs. tu base (53 ms), aún en rango normal.
-- ↑ FC reposo 55 lpm (−1 vs. mediana); nocturna 59,7 lpm.
-- ↓ Sueño: 7,9 h, pero deuda de 3,5 h en 3 noches.
-- → Estrés Garmin ayer 30 (mediana 33). Lo que más pesa en contra es la carga: forma −101 % (riesgo alto), ATL 35,1 / CTL 17,5.
+**Qué explica la puntuación.** La HRV (49 ms; media de 7 días 49,6 ms) está dentro de tu rango normal (46,2–60,8 ms), pero por debajo de tu base de 53 ms. La FC en reposo (59 lpm) y la nocturna (63,9 lpm, +2,2) suben. Hay deuda de sueño de 3,5 h en 3 noches y el estrés de ayer fue 36 (mediana 33).
 
-La decisión del día es **ámbar** (la fija el híbrido Garmin + local, 73; Garmin Training Readiness 56). El modelo experimental (72) y el oficial (88) darían verde, pero se aplica el más conservador.
+**Carga reciente.** sRPE semanal 2674, monotonía 0,96, ACWR 1,38. Forma -78 % (zona de riesgo alto). Última sesión (9/12): sentadilla trasera 140 kg y power clean, RPE 7,0–7,5.
 
-## Carga reciente
-14 sesiones, sRPE 2.881, monotonía 1,11. Hoy: WOD EMOM (RPE 8), halterofilia (7,5) y fuerza de pierna (7). Tres sesiones en un día con forma muy negativa.
+**Prioridades**
+1. Sueño: acuéstate 30–45 min antes y recupera la deuda, sobre todo antes de un turno.
+2. Intensidad: evita dos días duros seguidos; hoy 31 % de tus sesiones fueron RPE ≥ 8. Deja ≥ 48 h entre esfuerzos máximos.
+3. Sensaciones: regístralas en Intervals.icu (0 de los últimos 14 días) para contrastar los números del reloj.
 
-## 3 prioridades
-1. **Sueño:** objetivo 8,5 h esta noche para recuperar parte de la deuda; acostarte 30–45 min antes.
-2. **Distribución de intensidad:** 12 de 36 sesiones con RPE ≥ 8 (33 %) y 5 veces dos días duros seguidos; intercala RPE 5–6 y deja ≥ 48 h entre esfuerzos máximos.
-3. **Sensaciones:** regístralas en Intervals (0 de 14 días) para contrastar los números del reloj.
-
-## Plan 7 días (respeta ámbar hoy)
-- Mié–Jue: suave/técnica, RPE ≤ 7, −20–30 % volumen; sin series al fallo ni WOD máximos.
-- Vie: según turno M; sesión moderada, RPE 6.
-- Sáb: libre/movilidad, sueño largo.
-- Dom: una sesión dura (RPE 8) solo si la decisión de ese día es verde.
-- Lun: suave o aeróbico RPE 5–6.
-- Mar: fuerza o WOD moderado, RPE ≤ 7.
-- Cada noche: 7,5–8,5 h de sueño.
-
-Informe completo: https://github.com/CarpetoX/garmin-recovery/blob/main/app/informe.md
+**Plan de 7 días** (el de hoy depende de reevaluar tras confirmar el sueño)
+- Jue 10: suave/movilidad, RPE ≤ 6.
+- Vie 11 (turno M): moderada, por la tarde.
+- Sáb 12: exigente solo si el sueño y la FC se normalizan.
+- Dom 13: moderada.
+- Lun 14: exigente, si la decisión del día lo permite.
+- Mar 15: moderada.
+- Mié 16: suave y sueño temprano (hay turno MT).
 
 _Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico._
