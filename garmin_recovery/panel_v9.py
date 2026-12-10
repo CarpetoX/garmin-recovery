@@ -753,7 +753,9 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                line_chart(wb28, [("wb", "Bienestar (encuesta)", "s4"), ("rec", "Recuperación oficial", "s1")], h=170, w=420)
                if sum(1 for r in wb28 if r["wb"] is not None) >= 2 else
                '<p class="muted">Aparecerá cuando haya al menos dos días con encuesta completa.</p>', "28 días")
-    tsum = co.tests_summary(co.load_tests(root), today)
+    t_entries = co.load_tests(root)
+    tsum = co.tests_summary(t_entries, today)
+    nxt = co.next_aerobic_test(t_entries, today)  # V9.13: la prueba aeróbica que toca
     t_rows = ""
     for r in tsum:
         chg = ""
@@ -767,8 +769,14 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                    f'última {ddmm(r["last_date"])}{" · <em class=due>toca repetirlo</em>" if r["due"] else ""}</small></div><span></span>'
                    f'<div class="mx1-v">{esc(co.fmt_value(r["last"], r["unit"]))}{chg}</div></div>')
     battery = "".join(f'<li><b>{esc(n)}</b> · {esc(d)}</li>' for n, _, _, d in co.TESTS.values())
+    nxt_txt = ""
+    if nxt:
+        why = {"first": "Para saber si mejora tu forma aeróbica hace falta una primera referencia",
+               "new": "Para completar tus referencias aeróbicas",
+               "due": f"Hace {nxt['days_since']} días de la última vez: toca repetirla"}[nxt["reason"]]
+        nxt_txt = takeaway(f'{why}: <b>{esc(nxt["name"])}</b> ({esc(nxt["desc"])}). Dime el resultado y lo comparo con el siguiente.', "")
     tests = card("¿Mejoro en las pruebas de referencia?",
-                 (t_rows or '<p class="hint">Aún no hay tests. Cada 6–8 semanas, haz uno o varios de esta batería y dímelo («test Fran 4:12») para comparar de verdad.</p>')
+                 nxt_txt + (t_rows or '<p class="hint">Aún no hay tests. Cada 6–8 semanas, haz uno o varios de esta batería y dímelo («test Fran 4:12») para comparar de verdad.</p>')
                  + f'<details><summary>La batería de tests</summary><ul class="obs">{battery}</ul></details>',
                  "lo único que demuestra progreso: repetir la misma prueba")
     gp = garmin_performance(ext)

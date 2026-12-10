@@ -4,7 +4,8 @@
   aparte y marcada como estimada; no cambia el sRPE oficial ni tu decisión de no puntuar esas sesiones.
 - Semanas completas (lunes–domingo) con carga oficial + estimada y aviso orientativo de semana de descarga.
 - Días post-TN: comparación mes a mes de recuperación y RPE frente al resto de días, y aviso para hoy.
-- Tests de referencia periódicos (tests_registro.json): catálogo, mejor marca, cambio y próximo test sugerido.
+- Tests de referencia periódicos (tests_registro.json y filas de la hoja con «benchmark»): catálogo, mejor marca,
+  cambio y próximo test sugerido (V9.13: con pruebas aeróbicas y la que toca hacer).
 """
 from __future__ import annotations
 
@@ -176,7 +177,13 @@ TESTS = {  # clave: (nombre, unidad, mejor = "low" | "high", descripción)
     "sentadilla_3rm": ("Sentadilla trasera 3RM", "kg", "high", "3 repeticiones máximas"),
     "peso_muerto_3rm": ("Peso muerto 3RM", "kg", "high", "3 repeticiones máximas"),
     "banca_3rm": ("Press banca 3RM", "kg", "high", "3 repeticiones máximas"),
+    # V9.13: pruebas de motor aeróbico (forma física general), para repetir cada 6–8 semanas
+    "cindy": ("Cindy", "reps", "high", "AMRAP 20 min: 5 dominadas, 10 flexiones, 15 sentadillas al aire (total de repeticiones)"),
+    "jackie": ("Jackie", "s", "low", "1000 m remo, 50 thrusters 20 kg, 30 dominadas"),
+    "karen": ("Karen", "s", "low", "150 wall balls 9 kg"),
+    "remo_2000": ("Remo 2000 m", "s", "low", "2000 m a ritmo de prueba"),
 }
+AEROBIC = ("helen", "cindy", "jackie", "karen", "remo_2000")  # V9.13: los que mejor reflejan la forma aeróbica
 TESTS_FILE = "tests_registro.json"
 
 
@@ -184,16 +191,73 @@ def load_tests(root: str | Path) -> list[dict]:
     try:
         data = json.loads((Path(root) / TESTS_FILE).read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        return []
+        data = None
     e = data.get("entries") if isinstance(data, dict) else None
     if not isinstance(e, list):
-        return []
+        e = []
     out = []
     for x in e:
         v = _f(x.get("value")) if isinstance(x, dict) else None
         if isinstance(x, dict) and x.get("test") in TESTS and _d(x.get("date")) and v is not None and abs(v) < 1e7:
             out.append(dict(x, date=_d(x["date"]), value=v, scaled=x.get("scaled") if isinstance(x.get("scaled"), str) else ""))
+    return out + sheet_tests(root)  # V9.13: también los marcados como benchmark en la hoja
+
+
+def sheet_tests(root: str | Path) -> list[dict]:
+    """V9.13: tests apuntados en la hoja: filas con ``"benchmark": "<clave>"`` en el Detalle JSON.
+
+    Valor: tiempo oficial (``finish_time_seconds``) si el test es por tiempo y se terminó; repeticiones totales
+    (``performed.total_reps``) si es por repeticiones; ``benchmark_load_kg`` si es por carga.
+    """
+    try:
+        tf = json.loads((Path(root) / "training_feedback.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    out = []
+    for r in (tf.get("source_rows_AH") if isinstance(tf, dict) else None) or []:
+        if not isinstance(r, dict):
+            continue
+        try:
+            d = json.loads(r.get("Detalle JSON") or "{}")
+        except (TypeError, ValueError):
+            continue
+        key = d.get("benchmark") if isinstance(d, dict) else None
+        if key not in TESTS or not _d(r.get("Fecha")):
+            continue
+        unit = TESTS[key][1]
+        perf = d.get("performed") if isinstance(d.get("performed"), dict) else {}
+        if unit == "s":
+            v = _f(d.get("finish_time_seconds")) if perf.get("completed", True) is not False else None
+        elif unit == "reps":
+            v = _f(perf.get("total_reps"))
+        else:
+            v = _f(d.get("benchmark_load_kg"))
+        if v is None or abs(v) >= 1e7:
+            continue
+        out.append({"date": _d(r["Fecha"]), "test": key, "value": v, "source": "sheet",
+                    "scaled": d.get("scaled") if isinstance(d.get("scaled"), str) else ""})
     return out
+
+
+def next_aerobic_test(entries: list[dict], today: str) -> dict | None:
+    """V9.13: la prueba aeróbica que toca: la primera sin hacer o la que más tiempo lleva sin repetirse (≥ 8 semanas)."""
+    t = _date.fromisoformat(today)
+    last: dict[str, str] = {}
+    for e in entries:
+        if e.get("test") in AEROBIC and str(e.get("date")) > last.get(e["test"], ""):
+            last[e["test"]] = str(e["date"])
+    never = [k for k in AEROBIC if k not in last]
+    if not last and never:
+        k = never[0]
+        return {"test": k, "name": TESTS[k][0], "desc": TESTS[k][3], "reason": "first", "days_since": None}
+    due = sorted(((t - _date.fromisoformat(d)).days, k) for k, d in last.items())
+    if due and due[-1][0] >= TEST_EVERY_DAYS:
+        k = due[-1][1]
+        return {"test": k, "name": TESTS[k][0], "desc": TESTS[k][3], "reason": "due", "days_since": due[-1][0]}
+    if never:
+        k = never[0]
+        return {"test": k, "name": TESTS[k][0], "desc": TESTS[k][3], "reason": "new", "days_since": None}
+    return None
 
 
 def record_test(root: str | Path, day: str, test: str, value: float, note: str | None = None, scaled: str | None = None) -> dict:
