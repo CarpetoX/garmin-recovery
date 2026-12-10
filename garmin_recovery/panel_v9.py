@@ -786,12 +786,72 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                       'se basan en carrera, no en CrossFit.</p>') if gp else '<p class="muted">Aún no han llegado datos del panel de rendimiento de Garmin.</p>')
     tab_pro = (records_card + '<div class="grid">' + maxes + tests + "</div>" + olympic + longterm_card(root, today) + gp_card + '<div class="grid">' + skills + weight + "</div>" + wbc)
 
+    # =================== V9.14: pestaña Rendimiento
+    rd = ex.get("rendimiento") or {}
+    cmpd = rd.get("compare") or {}
+    c_rows = ""
+    for r in cmpd.get("rows") or []:
+        dec = 0 if r["key"] in ("kg_total", "srpe") else 1
+        d = r["delta"]
+        cls = "up" if r["good"] else ("down" if r["good"] is False else "")
+        c_rows += (f'<tr><td>{esc(r["name"])}</td><td class="num">{num(r["before"], dec)}</td><td class="num"><b>{num(r["now"], dec)}</b></td>'
+                   + (f'<td class="num"><span class="{cls}">{"+" if d > 0 else "−"}{num(abs(d), dec)}{(" " + esc(r["unit"])) if r["unit"] else ""}</span></td></tr>'
+                      if r["good"] is not None else '<td class="num"><span>igual</span></td></tr>'))
+    good_n = sum(1 for r in cmpd.get("rows") or [] if r["good"])
+    cmp_card = card("¿Estoy mejorando?",
+                    (takeaway(f'<b>{good_n}</b> de {len(cmpd.get("rows") or [])} indicadores van mejor que al principio.', "ok" if good_n * 2 >= len(cmpd.get("rows") or [1]) else "warn")
+                     + '<table class="tbl"><thead><tr><th>Media semanal</th><th>Al principio</th><th>Ahora</th><th>Cambio</th></tr></thead>'
+                     f'<tbody>{c_rows}</tbody></table>'
+                     f'<p class="muted">Semanas del {ddmm(cmpd.get("before_from"))} al {ddmm(_date.fromisoformat(cmpd["before_to"]) + timedelta(days=6)) if cmpd.get("before_to") else "—"} '
+                     f'frente a las del {ddmm(cmpd.get("now_from"))} al {ddmm(_date.fromisoformat(cmpd["now_to"]) + timedelta(days=6)) if cmpd.get("now_to") else "—"}. '
+                     'La FC en reposo cuanto más baja mejor; el resto, cuanto más alto. Son tendencias, no causas.</p>')
+                    if c_rows else '<p class="muted">Hacen falta al menos 8 semanas completas de registro para comparar.</p>',
+                    "tus primeras 4 semanas completas frente a las 4 últimas")
+    wk = [w for w in rd.get("weeks") or [] if w.get("sessions")]
+    hi = max((w["kg_total"] for w in wk), default=0) or 1
+    k_rows = ""
+    for w in wk:
+        m = _date.fromisoformat(w["monday"])
+        k_rows += (f'<div class="wk"><span class="wk-l">{m.day} {MES[m.month - 1]}</span><span class="wk-t"><i style="width:{w["kg_fuerza"] / hi * 100:.1f}%"></i>'
+                   f'<i class="est" style="width:{w["kg_wod"] / hi * 100:.1f}%"></i></span><span class="wk-v">{num(w["kg_total"] / 1000, 1)}k</span>'
+                   f'<span class="wk-s">{w["days"]} días · {_ses(w["sessions"])} · carga {num(w["srpe"])}'
+                   + (f' · {w["wod_sin_kg"]} WOD sin kg apuntados' if w["wod_sin_kg"] else "") + (" · semana en curso" if w["partial"] else "") + '</span></div>')
+    kg_card = card("¿Cuánto muevo cada semana?",
+                   (f'<div class="wks">{k_rows}</div><p class="legend"><span><i class="sw s1b"></i>fuerza y halterofilia</span>'
+                    '<span><i class="sw estb"></i>WOD</span></p><p class="muted">Kilos con peso libre (barra, mancuernas, kettlebell, balón, lastre): '
+                    'repeticiones × carga. Sin máquinas ni peso corporal. En los WOD solo cuentan los kg apuntados en la hoja.</p>')
+                   if k_rows else '<p class="muted">Aún no hay semanas con entrenos.</p>', "kg con peso libre por semana")
+    fis = [w for w in rd.get("weeks") or [] if w.get("fc_reposo") is not None or w.get("vfc_ms") is not None]
+    heart_card = card("¿Mejora mi forma aeróbica y mi recuperación?",
+                      line_chart(fis, [("fc_reposo", "FC en reposo (ppm)", "s2")], h=150, w=420)
+                      + line_chart(fis, [("vfc_ms", "VFC nocturna (ms)", "s1")], h=150, w=420)
+                      + '<p class="muted">Medias semanales de Garmin. Una FC en reposo más baja y una VFC más alta suelen acompañar a una '
+                        'mejor forma aeróbica, pero también cambian con el sueño, los turnos y el estrés. Para saberlo de verdad, repite una prueba aeróbica de referencia.</p>',
+                      "media por semana")
+    pj = rd.get("projection") or {}
+    st_txt = {"sin_intento": ("sin intento nuevo", ""), "por_delante": ("por delante", "up"), "en_linea": ("según lo previsto", "up"),
+              "por_detras": ("por detrás", "down")}
+    p_rows = "".join(
+        f'<tr><td>{esc(r["name"])}</td><td class="num"><b>{num(r["now"], 1)}</b> <small>{ddmm(r["now_date"])}</small></td>'
+        f'<td class="num">{num(r["expected"], 1)}</td><td><span class="{st_txt[r["state"]][1]}">{st_txt[r["state"]][0]}</span></td>'
+        f'<td class="num">{num(r["probable"], 1)} <small>({num(r["range"][0], 1)}–{num(r["range"][1], 1)})</small></td></tr>'
+        for r in pj.get("rows") or [])
+    proj_card = card("Halterofilia: ¿voy según lo previsto?",
+                     ('<table class="tbl"><thead><tr><th>Levantamiento</th><th>Mejor single</th><th>Previsto hoy</th><th>Estado</th>'
+                      f'<th>Verano {esc(str(pj.get("target_date", ""))[:4])}</th></tr></thead><tbody>{p_rows}</tbody></table>'
+                      f'<p class="muted">Proyección estimada el {ddmm(pj.get("estimated_on"))} (escenario probable y rango conservador–optimista hasta el '
+                      f'{ddmm(pj.get("target_date"))}); el progreso se frena con el tiempo. Es una estimación, no una medición: '
+                      'el estado compara tu mejor single nuevo con lo previsto para hoy.</p>') if p_rows else
+                     '<p class="muted">Sin proyección guardada.</p>', "mejor single real frente a la curva probable")
+    tab_rend = cmp_card + '<div class="grid">' + kg_card + heart_card + "</div>" + proj_card
+
     # =================== montaje
     cert_ok = ready.get("status") == "ready"
     head = (f'<header class="top"><div><p class="eyebrow">Garmin Recovery</p><h1>{ddmm(today)}</h1></div>'
             f'<div class="chips"><span class="pill {"ok" if cert_ok else "warn"}">{"datos certificados" if cert_ok else "datos sin certificar"}</span>'
             f'<span class="chip">actualizado {hhmm(ready.get("verified_at") or result.get("generated_at"))}</span></div></header>')
-    tabs = [("hoy", "Hoy", tab_hoy), ("recuperacion", "Recuperación", tab_rec), ("entrenos", "Entrenos", tab_ent), ("progreso", "Progreso", tab_pro)]
+    tabs = [("hoy", "Hoy", tab_hoy), ("recuperacion", "Recuperación", tab_rec), ("entrenos", "Entrenos", tab_ent), ("progreso", "Progreso", tab_pro),
+            ("rendimiento", "Rendimiento", tab_rend)]
     nav = '<nav class="tabs" role="tablist">' + "".join(
         f'<a role="tab" href="#{k}" data-t="{k}">{esc(n)}</a>' for k, n, _ in tabs) + "</nav>"
     panes = "".join(f'<div class="pane" id="p-{k}" data-p="{k}">{body}</div>' for k, _, body in tabs)
