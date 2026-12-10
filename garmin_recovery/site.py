@@ -212,6 +212,11 @@ def _live_extras(root: Path, result: dict) -> dict:
         out["athlete_progress"] = athlete_progress.build(root, today)
     except Exception as exc:  # noqa: BLE001 — opcional
         optional_blocks.failed("web:athlete_progress", exc)
+    try:  # V9.14: pestaña Rendimiento (antes y ahora, semana a semana, halterofilia frente a lo previsto)
+        from . import rendimiento
+        out["rendimiento"] = rendimiento.build(root, today, (out.get("athlete_progress") or {}).get("olympic"))
+    except Exception as exc:  # noqa: BLE001 — opcional
+        optional_blocks.failed("web:rendimiento", exc)
     try:  # V8.13: intensidad semanal, recuperación según el turno y contexto de hoy
         from . import recovery_context
         out["recovery_context"] = recovery_context.build(root, result)
