@@ -1,6 +1,6 @@
 # Garmin Recovery · Cierre matinal
 
-Jueves, 10 de diciembre de 2026 · 10:54 · `GR-2026-12-10-1054-45c37f`
+Jueves, 10 de diciembre de 2026 · 10:58 · `GR-2026-12-10-1058-105859`
 
 ```cards
 Decisión|Entrenar con control|RPE máx. 7|yellow
@@ -34,7 +34,7 @@ Carga 7 días|13 sesiones|sRPE 2898|unavailable
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (10:53), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (10:57), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
@@ -151,7 +151,7 @@ Cobertura histórica fusionada (días con dato de 28):
 ### Estrés y Body Battery
 
 - Estrés medio: 26, máximo 81.
-- Body Battery: último valor 59/100, medido a las 08:33 (hace 2 h 21 min: no es una medición nueva).
+- Body Battery: último valor 59/100, medido a las 08:33 (hace 2 h 26 min: no es una medición nueva).
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 24,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -235,7 +235,35 @@ Metros por latido = velocidad (m/min) ÷ FC media. Comparaciones descriptivas en
 
 ## 6. Fuerza, halterofilia y metcons
 
-No hay sesiones con detalle registrado en los últimos 7 días.
+- **10 dic — WOD 7 RFT (TC 12') - wall walk / DB hang clean + S2OH / DB goblet lunges** · RPE 9 · FC media 153 / máx. 178 lpm · TRIMP 4 · ⚠️ RPE alto para tu FC: te costó más de lo habitual en este tipo de sesión
+  7 rondas por tiempo (TC 12'): 3 wall walks + 12 DB hang clean + S2OH (6+6) + 12 DB goblet lunges, mancuerna 22,5 kg. Completado en 11:45. Totales: 21 wall walks, 84 hang clean + S2OH, 84 lunges (3.780 kg). RPE 9. WOD NO GRABADO: la actividad de Garmin son 2,4 min de recuperación iniciados al acabar (FC media 153, máx. 178); FC media del WOD estimada en 150-160 ppm.
+- **10 dic — Fuerza - calentamiento + EMOM 8' shoulder press + push press DB / toes to bar** · RPE 7 · FC media 129 / máx. 154 lpm · TRIMP 15
+  Calentamiento + EMOM 8' (4 rondas): min 1 3 press estricto + 7 push press con dos mancuernas de 22,5 kg; min 2 10 toes to bar. Totales: 12 press, 28 push press (1.800 kg), 40 toes to bar. RPE 7. Garmin 16,8 min.
+- **9 dic — Fuerza - pierna: sentadilla trasera, péndulo, extensión de cuádriceps, curl femoral de pie** · RPE 7 · volumen de barra cuantificado 6380 kg · FC media 119 / máx. 150 lpm · TRIMP 35
+  Sentadilla trasera: 20x20 (barra vacía), 15x40, 12x60, 12x80, 10x100, 8x120, 6x130, 4x140, 10x80 kg (6.780 kg); 3-4 reps en reserva. Péndulo: 12x40, 2x8x60. Extensión de cuádriceps unilateral 20x25, 15x30, 15x35 kg con cada pierna. Curl femoral de pie 10x45, 2x10x50 kg con cada pierna. RPE 7. Garmin 49,4 min.
+- **9 dic — Halterofilia - complex clean pull + hang power clean + power clean 3x1, power clean 3x3,…** · RPE 7,5 · volumen de barra cuantificado 2675 kg · FC media 123 / máx. 162 lpm · TRIMP 41
+  Complex 3x1 cada 1'30": calentamiento 40, 50, 60, 70; efectivas 80, 85, 90 kg (765 kg). Power clean 3x3: 90, 95, 2x100 + 1x105 kg (860 kg). Nuevo máximo de power clean: 105 kg. Push press 3x5: calentamiento 3x40, 3x50, 3x60; efectivas 5x65, 5x70, 5x75 kg (1.050 kg). RPE 7,5. Garmin 50,8 min.
+- **9 dic — WOD EMOM 24' - wall ball / swing americano / burpee-DU** · RPE 8 · FC media 155 / máx. 185 lpm · TRIMP 47
+  EMOM 24' (6 rondas): 20 wall balls 9 kg + 20 swing americano 24 kg + máx. burpees sin salto / máx. DU alternando + 1' descanso. Burpees 17, 15, 14 (46); DU 50, 40, 40 (130). Totales: 120 wall balls (1.080 kg), 120 swings (2.880 kg). RPE 8. Garmin 25,9 min.
+- **9 dic — Calentamiento - WOD** · FC media 124 / máx. 167 lpm · TRIMP 9
+  Calentamiento del WOD. Sin RPE: sesión no puntuada por decisión del atleta. Garmin 10,6 min.
+- **7 dic — Técnica - chest to bar** · FC media 113 / máx. 146 lpm · TRIMP 34
+  Técnica de chest to bar. Sin RPE: sesión no puntuada por decisión del atleta. Garmin 57,7 min.
+- **7 dic — WOD For Time 25-20-15-10-5 - sit-ups / power snatch / push-ups** · RPE 7 · FC media 133 / máx. 171 lpm · TRIMP 12 · ⚠️ RPE alto para tu FC: te costó más de lo habitual en este tipo de sesión
+  25-20-15-10-5 (TC 13'): sit-ups, power snatch 35 kg, push-ups. Terminado en 10:31. Totales: 75 sit-ups, 75 power snatch (2.625 kg), 75 push-ups. RPE 7. Garmin 11,4 min.
+- **7 dic — Halterofilia - power snatch EMOM 90" 5/4/3/2/1 (+ calentamiento)** · RPE 7 · volumen de barra cuantificado 887 kg · FC media 122 / máx. 176 lpm · TRIMP 28
+  Calentamiento + power snatch. Aproximación de 3 reps: barra vacía, 30, 40, 45, 50 kg. EMOM 90": 5x55, 4x58, 3x60, 2x65, 1x70 kg (887 kg). Power snatch más pesado registrado: 70 kg. RPE 7. Garmin 36,3 min.
+- **5 dic — Fuerza - pierna: sentadilla trasera, péndulo, extensión de cuádriceps + isométrica, curl…** · RPE 7 · volumen de barra cuantificado 8020 kg · FC media 119 / máx. 154 lpm · TRIMP 68
+  Sentadilla trasera: 20x20 (barra vacía), 15x40, 12x60, 12x80, 10x100, 8x120, 8x130, 5x140, 4x150, 3x160, 12x80 kg (8.420 kg). Sentadilla péndulo: 12x40, 10x60, 10x70, 8x80. Extensión de cuádriceps unilateral 15x25, 15x30, 15x35 kg con cada pierna, cada serie + 60 s de sentadilla isométrica en pared. Curl femoral tumbado: 12x60, 12x67, 2x8x74. Curl femoral de pie: 4x12x40 kg con cada pierna. Curl femoral sentado: 3x1…
+- **4 dic — Fuerza - pecho: press banca, inclinado con mancuernas, superinclinado isolateral, apertur…** · RPE 6 · volumen de barra cuantificado 4480 kg · FC media 116 / máx. 157 lpm · TRIMP 33
+  Press banca: 50x20 (barra vacía), 30x40, 20x60, 12x70, 8x80, 10x60 kg (5.480 kg). Press inclinado con mancuernas: 10x26, 10x28,5, 2x8x31 kg por mancuerna (2.082 kg). Press superinclinado isolateral: 12x20, 3x8x25 kg por lado (1.680 kg). Aperturas en máquina sentado: 2x10x45, 2x10x50 kg (1.900 kg). Curl de bíceps sentado a 45° con mancuernas, 3 s de bajada, los dos brazos a la vez: 8x16, 3x8x13,5 kg por mancuerna (90…
+- **4 dic — WOD 5 RFT (TC 13') - power clean / chest to bar / DB hang clean + S2OH** · RPE 9 · FC media 159 / máx. 178 lpm · TRIMP 29
+  5 rondas por tiempo (TC 13'): 5 power clean 50 kg + 10 chest to bar + 15 DB hang clean + S2OH con dos mancuernas de 22,5 kg. Resultado: 4 rondas + 5 power clean + 1 chest to bar (126 reps). Totales: 25 power clean (1.250 kg), 41 chest to bar, 60 DB hang clean + S2OH (2.700 kg). RPE 9. Garmin 14,6 min.
+  Para comparar: parecido el 20 nov (AMRAP, RPE 7, 4 rondas + 15 reps · 111 reps en total). Orientativo.
+- **4 dic — Fuerza - Front squat 5x3** · RPE 8 · volumen de barra cuantificado 1710 kg · FC media 127 / máx. 177 lpm · TRIMP 32
+  Calentamiento + front squat. Aproximación de 3 reps: barra vacía, 60, 80, 90, 95 kg. Series efectivas 5x3: 95, 105, 115, 125, 130 kg (1.710 kg). Nuevo mejor 3x: 130 kg. RPE 8. Garmin 35,8 min.
+
+RPE frente a FC: se marcan las sesiones cuyo esfuerzo relativo, ln(sRPE / carga de FC) frente a tu historial del mismo tipo, se aleja ±1,5 desviaciones robustas. Es descriptivo y no cambia la decisión del día.
 
 **Carga de fuerza por patrón**
 
@@ -397,4 +425,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟡 E
 
 ---
 
-Traza: cierre matinal · ciclo 2026-12-10-0830-post-sleep · generado 10/12/2026 10:54 Europe/Madrid · certificado READY · sync_run_id 48499650385.
+Traza: cierre matinal · ciclo 2026-12-10-0830-post-sleep · generado 10/12/2026 10:58 Europe/Madrid · certificado READY · sync_run_id 48499650385.

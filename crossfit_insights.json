@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T10:54:11.597398+01:00",
+  "generated_at": "2026-12-10T10:58:30.694536+01:00",
   "source_measurement_note": "La generación del JSON no es hora de medición",
   "sheet_source": "cycle_snapshot",
   "sheet_error": null,
@@ -1473,7 +1473,7 @@
     "recovery_assessment_state": "assessed"
   },
   "recovery_assessment_v2": {
-    "generated_at": "2026-12-10T10:53:46.046794+01:00",
+    "generated_at": "2026-12-10T10:58:10.333661+01:00",
     "methodology_version": "recovery-reliability-v2.3.1",
     "state": "assessed",
     "status": "yellow",
@@ -1595,26 +1595,26 @@
           "confirmed_sleep": {
             "state": "recent",
             "measured_at": "2026-12-10T08:15:10+01:00",
-            "age_minutes": 158.6,
+            "age_minutes": 163.0,
             "basis": "confirmed_sleep_end",
             "garmin_episode_confirmed": true
           },
           "sleep_hrv": {
             "state": "recent",
             "measured_at": "2026-12-10T08:12:02+01:00",
-            "age_minutes": 161.7,
+            "age_minutes": 166.1,
             "basis": "actual_sleep_hrv_sample"
           },
           "heart_rate_live": {
             "state": "delayed",
             "measured_at": "2026-12-10T08:46:00+01:00",
-            "age_minutes": 127.8,
+            "age_minutes": 132.2,
             "basis": "actual_hr_sample"
           },
           "body_battery_live": {
             "state": "delayed",
             "measured_at": "2026-12-10T08:33:00+01:00",
-            "age_minutes": 140.8,
+            "age_minutes": 145.2,
             "basis": "actual_body_battery_sample"
           },
           "resting_hr_summary": {
@@ -1661,6 +1661,1870 @@
     }
   },
   "activities": [
+    {
+      "activity_id": "i220755481",
+      "date": "2026-12-10",
+      "context": "free",
+      "name": "HIIT",
+      "manual_match": "sheet_id",
+      "manual_blocks": [
+        {
+          "activity": "WOD 7 RFT (TC 12') - wall walk / DB hang clean + S2OH / DB goblet lunges",
+          "rpe": 9.0,
+          "notes": "7 rondas por tiempo (TC 12'): 3 wall walks + 12 DB hang clean + S2OH (6+6) + 12 DB goblet lunges, mancuerna 22,5 kg. Completado en 11:45. Totales: 21 wall walks, 84 hang clean + S2OH, 84 lunges (3.780 kg). RPE 9. WOD NO GRABADO: la actividad de Garmin son 2,4 min de recuperación iniciados al acabar (FC media 153, máx. 178); FC media del WOD estimada en 150-160 ppm.",
+          "sensations": "",
+          "detail_json": {
+            "schema_version": 1,
+            "source": "user_in_chat",
+            "type": "metcon",
+            "format": "7 RFT",
+            "time_cap_seconds": 720,
+            "rounds": 7,
+            "garmin_activity_id": "i220755481",
+            "rpe": 9,
+            "recording": {
+              "complete": false,
+              "actual_seconds": 705,
+              "what_was_recorded": "solo ~2 min de recuperación, iniciada al terminar el WOD",
+              "garmin_moving_seconds": 141,
+              "garmin_hr_avg_bpm_post_wod": 153,
+              "garmin_hr_max_bpm_post_wod": 178
+            },
+            "recorded_garmin_minutes": 2.35,
+            "prescribed_round": [
+              {
+                "name": "wall walk",
+                "reps": 3
+              },
+              {
+                "name": "DB hang clean + shoulder to overhead",
+                "reps": 12,
+                "reps_per_side": 6,
+                "load_kg": 22.5,
+                "load_unit": "kg_mancuerna"
+              },
+              {
+                "name": "DB goblet lunges alternas",
+                "reps": 12,
+                "load_kg": 22.5,
+                "load_unit": "kg_mancuerna"
+              }
+            ],
+            "finish_time_seconds": 705,
+            "performed": {
+              "completed": true,
+              "score": "11:45",
+              "totals": {
+                "wall_walk_reps": 21,
+                "db_hang_clean_s2oh_reps": 84,
+                "db_goblet_lunge_reps": 84
+              },
+              "db_volume_kg": 3780
+            },
+            "hr_estimate": {
+              "estimated": true,
+              "avg_bpm_range": [
+                150,
+                160
+              ],
+              "basis": "FC máx. 178 ppm justo al terminar (grabación posterior) y relación media/máx. de tus WOD con RPE 9 (≈0,87)"
+            },
+            "notes": "7 rondas por tiempo (TC 12'): 3 wall walks + 12 DB hang clean + S2OH (6 por mano) + 12 DB goblet lunges alternas, mancuerna de 22,5 kg. Completado en 11:45. RPE 9. El WOD no se grabó: la actividad de Garmin son ~2 min iniciados al acabar (FC media 153, máx. 178). La FC del WOD es una estimación, no una medición."
+          },
+          "minimum_verified_volume_kg": null,
+          "volume_complete": false,
+          "structured_sets_known": 0,
+          "structured_sets_total": 0
+        }
+      ],
+      "manual_rpe_conflict": false,
+      "rpe_used": 9.0,
+      "rpe_interval": null,
+      "rpe_disagreement": false,
+      "recorded_minutes": 2.35,
+      "srpe_using_recorded_minutes": 105.8,
+      "srpe_caveat": "Duración real declarada en la hoja: Garmin no grabó la sesión entera.",
+      "external_work": {
+        "distance_m": null,
+        "reps": null,
+        "strength_volume_kg": null
+      },
+      "internal_load_not_additive": {
+        "trimp": 3.9869921,
+        "intervals_load": 2.0,
+        "hr_load": 2.0
+      },
+      "heart_rate": {
+        "average": 153.0,
+        "max": 178.0
+      },
+      "efficiency": "insufficient_matched_repeated_workouts",
+      "neuromuscular_fatigue": "not_directly_measured",
+      "scored_minutes": 11.75,
+      "not_fully_recorded": true
+    },
+    {
+      "activity_id": "i220745695",
+      "date": "2026-12-10",
+      "context": "free",
+      "name": "HIIT",
+      "manual_match": "sheet_id",
+      "manual_blocks": [
+        {
+          "activity": "Fuerza - calentamiento + EMOM 8' shoulder press + push press DB / toes to bar",
+          "rpe": 7.0,
+          "notes": "Calentamiento + EMOM 8' (4 rondas): min 1 3 press estricto + 7 push press con dos mancuernas de 22,5 kg; min 2 10 toes to bar. Totales: 12 press, 28 push press (1.800 kg), 40 toes to bar. RPE 7. Garmin 16,8 min.",
+          "sensations": "",
+          "detail_json": {
+            "schema_version": 1,
+            "source": "user_in_chat",
+            "type": "strength",
+            "format": "EMOM 8' (+ calentamiento)",
+            "garmin_activity_id": "i220745695",
+            "rpe": 7,
+            "rpe_scope": "sesión completa (calentamiento + EMOM)",
+            "recorded_garmin_minutes": 16.77,
+            "exercises": [
+              {
+                "name": "shoulder press con mancuernas",
+                "minute": 1,
+                "load_unit": "kg_total_dos_mancuernas",
+                "load_kg": 45,
+                "load_per_dumbbell_kg": 22.5,
+                "sets": [
+                  {
+                    "count": 4,
+                    "reps": 3,
+                    "load_kg": 45
+                  }
+                ],
+                "verified_volume_kg": 540
+              },
+              {
+                "name": "push press con mancuernas",
+                "minute": 1,
+                "load_unit": "kg_total_dos_mancuernas",
+                "load_kg": 45,
+                "load_per_dumbbell_kg": 22.5,
+                "sets": [
+                  {
+                    "count": 4,
+                    "reps": 7,
+                    "load_kg": 45
+                  }
+                ],
+                "verified_volume_kg": 1260
+              },
+              {
+                "name": "toes to bar",
+                "minute": 2,
+                "load_unit": "peso_corporal",
+                "sets": [
+                  {
+                    "count": 4,
+                    "reps": 10
+                  }
+                ]
+              }
+            ],
+            "performed": {
+              "rounds": 4,
+              "totals": {
+                "shoulder_press_reps": 12,
+                "push_press_reps": 28,
+                "toes_to_bar_reps": 40,
+                "volume_kg": 1800
+              }
+            },
+            "notes": "Calentamiento + EMOM 8' (4 rondas): min 1 3 press estricto + 7 push press con dos mancuernas de 22,5 kg; min 2 10 toes to bar. RPE 7."
+          },
+          "minimum_verified_volume_kg": null,
+          "volume_complete": false,
+          "structured_sets_known": 0,
+          "structured_sets_total": 0
+        }
+      ],
+      "manual_rpe_conflict": false,
+      "rpe_used": 7.0,
+      "rpe_interval": null,
+      "rpe_disagreement": false,
+      "recorded_minutes": 16.77,
+      "srpe_using_recorded_minutes": 117.4,
+      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
+      "external_work": {
+        "distance_m": null,
+        "reps": null,
+        "strength_volume_kg": null
+      },
+      "internal_load_not_additive": {
+        "trimp": 15.057583,
+        "intervals_load": 9.0,
+        "hr_load": 9.0
+      },
+      "heart_rate": {
+        "average": 129.0,
+        "max": 154.0
+      },
+      "efficiency": "insufficient_matched_repeated_workouts",
+      "neuromuscular_fatigue": "not_directly_measured"
+    },
+    {
+      "activity_id": "i220347128",
+      "date": "2026-12-09",
+      "context": "free",
+      "name": "Fuerza",
+      "manual_match": "sheet_id",
+      "manual_blocks": [
+        {
+          "activity": "Fuerza - pierna: sentadilla trasera, péndulo, extensión de cuádriceps, curl femoral de pie",
+          "rpe": 7.0,
+          "notes": "Sentadilla trasera: 20x20 (barra vacía), 15x40, 12x60, 12x80, 10x100, 8x120, 6x130, 4x140, 10x80 kg (6.780 kg); 3-4 reps en reserva. Péndulo: 12x40, 2x8x60. Extensión de cuádriceps unilateral 20x25, 15x30, 15x35 kg con cada pierna. Curl femoral de pie 10x45, 2x10x50 kg con cada pierna. RPE 7. Garmin 49,4 min.",
+          "sensations": "",
+          "detail_json": {
+            "schema_version": 1,
+            "source": "user_in_chat",
+            "type": "strength",
+            "garmin_activity_id": "i220347128",
+            "rpe": 7,
+            "rpe_scope": "sesión completa",
+            "recorded_garmin_minutes": 49.38,
+            "exercises": [
+              {
+                "name": "sentadilla trasera",
+                "load_unit": "kg_total_barra",
+                "bar_empty_load_kg": 20,
+                "sets": [
+                  {
+                    "reps": 20,
+                    "load_kg": 20,
+                    "bar_empty": true
+                  },
+                  {
+                    "reps": 15,
+                    "load_kg": 40
+                  },
+                  {
+                    "reps": 12,
+                    "load_kg": 60
+                  },
+                  {
+                    "reps": 12,
+                    "load_kg": 80
+                  },
+                  {
+                    "reps": 10,
+                    "load_kg": 100
+                  },
+                  {
+                    "reps": 8,
+                    "load_kg": 120
+                  },
+                  {
+                    "reps": 6,
+                    "load_kg": 130
+                  },
+                  {
+                    "reps": 4,
+                    "load_kg": 140
+                  },
+                  {
+                    "reps": 10,
+                    "load_kg": 80
+                  }
+                ],
+                "verified_volume_kg": 6780,
+                "top_set_kg": 140,
+                "top_set_rpe": 7,
+                "top_set_rir": "3-4"
+              },
+              {
+                "name": "sentadilla péndulo",
+                "load_unit": "kg_indicado_maquina",
+                "sets": [
+                  {
+                    "reps": 12,
+                    "load_kg": 40
+                  },
+                  {
+                    "count": 2,
+                    "reps": 8,
+                    "load_kg": 60
+                  }
+                ]
+              },
+              {
+                "name": "extensión de cuádriceps sentado unilateral",
+                "load_unit": "kg_indicado_maquina",
+                "unilateral": true,
+                "side_assignment": "both_legs_declared",
+                "sets": [
+                  {
+                    "reps": 20,
+                    "load_kg": 25,
+                    "reps_per_side": 20,
+                    "load_per_side_kg": 25,
+                    "side_count": 2
+                  },
+                  {
+                    "reps": 15,
+                    "load_kg": 30,
+                    "reps_per_side": 15,
+                    "load_per_side_kg": 30,
+                    "side_count": 2
+                  },
+                  {
+                    "reps": 15,
+                    "load_kg": 35,
+                    "reps_per_side": 15,
+                    "load_per_side_kg": 35,
+                    "side_count": 2
+                  }
+                ]
+              },
+              {
+                "name": "curl femoral de pie unilateral",
+                "load_unit": "kg_indicado_maquina",
+                "unilateral": true,
+                "side_assignment": "both_legs_declared",
+                "sets": [
+                  {
+                    "reps": 10,
+                    "load_kg": 45,
+                    "reps_per_side": 10,
+                    "load_per_side_kg": 45,
+                    "side_count": 2
+                  },
+                  {
+                    "count": 2,
+                    "reps": 10,
+                    "load_kg": 50,
+                    "reps_per_side": 10,
+                    "load_per_side_kg": 50,
+                    "side_count": 2
+                  }
+                ]
+              }
+            ],
+            "notes": "Pierna. Sentadilla trasera hasta 4x140 y back-off 10x80 (6.780 kg); RPE 7 con 3-4 repeticiones en reserva. Péndulo 12x40, 2x8x60. Extensión unilateral 20x25, 15x30, 15x35 kg por pierna. Curl femoral de pie 10x45, 2x10x50 kg con cada pierna (confirmado). RPE 7."
+          },
+          "minimum_verified_volume_kg": 6380.0,
+          "volume_complete": true,
+          "structured_sets_known": 8,
+          "structured_sets_total": 8
+        }
+      ],
+      "manual_rpe_conflict": false,
+      "rpe_used": 7.0,
+      "rpe_interval": null,
+      "rpe_disagreement": false,
+      "recorded_minutes": 49.38,
+      "srpe_using_recorded_minutes": 345.7,
+      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
+      "external_work": {
+        "distance_m": null,
+        "reps": null,
+        "strength_volume_kg": null
+      },
+      "internal_load_not_additive": {
+        "trimp": 35.225273,
+        "intervals_load": 23.0,
+        "hr_load": 23.0
+      },
+      "heart_rate": {
+        "average": 119.0,
+        "max": 150.0
+      },
+      "efficiency": "insufficient_matched_repeated_workouts",
+      "neuromuscular_fatigue": "not_directly_measured"
+    },
+    {
+      "activity_id": "i220308039",
+      "date": "2026-12-09",
+      "context": "free",
+      "name": "HIIT",
+      "manual_match": "sheet_id",
+      "manual_blocks": [
+        {
+          "activity": "Halterofilia - complex clean pull + hang power clean + power clean 3x1, power clean 3x3, push press 3x5",
+          "rpe": 7.5,
+          "notes": "Complex 3x1 cada 1'30\": calentamiento 40, 50, 60, 70; efectivas 80, 85, 90 kg (765 kg). Power clean 3x3: 90, 95, 2x100 + 1x105 kg (860 kg). Nuevo máximo de power clean: 105 kg. Push press 3x5: calentamiento 3x40, 3x50, 3x60; efectivas 5x65, 5x70, 5x75 kg (1.050 kg). RPE 7,5. Garmin 50,8 min.",
+          "sensations": "",
+          "detail_json": {
+            "schema_version": 1,
+            "source": "user_in_chat",
+            "type": "strength",
+            "garmin_activity_id": "i220308039",
+            "rpe": 7.5,
+            "rpe_scope": "sesión completa",
+            "recorded_garmin_minutes": 50.8,
+            "exercises": [
+              {
+                "name": "clean pull + hang power clean + power clean",
+                "load_unit": "kg_total_barra",
+                "bar_empty_load_kg": 20,
+                "interval_seconds": 90,
+                "rep_definition": "1 repetición = 1 complejo (clean pull + hang power clean + power clean)",
+                "complex": [
+                  {
+                    "name": "clean pull",
+                    "reps": 1
+                  },
+                  {
+                    "name": "hang power clean",
+                    "reps": 1
+                  },
+                  {
+                    "name": "power clean",
+                    "reps": 1
+                  }
+                ],
+                "warmup_sets": [
+                  {
+                    "reps": 3,
+                    "load_kg": 40
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 50
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 60
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 70
+                  }
+                ],
+                "sets": [
+                  {
+                    "reps": 3,
+                    "load_kg": 80
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 85
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 90
+                  }
+                ],
+                "verified_volume_kg": 765,
+                "top_set_kg": 90
+              },
+              {
+                "name": "power clean",
+                "load_unit": "kg_total_barra",
+                "interval_seconds": 130,
+                "interval_note": "cada 2', 10\" entre repeticiones",
+                "sets": [
+                  {
+                    "reps": 3,
+                    "load_kg": 90
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 95
+                  },
+                  {
+                    "reps": 2,
+                    "load_kg": 100
+                  },
+                  {
+                    "reps": 1,
+                    "load_kg": 105,
+                    "note": "3.ª repetición de la 3.ª serie"
+                  }
+                ],
+                "verified_volume_kg": 860,
+                "top_set_kg": 105
+              },
+              {
+                "name": "push press",
+                "load_unit": "kg_total_barra",
+                "interval_seconds": 120,
+                "warmup_sets": [
+                  {
+                    "reps": 3,
+                    "load_kg": 40
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 50
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 60
+                  }
+                ],
+                "sets": [
+                  {
+                    "reps": 5,
+                    "load_kg": 65
+                  },
+                  {
+                    "reps": 5,
+                    "load_kg": 70
+                  },
+                  {
+                    "reps": 5,
+                    "load_kg": 75
+                  }
+                ],
+                "verified_volume_kg": 1050,
+                "top_set_kg": 75
+              }
+            ],
+            "verified_volume_kg": 2675,
+            "notes": "Complex 3x1 cada 1'30\" (como la semana pasada): calentamiento 1 complex con 40, 50, 60, 70 kg; efectivas 80, 85, 90 kg. Power clean 3x3 cada 2' (10\" entre reps): 90, 95 y última serie 2x100 + 1x105 kg. Nuevo máximo de power clean: 105 kg (antes 3x90). Push press 3x5 cada 2': calentamiento 3 con 40, 50, 60; efectivas 65, 70, 75 kg. RPE 7,5."
+          },
+          "minimum_verified_volume_kg": 2675.0,
+          "volume_complete": true,
+          "structured_sets_known": 10,
+          "structured_sets_total": 10
+        }
+      ],
+      "manual_rpe_conflict": false,
+      "rpe_used": 7.5,
+      "rpe_interval": null,
+      "rpe_disagreement": false,
+      "recorded_minutes": 50.8,
+      "srpe_using_recorded_minutes": 381.0,
+      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
+      "external_work": {
+        "distance_m": null,
+        "reps": null,
+        "strength_volume_kg": null
+      },
+      "internal_load_not_additive": {
+        "trimp": 40.68761,
+        "intervals_load": 24.0,
+        "hr_load": 24.0
+      },
+      "heart_rate": {
+        "average": 123.0,
+        "max": 162.0
+      },
+      "efficiency": "insufficient_matched_repeated_workouts",
+      "neuromuscular_fatigue": "not_directly_measured"
+    },
+    {
+      "activity_id": "i220283121",
+      "date": "2026-12-09",
+      "context": "free",
+      "name": "HIIT",
+      "manual_match": "sheet_id",
+      "manual_blocks": [
+        {
+          "activity": "WOD EMOM 24' - wall ball / swing americano / burpee-DU",
+          "rpe": 8.0,
+          "notes": "EMOM 24' (6 rondas): 20 wall balls 9 kg + 20 swing americano 24 kg + máx. burpees sin salto / máx. DU alternando + 1' descanso. Burpees 17, 15, 14 (46); DU 50, 40, 40 (130). Totales: 120 wall balls (1.080 kg), 120 swings (2.880 kg). RPE 8. Garmin 25,9 min.",
+          "sensations": "",
+          "detail_json": {
+            "schema_version": 1,
+            "source": "user_in_chat",
+            "type": "metcon",
+            "format": "EMOM 24' (6 rondas de 4')",
+            "duration_minutes": 24,
+            "interval_seconds": 60,
+            "rounds": 6,
+            "garmin_activity_id": "i220283121",
+            "rpe": 8,
+            "recorded_garmin_minutes": 25.9,
+            "prescribed_round": [
+              {
+                "minute": 1,
+                "name": "wall ball",
+                "reps": 20,
+                "load_kg": 9,
+                "load_unit": "kg_balon"
+              },
+              {
+                "minute": 2,
+                "name": "swing americano",
+                "reps": 20,
+                "load_kg": 24,
+                "load_unit": "kg_kettlebell"
+              },
+              {
+                "minute": 3,
+                "name": "máx. burpees / máx. double unders (alternando por ronda)"
+              },
+              {
+                "minute": 4,
+                "name": "descanso"
+              }
+            ],
+            "performed": {
+              "completed": true,
+              "rounds": [
+                {
+                  "round": 1,
+                  "burpee_no_jump": 17
+                },
+                {
+                  "round": 2,
+                  "double_unders": 50
+                },
+                {
+                  "round": 3,
+                  "burpee_no_jump": 15
+                },
+                {
+                  "round": 4,
+                  "double_unders": 40
+                },
+                {
+                  "round": 5,
+                  "burpee_no_jump": 14
+                },
+                {
+                  "round": 6,
+                  "double_unders": 40
+                }
+              ],
+              "totals": {
+                "wall_ball_reps": 120,
+                "swing_americano_reps": 120,
+                "burpee_no_jump_reps": 46,
+                "du_reps": 130
+              },
+              "wall_ball_volume_kg": 1080,
+              "swing_volume_kg": 2880,
+              "score": "46 burpees + 130 DU"
+            },
+            "notes": "EMOM 24': min 1 20 wall balls 9 kg, min 2 20 swing americano 24 kg, min 3 máx. burpees sin salto (rondas impares) o máx. double unders (pares), min 4 descanso. Burpees 17, 15, 14; DU 50, 40, 40. Wall balls y swings completos en las 6 rondas (confirmado). RPE 8."
+          },
+          "minimum_verified_volume_kg": null,
+          "volume_complete": false,
+          "structured_sets_known": 0,
+          "structured_sets_total": 0
+        }
+      ],
+      "manual_rpe_conflict": false,
+      "rpe_used": 8.0,
+      "rpe_interval": null,
+      "rpe_disagreement": false,
+      "recorded_minutes": 25.9,
+      "srpe_using_recorded_minutes": 207.2,
+      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
+      "external_work": {
+        "distance_m": null,
+        "reps": null,
+        "strength_volume_kg": null
+      },
+      "internal_load_not_additive": {
+        "trimp": 47.46284,
+        "intervals_load": 28.0,
+        "hr_load": 28.0
+      },
+      "heart_rate": {
+        "average": 155.0,
+        "max": 185.0
+      },
+      "efficiency": "insufficient_matched_repeated_workouts",
+      "neuromuscular_fatigue": "not_directly_measured"
+    },
+    {
+      "activity_id": "i220272469",
+      "date": "2026-12-09",
+      "context": "free",
+      "name": "HIIT",
+      "manual_match": "sheet_id",
+      "manual_blocks": [
+        {
+          "activity": "Calentamiento - WOD",
+          "rpe": null,
+          "notes": "Calentamiento del WOD. Sin RPE: sesión no puntuada por decisión del atleta. Garmin 10,6 min.",
+          "sensations": "",
+          "detail_json": {
+            "schema_version": 1,
+            "source": "user_in_chat",
+            "type": "warmup",
+            "garmin_activity_id": "i220272469",
+            "exercise": "calentamiento del WOD",
+            "rpe": null,
+            "recorded_garmin_minutes": 10.62,
+            "notes": "Calentamiento del WOD. Sin RPE por decisión del atleta."
+          },
+          "minimum_verified_volume_kg": null,
+          "volume_complete": false,
+          "structured_sets_known": 0,
+          "structured_sets_total": 0
+        }
+      ],
+      "manual_rpe_conflict": false,
+      "rpe_used": null,
+      "rpe_interval": null,
+      "rpe_disagreement": false,
+      "recorded_minutes": 10.62,
+      "srpe_using_recorded_minutes": null,
+      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
+      "external_work": {
+        "distance_m": null,
+        "reps": null,
+        "strength_volume_kg": null
+      },
+      "internal_load_not_additive": {
+        "trimp": 8.748341,
+        "intervals_load": 5.0,
+        "hr_load": 5.0
+      },
+      "heart_rate": {
+        "average": 124.0,
+        "max": 167.0
+      },
+      "efficiency": "insufficient_matched_repeated_workouts",
+      "neuromuscular_fatigue": "not_directly_measured"
+    },
+    {
+      "activity_id": "i219408376",
+      "date": "2026-12-07",
+      "context": "TN",
+      "name": "HIIT",
+      "manual_match": "sheet_id",
+      "manual_blocks": [
+        {
+          "activity": "Técnica - chest to bar",
+          "rpe": null,
+          "notes": "Técnica de chest to bar. Sin RPE: sesión no puntuada por decisión del atleta. Garmin 57,7 min.",
+          "sensations": "",
+          "detail_json": {
+            "schema_version": 1,
+            "source": "user_in_chat",
+            "type": "skill",
+            "garmin_activity_id": "i219408376",
+            "rpe": null,
+            "recorded_garmin_minutes": 57.68,
+            "skills": [
+              "chest to bar pull-up"
+            ],
+            "notes": "Técnica de chest to bar. Sin RPE por decisión del atleta."
+          },
+          "minimum_verified_volume_kg": null,
+          "volume_complete": false,
+          "structured_sets_known": 0,
+          "structured_sets_total": 0
+        }
+      ],
+      "manual_rpe_conflict": false,
+      "rpe_used": null,
+      "rpe_interval": null,
+      "rpe_disagreement": false,
+      "recorded_minutes": 57.68,
+      "srpe_using_recorded_minutes": null,
+      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
+      "external_work": {
+        "distance_m": null,
+        "reps": null,
+        "strength_volume_kg": null
+      },
+      "internal_load_not_additive": {
+        "trimp": 33.70082,
+        "intervals_load": 19.0,
+        "hr_load": 19.0
+      },
+      "heart_rate": {
+        "average": 113.0,
+        "max": 146.0
+      },
+      "efficiency": "insufficient_matched_repeated_workouts",
+      "neuromuscular_fatigue": "not_directly_measured"
+    },
+    {
+      "activity_id": "i219384409",
+      "date": "2026-12-07",
+      "context": "TN",
+      "name": "HIIT",
+      "manual_match": "sheet_id",
+      "manual_blocks": [
+        {
+          "activity": "WOD For Time 25-20-15-10-5 - sit-ups / power snatch / push-ups",
+          "rpe": 7.0,
+          "notes": "25-20-15-10-5 (TC 13'): sit-ups, power snatch 35 kg, push-ups. Terminado en 10:31. Totales: 75 sit-ups, 75 power snatch (2.625 kg), 75 push-ups. RPE 7. Garmin 11,4 min.",
+          "sensations": "",
+          "detail_json": {
+            "schema_version": 1,
+            "source": "user_in_chat",
+            "type": "metcon",
+            "format": "For Time 25-20-15-10-5",
+            "time_cap_seconds": 780,
+            "garmin_activity_id": "i219384409",
+            "rpe": 7,
+            "recorded_garmin_minutes": 11.37,
+            "exercises": [
+              {
+                "name": "sit-ups",
+                "reps_scheme": [
+                  25,
+                  20,
+                  15,
+                  10,
+                  5
+                ],
+                "reps": 75,
+                "load_unit": "peso_corporal"
+              },
+              {
+                "name": "power snatch",
+                "reps_scheme": [
+                  25,
+                  20,
+                  15,
+                  10,
+                  5
+                ],
+                "reps": 75,
+                "load_kg": 35,
+                "load_unit": "kg_total_barra"
+              },
+              {
+                "name": "push-ups",
+                "reps_scheme": [
+                  25,
+                  20,
+                  15,
+                  10,
+                  5
+                ],
+                "reps": 75,
+                "load_unit": "peso_corporal"
+              }
+            ],
+            "finish_time_seconds": 631,
+            "performed": {
+              "completed": true,
+              "score": "10:31",
+              "totals": {
+                "sit_up_reps": 75,
+                "power_snatch_reps": 75,
+                "push_up_reps": 75
+              },
+              "power_snatch_volume_kg": 2625
+            },
+            "notes": "25-20-15-10-5 de sit-ups, power snatch 35 kg y push-ups, TC 13'. Terminado en 10:31 (tiempo oficial). RPE 7."
+          },
+          "minimum_verified_volume_kg": null,
+          "volume_complete": false,
+          "structured_sets_known": 0,
+          "structured_sets_total": 0
+        }
+      ],
+      "manual_rpe_conflict": false,
+      "rpe_used": 7.0,
+      "rpe_interval": null,
+      "rpe_disagreement": false,
+      "recorded_minutes": 11.37,
+      "srpe_using_recorded_minutes": 79.6,
+      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
+      "external_work": {
+        "distance_m": null,
+        "reps": null,
+        "strength_volume_kg": null
+      },
+      "internal_load_not_additive": {
+        "trimp": 11.849126,
+        "intervals_load": 7.0,
+        "hr_load": 7.0
+      },
+      "heart_rate": {
+        "average": 133.0,
+        "max": 171.0
+      },
+      "efficiency": "insufficient_matched_repeated_workouts",
+      "neuromuscular_fatigue": "not_directly_measured"
+    },
+    {
+      "activity_id": "i219378320",
+      "date": "2026-12-07",
+      "context": "TN",
+      "name": "HIIT",
+      "manual_match": "sheet_id",
+      "manual_blocks": [
+        {
+          "activity": "Halterofilia - power snatch EMOM 90\" 5/4/3/2/1 (+ calentamiento)",
+          "rpe": 7.0,
+          "notes": "Calentamiento + power snatch. Aproximación de 3 reps: barra vacía, 30, 40, 45, 50 kg. EMOM 90\": 5x55, 4x58, 3x60, 2x65, 1x70 kg (887 kg). Power snatch más pesado registrado: 70 kg. RPE 7. Garmin 36,3 min.",
+          "sensations": "",
+          "detail_json": {
+            "schema_version": 1,
+            "source": "user_in_chat",
+            "type": "strength",
+            "garmin_activity_id": "i219378320",
+            "rpe": 7,
+            "rpe_scope": "sesión completa (calentamiento + power snatch)",
+            "recorded_garmin_minutes": 36.33,
+            "exercises": [
+              {
+                "name": "power snatch",
+                "load_unit": "kg_total_barra",
+                "bar_empty_load_kg": 20,
+                "format": "EMOM 90\" x5, 5/4/3/2/1",
+                "interval_seconds": 90,
+                "warmup_sets": [
+                  {
+                    "reps": 3,
+                    "load_kg": 20,
+                    "bar_empty": true
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 30
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 40
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 45
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 50
+                  }
+                ],
+                "sets": [
+                  {
+                    "reps": 5,
+                    "load_kg": 55
+                  },
+                  {
+                    "reps": 4,
+                    "load_kg": 58
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 60
+                  },
+                  {
+                    "reps": 2,
+                    "load_kg": 65
+                  },
+                  {
+                    "reps": 1,
+                    "load_kg": 70
+                  }
+                ],
+                "verified_volume_kg": 887,
+                "top_set_kg": 70
+              }
+            ],
+            "notes": "Calentamiento + power snatch EMOM 90\" 5/4/3/2/1. Aproximación 3x barra vacía, 30, 40, 45, 50 kg. Trabajo: 5x55, 4x58, 3x60, 2x65, 1x70 kg (887 kg). Power snatch más pesado registrado: 70 kg (antes 60 kg). RPE 7."
+          },
+          "minimum_verified_volume_kg": 887.0,
+          "volume_complete": true,
+          "structured_sets_known": 5,
+          "structured_sets_total": 5
+        }
+      ],
+      "manual_rpe_conflict": false,
+      "rpe_used": 7.0,
+      "rpe_interval": null,
+      "rpe_disagreement": false,
+      "recorded_minutes": 36.33,
+      "srpe_using_recorded_minutes": 254.3,
+      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
+      "external_work": {
+        "distance_m": null,
+        "reps": null,
+        "strength_volume_kg": null
+      },
+      "internal_load_not_additive": {
+        "trimp": 27.857729,
+        "intervals_load": 17.0,
+        "hr_load": 17.0
+      },
+      "heart_rate": {
+        "average": 122.0,
+        "max": 176.0
+      },
+      "efficiency": "insufficient_matched_repeated_workouts",
+      "neuromuscular_fatigue": "not_directly_measured"
+    },
+    {
+      "activity_id": "i218575745",
+      "date": "2026-12-05",
+      "context": "free",
+      "name": "Fuerza",
+      "manual_match": "sheet_id",
+      "manual_blocks": [
+        {
+          "activity": "Fuerza - pierna: sentadilla trasera, péndulo, extensión de cuádriceps + isométrica, curl femoral tumbado, de pie y sentado",
+          "rpe": 7.0,
+          "notes": "Sentadilla trasera: 20x20 (barra vacía), 15x40, 12x60, 12x80, 10x100, 8x120, 8x130, 5x140, 4x150, 3x160, 12x80 kg (8.420 kg). Sentadilla péndulo: 12x40, 10x60, 10x70, 8x80. Extensión de cuádriceps unilateral 15x25, 15x30, 15x35 kg con cada pierna, cada serie + 60 s de sentadilla isométrica en pared. Curl femoral tumbado: 12x60, 12x67, 2x8x74. Curl femoral de pie: 4x12x40 kg con cada pierna. Curl femoral sentado: 3x12x30. RPE 7. Garmin 97,1 min.",
+          "sensations": "",
+          "detail_json": {
+            "schema_version": 1,
+            "source": "user_in_chat",
+            "type": "strength",
+            "garmin_activity_id": "i218575745",
+            "rpe": 7,
+            "rpe_scope": "sesión completa",
+            "recorded_garmin_minutes": 97.1,
+            "exercises": [
+              {
+                "name": "sentadilla trasera",
+                "load_unit": "kg_total_barra",
+                "bar_empty_load_kg": 20,
+                "sets": [
+                  {
+                    "reps": 20,
+                    "load_kg": 20,
+                    "bar_empty": true
+                  },
+                  {
+                    "reps": 15,
+                    "load_kg": 40
+                  },
+                  {
+                    "reps": 12,
+                    "load_kg": 60
+                  },
+                  {
+                    "reps": 12,
+                    "load_kg": 80
+                  },
+                  {
+                    "reps": 10,
+                    "load_kg": 100
+                  },
+                  {
+                    "reps": 8,
+                    "load_kg": 120
+                  },
+                  {
+                    "reps": 8,
+                    "load_kg": 130
+                  },
+                  {
+                    "reps": 5,
+                    "load_kg": 140
+                  },
+                  {
+                    "reps": 4,
+                    "load_kg": 150
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 160
+                  },
+                  {
+                    "reps": 12,
+                    "load_kg": 80
+                  }
+                ],
+                "verified_volume_kg": 8420,
+                "top_set_kg": 160
+              },
+              {
+                "name": "sentadilla péndulo",
+                "load_unit": "kg_indicado_maquina",
+                "sets": [
+                  {
+                    "reps": 12,
+                    "load_kg": 40
+                  },
+                  {
+                    "reps": 10,
+                    "load_kg": 60
+                  },
+                  {
+                    "reps": 10,
+                    "load_kg": 70
+                  },
+                  {
+                    "reps": 8,
+                    "load_kg": 80
+                  }
+                ]
+              },
+              {
+                "name": "extensión de cuádriceps sentado unilateral",
+                "load_unit": "kg_indicado_maquina",
+                "unilateral": true,
+                "side_assignment": "both_legs_declared",
+                "superset_with": "sentadilla isométrica en pared 60 s tras cada serie",
+                "sets": [
+                  {
+                    "reps": 15,
+                    "load_kg": 25,
+                    "reps_per_side": 15,
+                    "load_per_side_kg": 25,
+                    "side_count": 2
+                  },
+                  {
+                    "reps": 15,
+                    "load_kg": 30,
+                    "reps_per_side": 15,
+                    "load_per_side_kg": 30,
+                    "side_count": 2
+                  },
+                  {
+                    "reps": 15,
+                    "load_kg": 35,
+                    "reps_per_side": 15,
+                    "load_per_side_kg": 35,
+                    "side_count": 2
+                  }
+                ]
+              },
+              {
+                "name": "sentadilla isométrica en pared",
+                "load_unit": "peso_corporal",
+                "sets": [
+                  {
+                    "hold_seconds": 60,
+                    "count": 3
+                  }
+                ]
+              },
+              {
+                "name": "curl femoral tumbado",
+                "load_unit": "kg_indicado_maquina",
+                "sets": [
+                  {
+                    "reps": 12,
+                    "load_kg": 60
+                  },
+                  {
+                    "reps": 12,
+                    "load_kg": 67
+                  },
+                  {
+                    "count": 2,
+                    "reps": 8,
+                    "load_kg": 74
+                  }
+                ]
+              },
+              {
+                "name": "curl femoral de pie unilateral",
+                "load_unit": "kg_indicado_maquina",
+                "unilateral": true,
+                "side_assignment": "both_legs_declared",
+                "sets": [
+                  {
+                    "count": 4,
+                    "reps": 12,
+                    "load_kg": 40,
+                    "reps_per_side": 12,
+                    "load_per_side_kg": 40,
+                    "side_count": 2
+                  }
+                ]
+              },
+              {
+                "name": "curl femoral sentado",
+                "load_unit": "kg_indicado_maquina",
+                "sets": [
+                  {
+                    "count": 3,
+                    "reps": 12,
+                    "load_kg": 30
+                  }
+                ]
+              }
+            ],
+            "notes": "Pierna. Sentadilla trasera hasta 3x160 kg y back-off 12x80 (8.420 kg). Péndulo 12x40, 10x60, 10x70, 8x80. Extensión unilateral 15x25/30/35 kg por pierna, cada serie seguida de 60 s de sentadilla isométrica en pared. Curl femoral tumbado 12x60, 12x67, 2x8x74. Curl femoral de pie 4x12x40 con cada pierna (confirmado). Curl femoral sentado 3x12x30. RPE 7 toda la sesión."
+          },
+          "minimum_verified_volume_kg": 8020.0,
+          "volume_complete": true,
+          "structured_sets_known": 10,
+          "structured_sets_total": 10
+        }
+      ],
+      "manual_rpe_conflict": false,
+      "rpe_used": 7.0,
+      "rpe_interval": null,
+      "rpe_disagreement": false,
+      "recorded_minutes": 97.1,
+      "srpe_using_recorded_minutes": 679.7,
+      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
+      "external_work": {
+        "distance_m": null,
+        "reps": null,
+        "strength_volume_kg": null
+      },
+      "internal_load_not_additive": {
+        "trimp": 68.15994,
+        "intervals_load": 41.0,
+        "hr_load": 41.0
+      },
+      "heart_rate": {
+        "average": 119.0,
+        "max": 154.0
+      },
+      "efficiency": "insufficient_matched_repeated_workouts",
+      "neuromuscular_fatigue": "not_directly_measured"
+    },
+    {
+      "activity_id": "i218241559",
+      "date": "2026-12-04",
+      "context": "free",
+      "name": "Fuerza",
+      "manual_match": "sheet_id",
+      "manual_blocks": [
+        {
+          "activity": "Fuerza - pecho: press banca, inclinado con mancuernas, superinclinado isolateral, aperturas y curl de bíceps",
+          "rpe": 6.0,
+          "notes": "Press banca: 50x20 (barra vacía), 30x40, 20x60, 12x70, 8x80, 10x60 kg (5.480 kg). Press inclinado con mancuernas: 10x26, 10x28,5, 2x8x31 kg por mancuerna (2.082 kg). Press superinclinado isolateral: 12x20, 3x8x25 kg por lado (1.680 kg). Aperturas en máquina sentado: 2x10x45, 2x10x50 kg (1.900 kg). Curl de bíceps sentado a 45° con mancuernas, 3 s de bajada, los dos brazos a la vez: 8x16, 3x8x13,5 kg por mancuerna (904 kg). Volumen 12.046 kg. RPE 6. Garmin 51,5 min.",
+          "sensations": "",
+          "detail_json": {
+            "schema_version": 1,
+            "source": "user_in_chat",
+            "type": "strength",
+            "garmin_activity_id": "i218241559",
+            "rpe": 6,
+            "rpe_scope": "sesión completa",
+            "recorded_garmin_minutes": 51.47,
+            "exercises": [
+              {
+                "name": "press banca",
+                "load_unit": "kg_total_barra",
+                "bar_empty_load_kg": 20,
+                "sets": [
+                  {
+                    "reps": 50,
+                    "load_kg": 20,
+                    "bar_empty": true
+                  },
+                  {
+                    "reps": 30,
+                    "load_kg": 40
+                  },
+                  {
+                    "reps": 20,
+                    "load_kg": 60
+                  },
+                  {
+                    "reps": 12,
+                    "load_kg": 70
+                  },
+                  {
+                    "reps": 8,
+                    "load_kg": 80
+                  },
+                  {
+                    "reps": 10,
+                    "load_kg": 60
+                  }
+                ],
+                "verified_volume_kg": 5480,
+                "top_set_kg": 80
+              },
+              {
+                "name": "press inclinado con mancuernas",
+                "load_unit": "kg_total_dos_mancuernas",
+                "sets": [
+                  {
+                    "reps": 10,
+                    "load_kg": 52,
+                    "load_per_dumbbell_kg": 26
+                  },
+                  {
+                    "reps": 10,
+                    "load_kg": 57,
+                    "load_per_dumbbell_kg": 28.5
+                  },
+                  {
+                    "reps": 8,
+                    "load_kg": 62,
+                    "load_per_dumbbell_kg": 31
+                  },
+                  {
+                    "reps": 8,
+                    "load_kg": 62,
+                    "load_per_dumbbell_kg": 31
+                  }
+                ],
+                "verified_volume_kg": 2082,
+                "top_set_kg": 62
+              },
+              {
+                "name": "press superinclinado isolateral",
+                "load_unit": "kg_total_dos_lados",
+                "sets": [
+                  {
+                    "reps": 12,
+                    "load_kg": 40,
+                    "load_per_side_kg": 20
+                  },
+                  {
+                    "reps": 8,
+                    "load_kg": 50,
+                    "load_per_side_kg": 25
+                  },
+                  {
+                    "reps": 8,
+                    "load_kg": 50,
+                    "load_per_side_kg": 25
+                  },
+                  {
+                    "reps": 8,
+                    "load_kg": 50,
+                    "load_per_side_kg": 25
+                  }
+                ],
+                "verified_volume_kg": 1680,
+                "top_set_kg": 50
+              },
+              {
+                "name": "aperturas de pecho en máquina sentado",
+                "load_unit": "kg_indicado_maquina",
+                "sets": [
+                  {
+                    "reps": 10,
+                    "load_kg": 45
+                  },
+                  {
+                    "reps": 10,
+                    "load_kg": 45
+                  },
+                  {
+                    "reps": 10,
+                    "load_kg": 50
+                  },
+                  {
+                    "reps": 10,
+                    "load_kg": 50
+                  }
+                ],
+                "verified_volume_kg": 1900,
+                "top_set_kg": 50
+              },
+              {
+                "name": "curl de bíceps sentado a 45° con mancuernas",
+                "load_unit": "kg_total_dos_mancuernas",
+                "tempo": "3 s de bajada",
+                "execution": "los dos brazos a la vez",
+                "sets": [
+                  {
+                    "reps": 8,
+                    "load_kg": 32,
+                    "load_per_dumbbell_kg": 16
+                  },
+                  {
+                    "reps": 8,
+                    "load_kg": 27,
+                    "load_per_dumbbell_kg": 13.5
+                  },
+                  {
+                    "reps": 8,
+                    "load_kg": 27,
+                    "load_per_dumbbell_kg": 13.5
+                  },
+                  {
+                    "reps": 8,
+                    "load_kg": 27,
+                    "load_per_dumbbell_kg": 13.5
+                  }
+                ],
+                "verified_volume_kg": 904,
+                "top_set_kg": 32
+              }
+            ],
+            "verified_volume_kg": 12046,
+            "notes": "Sesión de pecho y bíceps por la tarde. Press banca: 50 barra vacía, 30x40, 20x60, 12x70, 8x80, 10x60. Press inclinado mancuernas 26, 28,5 y 2x31 kg por mancuerna. Superinclinado isolateral 12x20 y 3x8x25 kg por lado. Aperturas máquina 2x10x45 y 2x10x50. Curl a 45° 1x8x16 y 3x8x13,5 kg por mancuerna, 3 s de bajada. RPE 6."
+          },
+          "minimum_verified_volume_kg": 4480.0,
+          "volume_complete": true,
+          "structured_sets_known": 5,
+          "structured_sets_total": 5
+        }
+      ],
+      "manual_rpe_conflict": false,
+      "rpe_used": 6.0,
+      "rpe_interval": null,
+      "rpe_disagreement": false,
+      "recorded_minutes": 51.47,
+      "srpe_using_recorded_minutes": 308.8,
+      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
+      "external_work": {
+        "distance_m": null,
+        "reps": null,
+        "strength_volume_kg": null
+      },
+      "internal_load_not_additive": {
+        "trimp": 33.000435,
+        "intervals_load": 19.0,
+        "hr_load": 19.0
+      },
+      "heart_rate": {
+        "average": 116.0,
+        "max": 157.0
+      },
+      "efficiency": "insufficient_matched_repeated_workouts",
+      "neuromuscular_fatigue": "not_directly_measured"
+    },
+    {
+      "activity_id": "i218140660",
+      "date": "2026-12-04",
+      "context": "free",
+      "name": "HIIT",
+      "manual_match": "sheet_id",
+      "manual_blocks": [
+        {
+          "activity": "WOD 5 RFT (TC 13') - power clean / chest to bar / DB hang clean + S2OH",
+          "rpe": 9.0,
+          "notes": "5 rondas por tiempo (TC 13'): 5 power clean 50 kg + 10 chest to bar + 15 DB hang clean + S2OH con dos mancuernas de 22,5 kg. Resultado: 4 rondas + 5 power clean + 1 chest to bar (126 reps). Totales: 25 power clean (1.250 kg), 41 chest to bar, 60 DB hang clean + S2OH (2.700 kg). RPE 9. Garmin 14,6 min.",
+          "sensations": "",
+          "detail_json": {
+            "schema_version": 1,
+            "source": "user_in_chat",
+            "type": "metcon",
+            "format": "5 RFT",
+            "time_cap_seconds": 780,
+            "rounds": 5,
+            "garmin_activity_id": "i218140660",
+            "rpe": 9,
+            "recorded_garmin_minutes": 14.55,
+            "prescribed_round": [
+              {
+                "name": "power clean",
+                "reps": 5,
+                "load_unit": "kg_total_barra",
+                "load_kg": 50,
+                "bar_empty_load_kg": 20
+              },
+              {
+                "name": "chest to bar pull-up",
+                "reps": 10
+              },
+              {
+                "name": "DB hang clean + shoulder to overhead",
+                "reps": 15,
+                "load_unit": "kg_total_dos_mancuernas",
+                "load_kg": 45,
+                "load_per_dumbbell_kg": 22.5
+              }
+            ],
+            "performed": {
+              "completed": false,
+              "capped": true,
+              "rounds_completed": 4,
+              "extra_reps": {
+                "power clean": 5,
+                "chest to bar pull-up": 1
+              },
+              "score": "4 rondas + 6 reps (5 power clean + 1 chest to bar)",
+              "total_reps": 126,
+              "totals": {
+                "power_clean_reps": 25,
+                "power_clean_volume_kg": 1250,
+                "chest_to_bar_reps": 41,
+                "db_hang_clean_s2oh_reps": 60,
+                "db_volume_kg": 2700
+              }
+            },
+            "notes": "5 rondas por tiempo, time cap 13'. Cargas de la pizarra: barra 50 kg, dos mancuernas de 22,5 kg. No terminado: 4 rondas + 5 power clean + 1 chest to bar. Garmin 14,6 min. RPE 9."
+          },
+          "minimum_verified_volume_kg": null,
+          "volume_complete": false,
+          "structured_sets_known": 0,
+          "structured_sets_total": 0
+        }
+      ],
+      "manual_rpe_conflict": false,
+      "rpe_used": 9.0,
+      "rpe_interval": null,
+      "rpe_disagreement": false,
+      "recorded_minutes": 14.55,
+      "srpe_using_recorded_minutes": 131.0,
+      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
+      "external_work": {
+        "distance_m": null,
+        "reps": null,
+        "strength_volume_kg": null
+      },
+      "internal_load_not_additive": {
+        "trimp": 29.131577,
+        "intervals_load": 17.0,
+        "hr_load": 17.0
+      },
+      "heart_rate": {
+        "average": 159.0,
+        "max": 178.0
+      },
+      "efficiency": "insufficient_matched_repeated_workouts",
+      "neuromuscular_fatigue": "not_directly_measured"
+    },
+    {
+      "activity_id": "i218132525",
+      "date": "2026-12-04",
+      "context": "free",
+      "name": "HIIT",
+      "manual_match": "sheet_id",
+      "manual_blocks": [
+        {
+          "activity": "Fuerza - Front squat 5x3",
+          "rpe": 8.0,
+          "notes": "Calentamiento + front squat. Aproximación de 3 reps: barra vacía, 60, 80, 90, 95 kg. Series efectivas 5x3: 95, 105, 115, 125, 130 kg (1.710 kg). Nuevo mejor 3x: 130 kg. RPE 8. Garmin 35,8 min.",
+          "sensations": "",
+          "detail_json": {
+            "schema_version": 1,
+            "source": "user_in_chat",
+            "type": "strength",
+            "garmin_activity_id": "i218132525",
+            "rpe": 8,
+            "rpe_scope": "sesión completa (calentamiento + front squat)",
+            "recorded_garmin_minutes": 35.77,
+            "exercises": [
+              {
+                "name": "front squat",
+                "load_unit": "kg_total_barra",
+                "bar_empty_load_kg": 20,
+                "warmup_sets": [
+                  {
+                    "reps": 3,
+                    "load_kg": 20,
+                    "bar_empty": true
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 60
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 80
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 90
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 95
+                  }
+                ],
+                "sets": [
+                  {
+                    "reps": 3,
+                    "load_kg": 95
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 105
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 115
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 125
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 130
+                  }
+                ],
+                "verified_volume_kg": 1710,
+                "top_set_kg": 130
+              }
+            ],
+            "notes": "Calentamiento + front squat 5x3 (pizarra). Aproximación de 3 reps: barra vacía, 60, 80, 90, 95 kg. Series efectivas de 3: 95, 105, 115, 125, 130 kg (confirmado). Nuevo mejor 3x de front squat: 130 kg (antes 3x125, 27/11). RPE 8."
+          },
+          "minimum_verified_volume_kg": 1710.0,
+          "volume_complete": true,
+          "structured_sets_known": 5,
+          "structured_sets_total": 5
+        }
+      ],
+      "manual_rpe_conflict": false,
+      "rpe_used": 8.0,
+      "rpe_interval": null,
+      "rpe_disagreement": false,
+      "recorded_minutes": 35.77,
+      "srpe_using_recorded_minutes": 286.2,
+      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
+      "external_work": {
+        "distance_m": null,
+        "reps": null,
+        "strength_volume_kg": null
+      },
+      "internal_load_not_additive": {
+        "trimp": 31.626062,
+        "intervals_load": 20.0,
+        "hr_load": 20.0
+      },
+      "heart_rate": {
+        "average": 127.0,
+        "max": 177.0
+      },
+      "efficiency": "insufficient_matched_repeated_workouts",
+      "neuromuscular_fatigue": "not_directly_measured"
+    },
+    {
+      "activity_id": "i217867372",
+      "date": "2026-12-03",
+      "context": "post-TN",
+      "name": "HIIT",
+      "manual_match": "sheet_id",
+      "manual_blocks": [
+        {
+          "activity": "WOD 3 RFT (TC 15') - carrera / power snatch / wall walk",
+          "rpe": 8.5,
+          "notes": "3 rondas por tiempo (TC 15'): 400 m carrera + 20 power snatch 35 kg + 5 wall walks. Completado en 14:40. Totales: 1.200 m, 60 power snatch (2.100 kg), 15 wall walks. RPE 8,5. Garmin 18,0 min (siguió grabando tras terminar).",
+          "sensations": "",
+          "detail_json": {
+            "schema_version": 1,
+            "source": "user_in_chat",
+            "type": "metcon",
+            "format": "3 RFT",
+            "time_cap_seconds": 900,
+            "rounds": 3,
+            "garmin_activity_id": "i217867372",
+            "rpe": 8.5,
+            "recorded_garmin_minutes": 18.02,
+            "prescribed_round": [
+              {
+                "name": "carrera",
+                "distance_m": 400
+              },
+              {
+                "name": "power snatch",
+                "reps": 20,
+                "load_unit": "kg_total_barra",
+                "load_kg": 35,
+                "bar_empty_load_kg": 20
+              },
+              {
+                "name": "wall walk",
+                "reps": 5
+              }
+            ],
+            "performed": {
+              "completed": true,
+              "finish_time_seconds": 880,
+              "score": "14:40",
+              "totals": {
+                "run_m": 1200,
+                "power_snatch_reps": 60,
+                "power_snatch_volume_kg": 2100,
+                "wall_walk_reps": 15
+              }
+            },
+            "notes": "3 rondas por tiempo, time cap 15'. Completado en 14:40 (cronómetro oficial); Garmin siguió grabando hasta 18,0 min. Power snatch 35 kg."
+          },
+          "minimum_verified_volume_kg": null,
+          "volume_complete": false,
+          "structured_sets_known": 0,
+          "structured_sets_total": 0
+        }
+      ],
+      "manual_rpe_conflict": false,
+      "rpe_used": 8.5,
+      "rpe_interval": null,
+      "rpe_disagreement": false,
+      "recorded_minutes": 18.02,
+      "srpe_using_recorded_minutes": 153.2,
+      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
+      "external_work": {
+        "distance_m": null,
+        "reps": null,
+        "strength_volume_kg": null
+      },
+      "internal_load_not_additive": {
+        "trimp": 20.037365,
+        "intervals_load": 13.0,
+        "hr_load": 13.0
+      },
+      "heart_rate": {
+        "average": 135.0,
+        "max": 182.0
+      },
+      "efficiency": "insufficient_matched_repeated_workouts",
+      "neuromuscular_fatigue": "not_directly_measured"
+    },
+    {
+      "activity_id": "i217854326",
+      "date": "2026-12-03",
+      "context": "post-TN",
+      "name": "HIIT",
+      "manual_match": "sheet_id",
+      "manual_blocks": [
+        {
+          "activity": "Fuerza - EMOM 8' shoulder press + push press DB / V-sit up",
+          "rpe": 6.0,
+          "notes": "EMOM 8' (4 rondas): min 1 4 shoulder press + 6 push press con dos mancuernas de 22,5 kg (45 kg); min 2 15 V-sit ups. Totales: 16 shoulder press, 24 push press, 60 V-sit ups. Volumen 1.800 kg. RPE 6. Garmin 8,9 min.",
+          "sensations": "",
+          "detail_json": {
+            "schema_version": 1,
+            "source": "user_in_chat",
+            "type": "strength",
+            "format": "EMOM 8'",
+            "garmin_activity_id": "i217854326",
+            "rpe": 6,
+            "rpe_scope": "sesión completa",
+            "recorded_garmin_minutes": 8.9,
+            "exercises": [
+              {
+                "name": "shoulder press con mancuernas",
+                "minute": 1,
+                "load_unit": "kg_total_dos_mancuernas",
+                "load_kg": 45,
+                "load_per_dumbbell_kg": 22.5,
+                "sets": [
+                  {
+                    "reps": 4,
+                    "load_kg": 45
+                  },
+                  {
+                    "reps": 4,
+                    "load_kg": 45
+                  },
+                  {
+                    "reps": 4,
+                    "load_kg": 45
+                  },
+                  {
+                    "reps": 4,
+                    "load_kg": 45
+                  }
+                ],
+                "verified_volume_kg": 720
+              },
+              {
+                "name": "push press con mancuernas",
+                "minute": 1,
+                "load_unit": "kg_total_dos_mancuernas",
+                "load_kg": 45,
+                "load_per_dumbbell_kg": 22.5,
+                "sets": [
+                  {
+                    "reps": 6,
+                    "load_kg": 45
+                  },
+                  {
+                    "reps": 6,
+                    "load_kg": 45
+                  },
+                  {
+                    "reps": 6,
+                    "load_kg": 45
+                  },
+                  {
+                    "reps": 6,
+                    "load_kg": 45
+                  }
+                ],
+                "verified_volume_kg": 1080
+              },
+              {
+                "name": "V-sit up",
+                "minute": 2,
+                "load_unit": "peso_corporal",
+                "sets": [
+                  {
+                    "reps": 15
+                  },
+                  {
+                    "reps": 15
+                  },
+                  {
+                    "reps": 15
+                  },
+                  {
+                    "reps": 15
+                  }
+                ]
+              }
+            ],
+            "performed": {
+              "rounds": 4,
+              "totals": {
+                "shoulder_press_reps": 16,
+                "push_press_reps": 24,
+                "v_sit_up_reps": 60,
+                "volume_kg": 1800
+              }
+            },
+            "notes": "EMOM 8' (4 rondas): min 1 4 shoulder press + 6 push press con dos mancuernas de 22,5 kg; min 2 15 V-sit ups. RPE 6."
+          },
+          "minimum_verified_volume_kg": null,
+          "volume_complete": false,
+          "structured_sets_known": 0,
+          "structured_sets_total": 0
+        }
+      ],
+      "manual_rpe_conflict": false,
+      "rpe_used": 6.0,
+      "rpe_interval": null,
+      "rpe_disagreement": false,
+      "recorded_minutes": 8.9,
+      "srpe_using_recorded_minutes": 53.4,
+      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
+      "external_work": {
+        "distance_m": null,
+        "reps": null,
+        "strength_volume_kg": null
+      },
+      "internal_load_not_additive": {
+        "trimp": 6.537267,
+        "intervals_load": 4.0,
+        "hr_load": 4.0
+      },
+      "heart_rate": {
+        "average": 120.0,
+        "max": 152.0
+      },
+      "efficiency": "insufficient_matched_repeated_workouts",
+      "neuromuscular_fatigue": "not_directly_measured"
+    },
+    {
+      "activity_id": "i217848796",
+      "date": "2026-12-03",
+      "context": "post-TN",
+      "name": "HIIT",
+      "manual_match": "sheet_id",
+      "manual_blocks": [
+        {
+          "activity": "Calentamiento",
+          "rpe": null,
+          "notes": "Calentamiento. Sin RPE: sesión no puntuada por decisión del atleta. Garmin 15,3 min.",
+          "sensations": "",
+          "detail_json": {
+            "schema_version": 1,
+            "source": "user_in_chat",
+            "type": "warmup",
+            "garmin_activity_id": "i217848796",
+            "exercise": "calentamiento",
+            "rpe": null,
+            "recorded_garmin_minutes": 15.25,
+            "notes": "Calentamiento. Sin RPE por decisión del atleta."
+          },
+          "minimum_verified_volume_kg": null,
+          "volume_complete": false,
+          "structured_sets_known": 0,
+          "structured_sets_total": 0
+        }
+      ],
+      "manual_rpe_conflict": false,
+      "rpe_used": null,
+      "rpe_interval": null,
+      "rpe_disagreement": false,
+      "recorded_minutes": 15.25,
+      "srpe_using_recorded_minutes": null,
+      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
+      "external_work": {
+        "distance_m": null,
+        "reps": null,
+        "strength_volume_kg": null
+      },
+      "internal_load_not_additive": {
+        "trimp": 7.2435,
+        "intervals_load": 4.0,
+        "hr_load": 4.0
+      },
+      "heart_rate": {
+        "average": 106.0,
+        "max": 137.0
+      },
+      "efficiency": "insufficient_matched_repeated_workouts",
+      "neuromuscular_fatigue": "not_directly_measured"
+    },
     {
       "activity_id": "i217280546",
       "date": "2026-12-02",
@@ -10203,1441 +12067,6 @@
       },
       "efficiency": "insufficient_matched_repeated_workouts",
       "neuromuscular_fatigue": "not_directly_measured"
-    },
-    {
-      "activity_id": "i197493173",
-      "date": "2026-10-15",
-      "context": "free",
-      "name": "HIIT",
-      "manual_match": "sheet_id",
-      "manual_blocks": [
-        {
-          "activity": "Técnica - Handstand push-ups (semana 3)",
-          "rpe": 4.0,
-          "notes": "HSPU técnica. Garmin 09:21, 29:22, FC media 108 lpm, máxima 143 lpm, 219 kcal. RPE 4 declarado posteriormente por el atleta (17/10/2026). Sesión independiente del WOD.",
-          "sensations": "",
-          "detail_json": {
-            "schema_version": 1,
-            "source": "user_in_chat",
-            "type": "skill",
-            "exercise": "handstand push-ups",
-            "program_week": 3,
-            "performed": true,
-            "rpe": 4,
-            "garmin_activity_id": "i197493173",
-            "recorded_garmin_seconds": 1762,
-            "garmin_hr_average_bpm": 108,
-            "garmin_hr_max_bpm": 143,
-            "garmin_calories": 219,
-            "notes": "RPE 4 declarado posteriormente por el atleta el 17/10/2026. No atribuir a esta actividad el WOD posterior."
-          },
-          "minimum_verified_volume_kg": null,
-          "volume_complete": false,
-          "structured_sets_known": 0,
-          "structured_sets_total": 0
-        }
-      ],
-      "manual_rpe_conflict": false,
-      "rpe_used": 4.0,
-      "rpe_interval": null,
-      "rpe_disagreement": false,
-      "recorded_minutes": 29.37,
-      "srpe_using_recorded_minutes": 117.5,
-      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
-      "external_work": {
-        "distance_m": null,
-        "reps": null,
-        "strength_volume_kg": null
-      },
-      "internal_load_not_additive": {
-        "trimp": 13.392509,
-        "intervals_load": 8.0,
-        "hr_load": 8.0
-      },
-      "heart_rate": {
-        "average": 108.0,
-        "max": 143.0
-      },
-      "efficiency": "insufficient_matched_repeated_workouts",
-      "neuromuscular_fatigue": "not_directly_measured"
-    },
-    {
-      "activity_id": "i197359590",
-      "date": "2026-10-14",
-      "context": "post-TN",
-      "name": "HIIT",
-      "manual_match": "sheet_id",
-      "manual_blocks": [
-        {
-          "activity": "WOD 2 - AMRAP 12 min V-sits / box jump / high pull",
-          "rpe": 9.5,
-          "notes": "AMRAP 12': 15 V-sits + 20 box jumps + 20 kettlebell sumo deadlift high pull a 24 kg. Resultado 3 rondas completas + 35 repeticiones (200 reps en total), extras sin desglose confirmado. RPE 9,5.",
-          "sensations": "",
-          "detail_json": {
-            "schema_version": 1,
-            "source": "user_in_chat",
-            "type": "metcon",
-            "format": "AMRAP",
-            "garmin_activity_id": "i197359590",
-            "duration_minutes": 12,
-            "recorded_garmin_minutes": 12.05,
-            "rpe": 9.5,
-            "prescribed_round": [
-              {
-                "name": "v-sits",
-                "reps": 15
-              },
-              {
-                "name": "box jumps",
-                "reps": 20
-              },
-              {
-                "name": "kettlebell sumo deadlift high pull",
-                "reps": 20,
-                "load_kg": 24
-              }
-            ],
-            "performed": {
-              "rounds_complete": 3,
-              "extra_reps": 35,
-              "partial_round_exercise_breakdown_confirmed": false,
-              "total_reps": 200
-            },
-            "notes": "El atleta confirmó 3 rondas + 35 repeticiones; desglose de las 35 extras no confirmado explícitamente."
-          },
-          "minimum_verified_volume_kg": null,
-          "volume_complete": false,
-          "structured_sets_known": 0,
-          "structured_sets_total": 0
-        }
-      ],
-      "manual_rpe_conflict": false,
-      "rpe_used": 9.5,
-      "rpe_interval": null,
-      "rpe_disagreement": false,
-      "recorded_minutes": 12.05,
-      "srpe_using_recorded_minutes": 114.5,
-      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
-      "external_work": {
-        "distance_m": null,
-        "reps": null,
-        "strength_volume_kg": null
-      },
-      "internal_load_not_additive": {
-        "trimp": 23.561808,
-        "intervals_load": 14.0,
-        "hr_load": 14.0
-      },
-      "heart_rate": {
-        "average": 158.0,
-        "max": 173.0
-      },
-      "efficiency": "insufficient_matched_repeated_workouts",
-      "neuromuscular_fatigue": "not_directly_measured"
-    },
-    {
-      "activity_id": "i197353076",
-      "date": "2026-10-14",
-      "context": "post-TN",
-      "name": "HIIT",
-      "manual_match": "sheet_id",
-      "manual_blocks": [
-        {
-          "activity": "WOD 1 - AMRAP 12 min carrera / swing / sit-ups",
-          "rpe": 9.0,
-          "notes": "AMRAP 12': 200 m carrera + 20 kettlebell swing americano 24 kg + 20 sit-ups. Resultado 4 rondas completas + 200 m carrera: 1000 m carrera, 80 swings, 80 sit-ups. RPE 9; 3 min descanso antes de WOD 2.",
-          "sensations": "",
-          "detail_json": {
-            "schema_version": 1,
-            "source": "user_in_chat",
-            "type": "metcon",
-            "format": "AMRAP",
-            "garmin_activity_id": "i197353076",
-            "duration_minutes": 12,
-            "recorded_garmin_minutes": 12,
-            "rpe": 9,
-            "prescribed_round": [
-              {
-                "name": "carrera",
-                "distance_m": 200
-              },
-              {
-                "name": "kettlebell swing americano",
-                "reps": 20,
-                "load_kg": 24
-              },
-              {
-                "name": "sit-ups",
-                "reps": 20
-              }
-            ],
-            "performed": {
-              "rounds_complete": 4,
-              "extra_distance_m": 200,
-              "extra_exercise": "carrera",
-              "totals": {
-                "run_m": 1000,
-                "kettlebell_swing_reps": 80,
-                "sit_up_reps": 80
-              }
-            },
-            "rest_after_minutes": 3
-          },
-          "minimum_verified_volume_kg": null,
-          "volume_complete": false,
-          "structured_sets_known": 0,
-          "structured_sets_total": 0
-        }
-      ],
-      "manual_rpe_conflict": false,
-      "rpe_used": 9.0,
-      "rpe_interval": null,
-      "rpe_disagreement": false,
-      "recorded_minutes": 12.0,
-      "srpe_using_recorded_minutes": 108.0,
-      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
-      "external_work": {
-        "distance_m": null,
-        "reps": null,
-        "strength_volume_kg": null
-      },
-      "internal_load_not_additive": {
-        "trimp": 23.464043,
-        "intervals_load": 14.0,
-        "hr_load": 14.0
-      },
-      "heart_rate": {
-        "average": 158.0,
-        "max": 176.0
-      },
-      "efficiency": "insufficient_matched_repeated_workouts",
-      "neuromuscular_fatigue": "not_directly_measured"
-    },
-    {
-      "activity_id": "i197343192",
-      "date": "2026-10-14",
-      "context": "post-TN",
-      "name": "HIIT",
-      "manual_match": "sheet_id",
-      "manual_blocks": [
-        {
-          "activity": "Calentamiento previo al WOD",
-          "rpe": 4.0,
-          "notes": "7 min 55 s de calentamiento Garmin antes de dos AMRAP de 12 min. RPE 4 declarado posteriormente por el atleta (17/10/2026); no atribuir el RPE del WOD.",
-          "sensations": "",
-          "detail_json": {
-            "schema_version": 1,
-            "source": "user_in_chat",
-            "type": "warmup",
-            "garmin_activity_id": "i197343192",
-            "recorded_garmin_minutes": 7.92,
-            "rpe": 4,
-            "notes": "Calentamiento previo a dos AMRAP. RPE 4 declarado posteriormente por el atleta el 17/10/2026."
-          },
-          "minimum_verified_volume_kg": null,
-          "volume_complete": false,
-          "structured_sets_known": 0,
-          "structured_sets_total": 0
-        }
-      ],
-      "manual_rpe_conflict": false,
-      "rpe_used": 4.0,
-      "rpe_interval": null,
-      "rpe_disagreement": false,
-      "recorded_minutes": 7.92,
-      "srpe_using_recorded_minutes": 31.7,
-      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
-      "external_work": {
-        "distance_m": null,
-        "reps": null,
-        "strength_volume_kg": null
-      },
-      "internal_load_not_additive": {
-        "trimp": 8.705959,
-        "intervals_load": 5.0,
-        "hr_load": 5.0
-      },
-      "heart_rate": {
-        "average": 135.0,
-        "max": 151.0
-      },
-      "efficiency": "insufficient_matched_repeated_workouts",
-      "neuromuscular_fatigue": "not_directly_measured"
-    },
-    {
-      "activity_id": "i197336949",
-      "date": "2026-10-14",
-      "context": "post-TN",
-      "name": "HIIT",
-      "manual_match": "sheet_id",
-      "manual_blocks": [
-        {
-          "activity": "Halterofilia + sentadilla tempo",
-          "rpe": 8.0,
-          "notes": "Halterofilia RPE 8. Barra vacía; preparación con 40/45/50 kg. 4 complejos 1 squat clean + 1 front squat + 1 split jerk: 55/60/65/70 kg EMOM. 5 complejos 2 squat cleans + 1 split jerk: 70/75/80/85/90 kg cada 2 min. Sentadilla trasera tempo 3 s bajada: calentamiento 60/80/90/100 kg (series exactas por carga pendientes); trabajo 3x4 a 100/110/120 kg cada 90 s, RPE 5. Garmin 54:59.",
-          "sensations": "",
-          "detail_json": {
-            "schema_version": 1,
-            "source": "user_in_chat",
-            "type": "mixed_strength",
-            "garmin_activity_id": "i197336949",
-            "recorded_garmin_minutes": 54.98,
-            "blocks": [
-              {
-                "name": "halterofilia",
-                "rpe": 8,
-                "exercises": [
-                  {
-                    "name": "complejo calentamiento squat clean + front squat + split jerk",
-                    "bar_empty_warmup": true,
-                    "sets": [
-                      {
-                        "load_kg": 40,
-                        "squat_clean_reps": 1,
-                        "front_squat_reps": 1,
-                        "split_jerk_reps": 1
-                      },
-                      {
-                        "load_kg": 45,
-                        "squat_clean_reps": 1,
-                        "front_squat_reps": 1,
-                        "split_jerk_reps": 1
-                      },
-                      {
-                        "load_kg": 50,
-                        "squat_clean_reps": 1,
-                        "front_squat_reps": 1,
-                        "split_jerk_reps": 1
-                      }
-                    ],
-                    "load_unit": "kg_total_barra"
-                  },
-                  {
-                    "name": "squat clean + front squat + split jerk",
-                    "sets": [
-                      {
-                        "load_kg": 55,
-                        "squat_clean_reps": 1,
-                        "front_squat_reps": 1,
-                        "split_jerk_reps": 1,
-                        "interval_seconds": 60
-                      },
-                      {
-                        "load_kg": 60,
-                        "squat_clean_reps": 1,
-                        "front_squat_reps": 1,
-                        "split_jerk_reps": 1,
-                        "interval_seconds": 60
-                      },
-                      {
-                        "load_kg": 65,
-                        "squat_clean_reps": 1,
-                        "front_squat_reps": 1,
-                        "split_jerk_reps": 1,
-                        "interval_seconds": 60
-                      },
-                      {
-                        "load_kg": 70,
-                        "squat_clean_reps": 1,
-                        "front_squat_reps": 1,
-                        "split_jerk_reps": 1,
-                        "interval_seconds": 60
-                      }
-                    ],
-                    "load_unit": "kg_total_barra"
-                  },
-                  {
-                    "name": "2 squat cleans + split jerk",
-                    "sets": [
-                      {
-                        "load_kg": 70,
-                        "squat_clean_reps": 2,
-                        "split_jerk_reps": 1,
-                        "interval_seconds": 120
-                      },
-                      {
-                        "load_kg": 75,
-                        "squat_clean_reps": 2,
-                        "split_jerk_reps": 1,
-                        "interval_seconds": 120
-                      },
-                      {
-                        "load_kg": 80,
-                        "squat_clean_reps": 2,
-                        "split_jerk_reps": 1,
-                        "interval_seconds": 120
-                      },
-                      {
-                        "load_kg": 85,
-                        "squat_clean_reps": 2,
-                        "split_jerk_reps": 1,
-                        "interval_seconds": 120
-                      },
-                      {
-                        "load_kg": 90,
-                        "squat_clean_reps": 2,
-                        "split_jerk_reps": 1,
-                        "interval_seconds": 120
-                      }
-                    ],
-                    "load_unit": "kg_total_barra"
-                  }
-                ]
-              },
-              {
-                "name": "sentadilla trasera tempo",
-                "rpe": 5,
-                "tempo_eccentric_seconds": 3,
-                "load_unit": "kg_total_barra",
-                "warmup_load_sequence_kg": [
-                  60,
-                  80,
-                  90,
-                  100
-                ],
-                "warmup_repetition_description": "3x4 declarado con cuatro cargas de calentamiento; número preciso de series por carga no confirmado",
-                "working_sets": [
-                  {
-                    "reps": 4,
-                    "load_kg": 100,
-                    "interval_seconds": 90
-                  },
-                  {
-                    "reps": 4,
-                    "load_kg": 110,
-                    "interval_seconds": 90
-                  },
-                  {
-                    "reps": 4,
-                    "load_kg": 120,
-                    "interval_seconds": 90
-                  }
-                ]
-              }
-            ],
-            "rpe_note": "RPE 8 solo para halterofilia, RPE 5 para sentadillas; RPE principal de columna es del bloque de halterofilia, no RPE conjunto de 55 minutos."
-          },
-          "minimum_verified_volume_kg": null,
-          "volume_complete": false,
-          "structured_sets_known": 0,
-          "structured_sets_total": 0
-        }
-      ],
-      "manual_rpe_conflict": false,
-      "rpe_used": 8.0,
-      "rpe_interval": null,
-      "rpe_disagreement": false,
-      "recorded_minutes": 54.98,
-      "srpe_using_recorded_minutes": 439.8,
-      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
-      "external_work": {
-        "distance_m": null,
-        "reps": null,
-        "strength_volume_kg": null
-      },
-      "internal_load_not_additive": {
-        "trimp": 54.29628,
-        "intervals_load": 33.0,
-        "hr_load": 33.0
-      },
-      "heart_rate": {
-        "average": 131.0,
-        "max": 164.0
-      },
-      "efficiency": "insufficient_matched_repeated_workouts",
-      "neuromuscular_fatigue": "not_directly_measured"
-    },
-    {
-      "activity_id": "i196728818",
-      "date": "2026-10-13",
-      "context": "TN",
-      "name": "HIIT",
-      "manual_match": "sheet_id",
-      "manual_blocks": [
-        {
-          "activity": "WOD AMRAP 10 min - Hang power snatch / butterfly / wall balls",
-          "rpe": 9.0,
-          "notes": "AMRAP 10': 5 hang power snatch 45 kg, 10 butterfly pull-ups, 15 wall balls 9 kg. 5 rondas + 5 snatch = 155 reps. RPE 9. Garmin 12:14.",
-          "sensations": "",
-          "detail_json": {
-            "schema_version": 1,
-            "source": "user_in_chat",
-            "type": "metcon",
-            "garmin_activity_id": "i196728818",
-            "rpe": 9,
-            "format": "AMRAP",
-            "duration_minutes": 10,
-            "prescribed_round": [
-              {
-                "name": "hang power snatch",
-                "reps": 5,
-                "load_kg": 45
-              },
-              {
-                "name": "butterfly pull-ups",
-                "reps": 10
-              },
-              {
-                "name": "wall balls",
-                "reps": 15,
-                "load_kg": 9
-              }
-            ],
-            "performed": {
-              "rounds_complete": 5,
-              "extra_reps": 5,
-              "extra_exercise": "hang power snatch",
-              "total_reps": 155
-            },
-            "recorded_garmin_minutes": 12.23
-          },
-          "minimum_verified_volume_kg": null,
-          "volume_complete": false,
-          "structured_sets_known": 0,
-          "structured_sets_total": 0
-        }
-      ],
-      "manual_rpe_conflict": false,
-      "rpe_used": 9.0,
-      "rpe_interval": null,
-      "rpe_disagreement": false,
-      "recorded_minutes": 12.23,
-      "srpe_using_recorded_minutes": 110.1,
-      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
-      "external_work": {
-        "distance_m": null,
-        "reps": null,
-        "strength_volume_kg": null
-      },
-      "internal_load_not_additive": {
-        "trimp": 22.481636,
-        "intervals_load": 15.0,
-        "hr_load": 15.0
-      },
-      "heart_rate": {
-        "average": 154.0,
-        "max": 185.0
-      },
-      "efficiency": "insufficient_matched_repeated_workouts",
-      "neuromuscular_fatigue": "not_directly_measured"
-    },
-    {
-      "activity_id": "i196719392",
-      "date": "2026-10-13",
-      "context": "TN",
-      "name": "HIIT",
-      "manual_match": "sheet_id",
-      "manual_blocks": [
-        {
-          "activity": "Fuerza - Squat snatch",
-          "rpe": 6.0,
-          "notes": "EMOM 8': 2x30, 2x40, 2x45, 2x50, 1x55, 1x60, 1x65, 1x68 kg. 12 repeticiones, volumen 578 kg. RPE 6. Garmin 29:10.",
-          "sensations": "",
-          "detail_json": {
-            "schema_version": 1,
-            "source": "user_in_chat",
-            "type": "strength",
-            "garmin_activity_id": "i196719392",
-            "rpe": 6,
-            "format": "EMOM",
-            "duration_minutes": 8,
-            "exercise": "squat snatch",
-            "load_unit": "kg_total_barra",
-            "sets": [
-              {
-                "reps": 2,
-                "load_kg": 30
-              },
-              {
-                "reps": 2,
-                "load_kg": 40
-              },
-              {
-                "reps": 2,
-                "load_kg": 45
-              },
-              {
-                "reps": 2,
-                "load_kg": 50
-              },
-              {
-                "reps": 1,
-                "load_kg": 55
-              },
-              {
-                "reps": 1,
-                "load_kg": 60
-              },
-              {
-                "reps": 1,
-                "load_kg": 65
-              },
-              {
-                "reps": 1,
-                "load_kg": 68
-              }
-            ],
-            "total_reps": 12,
-            "volume_kg": 578,
-            "recorded_garmin_minutes": 29.17
-          },
-          "minimum_verified_volume_kg": 578.0,
-          "volume_complete": true,
-          "structured_sets_known": 8,
-          "structured_sets_total": 8
-        }
-      ],
-      "manual_rpe_conflict": false,
-      "rpe_used": 6.0,
-      "rpe_interval": null,
-      "rpe_disagreement": false,
-      "recorded_minutes": 29.17,
-      "srpe_using_recorded_minutes": 175.0,
-      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
-      "external_work": {
-        "distance_m": null,
-        "reps": null,
-        "strength_volume_kg": null
-      },
-      "internal_load_not_additive": {
-        "trimp": 24.711636,
-        "intervals_load": 16.0,
-        "hr_load": 16.0
-      },
-      "heart_rate": {
-        "average": 123.0,
-        "max": 154.0
-      },
-      "efficiency": "insufficient_matched_repeated_workouts",
-      "neuromuscular_fatigue": "not_directly_measured"
-    },
-    {
-      "activity_id": "i196047961",
-      "date": "2026-10-11",
-      "context": "free",
-      "name": "Fuerza",
-      "manual_match": "sheet_id",
-      "manual_blocks": [
-        {
-          "activity": "Fuerza - pierna: sentadilla, prensa y femoral",
-          "rpe": 6.0,
-          "notes": "Sentadilla trasera 5x8 (20/60/80/100/120 kg), 1x130, 1x140, 1x150, 8x100 kg. Prensa horizontal 4x12 (40/80/120/120 kg). Curl femoral tumbado 4x12 (53/53/60/60 kg). Curl femoral de pie unilateral 4 series de 8 repeticiones por pierna, 40 kg por pierna (ambas piernas confirmadas). RPE global y de todos los ejercicios 6. Garmin 41:24.",
-          "sensations": "",
-          "detail_json": {
-            "schema_version": 1,
-            "source": "user_in_chat",
-            "type": "strength",
-            "garmin_activity_id": "i196047961",
-            "rpe": 6,
-            "recorded_garmin_minutes": 41.4,
-            "exercises": [
-              {
-                "name": "sentadilla trasera",
-                "load_unit": "kg_total_barra",
-                "sets": [
-                  {
-                    "reps": 8,
-                    "load_kg": 20
-                  },
-                  {
-                    "reps": 8,
-                    "load_kg": 60
-                  },
-                  {
-                    "reps": 8,
-                    "load_kg": 80
-                  },
-                  {
-                    "reps": 8,
-                    "load_kg": 100
-                  },
-                  {
-                    "reps": 8,
-                    "load_kg": 120
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 130
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 140
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 150
-                  },
-                  {
-                    "reps": 8,
-                    "load_kg": 100
-                  }
-                ]
-              },
-              {
-                "name": "prensa horizontal",
-                "load_unit": "kg_indicado_maquina",
-                "sets": [
-                  {
-                    "reps": 12,
-                    "load_kg": 40
-                  },
-                  {
-                    "reps": 12,
-                    "load_kg": 80
-                  },
-                  {
-                    "reps": 12,
-                    "load_kg": 120
-                  },
-                  {
-                    "reps": 12,
-                    "load_kg": 120
-                  }
-                ]
-              },
-              {
-                "name": "curl femoral tumbado",
-                "load_unit": "kg_indicado_maquina",
-                "sets": [
-                  {
-                    "reps": 12,
-                    "load_kg": 53
-                  },
-                  {
-                    "reps": 12,
-                    "load_kg": 53
-                  },
-                  {
-                    "reps": 12,
-                    "load_kg": 60
-                  },
-                  {
-                    "reps": 12,
-                    "load_kg": 60
-                  }
-                ]
-              },
-              {
-                "name": "curl femoral de pie unilateral",
-                "load_unit": "kg_indicado_maquina",
-                "sets": [
-                  {
-                    "count": 8,
-                    "reps": 8,
-                    "load_kg": 40,
-                    "count_per_leg": 4,
-                    "reps_per_leg": 8,
-                    "side_count": 2,
-                    "each_leg_performed": true
-                  }
-                ],
-                "unilateral": true,
-                "side_assignment": "both_legs_confirmed",
-                "reps_per_leg_unconfirmed": false,
-                "load_per_leg_kg": 40,
-                "load_confirmation": "weight_per_leg_user_confirmed",
-                "sets_per_leg": 4,
-                "reps_per_leg": 8,
-                "side_assignment_confirmation": "user_confirmed_2026-10-11"
-              }
-            ],
-            "total_sets_declared": 25,
-            "total_reps_declared_without_unverified_per_leg_duplication": 211,
-            "verified_squat_volume_kg": 4260,
-            "declared_machine_load_not_comparable_to_barbell_kg": true,
-            "notes": "RPE 6 en todos los ejercicios. Curl femoral unilateral: 40 kg por pierna, 4 series de 8 repeticiones por cada pierna, confirmado por el atleta. 8 series unilaterales y 64 repeticiones contabilizadas; cargas de máquina no equivalentes a peso libre.",
-            "total_reps_declared_with_confirmed_bilateral": 211
-          },
-          "minimum_verified_volume_kg": 4260.0,
-          "volume_complete": true,
-          "structured_sets_known": 9,
-          "structured_sets_total": 9
-        }
-      ],
-      "manual_rpe_conflict": false,
-      "rpe_used": 6.0,
-      "rpe_interval": null,
-      "rpe_disagreement": false,
-      "recorded_minutes": 41.4,
-      "srpe_using_recorded_minutes": 248.4,
-      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
-      "external_work": {
-        "distance_m": null,
-        "reps": null,
-        "strength_volume_kg": null
-      },
-      "internal_load_not_additive": {
-        "trimp": 26.79908,
-        "intervals_load": 18.0,
-        "hr_load": 18.0
-      },
-      "heart_rate": {
-        "average": 118.0,
-        "max": 156.0
-      },
-      "efficiency": "insufficient_matched_repeated_workouts",
-      "neuromuscular_fatigue": "not_directly_measured"
-    },
-    {
-      "activity_id": "i195697438",
-      "date": "2026-10-10",
-      "context": "free",
-      "name": "Fuerza",
-      "manual_match": "sheet_id",
-      "manual_blocks": [
-        {
-          "activity": "Fuerza - pecho, tríceps y abdominales",
-          "rpe": 6.0,
-          "notes": "Press inclinado mancuernas 12x16, 12x21, 12x26, 8x31, 8x33,5, 4x40, 12x26 (kg por mancuerna). Press banca máquina sentado 4x8 65 kg. Press superinclinado iso lateral 5x8 30 kg por lado. Aperturas máquina 4x10 50,5 kg. Tríceps polea 4x12 60 kg. Fondos 4x8 con peso corporal 89,6 kg. Sit-ups 4x25. RPE global 6. 32 series, 360 reps.",
-          "sensations": "",
-          "detail_json": {
-            "schema_version": 1,
-            "source": "user_in_chat",
-            "type": "strength",
-            "garmin_activity_id": "i195697438",
-            "rpe": 6,
-            "bodyweight_kg_morning": 89.6,
-            "exercises": [
-              {
-                "name": "press de pecho inclinado con mancuernas",
-                "load_unit": "kg_total_dos_mancuernas",
-                "implements": 2,
-                "sets": [
-                  {
-                    "reps": 12,
-                    "load_kg": 32,
-                    "load_per_dumbbell_kg": 16
-                  },
-                  {
-                    "reps": 12,
-                    "load_kg": 42,
-                    "load_per_dumbbell_kg": 21
-                  },
-                  {
-                    "reps": 12,
-                    "load_kg": 52,
-                    "load_per_dumbbell_kg": 26
-                  },
-                  {
-                    "reps": 8,
-                    "load_kg": 62,
-                    "load_per_dumbbell_kg": 31
-                  },
-                  {
-                    "reps": 8,
-                    "load_kg": 67,
-                    "load_per_dumbbell_kg": 33.5
-                  },
-                  {
-                    "reps": 4,
-                    "load_kg": 80,
-                    "load_per_dumbbell_kg": 40
-                  },
-                  {
-                    "reps": 12,
-                    "load_kg": 52,
-                    "load_per_dumbbell_kg": 26
-                  }
-                ]
-              },
-              {
-                "name": "press banca en máquina sentado",
-                "load_unit": "kg_indicado_maquina",
-                "sets": [
-                  {
-                    "count": 4,
-                    "reps": 8,
-                    "load_kg": 65
-                  }
-                ]
-              },
-              {
-                "name": "press superinclinado iso lateral",
-                "load_unit": "kg_total_dos_lados",
-                "sets": [
-                  {
-                    "count": 5,
-                    "reps": 8,
-                    "load_kg": 60,
-                    "load_per_side_kg": 30
-                  }
-                ]
-              },
-              {
-                "name": "aperturas de pecho en máquina sentado",
-                "load_unit": "kg_indicado_maquina",
-                "sets": [
-                  {
-                    "count": 4,
-                    "reps": 10,
-                    "load_kg": 50.5
-                  }
-                ]
-              },
-              {
-                "name": "tríceps en polea",
-                "load_unit": "kg_indicado_maquina",
-                "sets": [
-                  {
-                    "count": 4,
-                    "reps": 12,
-                    "load_kg": 60
-                  }
-                ]
-              },
-              {
-                "name": "fondos de pecho",
-                "load_unit": "peso_corporal",
-                "sets": [
-                  {
-                    "count": 4,
-                    "reps": 8,
-                    "bodyweight_kg": 89.6
-                  }
-                ]
-              },
-              {
-                "name": "sit-ups",
-                "load_unit": "peso_corporal",
-                "sets": [
-                  {
-                    "count": 4,
-                    "reps": 25
-                  }
-                ]
-              }
-            ],
-            "total_sets": 32,
-            "total_reps": 360,
-            "declared_external_volume_kg": 12868,
-            "recorded_garmin_minutes": 64.37,
-            "notes": "RPE 6 global. Mancuernas: kg por mancuerna; iso lateral: kg por lado. Volumen externo suma pares, no incluye peso corporal de fondos o sit-ups."
-          },
-          "minimum_verified_volume_kg": null,
-          "volume_complete": false,
-          "structured_sets_known": 0,
-          "structured_sets_total": 0
-        }
-      ],
-      "manual_rpe_conflict": false,
-      "rpe_used": 6.0,
-      "rpe_interval": null,
-      "rpe_disagreement": false,
-      "recorded_minutes": 64.37,
-      "srpe_using_recorded_minutes": 386.2,
-      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
-      "external_work": {
-        "distance_m": null,
-        "reps": null,
-        "strength_volume_kg": null
-      },
-      "internal_load_not_additive": {
-        "trimp": 31.340088,
-        "intervals_load": 19.0,
-        "hr_load": 19.0
-      },
-      "heart_rate": {
-        "average": 108.0,
-        "max": 142.0
-      },
-      "efficiency": "insufficient_matched_repeated_workouts",
-      "neuromuscular_fatigue": "not_directly_measured"
-    },
-    {
-      "activity_id": "i195490222",
-      "date": "2026-10-09",
-      "context": "post-TN",
-      "name": "HIIT",
-      "manual_match": "sheet_id",
-      "manual_blocks": [
-        {
-          "activity": "WOD 21-15-9 sentadilla frontal 60 kg + HSPU",
-          "rpe": 8.5,
-          "notes": "21-15-9 de sentadilla frontal 60 kg y handstand push-ups; 45 repeticiones de cada ejercicio (90 en total). Completado con time cap 8 min; Garmin 8:31 grabados. RPE 8,5.",
-          "sensations": "Cansado antes; sin dolor",
-          "detail_json": {
-            "schema_version": 1,
-            "source": "user_in_chat",
-            "type": "metcon",
-            "format": "21-15-9",
-            "time_cap_minutes": 8,
-            "prescribed_rounds": [
-              21,
-              15,
-              9
-            ],
-            "exercises": [
-              {
-                "name": "sentadilla frontal",
-                "load_kg": 60,
-                "load_unit": "kg_total_barra"
-              },
-              {
-                "name": "handstand push-up",
-                "load_kg": null
-              }
-            ],
-            "performed": {
-              "completed": true,
-              "total_reps_each_exercise": 45,
-              "total_reps": 90,
-              "exact_finish_time_minutes": null
-            },
-            "rpe": 8.5,
-            "pre_training_sensations": "cansado; sin dolor",
-            "garmin_activity_id": "i195490222",
-            "recorded_garmin_minutes": 8.52,
-            "notes": "Completado dentro del time cap de 8 min según atleta; duración grabada Garmin 8 min 31 s, no igual al tiempo exacto de finalización."
-          },
-          "minimum_verified_volume_kg": null,
-          "volume_complete": false,
-          "structured_sets_known": 0,
-          "structured_sets_total": 0
-        }
-      ],
-      "manual_rpe_conflict": false,
-      "rpe_used": 8.5,
-      "rpe_interval": null,
-      "rpe_disagreement": false,
-      "recorded_minutes": 8.52,
-      "srpe_using_recorded_minutes": 72.4,
-      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
-      "external_work": {
-        "distance_m": null,
-        "reps": null,
-        "strength_volume_kg": null
-      },
-      "internal_load_not_additive": {
-        "trimp": 13.2883625,
-        "intervals_load": 8.0,
-        "hr_load": 8.0
-      },
-      "heart_rate": {
-        "average": 149.0,
-        "max": 171.0
-      },
-      "efficiency": "insufficient_matched_repeated_workouts",
-      "neuromuscular_fatigue": "not_directly_measured"
-    },
-    {
-      "activity_id": "i195481427",
-      "date": "2026-10-09",
-      "context": "post-TN",
-      "name": "Fuerza",
-      "manual_match": "sheet_id",
-      "manual_blocks": [
-        {
-          "activity": "Fuerza - sentadilla 10x2",
-          "rpe": 9.0,
-          "notes": "10 series de 2: 60, 80, 110, 140, 150, 155, 160, 165, 167,5 (interpretación del dictado) y 170 kg. Series 1-6 cada 60 s; series 7-10 cada 75 s. Garmin 15:20.",
-          "sensations": "Cansado antes; sin dolor",
-          "detail_json": {
-            "schema_version": 1,
-            "source": "user_in_chat",
-            "type": "strength",
-            "exercises": [
-              {
-                "name": "sentadilla trasera",
-                "load_unit": "kg_total_barra",
-                "sets": [
-                  {
-                    "reps": 2,
-                    "load_kg": 60,
-                    "interval_seconds": 60
-                  },
-                  {
-                    "reps": 2,
-                    "load_kg": 80,
-                    "interval_seconds": 60
-                  },
-                  {
-                    "reps": 2,
-                    "load_kg": 110,
-                    "interval_seconds": 60
-                  },
-                  {
-                    "reps": 2,
-                    "load_kg": 140,
-                    "interval_seconds": 60
-                  },
-                  {
-                    "reps": 2,
-                    "load_kg": 150,
-                    "interval_seconds": 60
-                  },
-                  {
-                    "reps": 2,
-                    "load_kg": 155,
-                    "interval_seconds": 60
-                  },
-                  {
-                    "reps": 2,
-                    "load_kg": 160,
-                    "interval_seconds": 75
-                  },
-                  {
-                    "reps": 2,
-                    "load_kg": 165,
-                    "interval_seconds": 75
-                  },
-                  {
-                    "reps": 2,
-                    "load_kg": 167.5,
-                    "interval_seconds": 75,
-                    "load_interpretation": "167,5 kg interpretado de transcripción oral"
-                  },
-                  {
-                    "reps": 2,
-                    "load_kg": 170,
-                    "interval_seconds": 75
-                  }
-                ]
-              }
-            ],
-            "cadence": [
-              {
-                "sets": "1-6",
-                "seconds": 60
-              },
-              {
-                "sets": "7-10",
-                "seconds": 75
-              }
-            ],
-            "rpe": 9,
-            "pre_training_sensations": "cansado; sin dolor",
-            "garmin_activity_id": "i195481427",
-            "recorded_garmin_minutes": 15.33,
-            "notes": "Serie 9 interpretada como 167,5 kg a partir del dictado; no confirmada independientemente."
-          },
-          "minimum_verified_volume_kg": 2715.0,
-          "volume_complete": true,
-          "structured_sets_known": 10,
-          "structured_sets_total": 10
-        }
-      ],
-      "manual_rpe_conflict": false,
-      "rpe_used": 9.0,
-      "rpe_interval": null,
-      "rpe_disagreement": false,
-      "recorded_minutes": 15.33,
-      "srpe_using_recorded_minutes": 138.0,
-      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
-      "external_work": {
-        "distance_m": null,
-        "reps": null,
-        "strength_volume_kg": null
-      },
-      "internal_load_not_additive": {
-        "trimp": 6.505154,
-        "intervals_load": 4.0,
-        "hr_load": 4.0
-      },
-      "heart_rate": {
-        "average": 104.0,
-        "max": 134.0
-      },
-      "efficiency": "insufficient_matched_repeated_workouts",
-      "neuromuscular_fatigue": "not_directly_measured"
-    },
-    {
-      "activity_id": "i194982429",
-      "date": "2026-10-08",
-      "context": "TN",
-      "name": "Fuerza",
-      "manual_match": "sheet_id",
-      "manual_blocks": [
-        {
-          "activity": "Fuerza - peso muerto",
-          "rpe": 7.0,
-          "notes": "Aproximadamente 20 min. 3 series de 5 repeticiones con progresión de peso hasta 5 x 170 kg y 1 repetición final con 180 kg. RPE declarado 7. Garmin registra 20 min 56 s.",
-          "sensations": "",
-          "detail_json": {
-            "schema_version": 1,
-            "source": "user_in_chat",
-            "type": "strength",
-            "duration_minutes": 20,
-            "exercises": [
-              {
-                "name": "peso muerto",
-                "load_unit": "kg_total_barra",
-                "sets": [
-                  {
-                    "reps": 5,
-                    "load_kg": null
-                  },
-                  {
-                    "reps": 5,
-                    "load_kg": null
-                  },
-                  {
-                    "reps": 5,
-                    "load_kg": 170
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 180
-                  }
-                ]
-              }
-            ],
-            "rpe": 7,
-            "notes": "Tres series de cinco con progresión; las cargas de las dos primeras no fueron especificadas, y una repetición final con 180 kg."
-          },
-          "minimum_verified_volume_kg": 1030.0,
-          "volume_complete": false,
-          "structured_sets_known": 2,
-          "structured_sets_total": 4
-        }
-      ],
-      "manual_rpe_conflict": false,
-      "rpe_used": 7.0,
-      "rpe_interval": null,
-      "rpe_disagreement": false,
-      "recorded_minutes": 20.93,
-      "srpe_using_recorded_minutes": 146.5,
-      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
-      "external_work": {
-        "distance_m": null,
-        "reps": null,
-        "strength_volume_kg": null
-      },
-      "internal_load_not_additive": {
-        "trimp": 17.25294,
-        "intervals_load": 10.0,
-        "hr_load": 10.0
-      },
-      "heart_rate": {
-        "average": 123.0,
-        "max": 141.0
-      },
-      "efficiency": "insufficient_matched_repeated_workouts",
-      "neuromuscular_fatigue": "not_directly_measured"
-    },
-    {
-      "activity_id": "i194967768",
-      "date": "2026-10-08",
-      "context": "TN",
-      "name": "HIIT",
-      "manual_match": "sheet_id",
-      "manual_blocks": [
-        {
-          "activity": "WOD AMRAP 15 min - CrossFit",
-          "rpe": 8.0,
-          "notes": "AMRAP 15 min: 400 m carrera + 21 thrusters alternos con una mancuerna de 22,5 kg + 12 toes-to-bar + 9 devil press alternos con una mancuerna de 22,5 kg. Resultado: 2 rondas completas + 400 m carrera + 21 thrusters + 9 toes-to-bar. Garmin registra 17 min 33 s (incluye tiempo fuera del AMRAP).",
-          "sensations": "",
-          "detail_json": {
-            "schema_version": 1,
-            "source": "user_in_chat",
-            "type": "metcon",
-            "format": "AMRAP",
-            "duration_minutes": 15,
-            "prescribed_round": [
-              {
-                "name": "carrera",
-                "distance_m": 400
-              },
-              {
-                "name": "thruster alterno con mancuerna",
-                "reps": 21,
-                "load_kg": 22.5,
-                "implements": 1
-              },
-              {
-                "name": "toes-to-bar",
-                "reps": 12
-              },
-              {
-                "name": "devil press alterno con mancuerna",
-                "reps": 9,
-                "load_kg": 22.5,
-                "implements": 1
-              }
-            ],
-            "performed": {
-              "rounds_complete": 2,
-              "partial_round": [
-                {
-                  "name": "carrera",
-                  "distance_m": 400
-                },
-                {
-                  "name": "thruster alterno con mancuerna",
-                  "reps": 21
-                },
-                {
-                  "name": "toes-to-bar",
-                  "reps": 9
-                }
-              ],
-              "totals": {
-                "run_m": 1200,
-                "thruster_reps": 63,
-                "toes_to_bar_reps": 33,
-                "devil_press_reps": 18
-              }
-            },
-            "rpe": 8,
-            "recorded_garmin_minutes": 17.55
-          },
-          "minimum_verified_volume_kg": null,
-          "volume_complete": false,
-          "structured_sets_known": 0,
-          "structured_sets_total": 0
-        }
-      ],
-      "manual_rpe_conflict": false,
-      "rpe_used": 8.0,
-      "rpe_interval": null,
-      "rpe_disagreement": false,
-      "recorded_minutes": 17.55,
-      "srpe_using_recorded_minutes": 140.4,
-      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
-      "external_work": {
-        "distance_m": null,
-        "reps": null,
-        "strength_volume_kg": null
-      },
-      "internal_load_not_additive": {
-        "trimp": 27.59131,
-        "intervals_load": 17.0,
-        "hr_load": 17.0
-      },
-      "heart_rate": {
-        "average": 148.0,
-        "max": 171.0
-      },
-      "efficiency": "insufficient_matched_repeated_workouts",
-      "neuromuscular_fatigue": "not_directly_measured"
-    },
-    {
-      "activity_id": "i194958710",
-      "date": "2026-10-08",
-      "context": "TN",
-      "name": "HIIT",
-      "manual_match": "sheet_id",
-      "manual_blocks": [
-        {
-          "activity": "Calentamiento / preparación",
-          "rpe": null,
-          "notes": "37 min 50 s registrados por Garmin. Ejercicios de calentamiento y preparación para el WOD y la sesión de fuerza posteriores. Sin RPE: sesión no puntuada por decisión del atleta (21/10/2026; antes figuraba RPE 1).",
-          "sensations": "",
-          "detail_json": {},
-          "minimum_verified_volume_kg": null,
-          "volume_complete": false,
-          "structured_sets_known": 0,
-          "structured_sets_total": 0
-        }
-      ],
-      "manual_rpe_conflict": false,
-      "rpe_used": null,
-      "rpe_interval": null,
-      "rpe_disagreement": false,
-      "recorded_minutes": 37.83,
-      "srpe_using_recorded_minutes": null,
-      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
-      "external_work": {
-        "distance_m": null,
-        "reps": null,
-        "strength_volume_kg": null
-      },
-      "internal_load_not_additive": {
-        "trimp": 19.97363,
-        "intervals_load": 12.0,
-        "hr_load": 12.0
-      },
-      "heart_rate": {
-        "average": 108.0,
-        "max": 153.0
-      },
-      "efficiency": "insufficient_matched_repeated_workouts",
-      "neuromuscular_fatigue": "not_directly_measured"
-    },
-    {
-      "activity_id": "i194179774",
-      "date": "2026-10-06",
-      "context": "free",
-      "name": "HIIT",
-      "manual_match": "sheet_id",
-      "manual_blocks": [
-        {
-          "activity": "Metcon 25-20-15-10-5",
-          "rpe": 8.0,
-          "notes": "13 min: burpee over DB + goblet squat 22,5 kg + chest-to-bar. Completadas rondas de 25, 20 y 15; en la ronda de 10, completados 8 burpees al llegar al time cap.",
-          "sensations": "",
-          "detail_json": {},
-          "minimum_verified_volume_kg": null,
-          "volume_complete": false,
-          "structured_sets_known": 0,
-          "structured_sets_total": 0
-        }
-      ],
-      "manual_rpe_conflict": false,
-      "rpe_used": 8.0,
-      "rpe_interval": null,
-      "rpe_disagreement": false,
-      "recorded_minutes": 15.65,
-      "srpe_using_recorded_minutes": 125.2,
-      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
-      "external_work": {
-        "distance_m": null,
-        "reps": null,
-        "strength_volume_kg": null
-      },
-      "internal_load_not_additive": {
-        "trimp": 30.218786,
-        "intervals_load": 18.0,
-        "hr_load": 18.0
-      },
-      "heart_rate": {
-        "average": 158.0,
-        "max": 180.0
-      },
-      "efficiency": "insufficient_matched_repeated_workouts",
-      "neuromuscular_fatigue": "not_directly_measured"
-    },
-    {
-      "activity_id": "i194171569",
-      "date": "2026-10-06",
-      "context": "free",
-      "name": "HIIT",
-      "manual_match": "sheet_id",
-      "manual_blocks": [
-        {
-          "activity": "E2MOM2M fuerza/skill",
-          "rpe": 4.0,
-          "notes": "4 rondas: 7 dumbbell shoulder press con mancuernas de 22,5 kg, 5 strict pull-ups con 12 kg de lastre y 30 s plank; descanso el tiempo restante.",
-          "sensations": "",
-          "detail_json": {},
-          "minimum_verified_volume_kg": null,
-          "volume_complete": false,
-          "structured_sets_known": 0,
-          "structured_sets_total": 0
-        }
-      ],
-      "manual_rpe_conflict": false,
-      "rpe_used": 4.0,
-      "rpe_interval": null,
-      "rpe_disagreement": false,
-      "recorded_minutes": 40.7,
-      "srpe_using_recorded_minutes": 162.8,
-      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
-      "external_work": {
-        "distance_m": null,
-        "reps": null,
-        "strength_volume_kg": null
-      },
-      "internal_load_not_additive": {
-        "trimp": 22.898924,
-        "intervals_load": 15.0,
-        "hr_load": 15.0
-      },
-      "heart_rate": {
-        "average": 113.0,
-        "max": 158.0
-      },
-      "efficiency": "insufficient_matched_repeated_workouts",
-      "neuromuscular_fatigue": "not_directly_measured"
     }
   ],
   "muscle_load": {
@@ -17831,7 +18260,7 @@
   },
   "data_quality": {
     "status": "ok",
-    "checked_at": "2026-12-10T10:54:11.597398+01:00",
+    "checked_at": "2026-12-10T10:58:30.694536+01:00",
     "advanced_age_hours": 0.0,
     "latest_activity_date": "2026-12-10",
     "latest_activity_age_days": 0,
@@ -17881,19 +18310,19 @@
     "not_a_diagnosis": true
   },
   "report_audit": {
-    "checked_at": "2026-12-10T10:54:11.597398+01:00",
+    "checked_at": "2026-12-10T10:58:30.694536+01:00",
     "status": "ok",
     "sources": {
       "daily_summary.json": {
         "state": "ok",
-        "generated_at": "2026-12-10T10:53:02.281734+01:00",
+        "generated_at": "2026-12-10T10:57:07.894932+01:00",
         "age_hours": 0.02,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "garmin_status.json": {
         "state": "ok",
-        "generated_at": "2026-12-10T10:53:20.378669+01:00",
+        "generated_at": "2026-12-10T10:57:39.900790+01:00",
         "age_hours": 0.01,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit",
@@ -17907,28 +18336,28 @@
       },
       "data_quality.json": {
         "state": "ok",
-        "generated_at": "2026-12-10T10:53:44.696570+01:00",
+        "generated_at": "2026-12-10T10:58:09.331565+01:00",
         "age_hours": 0.01,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "advanced_analytics.json": {
         "state": "ok",
-        "generated_at": "2026-12-10T10:53:44.696570+01:00",
+        "generated_at": "2026-12-10T10:58:09.331565+01:00",
         "age_hours": 0.01,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "weekly_summary.json": {
         "state": "ok",
-        "generated_at": "2026-12-10T10:53:02.281734+01:00",
+        "generated_at": "2026-12-10T10:57:07.894932+01:00",
         "age_hours": 0.02,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "garmin_heart_rate.json": {
         "state": "ok",
-        "generated_at": "2026-12-10T10:53:20.378669+01:00",
+        "generated_at": "2026-12-10T10:57:39.900790+01:00",
         "age_hours": 0.01,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
@@ -17948,7 +18377,7 @@
         "measurement_note": "No verified per-sample timestamp in this audit"
       }
     },
-    "generation_skew_minutes": 0.7,
+    "generation_skew_minutes": 1.0,
     "flags": [],
     "chain_verification": "timestamps_only; GitHub Actions run conclusions not checked",
     "measurement_timestamp_verified": false
