@@ -289,6 +289,7 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 
 ## V8.19 (01/12/2026)
 - **Vigilante del Sync:** una tarea programada de Claude comprueba a las 08:52, 16:52 y 22:52 si Apps Script lanzó el Sync de la franja. Si no, lo lanza con `watchdog_slot=HH:MM` y el Sync avisa al móvil (ntfy) para revisar los permisos de Apps Script.
+- **Aviso al móvil de la vigilancia (V9.10):** el monitor programado (11:05, 19:20 y 01:20) avisa por ntfy, una sola vez por problema, si queda una franja sin recuperar, no hay informe en 11 h o Garmin/Intervals dejan de aportar datos. Además abre el issue de GitHub, como antes.
 - **Retirados:** el espejo V2.9.6 (`garmin-shadow-publish-v296.yml`, `shadow_*`, `cycle_shards`, `ledger_reader/access/compact_preview`) y los informes certificados V3.8.8 (`garmin-certified-reports.yml`, `cycle_report_*`, `cycle_snapshot_report`, `cycle_visual_report`). El informe vigente es `app/informe.md`; `report_cycles.json` y su versión ligera se mantienen.
 - **Decisión del día:** oficial (v2) y experimental (v3) deciden; el híbrido baja la zona como mucho un nivel (backtest: 6 de 7 rojos los imponía solo «Garmin < 35»).
 - **Molestias:** la tarjeta compara qué movimientos aparecen más en los 2 días previos a una molestia que antes de los días sin ella (`discomfort.movement_contrast`).
