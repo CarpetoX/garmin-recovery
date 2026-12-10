@@ -11,10 +11,18 @@ su propia fila de la hoja con el mismo ID y, en el Detalle JSON, ``"segment": {"
 V9.9: si Garmin no grabó la sesión entera (p. ej. el reloj se puso en marcha al acabar el WOD), la fila declara la
 duración real en el Detalle JSON: ``"recording": {"complete": false, "actual_seconds": 705}``. Entonces el sRPE usa
 esa duración (RPE × minutos reales) en lugar de los minutos grabados. Solo para una actividad con una sola fila.
+
+V9.11: con ``"recorded_part": "after"`` (el reloj se puso en marcha al acabar) o ``"before"`` (se paró antes de
+acabar), la ventana real del WOD se deduce del inicio de la actividad y su FC se busca en la FC de todo el día
+de Garmin (``garmin_hr_timeline.json``), que el reloj registra aunque no haya actividad.
 """
 from __future__ import annotations
 
 import json
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+
+TZ = ZoneInfo("Europe/Madrid")
 
 
 def _num(v):
@@ -57,6 +65,36 @@ def declared_seconds(detail) -> float | None:
         return None
     s = _num(rec.get("actual_seconds"))
     return s if s is not None and 0 < s <= 86400 else None
+
+
+def unrecorded_window(detail, start_local) -> tuple[datetime, datetime] | None:
+    """V9.11: (inicio, fin) del WOD no grabado, a partir del inicio de la actividad de Garmin."""
+    secs = declared_seconds(detail)
+    part = (_detail(detail).get("recording") or {}).get("recorded_part")
+    try:
+        t = datetime.fromisoformat(str(start_local))
+    except (TypeError, ValueError):
+        return None
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=TZ)
+    if not secs or part not in ("after", "before"):
+        return None
+    span = timedelta(seconds=secs)
+    return (t - span, t) if part == "after" else (t, t + span)
+
+
+def hr_from_timeline(days: dict | None, start: datetime, end: datetime) -> dict | None:
+    """V9.11: FC media y máxima de la FC de todo el día entre ``start`` y ``end`` (mínimo 3 muestras)."""
+    lo, hi = start.timestamp() * 1000, end.timestamp() * 1000
+    vals = []
+    for d in {start.astimezone(TZ).date().isoformat(), end.astimezone(TZ).date().isoformat()}:
+        for p in ((days or {}).get(d) or {}).get("samples") or []:
+            if isinstance(p, (list, tuple)) and len(p) >= 2 and isinstance(p[0], (int, float)) \
+                    and isinstance(p[1], (int, float)) and lo <= p[0] <= hi:
+                vals.append(p[1])
+    if len(vals) < 3:
+        return None
+    return {"average": round(sum(vals) / len(vals)), "max": max(vals), "samples": len(vals), "source": "all_day"}
 
 
 def scored_seconds(blocks) -> float | None:

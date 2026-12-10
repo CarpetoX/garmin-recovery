@@ -123,8 +123,8 @@ def _totals(perf: dict) -> list[str]:
     return out if len(out) >= 2 else []
 
 
-def metcon_card(act: dict, block: dict, curves: dict | None = None) -> dict:
-    from .segments import declared_seconds, hr_in, mmss, segment
+def metcon_card(act: dict, block: dict, curves: dict | None = None, timeline: dict | None = None) -> dict:
+    from .segments import declared_seconds, hr_from_timeline, hr_in, mmss, segment, unrecorded_window
     d = block.get("detail_json") or {}
     perf = d.get("performed") if isinstance(d.get("performed"), dict) else {}
     fmt = d.get("format") or "Metcon"
@@ -196,7 +196,11 @@ def metcon_card(act: dict, block: dict, curves: dict | None = None) -> dict:
     if real:  # V9.9: Garmin no grabó el WOD entero: duración real declarada y sin FC (la grabada no es la del WOD)
         minutes, hr = real / 60, None
         timing.append("Reloj sin grabar el WOD")
-        note = "Garmin no grabó el WOD: los minutos son los reales y no hay FC del WOD."
+        win = unrecorded_window(d, act.get("start_local"))
+        hr = hr_from_timeline(timeline, *win) if win else None  # V9.11: FC de todo el día en la ventana del WOD
+        note = ("Garmin no grabó el WOD: minutos reales y FC de las muestras de todo el día del reloj "
+                f"({hr['samples']} muestras, menos precisa que la de una actividad)." if hr else
+                "Garmin no grabó el WOD: los minutos son los reales y no hay FC del WOD.")
     return {
         "date": act["date"], "activity_id": str(act.get("activity_id") or ""), "format": str(fmt),
         "partner": bool(d.get("partner_workout")), "title": clip(block.get("activity"), 90),
@@ -282,7 +286,8 @@ def weekly_volume(entries: dict[str, dict], olympic: bool, today: str, weeks: in
     return res
 
 
-def build(crossfit: dict | None, entries: dict[str, dict] | None, today: str, curves: dict | None = None) -> dict:
+def build(crossfit: dict | None, entries: dict[str, dict] | None, today: str, curves: dict | None = None,
+          timeline: dict | None = None) -> dict:
     crossfit = crossfit or {}
     entries = entries or {}
     rpe_map = _rpe_by_activity(crossfit)
@@ -297,7 +302,7 @@ def build(crossfit: dict | None, entries: dict[str, dict] | None, today: str, cu
             if not isinstance(d, dict):
                 continue
             if d.get("type") == "metcon":
-                card = metcon_card(act, block, curves)
+                card = metcon_card(act, block, curves, timeline)
                 card["key"] = f'{card["activity_id"]}#{len(metcons)}'
                 details[card["key"]] = d
                 metcons.append(card)

@@ -22,7 +22,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent
 FIXTURE = ROOT / "tests_fixtures" / "e2e_2026-10-17.tar.gz"
 NOW = dtmod.datetime(2026, 10, 17, 17, 5, tzinfo=ZoneInfo("Europe/Madrid"))
-GOLDEN = {"crossfit_insights.json": "0d36813b471b1fd3", "report_history.json": "09fb061d3f213d07",
+GOLDEN = {"crossfit_insights.json": "02ed0a6db96ddfb8", "report_history.json": "09fb061d3f213d07",
           "stdout": "cdddda1edd4f2556", "strength_exercises": 18}
 
 

@@ -188,7 +188,10 @@ def _live_extras(root: Path, result: dict) -> dict:
         from . import training_blocks
         curves_path = root / "activity_hr_curves.json"  # V8.10: FC de cada tramo
         curves = (json.loads(curves_path.read_text(encoding="utf-8")) or {}).get("activities") if curves_path.exists() else None
-        out["training_blocks"] = training_blocks.build(cf, built["entries"], today, curves if isinstance(curves, dict) else None)
+        tl_path = root / "garmin_hr_timeline.json"  # V9.11: FC de todo el día para un WOD que no se grabó
+        timeline = (json.loads(tl_path.read_text(encoding="utf-8")) or {}).get("days") if tl_path.exists() else None
+        out["training_blocks"] = training_blocks.build(cf, built["entries"], today, curves if isinstance(curves, dict) else None,
+                                                       timeline if isinstance(timeline, dict) else None)
     except Exception as exc:  # noqa: BLE001 — opcional
         optional_blocks.failed("web:progression", exc)
     try:  # V8.8: carreras con todos los datos de Garmin e Intervals y su comparación
