@@ -210,7 +210,7 @@ def main():
                            'sensations':x['feel'],'detail_json':x['detail'],
                            'minimum_verified_volume_kg':vol,'volume_complete':complete,
                            'structured_sets_known':known,'structured_sets_total':total})
-        results.append({'activity_id':a.get('id'),'date':local_date(a),'context':shift(local_date(a)),
+        results.append({'activity_id':a.get('id'),'date':local_date(a),'start_local':a.get('start_date_local'),'context':shift(local_date(a)),
             'name':a.get('name'),'manual_match':match,'manual_blocks':blocks,
             'manual_rpe_conflict':len(set(rpes))>1,'rpe_used':rpe,
             'rpe_interval':number(a.get('icu_rpe')) or number(a.get('session_rpe')),
