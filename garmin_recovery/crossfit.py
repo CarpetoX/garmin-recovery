@@ -189,8 +189,10 @@ def main():
         minutes=round(seconds/60,2) if seconds is not None else None
         rpes=[x['rpe'] for x in manual if x['rpe'] is not None]
         rpe=(rpes[0] if len(set(rpes))==1 else None) if rpes else (number(a.get('icu_rpe')) or number(a.get('session_rpe')))
-        from .segments import scored_seconds
+        from .segments import declared_seconds, scored_seconds
         scored=scored_seconds([(x['rpe'],x['detail']) for x in manual]) if len(manual)>1 else None  # V8.10: tramos
+        declared=declared_seconds(manual[0]['detail']) if len(manual)==1 and manual[0]['rpe'] is not None else None
+        scored=scored or declared  # V9.9: Garmin no grabó la sesión entera; cuenta la duración real declarada
         srpe_minutes=round(scored/60,2) if scored else minutes
         blocks=[]
         for x in manual:
@@ -206,13 +208,13 @@ def main():
             'rpe_disagreement':bool(rpes and (number(a.get('icu_rpe')) or number(a.get('session_rpe'))) is not None and any(abs(x-(number(a.get('icu_rpe')) or number(a.get('session_rpe'))))>0.01 for x in rpes)),
             'recorded_minutes':minutes,
             'srpe_using_recorded_minutes':round(rpe*srpe_minutes,1) if rpe is not None and srpe_minutes is not None and not (len(set(rpes))>1) else None,
-            'srpe_caveat':('Solo los tramos con RPE declarados en la hoja.' if scored else 'Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.'),
+            'srpe_caveat':('Duración real declarada en la hoja: Garmin no grabó la sesión entera.' if declared else 'Solo los tramos con RPE declarados en la hoja.' if scored else 'Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.'),
             'external_work':{'distance_m':number(a.get('distance')),'reps':None,'strength_volume_kg':None},
             'internal_load_not_additive':{'trimp':number(a.get('trimp')),
                  'intervals_load':number(a.get('icu_training_load')),'hr_load':number(a.get('hr_load'))},
             'heart_rate':{'average':number(a.get('average_heartrate')),'max':number(a.get('max_heartrate'))},
             'efficiency':'insufficient_matched_repeated_workouts',
-            'neuromuscular_fatigue':'not_directly_measured'} | ({'scored_minutes':round(scored/60,2)} if scored else {}))
+            'neuromuscular_fatigue':'not_directly_measured'} | ({'scored_minutes':round(scored/60,2)} if scored else {}) | ({'not_fully_recorded':True} if declared else {}))
     ctx=advanced.get('baselines_by_context',{})
     counts={k:v.get('days') for k,v in ctx.items() if isinstance(v,dict)} if isinstance(ctx,dict) else {}
     out={'generated_at':now.isoformat(),'source_measurement_note':'La generación del JSON no es hora de medición',

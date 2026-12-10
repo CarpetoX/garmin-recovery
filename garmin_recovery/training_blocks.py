@@ -124,7 +124,7 @@ def _totals(perf: dict) -> list[str]:
 
 
 def metcon_card(act: dict, block: dict, curves: dict | None = None) -> dict:
-    from .segments import hr_in, mmss, segment
+    from .segments import declared_seconds, hr_in, mmss, segment
     d = block.get("detail_json") or {}
     perf = d.get("performed") if isinstance(d.get("performed"), dict) else {}
     fmt = d.get("format") or "Metcon"
@@ -192,6 +192,11 @@ def metcon_card(act: dict, block: dict, curves: dict | None = None) -> dict:
     if seg:
         minutes = (seg[1] - seg[0]) / 60
         hr = hr_in((curves or {}).get(str(act.get("activity_id") or "")), *seg)  # sin curva: no se usa la FC de toda la sesión
+    real = None if seg else declared_seconds(d)
+    if real:  # V9.9: Garmin no grabó el WOD entero: duración real declarada y sin FC (la grabada no es la del WOD)
+        minutes, hr = real / 60, None
+        timing.append("Reloj sin grabar el WOD")
+        note = "Garmin no grabó el WOD: los minutos son los reales y no hay FC del WOD."
     return {
         "date": act["date"], "activity_id": str(act.get("activity_id") or ""), "format": str(fmt),
         "partner": bool(d.get("partner_workout")), "title": clip(block.get("activity"), 90),
@@ -200,7 +205,7 @@ def metcon_card(act: dict, block: dict, curves: dict | None = None) -> dict:
         "minutes": round(float(minutes), 1) if isinstance(minutes, (int, float)) else None,
         "rounds": _round_series(d), "note": note, "segment": bool(seg),
         "hr": hr,
-    }
+    } | ({"not_fully_recorded": True} if real else {})
 
 
 def _rpe_by_activity(crossfit: dict) -> dict[str, float]:

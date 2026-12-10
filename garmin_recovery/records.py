@@ -97,7 +97,7 @@ def build_sessions(inputs: dict) -> list[dict]:
     sheet_names = {str(r.get("ID actividad")): r.get("Actividad") for r in sheet_rows
                    if isinstance(r, dict) and r.get("ID actividad") and r.get("Actividad")}
     # V8.10: actividad de Garmin partida en tramos (varias filas con el mismo ID): nombre de todas las partes
-    from .segments import scored_seconds_from_rows, split_ids
+    from .segments import split_ids, srpe_seconds_from_rows
     split = split_ids(sheet_rows)
     split_names = {aid: " + ".join(str(r["Actividad"]) for r in sheet_rows if isinstance(r, dict)
                                    and str(r.get("ID actividad") or "").strip() == aid and r.get("Actividad"))
@@ -117,8 +117,8 @@ def build_sessions(inputs: dict) -> list[dict]:
         rpe = None if clear else num(fb.get("rpe"), 0, 10)
         if rpe is None and not clear:
             rpe = num(act.get("icu_rpe"), 0, 10)
-        scored = scored_seconds_from_rows(sheet_rows, act["id"]) if str(act["id"]) in split else None
-        srpe_min = round(scored / 60, 2) if scored else minutes  # V8.10: solo los tramos con RPE
+        scored = srpe_seconds_from_rows(sheet_rows, act["id"], split)
+        srpe_min = round(scored / 60, 2) if scored else minutes  # V8.10 tramos con RPE / V9.9 duración real
         srpe = round(rpe * srpe_min, 1) if rpe is not None and srpe_min else None
         sessions.append(({"_clear": ["rpe", "srpe"]} if clear else {}) | ({"rpe_na": True} if rpe is None and str(act["id"]) in unscored else {}) | {
             "id": str(act["id"]), "date": day, "start_local": start or None,

@@ -7,6 +7,10 @@ su propia fila de la hoja con el mismo ID y, en el Detalle JSON, ``"segment": {"
 * el sRPE se calcula solo con los tramos que tienen RPE (RPE × minutos del tramo), no con toda la grabación;
 * la tarjeta del metcon muestra los minutos y la FC de su tramo;
 * el ID repetido no se avisa como duplicado, porque es intencionado.
+
+V9.9: si Garmin no grabó la sesión entera (p. ej. el reloj se puso en marcha al acabar el WOD), la fila declara la
+duración real en el Detalle JSON: ``"recording": {"complete": false, "actual_seconds": 705}``. Entonces el sRPE usa
+esa duración (RPE × minutos reales) en lugar de los minutos grabados. Solo para una actividad con una sola fila.
 """
 from __future__ import annotations
 
@@ -46,6 +50,15 @@ def segment(detail) -> tuple[float, float] | None:
     return a, b
 
 
+def declared_seconds(detail) -> float | None:
+    """V9.9: duración real (s) de una sesión que Garmin no grabó entera, si el detalle la declara."""
+    rec = _detail(detail).get("recording")
+    if not isinstance(rec, dict) or rec.get("complete") is not False:
+        return None
+    s = _num(rec.get("actual_seconds"))
+    return s if s is not None and 0 < s <= 86400 else None
+
+
 def scored_seconds(blocks) -> float | None:
     """Segundos con RPE cuando la actividad está dividida en tramos.
 
@@ -67,6 +80,23 @@ def scored_seconds_from_rows(rows, activity_id) -> float | None:
     blocks = [(r.get("RPE"), r.get("Detalle JSON")) for r in rows or []
               if isinstance(r, dict) and str(r.get("ID actividad") or "").strip() == aid]
     return scored_seconds(blocks)
+
+
+def declared_seconds_from_rows(rows, activity_id) -> float | None:
+    """V9.9: duración real declarada cuando la actividad tiene una sola fila, con RPE, y Garmin no la grabó entera."""
+    aid = str(activity_id)
+    mine = [r for r in rows or [] if isinstance(r, dict) and str(r.get("ID actividad") or "").strip() == aid]
+    if len(mine) != 1 or _num(mine[0].get("RPE")) is None:
+        return None
+    return declared_seconds(mine[0].get("Detalle JSON"))
+
+
+def srpe_seconds_from_rows(rows, activity_id, split: set[str] | None = None) -> float | None:
+    """Segundos que cuentan para el sRPE si no son los grabados: tramos con RPE (V8.10) o duración real (V9.9)."""
+    aid = str(activity_id)
+    if aid in (split if split is not None else split_ids(rows)):
+        return scored_seconds_from_rows(rows, aid)
+    return declared_seconds_from_rows(rows, aid)
 
 
 def split_ids(rows) -> set[str]:
