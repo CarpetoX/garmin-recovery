@@ -58,8 +58,29 @@ def _sets(raw) -> tuple[list[dict], bool]:
         if load is None or reps is None or load <= 0:
             complete = False
             continue
-        out.append({"reps": reps, "load": load, "count": count})
+        item = {"reps": reps, "load": load, "count": count}
+        rir = _rir(s)
+        if rir is not None:
+            item["rir"] = rir  # V9.12: repeticiones en reserva declaradas para esa serie
+        out.append(item)
     return out, complete
+
+
+def _rir(s: dict):
+    """V9.12: repeticiones en reserva de una serie (``rir``, ``reps_in_reserve`` o ``set_rpe``); «3-4» → 3,5."""
+    for k in ("rir", "reps_in_reserve"):
+        v = s.get(k)
+        if isinstance(v, str) and "-" in v:
+            a, _, b = v.partition("-")
+            try:
+                return (float(a.replace(",", ".")) + float(b.replace(",", "."))) / 2
+            except ValueError:
+                continue
+        n = _num(v)
+        if n is not None and 0 <= n <= 10:
+            return n
+    rpe = _num(s.get("set_rpe"))
+    return 10 - rpe if rpe is not None and 0 <= rpe <= 10 else None
 
 
 def _containers(detail: dict):
@@ -68,14 +89,29 @@ def _containers(detail: dict):
         return
     for ex in detail.get("exercises") or []:
         if isinstance(ex, dict):
-            yield ex.get("name"), ex.get("load_unit"), ex.get("sets"), ex.get("rpe")
+            yield ex.get("name"), ex.get("load_unit"), _with_top_rir(ex), ex.get("rpe")
     if isinstance(detail.get("exercise"), str) and isinstance(detail.get("sets"), list) and detail.get("type") != "skill":
-        yield detail["exercise"], detail.get("load_unit"), detail["sets"], detail.get("rpe")
+        yield detail["exercise"], detail.get("load_unit"), _with_top_rir(detail), detail.get("rpe")
     for block in detail.get("blocks") or []:
         if isinstance(block, dict):
             for ex in block.get("exercises") or []:
                 if isinstance(ex, dict):
-                    yield ex.get("name"), ex.get("load_unit"), ex.get("sets"), ex.get("rpe", block.get("rpe"))
+                    yield ex.get("name"), ex.get("load_unit"), _with_top_rir(ex), ex.get("rpe", block.get("rpe"))
+
+
+def _with_top_rir(ex: dict):
+    """V9.12: ``top_set_rir`` / ``top_set_rpe`` del ejercicio se aplican a su serie más pesada si esta no trae el suyo."""
+    sets = ex.get("sets")
+    rir = _rir({"rir": ex.get("top_set_rir"), "set_rpe": ex.get("top_set_rpe")})
+    if rir is None or not isinstance(sets, list):
+        return sets
+    real = [x for x in sets if isinstance(x, dict) and not x.get("bar_empty") and _num(x.get("load_kg"))]
+    if not real:
+        return sets
+    top = max(real, key=lambda x: (_num(x.get("load_kg")), _reps(x) or 0))
+    if _rir(top) is not None:
+        return sets
+    return [dict(x, rir=rir) if x is top else x for x in sets]
 
 
 def extract_entries(crossfit: dict) -> tuple[dict[str, dict], set[str]]:
