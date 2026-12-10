@@ -52,3 +52,14 @@ class Declared(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LatestActivities(unittest.TestCase):
+    def test_keeps_newest_whatever_the_order(self):
+        from garmin_recovery.crossfit import latest_activities
+        desc = [{"activity_id": f"i{n}", "date": f"2026-12-{n:02d}"} for n in range(30, 0, -1)]
+        out = latest_activities(desc, 5)
+        self.assertEqual([r["date"][-2:] for r in out], ["30", "29", "28", "27", "26"])
+        out = latest_activities(list(reversed(desc)), 5)
+        self.assertEqual([r["date"][-2:] for r in out], ["26", "27", "28", "29", "30"])
+        self.assertEqual(len(latest_activities(desc[:3], 90)), 3)

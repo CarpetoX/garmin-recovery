@@ -168,6 +168,15 @@ def shift(day):
     except (ValueError, TypeError):
         return 'unknown'
 
+def latest_activities(results, limit=90):
+    """V9.9.1: las `limit` actividades más recientes, en el orden de entrada.
+
+    activities.json viene de la más nueva a la más antigua, así que `results[-90:]` se quedaba con las 90 más
+    antiguas y dejaba fuera las últimas sesiones en cuanto había más de 90.
+    """
+    keep={id(r) for r in sorted(results,key=lambda r:str(r.get('date') or ''),reverse=True)[:limit]}
+    return [r for r in results if id(r) in keep]
+
 def main():
     now=datetime.now(TZ)
     activities=load('activities.json',[])
@@ -228,7 +237,7 @@ def main():
          'response_24_48h':advanced.get('training_response_24_48h'),
          'readiness_hybrid':advanced.get('readiness_hybrid'),
          'recovery_assessment_v2':advanced.get('recovery_assessment_v2'),
-         'activities':results[-90:],
+         'activities':latest_activities(results,90),
          'muscle_load':analyze_muscle_load(results, now.date().isoformat()),
          'training_extensions':analyze_training_extensions(results, advanced, now.date().isoformat())}
     out.update(analyze_data_quality(rows, results, advanced, now, source, error))
