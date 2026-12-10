@@ -20,6 +20,8 @@ class Kg(unittest.TestCase):
         self.assertEqual(rd.wod_kg({"type": "metcon", "performed": {"totals": {"power_clean_volume_kg": 1250}, "db_volume_kg": 2700}}), 3950)
         self.assertIsNone(rd.wod_kg({"type": "metcon", "performed": {"completed": True}}))
         self.assertIsNone(rd.wod_kg({"type": "strength"}))
+        # V9.14.2: el total del WOD manda sobre los parciales (sin contar dos veces)
+        self.assertEqual(rd.wod_kg({"type": "metcon", "wod_volume_kg": 0, "performed": {"db_volume_kg": 2700}}), 0)
 
 
 class Compare(unittest.TestCase):

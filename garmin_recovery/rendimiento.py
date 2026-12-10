@@ -4,7 +4,8 @@ Todo sale de los datos del repositorio en cada Sync:
 
 * Sesiones, días y sRPE: ``records.build_sessions`` (activities.json + training_feedback.json).
 * Kg con peso libre: series de fuerza de la hoja (barra, mancuernas, kettlebell, balón, lastre; sin máquinas ni peso
-  corporal) y, en los WOD, solo los kg que constan en el Detalle JSON (``*_volume_kg``). Un WOD sin ese dato no suma.
+  corporal) y, en los WOD, solo los kg que constan en el Detalle JSON: ``wod_volume_kg`` (total del WOD) o, si no está,
+  la suma de las claves ``*_volume_kg``. Un WOD sin ese dato no suma.
 * FC en reposo, VFC y sueño: medias semanales de garmin_heart_rate.json y garmin_sleep_history.json.
 * Halterofilia: mejor single real (``athlete_progress.olympic_lifts``) frente a la proyección guardada en
   ``proyeccion_halterofilia.json`` (una estimación, no una medición).
@@ -60,6 +61,9 @@ def wod_kg(detail: dict) -> float | None:
     """Kg de un WOD solo si el Detalle JSON los declara (claves que acaban en ``volume_kg``)."""
     if not isinstance(detail, dict) or detail.get("type") != "metcon":
         return None
+    total = _num(detail.get("wod_volume_kg"))  # V9.14.2: total del WOD apuntado en la fila; manda sobre los parciales
+    if total is not None:
+        return total
     found = []
     perf = detail.get("performed") if isinstance(detail.get("performed"), dict) else {}
     for obj in (detail, perf, perf.get("totals") if isinstance(perf.get("totals"), dict) else {}):
