@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-10T16:54:36.700168+01:00",
+  "generated_at": "2026-12-10T22:47:54.514009+01:00",
   "methodology_version": "recovery-reliability-v2.3.1",
   "state": "assessed",
   "status": "yellow",
-  "score": 68,
+  "score": 73,
   "confidence": "high",
   "reason": null,
   "missing_essential": [],
@@ -16,7 +16,7 @@
     "hrv_ms": 49.0,
     "sleep_hours": 7.6,
     "sleep_score": 81.0,
-    "resting_hr": 58.0,
+    "resting_hr": 55.0,
     "night_hr": 63.9,
     "sleep_context": "night_sleep",
     "sleep_start_local": "2026-12-10T00:32:10+01:00",
@@ -70,9 +70,9 @@
     },
     {
       "metric": "resting_hr",
-      "value": 58.0,
+      "value": 55.0,
       "reference": 54.0,
-      "delta_bpm": 4.0
+      "delta_bpm": 1.0
     },
     {
       "metric": "sleep_hours",
@@ -110,9 +110,7 @@
     "subjective_checkin": "not_provided",
     "subjective_values_exported": false,
     "intensity_guardrail": "use_v22_guidance",
-    "reason_codes": [
-      "live_measurement_uncertain"
-    ],
+    "reason_codes": [],
     "baseline_caution": "standard",
     "note": "V2.3.1 reliability overlay; the V2.2 baseline score is retained unless invalid measurements or a restrictive private guardrail block clearance.",
     "measurement_provenance": {
@@ -120,26 +118,26 @@
         "confirmed_sleep": {
           "state": "recent",
           "measured_at": "2026-12-10T08:15:10+01:00",
-          "age_minutes": 519.4,
+          "age_minutes": 872.7,
           "basis": "confirmed_sleep_end",
           "garmin_episode_confirmed": true
         },
         "sleep_hrv": {
           "state": "recent",
           "measured_at": "2026-12-10T08:12:02+01:00",
-          "age_minutes": 522.6,
+          "age_minutes": 875.9,
           "basis": "actual_sleep_hrv_sample"
         },
         "heart_rate_live": {
-          "state": "delayed",
-          "measured_at": "2026-12-10T15:16:00+01:00",
-          "age_minutes": 98.6,
+          "state": "recent",
+          "measured_at": "2026-12-10T21:28:00+01:00",
+          "age_minutes": 79.9,
           "basis": "actual_hr_sample"
         },
         "body_battery_live": {
-          "state": "delayed",
-          "measured_at": "2026-12-10T14:57:00+01:00",
-          "age_minutes": 117.6,
+          "state": "recent",
+          "measured_at": "2026-12-10T21:21:00+01:00",
+          "age_minutes": 86.9,
           "basis": "actual_body_battery_sample"
         },
         "resting_hr_summary": {
@@ -150,11 +148,8 @@
         }
       },
       "invalid_core_episode": false,
-      "live_data_limited": true,
-      "limited_live_metrics": [
-        "heart_rate_live",
-        "body_battery_live"
-      ],
+      "live_data_limited": false,
+      "limited_live_metrics": [],
       "note": "Measurement timestamps are independent from file generation times. Nightly HRV is expected during sleep, not continuously."
     },
     "sleep_fragmentation": {
