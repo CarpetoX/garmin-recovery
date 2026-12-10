@@ -1,6 +1,6 @@
 # Garmin Recovery · Cierre matinal
 
-Jueves, 10 de diciembre de 2026 · 10:45 · `GR-2026-12-10-1045-e9e772`
+Jueves, 10 de diciembre de 2026 · 10:54 · `GR-2026-12-10-1054-45c37f`
 
 ```cards
 Decisión|Entrenar con control|RPE máx. 7|yellow
@@ -8,7 +8,7 @@ Recuperación oficial|63/100|confianza high|yellow
 HRV|49 ms|-14 % vs mediana|red
 Sueño|7 h 36 min|puntuación 81|unavailable
 FC en reposo|59 lpm|mediana 54|unavailable
-Carga 7 días|13 sesiones|sRPE 2674|unavailable
+Carga 7 días|13 sesiones|sRPE 2898|unavailable
 ```
 
 ## Resumen ejecutivo
@@ -34,7 +34,7 @@ Carga 7 días|13 sesiones|sRPE 2674|unavailable
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (10:44), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (10:53), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
@@ -151,7 +151,7 @@ Cobertura histórica fusionada (días con dato de 28):
 ### Estrés y Body Battery
 
 - Estrés medio: 26, máximo 81.
-- Body Battery: último valor 59/100, medido a las 08:33 (hace 2 h 12 min: no es una medición nueva).
+- Body Battery: último valor 59/100, medido a las 08:33 (hace 2 h 21 min: no es una medición nueva).
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 24,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -193,18 +193,18 @@ Contraste Garmin ↔ Intervals: las 13 actividades de Garmin de los últimos 7 d
 | Métrica | Resultado |
 |---|---|
 | Sesiones registradas | 13 |
-| Días con actividad | 4 |
-| RPE medio | 7,39 |
-| Sesiones de RPE ≥ 8 | 3 |
+| Días con actividad | 5 |
+| RPE medio | 7,50 |
+| Sesiones de RPE ≥ 8 | 4 |
 | Minutos grabados (Garmin) | 460,3 min |
-| sRPE por duración registrada | 2674 |
+| sRPE por duración registrada | 2897 |
 | TRIMP | 386,5 |
 | Carga de actividades (Intervals) | 231 |
 | Volumen externo mínimo verificado | 24.152 kg |
 
 El volumen es un mínimo cuantificable, no un tonelaje comparable entre barra, mancuernas y máquinas.
 
-Últimos 28 días: 46 sesiones, RPE medio 7,19, TRIMP 1314,8 y 1429,6 minutos grabados.
+Últimos 28 días: 46 sesiones, RPE medio 7,23, TRIMP 1314,8 y 1429,6 minutos grabados.
 
 ### sRPE diario registrado
 
@@ -215,12 +215,12 @@ El volumen es un mínimo cuantificable, no un tonelaje comparable entre barra, m
 7 dic  ████          334
 8 dic  —             sin registro
 9 dic  ████████████  934
-10 dic —             sin registro
+10 dic ███           223
 ```
 
 El 9 dic concentra la mayor carga sRPE de la semana. La relación con las señales de recuperación es descriptiva, no causal.
 
-Monotonía 0,96 · strain 2565 (descriptores de contexto, sin umbral médico).
+Monotonía 1,12 · strain 3236 (descriptores de contexto, sin umbral médico).
 
 ### Carrera
 
@@ -249,10 +249,10 @@ No hay sesiones con detalle registrado en los últimos 7 días.
 | Empuje horizontal | 3 · 13 | 4.480 | 5 · 21 | 8.320 |
 | Flexión de rodilla | 4 · 14 | — | 8 · 29 | — |
 | Halterofilia | 3 · 12 | 2.512 | 11 · 50 | 9.966 |
-| Otros | 2 · 6 | — | 6 · 19 | — |
+| Otros | 3 · 10 | — | 7 · 23 | — |
 | Sentadilla | 6 · 33 | 16.110 | 13 · 70 | 31.611 |
 | Tirón vertical | — | — | 5 · 27 | — |
-| Empuje vertical | 1 · 3 | 1.050 | 4 · 14 | 2.165 |
+| Empuje vertical | 3 · 11 | 1.050 | 6 · 22 | 2.165 |
 
 Solo series declaradas; «+» indica bloques sin número de series. El volumen en kg cuenta únicamente barra con carga total y volumen completo; no se suma entre equipos. Un patrón sin registros no demuestra que no se entrenara.
 
@@ -327,7 +327,7 @@ Reglas explícitas sobre tus últimos 28 días, sin IA. Son criterios generales 
 |---|---|---|---|
 | 1 | HRV | HRV media de los últimos 7 días: 49,6 ms frente a tu base de 53 ms (-6 %); tu rango normal es 46,2–60,8 ms. Es la misma media (logarítmica) que usa la puntuación. | Evita acumular días muy exigentes seguidos y vigila el sueño. |
 | 2 | Sueño | Media de 7 noches: 7,8 h (necesidad configurada 7,5 h); 1 de 7 noches más de media hora por debajo; deuda acumulada 4,2 h (cuenta también el sueño diurno tras turno y descuenta las siestas registradas). | Adelanta la hora de acostarte 30–45 min esta semana, sobre todo antes de un turno. |
-| 3 | Distribución de la intensidad | 11 de 35 sesiones con RPE registrado fueron de RPE ≥ 8 (31 %); 4 veces hubo dos días duros seguidos. | Intercala sesiones de RPE 5–6 entre las duras y deja ≥ 48 h entre dos esfuerzos máximos. |
+| 3 | Distribución de la intensidad | 12 de 37 sesiones con RPE registrado fueron de RPE ≥ 8 (32 %); 5 veces hubo dos días duros seguidos. | Intercala sesiones de RPE 5–6 entre las duras y deja ≥ 48 h entre dos esfuerzos máximos. |
 
 ### Detalle por área
 
@@ -335,10 +335,10 @@ Reglas explícitas sobre tus últimos 28 días, sin IA. Son criterios generales 
 - ✅ **FC en reposo.** FC en reposo de los últimos 7 días: 55,1 lpm frente a 53,0 de referencia (+2,1 lpm). En línea con tu referencia.
 - ⚠️ **Sueño.** Media de 7 noches: 7,8 h (necesidad configurada 7,5 h); 1 de 7 noches más de media hora por debajo; deuda acumulada 4,2 h (cuenta también el sueño diurno tras turno y descuenta las siestas registradas). El sueño es el principal factor de recuperación y de adaptación al entrenamiento.
 - ✅ **Regularidad del sueño.** Hora de acostarte (mediana 00:34) con una variación típica de ±27 min en 14 noches; 3 turnos TN en los últimos 14 días. Un horario irregular reduce la calidad del sueño; con turnos rotativos es difícil, pero el ancla (hora de despertar o de la siesta) ayuda.
-- ⚠️ **Distribución de la intensidad.** 11 de 35 sesiones con RPE registrado fueron de RPE ≥ 8 (31 %); 4 veces hubo dos días duros seguidos. Una parte alta de sesiones muy duras, sobre todo en días consecutivos, deja poco margen de recuperación y limita la mejora.
+- ⚠️ **Distribución de la intensidad.** 12 de 37 sesiones con RPE registrado fueron de RPE ≥ 8 (32 %); 5 veces hubo dos días duros seguidos. Una parte alta de sesiones muy duras, sobre todo en días consecutivos, deja poco margen de recuperación y limita la mejora.
 - ✅ **Respuesta a las sesiones duras.** HRV la mañana siguiente: 58 ms tras sesión de RPE ≥ 8 (n=10) frente a 48 ms tras las demás (n=8); diferencia +10 ms. Es una relación descriptiva con pocos días, no demuestra causa.
 - ✅ **Fuerza.** Mejor valor registrado en 28 días: peso muerto 198 kg; sentadilla trasera 185 kg; sentadilla con safety bar 172 kg. Es un mínimo estimado (Epley sin RIR) o la carga máxima declarada: solo se comparan series con las mismas repeticiones.
-- ⚠️ **Registro de sensaciones.** Sensaciones (fatiga, agujetas, estrés, ánimo, motivación) registradas en 0 de los últimos 14 días. Las sensaciones son el contraste más barato frente a los números del reloj: sin ellas, la app solo ve la parte objetiva. Además: 2 sesiones de 28 días sin RPE y HRV con dato en 14 de 14 días.
+- ⚠️ **Registro de sensaciones.** Sensaciones (fatiga, agujetas, estrés, ánimo, motivación) registradas en 0 de los últimos 14 días. Las sensaciones son el contraste más barato frente a los números del reloj: sin ellas, la app solo ve la parte objetiva. Además: 0 sesiones de 28 días sin RPE y HRV con dato en 14 de 14 días.
 
 ### Constancia semanal (últimas 4 semanas)
 
@@ -347,7 +347,7 @@ Reglas explícitas sobre tus últimos 28 días, sin IA. Son criterios generales 
 | 16/11 | 9 | 4 | 889 |
 | 23/11 | 11 | 5 | 2228 |
 | 30/11 | 14 | 5 | 2721 |
-| 07/12 | 9 | 3 | 1268 |
+| 07/12 | 9 | 3 | 1491 |
 
 _La semana en curso está incompleta; compara solo semanas completas._
 
@@ -363,7 +363,7 @@ _La semana en curso está incompleta; compara solo semanas completas._
 | Puntuación de sueño | 73 (7 d) | 78 (7 d) | ✅ +5 | 70 (4 d) | `▂▃█▁` |
 | Sesiones | 11 | 14 | +3 | 9 |  |
 | Días con actividad | 5 | 5 | ±0 | 3 |  |
-| sRPE total | 2228 | 2721 | +493 (+22 %) | 1268 | `▁▆█▂` |
+| sRPE total | 2228 | 2721 | +493 (+22 %) | 1491 | `▁▆█▃` |
 
 _Barras: ▁ valor más bajo, █ más alto de las últimas 4 semanas; «·» sin datos suficientes._
 
@@ -375,8 +375,8 @@ _Barras: ▁ valor más bajo, █ más alto de las últimas 4 semanas; «·» si
 | vie 11/12 | M | 🟡 Moderada | turno de mañana (08–15): si entrenas, por la tarde y moderado |
 | sáb 12/12 | libre | 🔥 Exigente | día libre con margen para una sesión exigente |
 | dom 13/12 | libre | 🟡 Moderada | día libre; sesión moderada para respetar el espaciado |
-| lun 14/12 | libre | 🔥 Exigente | día libre con margen para una sesión exigente |
-| mar 15/12 | libre | 🟡 Moderada | día libre; sesión moderada para respetar el espaciado |
+| lun 14/12 | libre | 🟡 Moderada | día libre; ya hay 3 sesiones duras en los últimos 7 días |
+| mar 15/12 | libre | 🟡 Moderada | día libre; ya hay 3 sesiones duras en los últimos 7 días |
 | mié 16/12 | MT | 🟢 Suave / movilidad | turno largo: movilidad o descanso |
 
 Plan orientativo por reglas (máx. 3 sesiones con RPE ≥ 8 por semana, separadas ≥ 48 h, solo en días libres). Los días libres en los que tu recuperación media tras la TN es baja quedan en moderado. Se recalcula en cada informe y la decisión del día manda sobre él.
@@ -397,4 +397,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟡 E
 
 ---
 
-Traza: cierre matinal · ciclo 2026-12-10-0830-post-sleep · generado 10/12/2026 10:45 Europe/Madrid · certificado READY · sync_run_id 48499650385.
+Traza: cierre matinal · ciclo 2026-12-10-0830-post-sleep · generado 10/12/2026 10:54 Europe/Madrid · certificado READY · sync_run_id 48499650385.
