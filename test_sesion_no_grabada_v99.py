@@ -34,6 +34,7 @@ class Declared(unittest.TestCase):
         s = build_sessions(inputs)[0]
         self.assertEqual(s["srpe"], round(9 * 705 / 60, 1))
         self.assertEqual(s["duration_min"], 2.4)
+        self.assertTrue(s["not_fully_recorded"])  # V9.14.1
 
     def test_recorded_session_unchanged(self):
         rows = [dict(ROWS[0], **{"Detalle JSON": json.dumps({"type": "metcon", "rpe": 9})})]

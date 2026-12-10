@@ -612,14 +612,20 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                     if _fnum(rp) is not None else '<span class="pill na">sin RPE</span>')
             nt = "".join(f"<p>{esc(n)}</p>" for n in notes.get(str(s.get("id"))) or [])
             items += (f'<details class="sess"><summary><span class="s-t">{hhmm(s.get("start_local"))}</span><span class="s-n">'
-                      f'{esc(s.get("label") or s.get("name"))}<small>{num(s.get("duration_min"))} min · FC {num(s.get("avg_hr"))}/{num(s.get("max_hr"))}'
-                      f' · sRPE {num(s.get("srpe"))}</small></span>{pill}</summary><div class="s-b">{nt or "<p class=muted>Sin detalle.</p>"}</div></details>')
+                      f'{esc(s.get("label") or s.get("name"))}<small>'
+                      + (f'{num(s.get("scored_min"))} min reales · reloj sin grabar el WOD' if s.get("not_fully_recorded") else
+                         f'{num(s.get("duration_min"))} min · FC {num(s.get("avg_hr"))}/{num(s.get("max_hr"))}')
+                      + f' · sRPE {num(s.get("srpe"))}</small></span>{pill}</summary><div class="s-b">{nt or "<p class=muted>Sin detalle.</p>"}</div></details>')
         days_html += f'<h3 class="day-h">{ddmm(d)}</h3>{items}'
     sessions = card("¿Qué he hecho esta semana?", days_html or '<p class="muted">Sin sesiones en 7 días.</p>', "toca una sesión para ver el detalle")
     mets = [m for m in ((ex.get("training_blocks") or {}).get("metcons") or []) if isinstance(m, dict)][:6]
     met_html = "".join(f'<div class="met"><div class="met-h"><b>{esc(m.get("format") or "Metcon")}</b><span>{ddmm(m.get("date"))}</span>'
                        + (f'<span class="pill {"bad" if m["rpe"] >= 9 else "warn" if m["rpe"] >= 7.5 else "ok"}">RPE {num(m["rpe"], 1)}</span>' if _fnum(m.get("rpe")) is not None else "")
-                       + f'</div><p class="met-r">{esc(str(m.get("result") or "—"))}</p>{_metcon_compare(m)}</div>' for m in mets)
+                       + f'</div><p class="met-r">{esc(str(m.get("result") or "—"))}</p>'
+                       + (f'<p class="muted">{esc(m.get("note") or "")}'
+                          + (f' FC media {num(m["hr"]["average"])} · máx. {num(m["hr"]["max"])}.' if isinstance(m.get("hr"), dict) else "") + '</p>'
+                          if m.get("not_fully_recorded") else "")
+                       + f'{_metcon_compare(m)}</div>' for m in mets)
     metcons = card("¿Cómo me fueron los WODs?", met_html or '<p class="muted">Sin metcons registrados.</p>',
                    "cada WOD con el más parecido que hayas hecho · orientativo")
     # V9.7: ¿respeto la decisión del día? y qué marca el día siguiente

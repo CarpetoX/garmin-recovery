@@ -130,7 +130,8 @@ def build_sessions(inputs: dict) -> list[dict]:
             "avg_hr": num(act.get("average_heartrate"), 30, 230),
             "max_hr": num(act.get("max_heartrate"), 30, 240),
             "rpe": rpe, "srpe": srpe,
-        } | ({"scored_min": round(scored / 60, 1)} if scored else {}))
+        } | ({"scored_min": round(scored / 60, 1)} if scored else {})
+          | ({"not_fully_recorded": True} if scored and str(act["id"]) not in split else {}))  # V9.14.1: duración real declarada
     sessions.sort(key=lambda s: (s["date"], s["start_local"] or ""))
     return sessions
 
