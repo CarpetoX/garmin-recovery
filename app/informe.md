@@ -1,12 +1,10 @@
-# Informe matutino · 10/12/2026
+# Informe de seguimiento · 10/12/2026
 
-`GR-2026-12-10-1144-e80086` · cita este identificador al reenviar el informe.
-
-> ⚠️ Certificado con avisos: mediciones no recientes: body_battery_live.
+`GR-2026-12-10-1655-55b9cb` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟠 ámbar — Entrenar con control.** RPE ≤ 7 · volumen 70–80 %.
 >
-> **Por qué:** lo marcan Recuperación oficial (63) y Híbrido Garmin + local (72) y Modelo experimental (66); señales: Forma -84 % (riesgo_alto) · FC en reposo 59 lpm (+3 vs. tu mediana).
+> **Por qué:** lo marcan Recuperación oficial (68) y Híbrido Garmin + local (72) y Modelo experimental (67); señales: Forma -84 % (riesgo_alto) · FC en reposo 58 lpm (+2 vs. tu mediana).
 >
 > **Qué hacer:** Mantén técnica y fuerza submáxima; reduce volumen un 20–30 % y evita series al fallo y WOD máximos.
 
@@ -14,15 +12,15 @@
 
 | RPE máximo | Volumen | HRV | FC reposo | Sueño | Garmin Readiness |
 |--:|--:|--:|--:|--:|--:|
-| 7 | 70–80 % | 49 ms | 59 lpm | 7,60 h | 56/100 |
+| 7 | 70–80 % | 49 ms | 58 lpm | 7,60 h | 56/100 |
 
 <details><summary>Cómo se decide (modelos)</summary>
 
 | Modelo | Puntuación | Zona | Papel |
 |---|--:|---|---|
-| Recuperación oficial | 63 | ámbar | oficial |
+| Recuperación oficial | 68 | ámbar | oficial |
 | Híbrido Garmin + local | 72 | ámbar | salvaguarda |
-| Modelo experimental | 66 | ámbar | sombra |
+| Modelo experimental | 67 | ámbar | sombra |
 | Modelo de compatibilidad | 74 | ámbar | compatibilidad |
 | Garmin Training Readiness | 56 | — | contexto |
 
@@ -38,7 +36,7 @@ _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conser
 
 ## Cómo ajustar tu sesión de hoy
 
-<details open><summary>Reglas por tipo de sesión</summary>
+<details><summary>Reglas por tipo de sesión</summary>
 
 Aplica la regla del tipo de sesión que decidas hacer (sobre tu prescripción habitual):
 
@@ -57,34 +55,38 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-10-1132-97e89a (10/12 11:32):
-- Sin cambios en los datos.
+Frente al informe GR-2026-12-10-1144-e80086 (10/12 11:44):
+- Oficial v2: 63 → 68 (+5).
+- v3: 66 → 67 (+1).
 
-## Qué ha cambiado respecto a tu línea base
+## Actividad de hoy
 
-- **HRV:** 49 ms esta noche (-8 % vs. base 53 ms); media de 7 días 49,6 ms, dentro de tu rango normal (46–61 ms).
-- **FC:** reposo 59 lpm (+3 vs. mediana 56); nocturna 63,9 lpm (+2,2).
-- **Sueño:** 7,60 h, puntuación 81; deuda 3,5 h en 3 noches frente a 7,5 h de necesidad.
-- **Estrés Garmin ayer:** 36 de media (tu mediana 33).
+| Fecha | Tipo | Sesión | Min | Carga | FC media / máx. | RPE | sRPE |
+|---|---|---|--:|--:|--:|--:|--:|
+| 10/12 09:55 | WOD | WOD 7 RFT (TC 12') - wall walk / DB hang clean + S2OH / DB goblet lunges | 2 | 2 | 153 / 178 | 9,0 | 106 |
+| 10/12 09:32 | Fuerza | Fuerza - calentamiento + EMOM 8' shoulder press + push press DB / toes to bar | 17 | 9 | 129 / 154 | 7,0 | 118 |
 
-**Señales coincidentes:** 2 de 5 señales en contra (FC en reposo y nocturna, Carga de entrenamiento). Sin datos: Sensaciones (Intervals).
+- ⚠️ WOD 7 RFT (TC 12') - wall walk / DB hang clean + S2OH / DB goblet lunges: RPE alto para tu FC: te costó más de lo habitual en este tipo de sesión.
 
-## Incertidumbre
+_RPE frente a FC: esfuerzo relativo frente a tu historial del mismo tipo de sesión; descriptivo, no cambia la decisión._
 
-- Confianza de los datos: **alta**
-- Confianza de la recomendación: **media** (modelo experimental aún sin validar frente a tu rendimiento real (modo sombra))
+**¿Encaja con la decisión?** ⚠️ RPE 9,0 supera el máximo recomendado (7): reduce o cambia la sesión restante.
 
-## Plan del día
+**Carga 7 días:** 231 en 13 sesiones (+1 % vs. semana previa) · sRPE 2.898 · monotonía 1,12.
 
-- Mantén técnica y fuerza submáxima; reduce volumen un 20–30 % y evita series al fallo y WOD máximos. RPE ≤ 7, volumen 70–80 %.
+## Gráficas
 
-## Tendencias
+![RPE frente al máximo del día](charts/rpe.svg)
 
-![Disponibilidad](charts/readiness.svg)
+![Carga](charts/load.svg)
+
+![Sesiones](charts/sessions.svg)
+
+_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 4, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
 
 ## Recuperación: tendencias de 28 días
 
-<details open><summary>HRV, FC y sueño</summary>
+<details><summary>HRV, FC y sueño</summary>
 
 ![HRV](charts/hrv.svg)
 
@@ -124,16 +126,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-10-1144-e80086`
+- **Identificador del informe:** `GR-2026-12-10-1655-55b9cb`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-10-0830-post-sleep · datos sincronizados a las 11:43 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 3,5 h ✓ · última HRV hace 3,5 h ✓ · última FC hace 3,0 h ✓ · último Body Battery hace 3,2 h !
+- **Ciclo:** 2026-12-10-1645 · datos sincronizados a las 16:53
+- **Antigüedad:** fin del sueño hace 8,7 h ✓ · última HRV hace 8,7 h ✓ · última FC hace 1,7 h ✓ · último Body Battery hace 2,0 h ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 22/22 (+5 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
-- **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
+- **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-10 11:44 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-10 16:55 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
