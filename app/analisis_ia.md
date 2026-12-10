@@ -2,26 +2,26 @@
 **En breve:** Día para entrenar con control: recuperación oficial en zona ámbar, sueño confirmado.
 🟢 Recuperación oficial 63/100 (confianza alta)
 🌙 Sueño 7,6 h, puntuación 81
-🏋️ Carga 7 días: 220 en 11 sesiones (-3,5 % vs. semana previa)
-❤️ Alerta: FC en reposo 59 lpm, +3 sobre tu mediana (56)
-Orientación: hoy libre; sesión con RPE ≤ 7 y volumen 70–80 %. Mañana turno de mañana (M).
+🏋️ Carga 7 días: 231 en 13 sesiones (+1,3 % vs. semana previa)
+❤️ Alerta: FC en reposo 59 lpm (+3 sobre tu mediana)
+Orientación: día libre y ya has entrenado; resto suave (RPE ≤ 7, 70–80 % del volumen). Mañana turno M.
 
-**Qué explica la puntuación.** HRV 49 ms (media 7 días 49,6 ms, −6 % vs. base 53; dentro del rango normal 46–61 ms). FC en reposo 59 lpm y nocturna 63,9 (+2,2). Deuda de sueño 3,5 h en 3 noches. Estrés Garmin ayer 36 (mediana 33). La forma (−78 %, riesgo alto) pesa mucho: ATL 30,4 frente a CTL 17,1.
+**Qué explica la puntuación.** La carga pesa más: forma −84 % (riesgo alto). La FC en reposo (59 lpm, +3) y la nocturna (63,9, +2,2) están por encima de tu base. La HRV de 7 días (49,6 ms) está −6 % frente a tu base de 53, aún dentro del rango normal (46–61). El sueño (7,6 h, deuda 3,5 h en 3 noches) y el estrés Garmin de ayer (36 vs. mediana 33) restan poco.
 
-**Carga reciente.** 11 sesiones, sRPE 2674, monotonía 0,96, ACWR 1,38. Ayer: sentadilla trasera 140 kg y power clean, RPE 7–7,5. Faltan sensaciones en Intervals.
+**Carga reciente.** 13 sesiones en 7 días, sRPE 2.674, monotonía 0,96, ACWR 1,38. Ayer: WOD EMOM RPE 8, halterofilia RPE 7,5 y fuerza de pierna RPE 7. Hoy hay dos HIIT cortos sin RPE (i220745695, i220755481). Faltan sensaciones en Intervals.
 
-**Prioridades**
-1. Sueño: añade 30–45 min cada noche para saldar la deuda.
-2. Intensidad: hoy RPE ≤ 7; como mucho 2–3 sesiones RPE ≥ 8 por semana, separadas ≥ 48 h.
-3. Registro: sensaciones cada mañana y RPE el mismo día.
+**3 prioridades**
+1. Espaciar lo duro: 11 de 35 sesiones con RPE ≥ 8 (31 %); evita dos días duros seguidos.
+2. Sueño: acuéstate 30–45 min antes; deuda 3,5 h.
+3. Vigilar FC en reposo y HRV; registra RPE y sensaciones.
 
-**Plan 7 días** (la decisión diaria manda)
-- Jue 10: moderada, RPE ≤ 7.
-- Vie 11 (M): suave o moderada por la tarde.
-- Sáb 12: exigente solo si la decisión no es ámbar/rojo.
-- Dom 13: moderada.
-- Lun 14: exigente, si la recuperación acompaña.
-- Mar 15: moderada.
-- Mié 16 (MT): movilidad o descanso.
+**Plan de 7 días** (turnos del calendario)
+- jue 10/12: suave/movilidad.
+- vie 11/12 (M): moderada por la tarde.
+- sáb 12: exigente, solo si FC reposo y HRV vuelven a base.
+- dom 13: moderada.
+- lun 14: exigente.
+- mar 15: moderada.
+- mié 16: suave; hay MT y TN después (16–17).
 
-_Herramienta de entrenamiento; no es un diagnóstico médico._
+Herramienta de entrenamiento; no es un diagnóstico médico.
