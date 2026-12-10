@@ -652,7 +652,21 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                         "RPE más alto del día frente al máximo recomendado")
     else:
         adh_card = card("¿Respeto el plan del día?", '<p class="muted">Aún no hay días con decisión previa al entreno y RPE.</p>')
-    tab_ent = train_load + adh_card + '<div class="grid">' + sessions + metcons + "</div>"
+    # V9.12: grupo muscular con sesiones pesadas seguidas
+    from . import heavy_streak as hs
+    try:
+        hv = hs.alerts(cf, today)
+    except (TypeError, ValueError):
+        hv = []
+    hv_rows = "".join(
+        f'<li><b>{esc(a["label"])}</b>: {len(a["days"])} sesiones pesadas en {a["window_days"]} días · '
+        + " · ".join(f'{ddmm(d)} {esc(", ".join(a["exercises"][d]))}' for d in a["days"]) + "</li>" for a in hv)
+    heavy_card = card("¿Estoy cargando demasiado un grupo muscular?",
+                      (takeaway("Antes de otra sesión pesada de ese grupo, deja 48–72 h o hazla ligera.", "warn")
+                       + f'<ul class="obs">{hv_rows}</ul>') if hv else
+                      takeaway("Ningún grupo muscular acumula sesiones pesadas seguidas en los últimos 4 días.", "ok"),
+                      "sesiones de fuerza con RPE 7 o más, barra o mancuernas")
+    tab_ent = train_load + heavy_card + adh_card + '<div class="grid">' + sessions + metcons + "</div>"
 
     # =================== PROGRESO
     # V8.19: récords con cargas reales (no estimadas) por repeticiones
@@ -678,7 +692,20 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
         mx_rows += (f'<div class="mx1"><div><b>{esc(str(m.get("name", "")).capitalize())}</b><small>{_ses(m.get("sessions"))} · mejor {num(m.get("e1rm"), 1)} kg</small></div>'
                     f'{_spark(ser)}<div class="mx1-v">{num(ser[-1][1] if ser else m.get("e1rm"), 1)}<small> kg</small>'
                     + (f'<span class="{"up" if dlt > 0 else "down"}">{"+" if dlt > 0 else ""}{num(dlt, 1)}</span>' if _fnum(dlt) else "") + "</div></div>")
+    sug = ap.get("suggested") or {}
+    sg_rows = "".join(
+        f'<li><b>{esc(str(x["name"]).capitalize())}</b> · 1RM ≈ {num(x["base"], 1)} kg{" (con RIR)" if x.get("base_source") == "rir" else ""}: '
+        f'3 reps {num(x["loads"]["3"], 1)} · 5 reps {num(x["loads"]["5"], 1)} · 8 reps {num(x["loads"]["8"], 1)} kg</li>'
+        for x in sug.get("strength") or [] if isinstance(x, dict))
+    for m in [x for x in ap.get("maxes") or [] if isinstance(x, dict) and x.get("e1rm_rir")][:8]:
+        f = m.get("e1rm_rir_from") or {}
+        mx_rows += (f'<p class="muted">{esc(str(m.get("name", "")).capitalize())} con repeticiones en reserva: 1RM ≈ <b>{num(m["e1rm_rir"], 1)} kg</b> '
+                    f'({f.get("reps"):g}×{num(f.get("load"), 1)} con {num(f.get("rir"), 1)} en reserva, {ddmm(f.get("date"))})'
+                    + (" · aproximado: con más de 2 en reserva la estimación es menos precisa" if f.get("approx") else "") + "</p>")
     maxes = card("¿Me estoy haciendo más fuerte?", (mx_rows or '<p class="muted">Aún no hay series suficientes.</p>')
+                 + (f'<details><summary>Cargas orientativas para la próxima sesión</summary><ul class="obs">{sg_rows}</ul>'
+                    '<p class="muted">Para dejar 2 repeticiones en reserva, con tu 1RM estimado de las últimas 6 semanas. '
+                    'Ajusta según cómo te encuentres ese día.</p></details>' if sg_rows else "")
                  + '<p class="muted">1RM estimado (Epley, series de 10 repeticiones o menos) de cada sesión, sin los olímpicos (van aparte); una sesión de volumen sale más baja sin perder fuerza.</p>',
                  "último valor y cambio frente a la sesión anterior")
     # V9.7: levantamientos olímpicos por carga real (sin Epley) y complejos aparte
@@ -695,9 +722,16 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                     + (f'<br>mejor por repeticiones: {esc(reps_txt)}' if reps_txt else "") + '</small></div>'
                     f'{_spark(ser)}<div class="mx1-v">{esc(last_txt)}<small> {ddmm(last.get("date"))}</small>'
                     + ('<span class="up">mejor marca</span>' if o.get("last_is_best") and o.get("sessions", 0) > 1 else "") + "</div></div>")
+    so_rows = "".join(
+        f'<li><b>{esc(str(x["name"]).capitalize())}</b> (mejor single {num(x["base"], 1)} kg): técnica {num(x["loads"]["tecnica"], 1)} · '
+        f'series de 3 {num(x["loads"]["x3"], 1)} · de 2 {num(x["loads"]["x2"], 1)} · singles {num(x["loads"]["x1"], 1)} kg</li>'
+        for x in sug.get("olympic") or [] if isinstance(x, dict))
     olympic = card("¿Cómo van mis levantamientos olímpicos?",
                    (ol_rows + '<p class="muted">Carga real más alta de cada sesión (sin estimar el 1RM: en los olímpicos manda la técnica). '
-                    'Los complejos se comparan solo consigo mismos.</p>') if ol_rows else
+                    'Los complejos se comparan solo consigo mismos.</p>'
+                    + (f'<details><summary>Cargas orientativas</summary><ul class="obs">{so_rows}</ul>'
+                       '<p class="muted">Porcentajes de tu mejor single de los últimos 90 días (75, 80, 85 y 90 %), redondeados a 2,5 kg.</p></details>'
+                       if so_rows else "")) if ol_rows else
                    '<p class="muted">Aún no hay levantamientos olímpicos con cargas en la hoja.</p>',
                    "última sesión y su mejor serie")
     sk_rows = ""

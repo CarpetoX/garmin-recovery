@@ -11,11 +11,13 @@ Todo es descriptivo: solo cifras presentes en la hoja o en ``exercise_history.js
 from __future__ import annotations
 
 import json
+import math
 import re
 from datetime import date
 from pathlib import Path
 
 EPLEY_MAX_REPS = 10
+RIR_MAX = 4  # V9.12: más allá de 4 repeticiones en reserva la estimación ya no es fiable
 # V9.7: levantamientos olímpicos. Epley no sirve para ellos (la técnica limita antes que la fuerza): se siguen por la
 # mejor carga real a cada número de repeticiones, y los complejos aparte.
 OLYMPIC = re.compile(r"snatch|clean|jerk|arrancada|cargada|envi[oó]n", re.I)
@@ -110,7 +112,8 @@ def estimated_max(entries) -> list[dict]:
         name = str(e.get("exercise") or "").strip().lower()
         if not name or "+" in name or "complex" in name or OLYMPIC.search(name):
             continue  # un complex no es un levantamiento aislado y en los olímpicos Epley no aplica (V9.7: van en olympic_lifts)
-        cur = by.setdefault(name, {"name": name, "e1rm": None, "e1rm_from": None, "single": None, "single_date": None, "sessions": set()})
+        cur = by.setdefault(name, {"name": name, "e1rm": None, "e1rm_from": None, "single": None, "single_date": None, "sessions": set(),
+                                   "e1rm_rir": None, "e1rm_rir_from": None})
         cur["sessions"].add(e.get("date"))
         per = cur.setdefault("per_date", {})
         for s in e.get("sets") or []:
@@ -124,6 +127,13 @@ def estimated_max(entries) -> list[dict]:
                     per[d] = est
                 if cur["e1rm"] is None or est > cur["e1rm"]:
                     cur["e1rm"], cur["e1rm_from"] = est, {"date": e.get("date"), "load": w, "reps": reps}
+            rir = _num(s.get("rir"))
+            if rir is not None and 0 <= rir <= RIR_MAX and reps + rir <= EPLEY_MAX_REPS + RIR_MAX:
+                # V9.12: con repeticiones en reserva, Epley con reps + RIR (más cerca del 1RM real que el mínimo sin RIR)
+                est_r = w * (1 + (reps + rir) / 30)
+                if cur["e1rm_rir"] is None or str(e.get("date") or "") >= str((cur["e1rm_rir_from"] or {}).get("date") or ""):
+                    cur["e1rm_rir"], cur["e1rm_rir_from"] = est_r, {"date": e.get("date"), "load": w, "reps": reps, "rir": rir,
+                                                                     "approx": rir > 2}
             if reps == 1 and (cur["single"] is None or w > cur["single"]):
                 cur["single"], cur["single_date"] = w, e.get("date")
     out = []
@@ -131,6 +141,8 @@ def estimated_max(entries) -> list[dict]:
         if c["e1rm"] is None:
             continue
         c["e1rm"] = round(c["e1rm"] * 2) / 2  # al medio kilo
+        if c["e1rm_rir"] is not None:
+            c["e1rm_rir"] = round(c["e1rm_rir"] * 2) / 2
         c["sessions"] = len(c["sessions"])
         # V8.16: mejor 1RM estimado de cada sesión, para ver la tendencia aunque cambien series y repeticiones
         c["series"] = [{"date": d, "e1rm": round(v * 2) / 2} for d, v in sorted((c.pop("per_date", None) or {}).items())]
@@ -289,6 +301,51 @@ def load_history(activity_dates: list[str], today: str) -> dict:
                                            "No es que estés en baja forma.")}
 
 
+def _floor25(x: float) -> float:
+    return math.floor(x / 2.5) * 2.5
+
+
+OLY_MAIN = ("squat snatch", "power snatch", "squat clean", "power clean", "clean & jerk", "split jerk", "clean and jerk")
+
+
+def suggested_loads(maxes: list[dict], olympic: list[dict], today: str, recent_days: int = 42, oly_days: int = 90) -> dict:
+    """V9.12: cargas orientativas para la próxima sesión.
+
+    Fuerza: con el 1RM estimado más reciente (con RIR si consta, si no el mínimo de Epley) y Epley invertido para dejar
+    2 repeticiones en reserva (5 reps ≈ 81 %, 3 reps ≈ 86 %, 8 reps ≈ 75 %), redondeado a 2,5 kg hacia abajo.
+    Olímpicos: porcentajes de la mejor carga a 1 repetición (técnica 75 %, series de 3 al 80 %, pesado 85–90 %).
+    Solo con datos recientes (fuerza: ``recent_days``; olímpicos: ``oly_days``); es una orientación, no una prescripción.
+    """
+    t = date.fromisoformat(today)
+    def recent(d, days=recent_days):
+        try:
+            return 0 <= (t - date.fromisoformat(str(d)[:10])).days <= days
+        except ValueError:
+            return False
+    strength = []
+    for m in maxes or []:
+        rir_from = m.get("e1rm_rir_from") or {}
+        cands = [(x["e1rm"], "epley_min") for x in m.get("series") or [] if recent(x.get("date"))]
+        if m.get("e1rm_rir") and recent(rir_from.get("date")):
+            cands.append((m["e1rm_rir"], "rir"))
+        if not cands:
+            continue
+        base, src = max(cands)
+        strength.append({"name": m["name"], "base": base, "base_source": src,
+                         "loads": {str(r): _floor25(base / (1 + (r + 2) / 30)) for r in (3, 5, 8)}})
+    oly = []
+    for o in olympic or []:
+        if o.get("kind") == "complex" or str(o.get("name") or "").lower() not in OLY_MAIN:
+            continue
+        single = max((r["load"] for r in o.get("by_reps") or [] if r.get("reps") == 1 and recent(r.get("date"), oly_days)), default=None)
+        if not single:
+            continue
+        oly.append({"name": o["name"], "base": single,
+                    "loads": {"tecnica": _floor25(single * 0.75), "x3": _floor25(single * 0.80),
+                              "x2": _floor25(single * 0.85), "x1": _floor25(single * 0.90)}})
+    return {"strength": strength, "olympic": oly, "rir": 2}
+
+
 def build(root: str | Path, today: str) -> dict:
     root = Path(root)
     rows = sheet_rows(root)
@@ -296,5 +353,6 @@ def build(root: str | Path, today: str) -> dict:
     acts = _read(root / "activities.json")
     dates = [str(a.get("date") or a.get("start_date_local") or "")[:10] for a in acts if isinstance(a, dict)] if isinstance(acts, list) else []
     sk = skills(rows)
-    return {"benchmarks": benchmarks(rows), "maxes": estimated_max(hist.get("entries")), "olympic": olympic_lifts(hist.get("entries")), "skills": sk,
+    maxes, oly = estimated_max(hist.get("entries")), olympic_lifts(hist.get("entries"))
+    return {"benchmarks": benchmarks(rows), "maxes": maxes, "olympic": oly, "suggested": suggested_loads(maxes, oly, today), "skills": sk,
             "skill_groups": skill_groups(sk), "load_history": load_history(dates, today)}
