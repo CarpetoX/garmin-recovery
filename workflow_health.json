@@ -1,58 +1,59 @@
 {
-  "checked_at": "2026-12-11T16:48:54.002218+01:00",
+  "checked_at": "2026-12-11T22:48:54.438222+01:00",
   "repository": "CarpetoX/garmin-recovery",
-  "status": "attention",
+  "status": "ok",
   "workflows": {
     "sync.yml": {
       "last_completed_conclusion": "success",
-      "last_completed_at": "2026-12-11T15:47:13Z",
-      "last_success_at": "2026-12-11T16:47:13+01:00",
+      "last_completed_at": "2026-12-11T21:47:15Z",
+      "last_success_at": "2026-12-11T22:47:15+01:00",
       "last_success_age_hours": 0.03,
-      "latest_run_url": "https://github.com/CarpetoX/garmin-recovery/actions/runs/48817464840",
+      "latest_run_url": "https://github.com/CarpetoX/garmin-recovery/actions/runs/48882624859",
       "latest_run_event": "workflow_dispatch"
     },
     "garmin-heart-rate.yml": {
       "last_completed_conclusion": "success",
-      "last_completed_at": "2026-12-11T15:47:47Z",
-      "last_success_at": "2026-12-11T16:47:47+01:00",
+      "last_completed_at": "2026-12-11T21:47:53Z",
+      "last_success_at": "2026-12-11T22:47:53+01:00",
       "last_success_age_hours": 0.02,
-      "latest_run_url": "https://github.com/CarpetoX/garmin-recovery/actions/runs/48817515018",
+      "latest_run_url": "https://github.com/CarpetoX/garmin-recovery/actions/runs/48882688554",
       "latest_run_event": "workflow_run"
     },
     "advanced-analytics-rpe.yml": {
       "last_completed_conclusion": "success",
-      "last_completed_at": "2026-12-11T15:48:11Z",
-      "last_success_at": "2026-12-11T16:48:11+01:00",
+      "last_completed_at": "2026-12-11T21:48:12Z",
+      "last_success_at": "2026-12-11T22:48:12+01:00",
       "last_success_age_hours": 0.01,
-      "latest_run_url": "https://github.com/CarpetoX/garmin-recovery/actions/runs/48817624585",
+      "latest_run_url": "https://github.com/CarpetoX/garmin-recovery/actions/runs/48882789203",
       "latest_run_event": "workflow_run"
     },
     "crossfit-insights.yml": {
       "last_completed_conclusion": "success",
-      "last_completed_at": "2026-12-11T15:48:39Z",
-      "last_success_at": "2026-12-11T16:48:39+01:00",
+      "last_completed_at": "2026-12-11T21:48:41Z",
+      "last_success_at": "2026-12-11T22:48:41+01:00",
       "last_success_age_hours": 0.0,
-      "latest_run_url": "https://github.com/CarpetoX/garmin-recovery/actions/runs/48817699470",
+      "latest_run_url": "https://github.com/CarpetoX/garmin-recovery/actions/runs/48882841126",
       "latest_run_event": "workflow_run"
     }
   },
   "alerts": [
     {
-      "severity": "warning",
+      "severity": "info",
       "code": "cron_missed_dispatch_recovered",
       "slots": [
-        "2026-12-10T16:45:00+01:00",
         "2026-12-10T22:45:00+01:00",
-        "2026-12-11T08:30:00+01:00"
+        "2026-12-11T08:30:00+01:00",
+        "2026-12-11T16:45:00+01:00"
       ],
-      "dispatch_origin": "workflow_dispatch_caller_unverified",
-      "dispatch_origin_verified": false,
-      "dispatch_caller_verified": false,
-      "evidence_level": "github_event_type_only",
-      "note": "El tipo workflow_dispatch no distingue Apps Script de una persona; ningún actor está certificado.",
+      "dispatch_origin": "apps_script_hmac_verified",
+      "dispatch_origin_verified": true,
+      "dispatch_caller_verified": true,
+      "evidence_level": "hmac_verified_in_run",
+      "note": "Apps Script lanzó cada franja con firma verificada; solo falló el cron de GitHub, que es de respaldo.",
       "slots_apps_script_verified": [
         "2026-12-10T22:45:00+01:00",
-        "2026-12-11T08:30:00+01:00"
+        "2026-12-11T08:30:00+01:00",
+        "2026-12-11T16:45:00+01:00"
       ],
       "dispatch_actor_interpretation_v292": "not_proven_manual; see origin_monitor_v292 for current cycle proof"
     }
@@ -64,28 +65,24 @@
     "matched": 0,
     "recovered_count": 3,
     "recovered": [
-      "2026-12-10T16:45:00+01:00",
       "2026-12-10T22:45:00+01:00",
-      "2026-12-11T08:30:00+01:00"
+      "2026-12-11T08:30:00+01:00",
+      "2026-12-11T16:45:00+01:00"
     ],
     "recovered_by_apps_script": [],
     "recovered_by_repository_dispatch_unverified": [],
-    "recovered_by_manual": [
-      "2026-12-10T16:45:00+01:00"
-    ],
-    "recovered_by_unattributed": [
-      "2026-12-10T16:45:00+01:00"
-    ],
-    "dispatch_caller_verified": false,
+    "recovered_by_manual": [],
+    "recovered_by_unattributed": [],
+    "dispatch_caller_verified": true,
     "cron_missed": [
-      "2026-12-10T16:45:00+01:00",
       "2026-12-10T22:45:00+01:00",
-      "2026-12-11T08:30:00+01:00"
+      "2026-12-11T08:30:00+01:00",
+      "2026-12-11T16:45:00+01:00"
     ],
     "uncovered": [],
     "missed": [],
     "manual_runs_counted_as_schedule": false,
-    "dispatch_origin_verified": false,
+    "dispatch_origin_verified": true,
     "grace_minutes": 150,
     "timezone": "Europe/Madrid",
     "schedule_version": "three_syncs_v244",
@@ -103,7 +100,8 @@
     "note": "repository_dispatch is compatible with Apps Script but sender unverified; workflow_dispatch caller unverified; only schedule confirms GitHub cron.",
     "recovered_by_apps_script_verified": [
       "2026-12-10T22:45:00+01:00",
-      "2026-12-11T08:30:00+01:00"
+      "2026-12-11T08:30:00+01:00",
+      "2026-12-11T16:45:00+01:00"
     ],
     "dispatch_classification_v292": "workflow_dispatch_without_proof_is_unattributed_not_manual",
     "legacy_recovered_by_manual_meaning": "unattributed_workflow_dispatch_events_not_confirmed_human_actions",
@@ -111,51 +109,51 @@
   },
   "delivery_gate": {
     "state": "ready",
-    "cycle_id": "2026-12-11-1645",
-    "last_verified_at": "2026-12-11T16:48:28.533797+01:00",
+    "cycle_id": "2026-12-11-2245",
+    "last_verified_at": "2026-12-11T22:48:29.226311+01:00",
     "age_hours": 0.01,
-    "last_sync_run_id": 48817464840,
+    "last_sync_run_id": 48882624859,
     "report_delivered": "not_verified"
   },
   "pipeline_progress": {
     "state": "ready",
-    "age_minutes": 1.9,
-    "sync_run_id": 48817464840,
+    "age_minutes": 2.0,
+    "sync_run_id": 48882624859,
     "current_stage": null,
     "stages": {
       "sync": {
-        "run_id": 48817464840,
+        "run_id": 48882624859,
         "status": "completed",
         "conclusion": "success",
-        "created_at": "2026-12-11T15:47:00Z",
-        "updated_at": "2026-12-11T15:47:13Z"
+        "created_at": "2026-12-11T21:46:54Z",
+        "updated_at": "2026-12-11T21:47:15Z"
       },
       "heart": {
-        "run_id": 48817515018,
+        "run_id": 48882688554,
         "status": "completed",
         "conclusion": "success",
-        "created_at": "2026-12-11T15:47:15Z",
-        "updated_at": "2026-12-11T15:47:47Z"
+        "created_at": "2026-12-11T21:47:17Z",
+        "updated_at": "2026-12-11T21:47:53Z"
       },
       "advanced": {
-        "run_id": 48817624585,
+        "run_id": 48882789203,
         "status": "completed",
         "conclusion": "success",
-        "created_at": "2026-12-11T15:47:50Z",
-        "updated_at": "2026-12-11T15:48:11Z"
+        "created_at": "2026-12-11T21:47:55Z",
+        "updated_at": "2026-12-11T21:48:12Z"
       },
       "crossfit": {
-        "run_id": 48817699470,
+        "run_id": 48882841126,
         "status": "completed",
         "conclusion": "success",
-        "created_at": "2026-12-11T15:48:13Z",
-        "updated_at": "2026-12-11T15:48:39Z"
+        "created_at": "2026-12-11T21:48:14Z",
+        "updated_at": "2026-12-11T21:48:41Z"
       }
     }
   },
   "operational_quality_v28": {
     "version": "2.8",
-    "checked_at": "2026-12-11T16:48:54.002218+01:00",
+    "checked_at": "2026-12-11T22:48:54.438222+01:00",
     "observation_scope": "monitor_bounded_lookback; not 7d_or_28d_slo",
     "schedule_state": "recovered_without_automatic_cron_proof",
     "due_observed": 3,
@@ -163,44 +161,43 @@
     "recovered_unattributed": 3,
     "cron_confirmed_pct": 0.0,
     "sync_started_or_recovered_pct": 100.0,
-    "backup_sender_verified": false,
+    "backup_sender_verified": null,
     "last_sync_event": "workflow_dispatch",
     "last_sync_origin": "workflow_dispatch_caller_unverified",
     "latest_chain_state": "ready",
-    "latest_chain_duration_minutes": 1.65,
+    "latest_chain_duration_minutes": 1.78,
     "report_delivery_receipt": "unavailable",
     "confidence": "observed_window_only",
     "blockers": [
-      "backup_sender_not_verified",
       "github_schedule_not_verified"
     ],
     "origin_monitor_v292": {
-      "cycle_id": "2026-12-11-1645",
+      "cycle_id": "2026-12-11-2245",
       "status": "verified_current_cycle",
       "source": "apps_script_backup",
       "source_verified": true,
       "proof": "sync_hmac_validated_v291",
       "latest_pipeline_matches_certificate": true,
-      "sync_delay_minutes": 2.0,
-      "data_ready_delay_minutes": 3.48
+      "sync_delay_minutes": 1.9,
+      "data_ready_delay_minutes": 3.49
     }
   },
   "origin_monitor_v292": {
     "version": "2.9.2",
-    "checked_at": "2026-12-11T15:49:02.708312+00:00",
-    "cycle_id": "2026-12-11-1645",
+    "checked_at": "2026-12-11T21:49:03.368671+00:00",
+    "cycle_id": "2026-12-11-2245",
     "origin": {
       "source": "apps_script_backup",
       "verified": true,
       "evidence": "sync_hmac_validated_v291",
       "event": "workflow_dispatch",
-      "cycle_id": "2026-12-11-1645"
+      "cycle_id": "2026-12-11-2245"
     },
     "lineage_complete_verified": true,
     "exact_links": 3,
     "punctuality": {
-      "sync_delay_minutes": 2.0,
-      "data_ready_delay_minutes": 3.48
+      "sync_delay_minutes": 1.9,
+      "data_ready_delay_minutes": 3.49
     },
     "data_ready": true,
     "chatgpt_delivery": "unconfirmed_without_receipt",
@@ -210,40 +207,38 @@
   },
   "report_status_v34": {
     "version": "3.4",
-    "checked_at": "2026-12-11T16:49:02.830695+01:00",
+    "checked_at": "2026-12-11T22:49:03.492501+01:00",
     "scheduled_slots": {
       "state": "recovered",
       "due_matured_count": 3,
       "github_cron_matched_count": 0,
-      "recovered_without_sender_proof": [
-        "2026-12-10T16:45:00+01:00"
-      ],
+      "recovered_without_sender_proof": [],
       "note": "No inferir origen desde workflow_dispatch ni repository_dispatch."
     },
     "observed_pipeline": {
       "state": "completed_exact_chain",
-      "sync_run_id": 48817464840,
+      "sync_run_id": 48882624859,
       "start_observed": true,
       "four_stages_completed": true,
       "exact_lineage_verified": true,
       "evidence": "github_run_ids_and_verified_lineage",
       "run_ids": {
-        "sync": 48817464840,
-        "heart": 48817515018,
-        "advanced": 48817624585,
-        "crossfit": 48817699470
+        "sync": 48882624859,
+        "heart": 48882688554,
+        "advanced": 48882789203,
+        "crossfit": 48882841126
       }
     },
     "launch_origin": {
       "state": "apps_script_signed_verified",
       "github_event": "workflow_dispatch",
       "verified_sender": true,
-      "proof_cycle_id": "2026-12-11-1645"
+      "proof_cycle_id": "2026-12-11-2245"
     },
     "last_readiness_certificate": {
-      "cycle_id": "2026-12-11-1645",
+      "cycle_id": "2026-12-11-2245",
       "status": "data_ready",
-      "last_ready_at": "2026-12-11T16:48:28.533797+01:00",
+      "last_ready_at": "2026-12-11T22:48:29.226311+01:00",
       "notification_delivery": "unverified_no_chatgpt_receipt",
       "corresponds_to_observed_pipeline": true,
       "relationship": "same_verified_cycle"
@@ -252,7 +247,7 @@
       "state": "published_for_observed_pipeline",
       "verified_current_pipeline": true,
       "report_version": "3.2",
-      "generated_at": "2026-12-11T15:48:23.430179+00:00",
+      "generated_at": "2026-12-11T21:48:23.565097+00:00",
       "crossfit_source_match": true,
       "note": "GitHub JSON publication, not ChatGPT message delivery."
     },
@@ -275,8 +270,8 @@
   },
   "monitor_v297": {
     "version": "2.9.7",
-    "checked_at": "2026-12-11T16:49:04.327961+01:00",
-    "cycle_id": "2026-12-11-1645",
+    "checked_at": "2026-12-11T22:49:04.607389+01:00",
+    "cycle_id": "2026-12-11-2245",
     "current_cycle": {
       "state": "verified_ready",
       "data_ready_verified": true,
@@ -287,16 +282,16 @@
     },
     "punctuality": {
       "state": "on_time",
-      "slot_at": "2026-12-11T16:45:00+01:00",
-      "data_ready_at": "2026-12-11T16:48:28.533797+01:00",
-      "target_report_at": "2026-12-11T17:10:00+01:00",
-      "ready_before_target_minutes": 21.52,
-      "sync_start_delay_from_slot_minutes": 2.0,
+      "slot_at": "2026-12-11T22:45:00+01:00",
+      "data_ready_at": "2026-12-11T22:48:29.226311+01:00",
+      "target_report_at": "2026-12-11T23:10:00+01:00",
+      "ready_before_target_minutes": 21.51,
+      "sync_start_delay_from_slot_minutes": 1.9,
       "minimum_buffer_warning_minutes": 5.0,
       "measures_data_readiness_not_chatgpt_delivery": true
     },
     "historical_alerts": {
-      "base_monitor_status": "attention",
+      "base_monitor_status": "ok",
       "prior_or_unattributed_alert_codes": [
         "cron_missed_dispatch_recovered"
       ],
