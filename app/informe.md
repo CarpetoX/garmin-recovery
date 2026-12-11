@@ -1,6 +1,6 @@
-# Informe de seguimiento · 11/12/2026
+# Cierre diario · 11/12/2026
 
-`GR-2026-12-11-1648-dc42e2` · cita este identificador al reenviar el informe.
+`GR-2026-12-11-2248-19d177` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟢 verde — Listo para entrenar.** RPE ≤ 9 · volumen 100 %.
 >
@@ -54,26 +54,48 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-11-0833-c3d2f5 (11/12 08:33):
+Frente al informe GR-2026-12-11-1648-dc42e2 (11/12 16:48):
 - Sin cambios en los datos.
 
-## Actividad de hoy
+## Balance del día
 
 _Sin sesiones registradas._
 
-**¿Encaja con la decisión?** Sin sesiones registradas todavía hoy.
+## Balance de la semana
 
-**Carga 7 días:** 175 en 10 sesiones (-30 % vs. semana previa) · sRPE 2.171 · monotonía 0,84.
+- Carga 7 días: **175** en 10 sesiones (-30 % vs. semana previa).
+- sRPE 7 días 2.171 · monotonía 0,84 · strain 1.819.
+- Fatiga acumulada: ATL 27,6, CTL 16,9, TSB -10,7.
+
+## Previsión orientativa para mañana
+
+- Objetivo de sueño esta noche: **7,6 h** (necesidad + parte de la deuda de 0,3 h).
+- La decisión de mañana dependerá del sueño y la HRV de esta noche; no se anticipa.
 
 ## Gráficas
 
 ![RPE frente al máximo del día](charts/rpe.svg)
 
+_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 4, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
+
 ![Carga](charts/load.svg)
 
-![Sesiones](charts/sessions.svg)
+![Disponibilidad](charts/readiness.svg)
 
-_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 4, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
+## Validación de modelos
+
+_¿La puntuación de la mañana anticipa cuánto te cuesta entrenar? Se compara con tu esfuerzo relativo (RPE × duración frente a la carga cardiaca, dentro de cada tipo de sesión). Un modelo útil tiene correlación negativa: puntuación baja → el mismo trabajo te cuesta más._
+
+**El v3 anticipa mejor que el v2 el esfuerzo relativo. Puede valorarse promoverlo (model_validated: true).**
+
+| Modelo | ρ esfuerzo | IC 90 % | Días |
+|---|--:|---|--:|
+| Oficial v2 | -0,21 | -0,48 a 0,10 | 31 |
+| Híbrido | -0,11 | -0,40 a 0,20 | 31 |
+| v3 (en pruebas) | -0,33 | -0,58 a -0,02 | 31 |
+| Decisión operativa | -0,02 | -0,32 a 0,28 | 31 |
+
+- Días entrenados con predicción: 32; por encima del RPE máximo del día: 19.
 
 ## Recuperación: tendencias de 28 días
 
@@ -117,16 +139,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-11-1648-dc42e2`
+- **Identificador del informe:** `GR-2026-12-11-2248-19d177`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-11-1645 · datos sincronizados a las 16:47
-- **Antigüedad:** fin del sueño hace 9,3 h ✓ · última HRV hace 9,3 h ✓ · última FC hace 43 min ✓ · último Body Battery hace 46 min ✓
+- **Ciclo:** 2026-12-11-2245 · datos sincronizados a las 22:47
+- **Antigüedad:** fin del sueño hace 15,3 h ✓ · última HRV hace 15,3 h ✓ · última FC hace 77 min ✓ · último Body Battery hace 1,5 h ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 19/19 (+5 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-11 16:48 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-11 22:48 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
