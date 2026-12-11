@@ -1,6 +1,6 @@
-# Informe matutino · 11/12/2026
+# Informe de seguimiento · 11/12/2026
 
-`GR-2026-12-11-0833-c3d2f5` · cita este identificador al reenviar el informe.
+`GR-2026-12-11-1648-dc42e2` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟢 verde — Listo para entrenar.** RPE ≤ 9 · volumen 100 %.
 >
@@ -35,7 +35,7 @@ _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conser
 
 ## Cómo ajustar tu sesión de hoy
 
-<details open><summary>Reglas por tipo de sesión</summary>
+<details><summary>Reglas por tipo de sesión</summary>
 
 Aplica la regla del tipo de sesión que decidas hacer (sobre tu prescripción habitual):
 
@@ -54,37 +54,30 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-11-0129-2d6b2c (11/12 01:29):
-- **Decisión:** pendiente → **verde**.
-- Híbrido: 74 → 88 (+14).
-- Nueva noche registrada: HRV — → 55 ms, sueño — → 7,19 h, FC reposo — → 57 lpm.
+Frente al informe GR-2026-12-11-0833-c3d2f5 (11/12 08:33):
+- Sin cambios en los datos.
 
-## Qué ha cambiado respecto a tu línea base
+## Actividad de hoy
 
-- **HRV:** 55 ms esta noche (+4 % vs. base 53 ms); media de 7 días 50,4 ms, dentro de tu rango normal (46–61 ms).
-- **FC:** reposo 57 lpm (+1 vs. mediana 56); nocturna 63,0 lpm (+1,2).
-- **Sueño:** 7,19 h, puntuación 77; deuda 0,3 h en 3 noches frente a 7,5 h de necesidad.
-- **Estrés Garmin ayer:** 28 de media (tu mediana 33).
+_Sin sesiones registradas._
 
-**Señales coincidentes:** 1 de 5 señales en contra (Carga de entrenamiento); a favor: Estrés del día anterior (Garmin). Sin datos: Sensaciones (Intervals).
+**¿Encaja con la decisión?** Sin sesiones registradas todavía hoy.
 
-## Incertidumbre
+**Carga 7 días:** 175 en 10 sesiones (-30 % vs. semana previa) · sRPE 2.171 · monotonía 0,84.
 
-- Confianza de los datos: **alta**
-- Confianza de la recomendación: **media** (modelo experimental aún sin validar frente a tu rendimiento real (modo sombra))
+## Gráficas
 
-## Plan del día
+![RPE frente al máximo del día](charts/rpe.svg)
 
-- Entrena según lo planificado. Intensidad alta permitida si el calentamiento responde bien. RPE ≤ 9, volumen 100 %.
-- Turno de hoy: M.
+![Carga](charts/load.svg)
 
-## Tendencias
+![Sesiones](charts/sessions.svg)
 
-![Disponibilidad](charts/readiness.svg)
+_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 4, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
 
 ## Recuperación: tendencias de 28 días
 
-<details open><summary>HRV, FC y sueño</summary>
+<details><summary>HRV, FC y sueño</summary>
 
 ![HRV](charts/hrv.svg)
 
@@ -124,16 +117,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-11-0833-c3d2f5`
+- **Identificador del informe:** `GR-2026-12-11-1648-dc42e2`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-11-0830 · datos sincronizados a las 08:32
-- **Antigüedad:** fin del sueño hace 62 min ✓ · última HRV hace 66 min ✓ · última FC hace 27 min ✓ · último Body Battery hace 72 min ✓
+- **Ciclo:** 2026-12-11-1645 · datos sincronizados a las 16:47
+- **Antigüedad:** fin del sueño hace 9,3 h ✓ · última HRV hace 9,3 h ✓ · última FC hace 43 min ✓ · último Body Battery hace 46 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 19/19 (+5 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-11 08:33 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-11 16:48 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
