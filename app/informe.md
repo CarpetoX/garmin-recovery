@@ -1,6 +1,6 @@
-# Informe matutino · 12/12/2026
+# Informe de seguimiento · 12/12/2026
 
-`GR-2026-12-12-0833-1f4084` · cita este identificador al reenviar el informe.
+`GR-2026-12-12-1648-1df938` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟠 ámbar — Entrenar con control.** RPE ≤ 7 · volumen 70–80 %.
 >
@@ -36,7 +36,7 @@ _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conser
 
 ## Cómo ajustar tu sesión de hoy
 
-<details open><summary>Reglas por tipo de sesión</summary>
+<details><summary>Reglas por tipo de sesión</summary>
 
 Aplica la regla del tipo de sesión que decidas hacer (sobre tu prescripción habitual):
 
@@ -55,35 +55,30 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-12-0142-10e919 (12/12 01:42):
-- **Decisión:** pendiente → **ámbar**.
-- Nueva noche registrada: HRV — → 57 ms, sueño — → 6,37 h, FC reposo 59 → 57 lpm.
+Frente al informe GR-2026-12-12-0833-1f4084 (12/12 08:33):
+- Sin cambios en los datos.
 
-## Qué ha cambiado respecto a tu línea base
+## Actividad de hoy
 
-- **HRV:** 57 ms esta noche (+8 % vs. base 53 ms); media de 7 días 50,9 ms, dentro de tu rango normal (46–61 ms).
-- **FC:** reposo 57 lpm (+1 vs. mediana 56); nocturna 61,8 lpm (-0,0).
-- **Sueño:** 6,37 h, puntuación 74; deuda 1,4 h en 3 noches frente a 7,5 h de necesidad.
-- **Estrés Garmin ayer:** 34 de media (tu mediana 33).
+_Sin sesiones registradas._
 
-**Señales coincidentes:** 2 de 5 señales en contra (Sueño, Carga de entrenamiento). Sin datos: Sensaciones (Intervals).
+**¿Encaja con la decisión?** Sin sesiones registradas todavía hoy.
 
-## Incertidumbre
+**Carga 7 días:** 134 en 9 sesiones (-54 % vs. semana previa) · sRPE 1.491 · monotonía 0,62.
 
-- Confianza de los datos: **alta**
-- Confianza de la recomendación: **media** (modelo experimental aún sin validar frente a tu rendimiento real (modo sombra))
+## Gráficas
 
-## Plan del día
+![RPE frente al máximo del día](charts/rpe.svg)
 
-- Mantén técnica y fuerza submáxima; reduce volumen un 20–30 % y evita series al fallo y WOD máximos. RPE ≤ 7, volumen 70–80 %.
+![Carga](charts/load.svg)
 
-## Tendencias
+![Sesiones](charts/sessions.svg)
 
-![Disponibilidad](charts/readiness.svg)
+_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 4, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
 
 ## Recuperación: tendencias de 28 días
 
-<details open><summary>HRV, FC y sueño</summary>
+<details><summary>HRV, FC y sueño</summary>
 
 ![HRV](charts/hrv.svg)
 
@@ -123,16 +118,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-12-0833-1f4084`
+- **Identificador del informe:** `GR-2026-12-12-1648-1df938`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-12-0830 · datos sincronizados a las 08:32
-- **Antigüedad:** fin del sueño hace 46 min ✓ · última HRV hace 52 min ✓ · última FC hace 22 min ✓ · último Body Battery hace 46 min ✓
+- **Ciclo:** 2026-12-12-1645 · datos sincronizados a las 16:47
+- **Antigüedad:** fin del sueño hace 9,0 h ✓ · última HRV hace 9,1 h ✓ · última FC hace 2,6 h ✓ · último Body Battery hace 2,8 h ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 19/19 (+5 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-12 08:33 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-12 16:48 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
