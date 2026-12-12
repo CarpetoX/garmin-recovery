@@ -1,28 +1,27 @@
 <!-- cycle_id: 2026-12-12-2245 -->
-**En breve:** día ámbar: recuperación aceptable pero con carga y sueño por mejorar.
-🟢 Recuperación oficial 67/100, confianza alta.
-🌙 Sueño 6,4 h, puntuación 74.
-🏋️ Carga 7 días: 134 en 9 sesiones (-54 % vs. semana previa).
-❤️ HRV 57 ms, dentro de tu rango normal (46,2–60,8 ms).
-Orientación: mañana (día libre) solo entrenar con control: RPE ≤ 7, volumen 70–80 %.
+**En breve:** hoy no hay datos del sueño ni de la HRV de la noche; mejor un día suave hasta confirmarlos.
+🟢 Recuperación oficial: pendiente (sin dato de hoy), confianza baja.
+🌙 Sueño: sin confirmar; la última noche registrada fue de 6,4 h.
+🏋️ Carga 7 días: 134 en 9 sesiones (−49 % frente a la semana previa).
+❤️ Alerta principal: HRV media de 7 días en 52 ms frente a una referencia de 58 ms (−11 %).
+Orientación: turno de hoy sin registrar; solo técnica ligera y movilidad, RPE ≤ 6, y reevaluar al sincronizar el sueño.
 
-**Qué explica la puntuación.** La HRV media de 7 días (50,9 ms, −4 % vs. tu base de 53) sigue en rango normal y la FC en reposo es 57 lpm (+1 vs. mediana). Lo que más pesa a la baja es la forma (-45 %, TSB -7,4) y el sueño: 6,4 h frente a 7,5 h de necesidad, con deuda de 1,4 h en 3 noches. Estrés Garmin ayer: 34 (mediana 33).
+**Qué explica la puntuación.** Faltan HRV, sueño y FC en reposo de hoy, por eso la decisión queda pendiente y no se autoriza intensidad alta. El estrés de Garmin de ayer (33) coincide con tu mediana. La carga apunta a forma −29 % (zona óptima), con 1,4 h de deuda de sueño en 2 noches.
 
-**Carga reciente.** 9 sesiones, sRPE 1.491, monotonía 0,62, ATL 23,9 / CTL 16,5. Las últimas sesiones de fuerza (9–10/12) fueron de RPE 7–7,5. Hoy no hay sesiones registradas.
+**Carga reciente.** 9 sesiones, sRPE 1491, monotonía 0,62 y ACWR 0,81: semana ligera respecto a la anterior. Las 18 sesiones con RPE están registradas.
 
 **Prioridades**
-1. Sueño: adelanta 30–45 min la hora de acostarte; objetivo 8,0 h esta noche.
-2. Intensidad: intercala sesiones RPE 5–6 entre las duras y deja ≥ 48 h entre esfuerzos máximos (11 de 34 sesiones fueron RPE ≥ 8).
-3. Sensaciones: registra fatiga, agujetas y ánimo en Intervals (0 de los últimos 14 días).
+1. **HRV:** baja la intensidad unos días y reevalúa en una semana.
+2. **Sueño:** acuéstate 30–45 min antes, sobre todo antes de un turno; la deuda acumulada es de 5,6 h.
+3. **Distribución:** 11 de 34 sesiones fueron de RPE ≥ 8 (32 %) y hubo 5 casos de dos días duros seguidos; intercala RPE 5–6 y deja ≥ 48 h entre esfuerzos máximos.
 
-**Plan 7 días** (respeta la decisión ámbar; sube la intensidad solo si el sueño y la HRV lo confirman)
-- Dom 13: moderada, RPE ≤ 7, técnica y fuerza submáxima.
-- Lun 14: suave/movilidad o aeróbico fácil.
-- Mar 15: moderada, RPE ≤ 7.
-- Mié 16 (MT): movilidad o descanso.
-- Jue 17 (TN): si entrenas, por la mañana y moderado; prioriza dormir.
-- Vie 18–Sáb 19: una sesión exigente solo si la zona es verde; si no, moderada.
+**Plan 7 días** (sujeto a la decisión de cada mañana)
+- Día 1: técnica ligera y movilidad, RPE ≤ 6; dormir pronto.
+- Día 2: Zona 2 de 30–40 min si el sueño se confirma.
+- Día 3: fuerza moderada, RPE ≤ 7.
+- Día 4: descanso o movilidad.
+- Día 5: sesión dura (RPE 8) solo si la decisión es verde.
+- Día 6: Zona 2 suave.
+- Día 7: descanso; registra sensaciones en Intervals (0 de los últimos 14 días).
 
-Informe: https://github.com/CarpetoX/garmin-recovery/blob/main/app/informe.md
-
-_Herramienta de entrenamiento; no es un diagnóstico médico._
+_No es un diagnóstico médico._
