@@ -1,23 +1,22 @@
 # Garmin Recovery · Cierre nocturno
 
-Sábado, 12 de diciembre de 2026 · 22:48 · `GR-2026-12-12-2248-cb79dd`
+Domingo, 13 de diciembre de 2026 · 00:16 · `GR-2026-12-13-0016-d44c7a`
 
 ```cards
-Decisión|Entrenar con control|RPE máx. 7|yellow
-Recuperación oficial|67/100|confianza high|yellow
-HRV|57 ms|+3 % vs mediana|green
-Sueño|6 h 22 min|puntuación 74|unavailable
-FC en reposo|57 lpm|mediana 54|unavailable
+Decisión|Pendiente de datos|RPE máx. 6|unavailable
+Recuperación oficial|—/100|confianza low|unavailable
+HRV|— ms|sin dato hoy|unavailable
+Sueño|—|puntuación —|unavailable
+FC en reposo|— lpm|mediana 54|unavailable
 Carga 7 días|9 sesiones|sRPE 1491|unavailable
 ```
 
 ## Resumen ejecutivo
 
 - 🟢 **Certificación:** ciclo 2026-12-12-2245 validado; 4 de 4 procesos finalizados correctamente.
-- 🟡 **Recuperación:** 67/100 (oficial, confianza high). Híbrido: 74/100. **Decisión: Entrenar con control**, RPE máx. 7.
-- 🌙 **Sueño:** 6 h 22 min, puntuación 74/100.
-- ❤️ **Principal alerta:** HRV 57 ms, 2,7 % por encima de tu mediana de 28 días.
-- 🏋️ **Qué hacer:** Mantén técnica y fuerza submáxima; reduce volumen un 20–30 % y evita series al fallo y WOD máximos.
+- ⚪ **Recuperación:** —/100 (oficial, confianza low). Híbrido: 74/100. **Decisión: Pendiente de datos**, RPE máx. 6.
+- 🌙 **Sueño:** —, puntuación —/100.
+- 🏋️ **Qué hacer:** Faltan datos de hoy: no se autoriza intensidad alta. Reevaluar tras sincronizar el sueño.
 
 ## 1. Certificación y calidad
 
@@ -31,22 +30,22 @@ Carga 7 días|9 sesiones|sRPE 1491|unavailable
 | CrossFit Insights | Correcto (publicando en este mismo ciclo) |
 | Certificado generado | 22:48:14 |
 | Instantánea inmutable (SHA-256) | Disponible |
-| Confianza de recuperación | high |
-| Calidad fisiológica de los datos | 100/100 (good) |
+| Confianza de recuperación | low |
+| Calidad fisiológica de los datos | 74/100 (usable) |
 
-La calidad describe los datos disponibles, no el software. No se han incorporado mediciones posteriores al ciclo.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (00:15), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
 | Fuente | Último dato | Estado |
 |---|---|---|
-| Intervals.icu · bienestar (HRV, FC reposo, sueño) | 2026-12-12 | 🟢 al día |
-| Intervals.icu · actividades | 2026-12-10 | 🟢 descarga correcta (2026-12-12) |
-| Garmin · FC diurna y nocturna | 2026-12-12 | 🟢 al día |
-| Garmin · estrés | 2026-12-12 | 🟢 al día |
-| Garmin · Body Battery | 2026-12-12 | 🟢 al día |
-| Garmin · Training Readiness y tiempo de recuperación | 2026-12-12 | 🟢 al día |
-| Garmin · sueño | 2026-12-12 | 🟢 al día |
+| Intervals.icu · bienestar (HRV, FC reposo, sueño) | 2026-12-12 | 🟠 1 día atrasado |
+| Intervals.icu · actividades | 2026-12-10 | 🟢 descarga correcta (2026-12-13) |
+| Garmin · FC diurna y nocturna | 2026-12-13 | 🟢 al día |
+| Garmin · estrés | 2026-12-13 | 🟢 al día |
+| Garmin · Body Battery | 2026-12-13 | 🟢 al día |
+| Garmin · Training Readiness y tiempo de recuperación | 2026-12-13 | 🟢 al día |
+| Garmin · sueño | 2026-12-12 | 🟠 1 día atrasado |
 
 _Un retraso de un día es normal a primera hora; se avisa por GitHub si Intervals falla tres veces seguidas._
 
@@ -54,15 +53,13 @@ _Un retraso de un día es normal a primera hora; se avisa por GitHub si Interval
 
 | Indicador | Hoy | Mediana fusionada 28 días | Días |
 |---|---|---|---|
-| HRV | 57 ms | 56 ms | 28 |
-| FC en reposo | 57 lpm | 54 lpm | 28 |
-| FC nocturna | 61,8 lpm | 60,2 lpm | 28 |
-| Duración del sueño | 6 h 22 min | 7 h 16 min | 28 |
-| Puntuación de sueño | 74 | 78 | 28 |
+| HRV | — | 56 ms | 28 |
+| FC en reposo | — | 54 lpm | 28 |
+| FC nocturna | — | 60,9 lpm | 28 |
+| Duración del sueño | — | 7 h 13 min | 28 |
+| Puntuación de sueño | — | 78 | 28 |
 
 Las referencias son medianas históricas, no objetivos.
-
-La HRV está 3 % por encima de su mediana; la FC en reposo está 3 lpm por encima.
 
 ![HRV nocturna con tu rango normal](charts/hrv.svg)
 
@@ -72,21 +69,17 @@ La HRV está 3 % por encima de su mediana; la FC en reposo está 3 lpm por encim
 
 | Modelo | Resultado | Papel |
 |---|---|---|
-| Recuperación oficial | 🟡 67/100 | oficial |
+| Recuperación oficial | — | oficial |
 | Híbrido Garmin + local | 🟡 74/100 | salvaguarda |
-| Modelo experimental | 🟡 68/100 | sombra |
+| Modelo experimental | — | sombra |
 | Modelo de compatibilidad | 🟡 74/100 | compatibilidad |
-| Garmin Training Readiness | ⚪ 68/100 | contexto |
-| Tiempo de recuperación Garmin | 0,0 h | contexto |
-| Índice personal experimental | 38/100 | provisional |
+| Garmin Training Readiness | — | contexto |
+| Tiempo de recuperación Garmin | — | contexto |
+| Índice personal experimental | 50/100 | provisional |
 
 **Qué ha cambiado desde ayer**
 
-Modelo experimental: 71 → 68 (green → yellow). Cambios notables frente a ayer:
-
-- Sueño: 7,2 → 6,4 h (desfavorable)
-
-Son diferencias observadas, no causas.
+Ningún indicador cambió lo bastante frente a ayer como para destacarlo.
 
 Las puntuaciones no son equivalentes entre sí. La decisión es la zona más conservadora entre el modelo oficial y el experimental, que el híbrido puede bajar un nivel; un rojo del oficial o del experimental prevalece. El índice personal es provisional y no es una medida clínica.
 
@@ -114,7 +107,7 @@ El REM representa un 13 % y el sueño profundo un 17 % del episodio.
 | Base configurada | 7,5 |
 | Recargo por carga de ayer | +0,0 |
 | Recargo por deuda de las últimas 3 noches | +0,7 |
-| Siesta de hoy | −0,0 |
+| Siesta de hoy | sin dato |
 | **Necesidad estimada esta noche** | **8,2 h** |
 | Deuda de las últimas 3 noches (siestas descontadas) | 1,4 h |
 | Deuda de 7 noches (siestas descontadas) | 5,6 h |
@@ -127,10 +120,10 @@ No se incorporan siestas no confirmadas.
 
 | Ventana | FC diurna | FC nocturna |
 |---|---|---|
-| Hoy* | 80,4 lpm | 61,8 lpm |
-| 3 días | 71,6 lpm | 62,9 lpm |
-| 7 días | 75,8 lpm | 62,6 lpm |
-| 28 días | 76,5 lpm | 60,6 lpm |
+| Hoy* | — | — |
+| 3 días | 75,3 lpm | 62,4 lpm |
+| 7 días | 76,5 lpm | 62,3 lpm |
+| 28 días | 76,6 lpm | 60,3 lpm |
 
 \* La FC diurna de hoy es de un día parcial: no es FC en reposo.
 
@@ -147,8 +140,7 @@ Cobertura histórica fusionada (días con dato de 28):
 
 ### Estrés y Body Battery
 
-- Estrés medio: 33, máximo 89.
-- Body Battery: último valor 18/100, medido a las 19:36 (hace 3 h 12 min: no es una medición nueva).
+- Estrés medio: —, máximo —.
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 24,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -175,7 +167,7 @@ Solo descriptivo: sirve para ver si la zona se corresponde con tu recuperación 
 
 ## 5. Rendimiento CrossFit
 
-Última actividad registrada: 10 dic. Descansos confirmados por ti: 3 en 7 días y 10 en 28. Un día sin registro y sin confirmar no demuestra que fuera de descanso.
+Última actividad registrada: 10 dic. Descansos confirmados por ti: 2 en 7 días y 9 en 28. Un día sin registro y sin confirmar no demuestra que fuera de descanso.
 
 Contraste Garmin ↔ Intervals: las 9 actividades de Garmin de los últimos 7 días constan también en Intervals.
 
@@ -206,13 +198,13 @@ El volumen es un mínimo cuantificable, no un tonelaje comparable entre barra, m
 ### sRPE diario registrado
 
 ```
-6 dic  —             descanso
 7 dic  ████          334
 8 dic  —             sin registro
 9 dic  ████████████  934
 10 dic ███           223
 11 dic —             descanso
 12 dic —             descanso
+13 dic —             sin registro
 ```
 
 El 9 dic concentra la mayor carga sRPE de la semana. La relación con las señales de recuperación es descriptiva, no causal.
@@ -323,13 +315,11 @@ No se atribuyen desgloses no confirmados ni se comparan récords no equivalentes
 ## 7. Balance y orientación
 
 Turno: hoy libre, mañana libre.
-- Señales favorables: HRV en rango respecto a tu historial.
-- Señales adversas: Body Battery bajo (18/100).
 
 ### Recomendaciones
 
-1. **Entrenar con control** — Mantén técnica y fuerza submáxima; reduce volumen un 20–30 % y evita series al fallo y WOD máximos.
-2. Prioriza el próximo sueño y comprueba al despertar si HRV, FC en reposo y puntuación de sueño se acercan a tus referencias.
+1. **Pendiente de datos** — Faltan datos de hoy: no se autoriza intensidad alta. Reevaluar tras sincronizar el sueño.
+2. Ajusta la sesión de hoy con las reglas por tipo del informe del ciclo (`app/informe.md`).
 3. Registra sensaciones y fatiga percibida en Intervals: ayudan a contextualizar la recuperación tras varios entrenamientos exigentes.
 
 ## 8. Análisis de mejora física y recuperación
@@ -340,20 +330,20 @@ Reglas explícitas sobre tus últimos 28 días, sin IA. Son criterios generales 
 
 | # | Área | Qué muestran tus datos | Qué hacer |
 |---|---|---|---|
-| 1 | Sueño | Media de 7 noches: 7,4 h (necesidad configurada 7,5 h); 2 de 7 noches más de media hora por debajo; deuda acumulada 5,6 h (cuenta también el sueño diurno tras turno y descuenta las siestas registradas). | Adelanta la hora de acostarte 30–45 min esta semana, sobre todo antes de un turno. |
-| 2 | Distribución de la intensidad | 11 de 34 sesiones con RPE registrado fueron de RPE ≥ 8 (32 %); 5 veces hubo dos días duros seguidos. | Intercala sesiones de RPE 5–6 entre las duras y deja ≥ 48 h entre dos esfuerzos máximos. |
-| 3 | Registro de sensaciones | Sensaciones (fatiga, agujetas, estrés, ánimo, motivación) registradas en 0 de los últimos 14 días. | Apunta cada mañana en Intervals 1–5 de fatiga, agujetas y ánimo (20 segundos). |
+| 1 | HRV | HRV media de los últimos 7 días: 52 ms frente a una referencia de 58 ms (-11 %). | Baja la intensidad unos días, protege el sueño y reevalúa en una semana. |
+| 2 | Sueño | Media de 7 noches: 7,4 h (necesidad configurada 7,5 h); 2 de 7 noches más de media hora por debajo; deuda acumulada 5,6 h (cuenta también el sueño diurno tras turno y descuenta las siestas registradas). | Adelanta la hora de acostarte 30–45 min esta semana, sobre todo antes de un turno. |
+| 3 | Distribución de la intensidad | 11 de 34 sesiones con RPE registrado fueron de RPE ≥ 8 (32 %); 5 veces hubo dos días duros seguidos. | Intercala sesiones de RPE 5–6 entre las duras y deja ≥ 48 h entre dos esfuerzos máximos. |
 
 ### Detalle por área
 
-- ✅ **HRV.** HRV media de los últimos 7 días: 50,9 ms frente a tu base de 53 ms (-4 %); tu rango normal es 46,2–60,8 ms. Es la misma media (logarítmica) que usa la puntuación. Estable respecto a tu referencia.
+- 🔴 **HRV.** HRV media de los últimos 7 días: 52 ms frente a una referencia de 58 ms (-11 %). Una HRV sostenida por debajo de tu referencia suele acompañar a más fatiga o menos descanso.
 - ✅ **FC en reposo.** FC en reposo de los últimos 7 días: 54,9 lpm frente a 53,0 de referencia (+1,9 lpm). En línea con tu referencia.
 - ⚠️ **Sueño.** Media de 7 noches: 7,4 h (necesidad configurada 7,5 h); 2 de 7 noches más de media hora por debajo; deuda acumulada 5,6 h (cuenta también el sueño diurno tras turno y descuenta las siestas registradas). El sueño es el principal factor de recuperación y de adaptación al entrenamiento.
 - ✅ **Regularidad del sueño.** Hora de acostarte (mediana 00:32) con una variación típica de ±26 min en 14 noches; 2 turnos TN en los últimos 14 días. Un horario irregular reduce la calidad del sueño; con turnos rotativos es difícil, pero el ancla (hora de despertar o de la siesta) ayuda.
 - ⚠️ **Distribución de la intensidad.** 11 de 34 sesiones con RPE registrado fueron de RPE ≥ 8 (32 %); 5 veces hubo dos días duros seguidos. Una parte alta de sesiones muy duras, sobre todo en días consecutivos, deja poco margen de recuperación y limita la mejora.
 - ✅ **Respuesta a las sesiones duras.** HRV la mañana siguiente: 58 ms tras sesión de RPE ≥ 8 (n=10) frente a 51 ms tras las demás (n=7); diferencia +7 ms. Es una relación descriptiva con pocos días, no demuestra causa.
 - ✅ **Fuerza.** Mejor valor registrado en 28 días: peso muerto 198 kg; sentadilla trasera 185 kg; sentadilla con safety bar 172 kg. Es un mínimo estimado (Epley sin RIR) o la carga máxima declarada: solo se comparan series con las mismas repeticiones.
-- ⚠️ **Registro de sensaciones.** Sensaciones (fatiga, agujetas, estrés, ánimo, motivación) registradas en 0 de los últimos 14 días. Las sensaciones son el contraste más barato frente a los números del reloj: sin ellas, la app solo ve la parte objetiva. Además: 0 sesiones de 28 días sin RPE y HRV con dato en 14 de 14 días.
+- ⚠️ **Registro de sensaciones.** Sensaciones (fatiga, agujetas, estrés, ánimo, motivación) registradas en 0 de los últimos 14 días. Las sensaciones son el contraste más barato frente a los números del reloj: sin ellas, la app solo ve la parte objetiva. Además: 0 sesiones de 28 días sin RPE y HRV con dato en 13 de 14 días.
 
 ### Constancia semanal (últimas 4 semanas)
 
@@ -368,7 +358,7 @@ _La semana en curso está incompleta; compara solo semanas completas._
 
 ### Semana a semana
 
-Última semana completa (lunes 30/11) frente a la anterior (lunes 23/11). La semana en curso (6 de 7 días, hoy incluido) se muestra aparte y no se compara. Son diferencias descriptivas, no explican causas.
+Última semana completa (lunes 30/11) frente a la anterior (lunes 23/11). La semana en curso (7 de 7 días, hoy incluido) se muestra aparte y no se compara. Son diferencias descriptivas, no explican causas.
 
 | Métrica | Sem. 23/11 | Sem. 30/11 | Cambio | En curso | 4 semanas |
 |---|---|---|---|---|---|
@@ -386,19 +376,19 @@ _Barras: ▁ valor más bajo, █ más alto de las últimas 4 semanas; «·» si
 
 | Día | Turno | Sesión sugerida | Motivo |
 |---|---|---|---|
-| sáb 12/12 | libre | 🔥 Exigente | día libre con margen para una sesión exigente |
-| dom 13/12 | libre | 🟡 Moderada | día libre; sesión moderada para respetar el espaciado |
-| lun 14/12 | libre | 🟡 Moderada | día libre; ya hay 3 sesiones duras en los últimos 7 días |
-| mar 15/12 | libre | 🟡 Moderada | día libre; ya hay 3 sesiones duras en los últimos 7 días |
+| dom 13/12 | libre | 🟢 Suave / movilidad | la decisión de hoy limita la intensidad |
+| lun 14/12 | libre | 🔥 Exigente | día libre con margen para una sesión exigente |
+| mar 15/12 | libre | 🟡 Moderada | día libre; sesión moderada para respetar el espaciado |
 | mié 16/12 | MT | 🟢 Suave / movilidad | turno largo: movilidad o descanso |
 | jue 17/12 | TN | 🟡 Moderada | TN por la tarde: si entrenas, por la mañana y moderado |
 | vie 18/12 | tras TN | 🛌 Descanso | día posterior a una TN: prioriza dormir |
+| sáb 19/12 | libre | 🔥 Exigente | día libre con margen para una sesión exigente |
 
 Plan orientativo por reglas (máx. 3 sesiones con RPE ≥ 8 por semana, separadas ≥ 48 h, solo en días libres). Los días libres en los que tu recuperación media tras la TN es baja quedan en moderado. Se recalcula en cada informe y la decisión del día manda sobre él.
 
 ### Reglas para los próximos 7 días
 
-1. **Hoy:** respeta la decisión del día (Entrenar con control, RPE máx. 7).
+1. **Hoy:** respeta la decisión del día (Pendiente de datos, RPE máx. 6).
 2. **Esfuerzos máximos:** como mucho 2–3 sesiones de RPE ≥ 8 en la semana y separadas ≥ 48 h.
 3. **Sueño:** suma 30–45 min cada noche en lugar de una sola noche larga; antes de un turno de noche, siesta corta.
 4. **Registro:** fatiga, agujetas y ánimo cada mañana en Intervals; RPE de cada sesión el mismo día.
@@ -408,8 +398,8 @@ _Los puntos 2 y 3 son criterios generales de entrenamiento y descanso, no una pr
 
 ## Conclusión
 
-Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟡 Entrenar con control**. No es un diagnóstico médico. Que el informe esté publicado no prueba que se haya leído una notificación.
+Datos insuficientes para evaluar la recuperación de hoy: la decisión es **⚪ Pendiente de datos**. No es un diagnóstico médico. Que el informe esté publicado no prueba que se haya leído una notificación.
 
 ---
 
-Traza: cierre nocturno · ciclo 2026-12-12-2245 · generado 12/12/2026 22:48 Europe/Madrid · certificado READY · sync_run_id 49030350902.
+Traza: cierre nocturno · ciclo 2026-12-12-2245 · generado 13/12/2026 00:16 Europe/Madrid · certificado READY · sync_run_id 49030350902.
