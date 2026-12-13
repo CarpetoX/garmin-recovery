@@ -1,6 +1,8 @@
 # Informe de seguimiento · 13/12/2026
 
-`GR-2026-12-13-1258-4a10eb` · cita este identificador al reenviar el informe.
+`GR-2026-12-13-1648-c6d19f` · cita este identificador al reenviar el informe.
+
+> ⚠️ Certificado con avisos: mediciones no recientes: heart_rate_live, body_battery_live.
 
 > **Hoy: 🟢 verde — Listo para entrenar.** RPE ≤ 9 · volumen 100 %.
 >
@@ -54,21 +56,18 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-13-0926-56563b (13/12 09:26):
-- Híbrido: 95 → 92 (-3).
-- v3: 72 → 71 (-1).
-- Nueva noche registrada: HRV 53 → 53 ms, sueño 9,50 → 11,57 h, FC reposo 56 → 56 lpm.
-- Sesiones nuevas desde entonces: **1** (carga +38).
+Frente al informe GR-2026-12-13-1258-4a10eb (13/12 12:58):
+- Sesiones con RPE: 18 → 19.
 
 ## Actividad de hoy
 
 | Fecha | Tipo | Sesión | Min | Carga | FC media / máx. | RPE | sRPE |
 |---|---|---|--:|--:|--:|--:|--:|
-| 13/12 11:33 | Fuerza | Fuerza | 83 | 38 | 121 / 157 | — | — |
+| 13/12 11:33 | Fuerza | Fuerza - pierna: sentadilla safety bar, péndulo, extensión de cuádriceps, curl femoral tumbado y de pie | 83 | 38 | 121 / 157 | 7,5 | 624 |
 
-**¿Encaja con la decisión?** La actividad de hoy (carga 38, RPE máx. 0,0) encaja con la decisión.
+**¿Encaja con la decisión?** La actividad de hoy (carga 38, RPE máx. 7,5) encaja con la decisión.
 
-**Carga 7 días:** 172 en 10 sesiones (-35 % vs. semana previa) · sRPE 1.491 · monotonía 0,62.
+**Carga 7 días:** 172 en 10 sesiones (-35 % vs. semana previa) · sRPE 2.115 · monotonía 0,84.
 
 ## Gráficas
 
@@ -94,7 +93,6 @@ _Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo 
 
 ## Acciones pendientes
 
-- Añade el RPE de la actividad **i222066306** (13/12 11:33, Sin detalle, 83 min, carga 38) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
 - Registra en Intervals.icu fatiga, agujetas, estrés, ánimo y motivación (1 = mejor, 4 = peor).
 
 ## Fuerza (últimos 28 días)
@@ -103,18 +101,18 @@ _Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo 
 
 | Fecha | Ejercicio | Implemento | Carga máx. | Mejor serie | 1RM mín. | Volumen verificado | Series | RPE sesión |
 |---|---|---|---|--:|--:|--:|--:|--:|
+| 13/12 | extensión de cuádriceps bilateral (calentamiento) | máquina de placas | 15,0 kg indicados en máquina | — | — | 720 kg | 4/4 | 7,5 |
+| 13/12 | sentadilla isométrica en pared | peso corporal | peso corporal | — | — | — | —/3 | 7,5 |
+| 13/12 | sentadilla con safety bar | barra | 150,0 kg con barra | 143 × 6 | 171,6 kg | 8.689 kg | 11/11 | 7,5 |
+| 13/12 | sentadilla péndulo | máquina de placas | 65,0 kg indicados en máquina | — | — | 2.080 kg | 4/4 | 7,5 |
+| 13/12 | extensión de cuádriceps sentado unilateral | máquina de placas | 40,0 kg indicados en máquina | — | — | 1.455 kg | 3/3 | 7,5 |
+| 13/12 | curl femoral tumbado | máquina de placas | 74,0 kg indicados en máquina | — | — | 2.580 kg | 4/4 | 7,5 |
+| 13/12 | curl femoral de pie unilateral | máquina de placas | 50,0 kg indicados en máquina | — | — | 1.200 kg | 3/3 | 7,5 |
 | 10/12 | shoulder press con mancuernas | mancuernas (par) | 45,0 kg total (2 × 22,5 kg) | 45 × 3 | 49,5 kg | 540 kg | 4/4 | 7,0 |
 | 10/12 | push press con mancuernas | mancuernas (par) | 45,0 kg total (2 × 22,5 kg) | 45 × 7 | 55,5 kg | 1.260 kg | 4/4 | 7,0 |
 | 10/12 | toes to bar | peso corporal | peso corporal | — | — | — | —/4 | 7,0 |
 | 9/12 | sentadilla trasera | barra | 140,0 kg con barra | 140 × 4 | 158,7 kg | 6.380 kg | 8/8 | 7,0 |
 | 9/12 | sentadilla péndulo | máquina de placas | 60,0 kg indicados en máquina | — | — | 1.440 kg | 3/3 | 7,0 |
-| 9/12 | extensión de cuádriceps sentado unilateral | máquina de placas | 35,0 kg indicados en máquina | — | — | 1.475 kg | 3/3 | 7,0 |
-| 9/12 | curl femoral de pie unilateral | máquina de placas | 50,0 kg indicados en máquina | — | — | 1.450 kg | 3/3 | 7,0 |
-| 9/12 | clean pull + hang power clean + power clean | barra | 90,0 kg con barra | 90 × 3 | 99,0 kg | 765 kg | 3/3 | 7,5 |
-| 9/12 | power clean | barra | 105,0 kg con barra | 100 × 2 | 106,7 kg | 860 kg | 4/4 | 7,5 |
-| 9/12 | push press | barra | 75,0 kg con barra | 75 × 5 | 87,5 kg | 1.050 kg | 3/3 | 7,5 |
-| 7/12 | power snatch | barra | 70,0 kg con barra | 70 × 1 | 70,0 kg | 887 kg | 5/5 | 7,0 |
-| 5/12 | sentadilla trasera | barra | 160,0 kg con barra | 160 × 3 | 176,0 kg | 8.020 kg | 10/10 | 7,0 |
 
 _1RM mín. = Epley con tu mejor serie (kg × repeticiones, hasta 10). Si la serie no fue al fallo, tu 1RM real es igual o mayor: es un mínimo, no un máximo. No usa el RPE de la sesión._
 _Volumen = kg × repeticiones de las series con carga conocida. No se comparan implementos distintos (barra, mancuernas, máquinas); las máquinas no son comparables con peso libre; el RPE es de la sesión, no de cada serie._
@@ -123,16 +121,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-13-1258-4a10eb`
+- **Identificador del informe:** `GR-2026-12-13-1648-c6d19f`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-13-0830-post-sleep · datos sincronizados a las 12:58 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 2,3 h ✓ · última HRV hace 4,2 h ✓ · última FC hace 2,1 h ✓ · último Body Battery hace 2,6 h ✓
-- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 18/19 (+5 sin RPE por diseño: calentamiento/técnica) (sin RPE: 13/12 11:33)
+- **Ciclo:** 2026-12-13-1645 · datos sincronizados a las 16:47
+- **Antigüedad:** fin del sueño hace 6,1 h ✓ · última HRV hace 8,1 h ✓ · última FC hace 3,5 h ! · último Body Battery hace 3,5 h !
+- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 19/19 (+5 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
-- **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
+- **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-13 12:58 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-13 16:48 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
