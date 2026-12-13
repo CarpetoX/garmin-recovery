@@ -1,12 +1,12 @@
 # Informe matutino · 13/12/2026
 
-`GR-2026-12-13-0016-d44c7a` · cita este identificador al reenviar el informe.
+`GR-2026-12-13-0833-4741cb` · cita este identificador al reenviar el informe.
 
-> ⚠️ Certificado con avisos: mediciones no recientes: body_battery_live.
+> ⚠️ Certificado con avisos: mediciones no recientes: heart_rate_live, body_battery_live.
 
 > **Hoy: ⚪ pendiente — Pendiente de datos.** RPE ≤ 6 · volumen según sensaciones.
 >
-> **Por qué:** faltan datos de hoy (hrv_ms, sleep_hours, resting_hr).
+> **Por qué:** faltan datos de hoy (hrv_ms, sleep_hours).
 >
 > **Qué hacer:** Faltan datos de hoy: no se autoriza intensidad alta. Reevaluar tras sincronizar el sueño.
 
@@ -14,7 +14,7 @@
 
 | RPE máximo | Volumen | HRV | FC reposo | Sueño | Garmin Readiness |
 |--:|--:|--:|--:|--:|--:|
-| 6 | según sensaciones | — ms | — lpm | — h | —/100 |
+| 6 | según sensaciones | — ms | 60 lpm | — h | —/100 |
 
 <details><summary>Cómo se decide (modelos)</summary>
 
@@ -55,20 +55,19 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-12-2248-cb79dd (12/12 22:48):
-- **Decisión:** ámbar → **pendiente**.
-- Nueva noche registrada: HRV 57 → — ms, sueño 6,37 → — h, FC reposo 57 → — lpm.
-- Sesiones con RPE: 19 → 18.
+Frente al informe GR-2026-12-13-0016-d44c7a (13/12 00:16):
+- Sin cambios en los datos.
 
 ## Qué ha cambiado respecto a tu línea base
 
-- **Estrés Garmin ayer:** 33 de media (tu mediana 33).
+- **FC:** reposo 60 lpm (+4 vs. mediana 56); nocturna — lpm (—).
+- **Estrés Garmin ayer:** 35 de media (tu mediana 33).
 
-**Señales coincidentes:** 1 de 2 señales en contra (Carga de entrenamiento). Sin datos: Variabilidad cardiaca (HRV), FC en reposo y nocturna, Sueño, Sensaciones (Intervals).
+**Señales coincidentes:** 2 de 3 señales en contra (FC en reposo y nocturna, Carga de entrenamiento). Sin datos: Variabilidad cardiaca (HRV), Sueño, Sensaciones (Intervals).
 
 ## Incertidumbre
 
-- Confianza de los datos: **baja** (faltan datos de hoy: hrv_ms, sleep_hours, resting_hr; sueño de hoy sin confirmar)
+- Confianza de los datos: **baja** (faltan datos de hoy: hrv_ms, sleep_hours; sueño de hoy sin confirmar)
 - Confianza de la recomendación: **baja** (sin evaluación completa hoy)
 
 ## Plan del día
@@ -121,16 +120,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-13-0016-d44c7a`
+- **Identificador del informe:** `GR-2026-12-13-0833-4741cb`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-12-2245 · datos sincronizados a las 00:15 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 16,5 h ✓ · última HRV hace 16,6 h ✓ · última FC hace 2,1 h ✓ · último Body Battery hace -43 min !
+- **Ciclo:** 2026-12-13-0830 · datos sincronizados a las 08:32
+- **Antigüedad:** fin del sueño sin marca ! · última HRV sin marca ! · última FC hace 6,3 h ! · último Body Battery hace 6,4 h !
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 18/18 (+5 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-13 00:16 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-13 08:33 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
