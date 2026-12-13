@@ -1,27 +1,27 @@
 <!-- cycle_id: 2026-12-13-0830 -->
-**En breve:** hoy faltan HRV y sueño, así que la recuperación oficial está pendiente; sin intensidad alta.
-🟢 Recuperación oficial: pendiente (confianza baja)
-🌙 Sueño: sin confirmar; deuda acumulada 1,4 h en 2 noches
-🏋️ Carga: 9 sesiones esta semana, 134 de carga (−49 % vs. la anterior)
-❤️ Alerta: FC en reposo 60 lpm (+4 sobre tu mediana de 56)
-Orientación: día libre; solo técnica ligera o movilidad, RPE ≤ 6, y reevaluar cuando se sincronice el sueño.
+**En breve:** la recuperación oficial es buena, pero el sueño de hoy aún no está confirmado: sin intensidad alta por ahora.
+🟢 Recuperación oficial: 85/100 (confianza de los datos y de la recomendación: baja)
+🌙 Sueño: 9,5 h, puntuación 87
+🏋️ Carga: 9 sesiones en 7 días, semana un 49 % por debajo de la anterior
+❤️ HRV 53 ms, dentro de tu rango normal (47–60 ms)
+Orientación: día libre de turno; RPE ≤ 6, técnica ligera o Zona 2 suave hasta reevaluar con el sueño confirmado.
 
-**Qué explica la puntuación.** No hay puntuación oficial: faltan HRV y horas de sueño de hoy. Lo disponible apunta a cautela: FC en reposo 60 lpm frente a 56 de mediana, estrés de Garmin de ayer 35 (mediana 33). La HRV media de 7 días es 52 ms frente a 58 de referencia (−11 %).
+**Qué explica la puntuación.** HRV de 7 días 51,2 ms (−3 % vs. tu base, rango normal); FC en reposo 56 lpm (igual que tu mediana) y nocturna 62,4 lpm (+0,6); sueño 9,5 h con deuda de 1,4 h en 3 noches; estrés de Garmin ayer 35 (mediana 33). Frente a esto, la forma (−29 %) es lo único en contra. Garmin Training Readiness: 87.
 
-**Carga reciente.** Semana con 9 sesiones y sRPE 1491 (la anterior, 2721). Monotonía 0,62, ACWR 0,81, forma −29 % (óptima). Últimas sesiones: WOD 7 RFT (RPE 9), fuerza con mancuernas (RPE 7), pierna (RPE 7) y halterofilia (RPE 7,5). El 32 % de tus sesiones recientes fue de RPE ≥ 8, con 5 casos de dos días duros seguidos.
+**Carga reciente.** 9 sesiones, sRPE 1.491, monotonía 0,62, ACWR 0,81. Carga semanal 134 frente a 263 la semana previa. La sección 8 del informe completo señala 11 de 34 sesiones con RPE ≥ 8 (32 %) y 5 veces dos días duros seguidos.
 
 **3 prioridades**
-1. **Sueño:** acuéstate 30–45 min antes, sobre todo antes del TN del jueves 17; deuda de 5,6 h en 7 días.
-2. **Espaciar lo duro:** máximo 2–3 sesiones de RPE ≥ 8, separadas ≥ 48 h.
-3. **Registrar sensaciones** en Intervals (0 de 14 días) para contrastar los datos del reloj.
+1. Sueño: adelantar el acostarte 30–45 min, sobre todo antes de un TN (deuda acumulada de 5,0 h en el informe completo).
+2. Distribución de intensidad: intercalar RPE 5–6 entre las sesiones duras y dejar ≥ 48 h entre esfuerzos máximos.
+3. Registrar sensaciones en Intervals (0 de 14 días).
 
-**Plan de 7 días** (sujeto a la decisión diaria)
-- Dom 13: suave/movilidad (RPE ≤ 6).
-- Lun 14: exigente solo si HRV y sueño confirman recuperación.
-- Mar 15: moderada.
-- Mié 16 (MT): movilidad o descanso.
-- Jue 17 (TN): moderada por la mañana, siesta corta.
-- Vie 18: descanso, prioriza dormir.
-- Sáb 19: suave.
+**Plan de 7 días** (las sesiones duras solo con sueño confirmado y decisión ≥ verde)
+- Hoy: técnica ligera/movilidad o Zona 2 ≤ 40 min, RPE ≤ 6.
+- Día 2: fuerza moderada, RPE 7 máx., si se confirma el sueño.
+- Día 3: Zona 2 suave.
+- Día 4: sesión dura (RPE 8) solo con decisión verde.
+- Día 5: movilidad o técnica, RPE ≤ 5.
+- Día 6: WOD moderado, RPE ≤ 7.
+- Día 7: descanso; acostarte 30–45 min antes.
 
 _No es un diagnóstico médico._
