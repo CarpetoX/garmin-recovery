@@ -23,7 +23,7 @@ def main(argv=None) -> int:
                        help="Falla si la salida tiene más minutos de antigüedad (en la cadena: 60)")
     p_al = sub.add_parser("alert", help="Abre, comenta o cierra el issue de aviso en GitHub")
     p_al.add_argument("--root", default=".")
-    p_al.add_argument("--scope", choices=("chain", "watchdog"), default="chain")
+    p_al.add_argument("--scope", choices=("chain", "watchdog", "heart"), default="chain")
     p_nt = sub.add_parser("notify", help="Envía el aviso ntfy del informe nuevo (si NTFY_TOPIC está configurado)")
     p_nt.add_argument("--root", default=".")
     p_nt.add_argument("--watchdog", default=None, help="Franja HH:MM que lanzó el vigilante de respaldo")

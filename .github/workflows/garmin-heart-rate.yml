@@ -9,6 +9,7 @@ on:
 permissions:
   contents: write
   actions: read
+  issues: write
 
 concurrency:
   group: garmin-pipeline-main
@@ -108,3 +109,12 @@ jobs:
           path: .lineage_current/pipeline_lineage_v29.json
           retention-days: 14
           if-no-files-found: error
+
+      - name: V9.15 - Aviso en GitHub y al móvil si falla la descarga de Garmin
+        if: failure()
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python -m garmin_recovery alert --scope heart
