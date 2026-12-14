@@ -1,6 +1,6 @@
-# Informe matutino · 14/12/2026
+# Informe de seguimiento · 14/12/2026
 
-`GR-2026-12-14-1042-cc5797` · cita este identificador al reenviar el informe.
+`GR-2026-12-14-1648-9000c6` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟢 verde — Listo para entrenar.** RPE ≤ 9 · volumen 100 %.
 >
@@ -35,7 +35,7 @@ _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conser
 
 ## Cómo ajustar tu sesión de hoy
 
-<details open><summary>Reglas por tipo de sesión</summary>
+<details><summary>Reglas por tipo de sesión</summary>
 
 Aplica la regla del tipo de sesión que decidas hacer (sobre tu prescripción habitual):
 
@@ -54,34 +54,37 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-14-0856-6efda8 (14/12 08:56):
-- Sesiones nuevas desde entonces: **2** (carga +22).
+Frente al informe GR-2026-12-14-1042-cc5797 (14/12 10:42):
+- Sesiones con RPE: 16 → 18.
 
-## Qué ha cambiado respecto a tu línea base
+## Actividad de hoy
 
-- **HRV:** 71 ms esta noche (+34 % vs. base 53 ms); media de 7 días 52,7 ms, dentro de tu rango normal (48–59 ms).
-- **FC:** reposo 54 lpm (-2 vs. mediana 56); nocturna 57,1 lpm (-4,7).
-- **Sueño:** 7,03 h, puntuación 89; deuda 1,6 h en 3 noches frente a 7,5 h de necesidad.
-- **Estrés Garmin ayer:** 24 de media (tu mediana 33).
+| Fecha | Tipo | Sesión | Min | Carga | FC media / máx. | RPE | sRPE |
+|---|---|---|--:|--:|--:|--:|--:|
+| 14/12 09:57 | WOD | WOD 6 RFT (TC 12') - 200 m carrera / peso muerto 100 kg / burpee over the bar | 10 | 8 | 138 / 190 | 8,5 | 86 |
+| 14/12 09:25 | Halterofilia | Halterofilia - calentamiento + complex clean pull + hang power clean + power clean 6x1 cada 1'15" | 30 | 14 | 123 / 169 | 9,0 | 266 |
 
-**Señales coincidentes:** 1 de 5 señales en contra (Carga de entrenamiento); a favor: Variabilidad cardiaca (HRV), FC en reposo y nocturna, Estrés del día anterior (Garmin). Sin datos: Sensaciones (Intervals).
+- ⚠️ WOD 6 RFT (TC 12') - 200 m carrera / peso muerto 100 kg / burpee over the bar: RPE alto para tu FC: te costó más de lo habitual en este tipo de sesión.
 
-## Incertidumbre
+_RPE frente a FC: esfuerzo relativo frente a tu historial del mismo tipo de sesión; descriptivo, no cambia la decisión._
 
-- Confianza de los datos: **alta**
-- Confianza de la recomendación: **media** (modelo experimental aún sin validar frente a tu rendimiento real (modo sombra))
+**¿Encaja con la decisión?** La actividad de hoy (carga 22, RPE máx. 9,0) encaja con la decisión.
 
-## Plan del día
+**Carga 7 días:** 151 en 9 sesiones (-33 % vs. semana previa) · sRPE 2.134 · monotonía 0,84.
 
-- Entrena según lo planificado. Intensidad alta permitida si el calentamiento responde bien. RPE ≤ 9, volumen 100 %.
+## Gráficas
 
-## Tendencias
+![RPE frente al máximo del día](charts/rpe.svg)
 
-![Disponibilidad](charts/readiness.svg)
+![Carga](charts/load.svg)
+
+![Sesiones](charts/sessions.svg)
+
+_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 4, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
 
 ## Recuperación: tendencias de 28 días
 
-<details open><summary>HRV, FC y sueño</summary>
+<details><summary>HRV, FC y sueño</summary>
 
 ![HRV](charts/hrv.svg)
 
@@ -93,8 +96,6 @@ Frente al informe GR-2026-12-14-0856-6efda8 (14/12 08:56):
 
 ## Acciones pendientes
 
-- Añade el RPE de la actividad **i222486765** (14/12 09:25, Sin detalle, 30 min, carga 14) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
-- Añade el RPE de la actividad **i222492845** (14/12 09:57, Sin detalle, 10 min, carga 8) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
 - Registra en Intervals.icu fatiga, agujetas, estrés, ánimo y motivación (1 = mejor, 4 = peor).
 
 ## Fuerza (últimos 28 días)
@@ -103,6 +104,7 @@ Frente al informe GR-2026-12-14-0856-6efda8 (14/12 08:56):
 
 | Fecha | Ejercicio | Implemento | Carga máx. | Mejor serie | 1RM mín. | Volumen verificado | Series | RPE sesión |
 |---|---|---|---|--:|--:|--:|--:|--:|
+| 14/12 | clean pull + hang power clean + power clean | barra | 105,0 kg con barra | 105 × 3 | 115,5 kg | 1.665 kg | 6/6 | 9,0 |
 | 13/12 | extensión de cuádriceps bilateral (calentamiento) | máquina de placas | 15,0 kg indicados en máquina | — | — | 720 kg | 4/4 | 7,5 |
 | 13/12 | sentadilla isométrica en pared | peso corporal | peso corporal | — | — | — | —/3 | 7,5 |
 | 13/12 | sentadilla con safety bar | barra | 150,0 kg con barra | 143 × 6 | 171,6 kg | 8.689 kg | 11/11 | 7,5 |
@@ -114,7 +116,6 @@ Frente al informe GR-2026-12-14-0856-6efda8 (14/12 08:56):
 | 10/12 | push press con mancuernas | mancuernas (par) | 45,0 kg total (2 × 22,5 kg) | 45 × 7 | 55,5 kg | 1.260 kg | 4/4 | 7,0 |
 | 10/12 | toes to bar | peso corporal | peso corporal | — | — | — | —/4 | 7,0 |
 | 9/12 | sentadilla trasera | barra | 140,0 kg con barra | 140 × 4 | 158,7 kg | 6.380 kg | 8/8 | 7,0 |
-| 9/12 | sentadilla péndulo | máquina de placas | 60,0 kg indicados en máquina | — | — | 1.440 kg | 3/3 | 7,0 |
 
 _1RM mín. = Epley con tu mejor serie (kg × repeticiones, hasta 10). Si la serie no fue al fallo, tu 1RM real es igual o mayor: es un mínimo, no un máximo. No usa el RPE de la sesión._
 _Volumen = kg × repeticiones de las series con carga conocida. No se comparan implementos distintos (barra, mancuernas, máquinas); las máquinas no son comparables con peso libre; el RPE es de la sesión, no de cada serie._
@@ -123,16 +124,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-14-1042-cc5797`
+- **Identificador del informe:** `GR-2026-12-14-1648-9000c6`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-14-0830-post-sleep · datos sincronizados a las 10:41 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 2,4 h ✓ · última HRV hace 2,4 h ✓ · última FC hace 29 min ✓ · último Body Battery hace 34 min ✓
-- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 16/18 (+4 sin RPE por diseño: calentamiento/técnica) (sin RPE: 14/12 09:25, 14/12 09:57)
+- **Ciclo:** 2026-12-14-1645 · datos sincronizados a las 16:47
+- **Antigüedad:** fin del sueño hace 8,4 h ✓ · última HRV hace 8,5 h ✓ · última FC hace 81 min ✓ · último Body Battery hace 88 min ✓
+- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 18/18 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-14 10:42 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-14 16:48 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
