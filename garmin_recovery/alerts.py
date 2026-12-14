@@ -28,8 +28,13 @@ from zoneinfo import ZoneInfo
 TITLE = "⚠️ Garmin Recovery: atención necesaria"
 TZ = ZoneInfo("Europe/Madrid")
 KEYS_RE = re.compile(r"<!-- garmin-keys:([^>]*) -->")
-SCOPES = {"chain": ("chain_failed", "validation", "stale", "missed:", "garmin", "garmin_token", "intervals", "sheet_dupes"),
-          "watchdog": ("stale", "missed:", "garmin", "garmin_token", "intervals")}
+SCOPES = {"chain": ("chain_failed", "validation", "stale", "missed:", "garmin", "garmin_token", "garmin_fail",
+                    "intervals", "sheet_dupes"),
+          "watchdog": ("stale", "missed:", "garmin", "garmin_token", "intervals"),
+          # V9.15: el propio Heart Rate avisa al fallar. «garmin_fail» lo cierra la cadena cuando Garmin vuelve a
+          # funcionar; la vigilancia no lo toca porque no ve el estado del fallo (no se publica).
+          "heart": ("garmin_fail",)}
+AUTH_WORDS = ("token", "auth", "401", "403", "login", "garmin_tokens")
 TOKEN_WARN_DAYS = 14
 
 
@@ -56,6 +61,8 @@ def _dt(v):
 def problems(root: Path, now: datetime, scope: str = "chain", job_status: str = "success",
              stale_hours: float = 11, missed_hours: float = 12) -> list[dict]:
     root, now = Path(root), now.astimezone(TZ)
+    if scope == "heart":
+        return garmin_failure(root)
     ok_job = job_status in ("", "success")
     out: list[dict] = []
     if scope == "chain" and not ok_job:
@@ -101,6 +108,20 @@ def problems(root: Path, now: datetime, scope: str = "chain", job_status: str = 
     return out
 
 
+def garmin_failure(root: Path) -> list[dict]:
+    """V9.15: la descarga de Garmin de este Heart Rate falló (``garmin_status.json`` local, aún sin publicar)."""
+    gs = _read(Path(root) / "garmin_status.json")
+    if gs.get("status") != "error":
+        return []
+    err = str(gs.get("error") or "error desconocido")[:160]
+    if any(w in err.lower() for w in AUTH_WORDS):
+        text = ("Garmin rechaza el acceso: hay que renovar el secreto `GARMIN_TOKENS_B64` en GitHub "
+                f"(error: {err}). Mientras tanto no entran sueño, FC, estrés ni Body Battery de Garmin.")
+    else:
+        text = f"La descarga de Garmin falló en este Sync (error: {err}). Si se repite, revisa la ejecución enlazada."
+    return [{"key": "garmin_fail", "text": text}]
+
+
 def source_problems(root: Path, now: datetime) -> list[dict]:
     """Garmin o Intervals.icu desconectados: sus datos publicados dejan de avanzar."""
     out = []
@@ -111,7 +132,7 @@ def source_problems(root: Path, now: datetime) -> list[dict]:
     if gs and last and last < limit:
         err = str(gs.get("error") or "")[:160]
         hint = (" Parece un problema de acceso: renueva el secreto `GARMIN_TOKENS_B64` en GitHub."
-                if any(w in err.lower() for w in ("token", "auth", "401", "403", "login", "garmin_tokens")) else "")
+                if any(w in err.lower() for w in AUTH_WORDS) else "")
         out.append({"key": "garmin", "text": f"Garmin no aporta datos nuevos (último día {last or '—'}"
                     + (f"; error: {err}" if err else "") + ")." + hint})
     exp = gs.get("token_expiry") if isinstance(gs.get("token_expiry"), dict) else {}
@@ -240,7 +261,7 @@ def main(root: str = ".", scope: str = "chain") -> int:
             return 0
         topic = (os.environ.get("NTFY_TOPIC") or "").strip()
         on_new = (_phone_sender(topic, os.environ.get("NTFY_SERVER") or "https://ntfy.sh")
-                  if scope == "watchdog" and topic else None)
+                  if scope in ("watchdog", "heart") and topic else None)
         action = sync_issue(found, repo, token, owner, scope=scope, run_url=run_url, on_new=on_new)
     except Exception as exc:  # noqa: BLE001 — un aviso nunca bloquea la cadena
         print(json.dumps({"alert": "error", "detail": f"{type(exc).__name__}: {exc}"[:200]}))

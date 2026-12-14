@@ -909,7 +909,11 @@ def main():
         status["error"] = f"{type(exc).__name__}: {exc}"
 
     exp = status.get("token_expiry")
-    if isinstance(exp, dict) and exp.get("state") == "expired" and status.get("status") in ("success", "partial"):
+    # V9.15: con el token de garminconnect 0.3 solo consta la caducidad del token de acceso (~1 día), que también
+    # aparece como «ok» con días_left < 2 justo después de renovar: tampoco es una fecha límite real.
+    short = isinstance(exp, dict) and exp.get("state") == "ok" and isinstance(exp.get("days_left"), (int, float)) \
+        and exp["days_left"] < 2
+    if isinstance(exp, dict) and (exp.get("state") == "expired" or short) and status.get("status") in ("success", "partial"):
         # la descarga funcionó: la fecha hallada es solo la de un token de acceso que se renueva solo
         exp["state"] = "access_token_only"
         exp["note"] = "Solo se encontró la caducidad de un token de acceso corto; la sesión se renueva sola y no consta fecha límite."

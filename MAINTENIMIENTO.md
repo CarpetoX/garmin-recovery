@@ -297,3 +297,8 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **Plan de 7 días:** usa tu recuperación media según los días tras la TN (`week_plan.cycle_profile`); los días libres flojos quedan en moderado.
 - **Portada:** vistazo con carga 7 días, molestias, récords y próxima sesión exigente.
 - **Peso:** además de `peso_registro.json`, entra el peso de Garmin Connect que llega por Intervals (`wellness.json`).
+
+## V9.15 — Aviso inmediato si Garmin falla
+- **Fallo de Garmin al momento:** si la descarga de Garmin del *Heart Rate Enrichment* falla, ese mismo run abre o actualiza el issue de aviso (clave `garmin_fail`) y manda un ntfy al móvil. Si el error es de acceso, el texto pide renovar `GARMIN_TOKENS_B64`. Antes no avisaba nadie: el estado del fallo no se publicaba y la cadena se detenía. Lo cierra la cadena en cuanto Garmin vuelve a funcionar; la vigilancia programada no lo toca.
+- **Sin falsa alarma tras renovar el token:** con `garminconnect` 0.3 el secreto solo trae la caducidad del token de acceso (~1 día), que se renueva solo. Si la descarga funciona y esa fecha está a menos de 2 días, se marca `access_token_only` y no abre el aviso `garmin_token`.
+- **Renovar el token:** en un ordenador, `garminconnect==0.3.17` (la misma versión que usan los workflows y `requirements.txt`), iniciar sesión con `Garmin(email, contraseña, prompt_mfa=…)` y `login(<carpeta>)`, y guardar en `GARMIN_TOKENS_B64` el base64 de `<carpeta>/garmin_tokens.json`. El token anterior duró unos dos meses (08/10 → 14/12/2026).
