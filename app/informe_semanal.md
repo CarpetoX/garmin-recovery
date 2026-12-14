@@ -1,11 +1,11 @@
-# Resumen semanal · 07/12–13/12
+# Resumen semanal · 08/12–14/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-13-2250-fbf37d`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-14-0833-258f92`)._
 
 ## En una frase
 
-- 10 sesiones (−4); HRV de 7 días dentro de tu rango normal; 4 de 7 noches con datos por debajo de 7,5 h de sueño; 2 de 4 días comprobados por encima del RPE máximo.
-- Decisión registrada en 7/7 días: verde 3 · ámbar 3 · rojo 1.
+- 7 sesiones (−6); HRV de 7 días dentro de tu rango normal; 4 de 7 noches con datos por debajo de 7,5 h de sueño; 2 de 3 días comprobados por encima del RPE máximo.
+- Decisión registrada en 7/7 días: verde 2 · ámbar 3 · rojo 1 · pendiente 1.
 
 ## Gráficas de la semana
 
@@ -25,12 +25,12 @@ _Barras: RPE de la sesión más dura de cada día; raya gris: máximo que permit
 
 | | Esta semana | Semana previa |
 |---|--:|--:|
-| Sesiones | 10 | 14 |
-| Minutos | 344 | 474 |
-| Carga (Intervals) | 172 | 263 |
-| sRPE (RPE × min) | 2115 | 2721 |
+| Sesiones | 7 | 13 |
+| Minutos | 239 | 435 |
+| Carga (Intervals) | 129 | 225 |
+| sRPE (RPE × min) | 1781 | 2467 |
 
-Monotonía 0,84 · strain 1768 · ACWR 1,06 · RPE registrado en 8/10 sesiones.
+Monotonía 0,67 · strain 1199 · ACWR 0,90 · RPE registrado en 6/7 sesiones.
 
 **Días por encima del RPE máximo de la decisión:** 09/12 (RPE 8,0 > 7), 10/12 (RPE 9,0 > 7).
 
@@ -38,17 +38,16 @@ Monotonía 0,84 · strain 1768 · ACWR 1,06 · RPE registrado en 8/10 sesiones.
 
 | | Esta semana | Semana previa |
 |---|--:|--:|
-| HRV media | 52,3 ms | 55,4 ms |
-| FC en reposo media | 55,6 lpm | 53,9 lpm |
-| Sueño medio | 7,44 h | 7,44 h |
+| HRV media | 54,1 ms | 53,9 ms |
+| FC en reposo media | 55,3 lpm | 54,3 lpm |
+| Sueño medio | 7,38 h | 7,33 h |
 
-HRV de 7 días hoy: 51,2 ms (rango normal 47,2–59,5 ms). Turnos: TN, M.
+HRV de 7 días hoy: 52,7 ms (rango normal 47,7–58,9 ms). Turnos: M.
 
 ## Fuerza de la semana
 
 | Fecha | Ejercicio | Carga máx. declarada | Mejor serie | 1RM mín. | Series |
 |---|---|--:|--:|--:|--:|
-| 07/12 | power snatch | 70,0 kg | 70 × 1 | 70,0 kg | 5/5 |
 | 09/12 | sentadilla trasera | 140,0 kg | 140 × 4 | 158,7 kg | 8/8 |
 | 09/12 | sentadilla péndulo | 60,0 kg | — | — | 3/3 |
 | 09/12 | extensión de cuádriceps sentado unilateral | 35,0 kg | — | — | 3/3 |
@@ -69,13 +68,10 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 
 ## Puntualidad de los informes
 
-**21 de 21** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
+**19 de 19** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
 
 | Fecha | Franja | Sync | Informe listo | Margen |
 |---|---|--:|--:|--:|
-| 07/12 | 08:30 | 08:33 | 08:34 | 31 min ✓ |
-| 07/12 | 16:45 | 16:53 | 16:55 | 14 min ✓ |
-| 07/12 | 22:45 | 22:53 | 22:54 | 15 min ✓ |
 | 08/12 | 08:30 | 08:34 | 08:35 | 29 min ✓ |
 | 08/12 | 16:45 | 16:49 | 16:50 | 19 min ✓ |
 | 08/12 | 22:45 | 22:49 | 22:51 | 19 min ✓ |
@@ -94,11 +90,12 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 | 13/12 | 08:30 | 08:32 | 08:33 | 32 min ✓ |
 | 13/12 | 16:45 | 16:47 | 16:48 | 22 min ✓ |
 | 13/12 | 22:45 | 22:47 | 22:50 | 19 min ✓ |
+| 14/12 | 08:30 | 08:32 | 08:33 | 31 min ✓ |
 
 ## Calidad de los datos
 
 - Noches con HRV: 7/7 · con sueño: 7/7.
-- Sesiones con RPE: 8/10.
+- Sesiones con RPE: 6/7.
 
 ## Validación de modelos
 
