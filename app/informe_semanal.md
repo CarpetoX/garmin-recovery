@@ -1,10 +1,10 @@
 # Resumen semanal · 08/12–14/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-14-1648-9000c6`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-14-2032-917798`)._
 
 ## En una frase
 
-- 9 sesiones (−4); HRV de 7 días dentro de tu rango normal; 4 de 7 noches con datos por debajo de 7,5 h de sueño; 2 de 4 días comprobados por encima del RPE máximo.
+- 10 sesiones (−3); HRV de 7 días dentro de tu rango normal; 4 de 7 noches con datos por debajo de 7,5 h de sueño; 2 de 4 días comprobados por encima del RPE máximo.
 - Decisión registrada en 7/7 días: verde 3 · ámbar 3 · rojo 1.
 
 ## Gráficas de la semana
@@ -25,12 +25,12 @@ _Barras: RPE de la sesión más dura de cada día; raya gris: máximo que permit
 
 | | Esta semana | Semana previa |
 |---|--:|--:|
-| Sesiones | 9 | 13 |
-| Minutos | 279 | 435 |
-| Carga (Intervals) | 151 | 225 |
-| sRPE (RPE × min) | 2134 | 2467 |
+| Sesiones | 10 | 13 |
+| Minutos | 364 | 435 |
+| Carga (Intervals) | 167 | 225 |
+| sRPE (RPE × min) | 2647 | 2467 |
 
-Monotonía 0,84 · strain 1798 · ACWR 1,03 · RPE registrado en 8/9 sesiones.
+Monotonía 0,90 · strain 2382 · ACWR 1,20 · RPE registrado en 9/10 sesiones.
 
 **Días por encima del RPE máximo de la decisión:** 09/12 (RPE 8,0 > 7), 10/12 (RPE 9,0 > 7).
 
@@ -63,6 +63,11 @@ HRV de 7 días hoy: 52,7 ms (rango normal 47,7–58,9 ms). Turnos: M.
 | 13/12 | extensión de cuádriceps sentado unilateral | 40,0 kg | — | — | 3/3 |
 | 13/12 | curl femoral tumbado | 74,0 kg | — | — | 4/4 |
 | 13/12 | curl femoral de pie unilateral | 50,0 kg | — | — | 3/3 |
+| 14/12 | press inclinado con mancuernas | 69,0 kg | 69 × 8 | 87,4 kg | 6/6 |
+| 14/12 | press banca | 80,0 kg | 80 × 8 | 101,3 kg | 5/5 |
+| 14/12 | aperturas de pecho en máquina sentado | 50,0 kg | — | — | 4/4 |
+| 14/12 | press superinclinado isolateral | 60,0 kg | — | — | 4/4 |
+| 14/12 | extensión de tríceps en máquina sentado | 60,0 kg | — | — | 4/4 |
 | 14/12 | clean pull + hang power clean + power clean | 105,0 kg | 105 × 3 | 115,5 kg | 6/6 |
 
 _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es igual o mayor. Solo es comparable con el mismo ejercicio e implemento._
@@ -97,7 +102,7 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 ## Calidad de los datos
 
 - Noches con HRV: 7/7 · con sueño: 7/7.
-- Sesiones con RPE: 8/9.
+- Sesiones con RPE: 9/10.
 
 ## Validación de modelos
 
