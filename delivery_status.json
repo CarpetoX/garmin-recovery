@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "cycle_id": "2026-12-15-0830",
-  "evaluated_at": "2026-12-15T11:35:37.532789+01:00",
-  "state": "failed",
+  "cycle_id": "2026-12-15-1645",
+  "evaluated_at": "2026-12-15T16:52:33.788044+01:00",
+  "state": "complete",
   "stages": {
     "sync": {
       "state": "ok",
@@ -23,13 +23,14 @@
     "web": {
       "state": "ok",
       "conclusion": "success",
-      "run_id": 49520027842,
-      "at": "2026-12-15T10:35:32Z",
+      "run_id": 49581461007,
+      "at": "2026-12-15T15:52:19Z",
       "note": "un despliegue anterior se canceló porque llegó este más nuevo: no es un fallo"
     },
     "notification": {
-      "state": "failed",
-      "note": "falló el envío a ntfy"
+      "state": "ok",
+      "http": 200,
+      "note": "ntfy aceptó el mensaje; no hay acuse de lectura en el móvil"
     }
   },
   "scope": "Notificación enviada = aceptada por ntfy; no prueba que se haya leído."
