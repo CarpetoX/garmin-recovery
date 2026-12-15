@@ -1,29 +1,26 @@
 <!-- cycle_id: 2026-12-14-2245 -->
-**En breve:** día verde con buena recuperación; hoy ya has entrenado tres sesiones.
-🟢 Recuperación oficial 88/100, confianza alta
-🌙 Sueño 7,0 h, puntuación 89
-🏋️ Carga 7 días: 167 en 10 sesiones (-26 % vs. semana previa)
-❤️ HRV 71 ms hoy; FC en reposo 54 lpm (-2 vs. tu mediana)
-Orientación: sin turno hoy ni mañana; decisión verde (RPE máx. 9, volumen 100 %), pero hoy ya está cubierto: prioriza dormir.
+**En breve:** hoy no hay datos suficientes para valorar la recuperación; mejor un día suave.
+⚪ Recuperación oficial: pendiente (faltan HRV y sueño de hoy); confianza baja.
+🏋️ Carga: 10 sesiones y 2.647 de sRPE en 7 días; forma −50 %.
+❤️ FC en reposo 59 lpm, 3 por encima de tu mediana (56).
+Orientación: día libre sin turno; solo técnica ligera, movilidad o Z2 suave (RPE ≤ 6). Mañana MT: prioriza dormir.
 
-## Qué explica la puntuación
-HRV de 7 días en 52,7 ms, dentro de tu rango normal (47,7–58,9). FC nocturna 57,1 lpm (-4,7 vs. tu mediana) y estrés Garmin de ayer 24 (mediana 33). Lo que resta: la forma (TSB -11,2, riesgo alto) y la deuda de sueño de 1,6 h en 3 noches. El modelo experimental (77) aún no está validado: se mantiene el oficial.
+**Qué explica la puntuación.** Sin HRV ni sueño confirmados no hay puntuación: no se autoriza intensidad alta. La FC en reposo (59 lpm) sube algo; el estrés de ayer fue bajo (27 de media, mediana 33). La HRV de 7 días (54 ms) está cerca de tu referencia (56 ms) y la deuda de sueño es de 5,4 h.
 
-## Carga reciente
-Hoy: halterofilia (RPE 9,0), WOD (RPE 8,5) y fuerza de pecho (RPE 6,0). Semana: sRPE 2.647, monotonía 0,90, ATL 27,4 / CTL 16,3. El 34 % de las sesiones con RPE fueron ≥ 8 y hubo 5 veces dos días duros seguidos.
+**Carga reciente.** Ayer: halterofilia (RPE 9), WOD (RPE 8,5) y fuerza de pecho (RPE 6). Carga semanal 167 (−26 % vs. 225), monotonía 0,9, ACWR 1,21. Sensaciones: 0 de 14 días registradas.
 
-## 3 prioridades
-1. **Sueño:** objetivo 8,0 h esta noche; adelanta 30–45 min el acostarte, sobre todo antes del turno TN del 17/12.
-2. **Distribución de la intensidad:** intercala RPE 5–6 entre las sesiones duras y deja ≥ 48 h entre esfuerzos máximos.
-3. **Sensaciones:** anota fatiga, agujetas y ánimo en Intervals (0 de los últimos 14 días).
+**3 prioridades**
+1. Sueño: acuéstate 30–45 min antes; siesta corta antes de la TN.
+2. Intensidad: 12 de 37 sesiones fueron RPE ≥ 8; deja ≥ 48 h entre esfuerzos máximos.
+3. Anota sensaciones en Intervals cada mañana.
 
-## Plan 7 días (sujeto a sueño y HRV de cada mañana)
-- **Mar 15:** sesión suave o técnica, RPE ≤ 6; acostarte pronto.
-- **Mié 16 (MT):** descanso o movilidad.
-- **Jue 17 (TN):** descanso; siesta antes del turno.
-- **Vie 18:** recuperación tras el TN, solo movilidad o aeróbico suave.
-- **Sáb 19:** sesión dura (fuerza o halterofilia, RPE ≤ 9) si el sueño ≥ 7,5 h.
-- **Dom 20 (MT):** suave, RPE 5–6.
-- **Lun 21 (TN):** descanso.
+**Plan 7 días** (sujeto a la decisión de cada día)
+- Mar 15 (libre): suave/movilidad, RPE ≤ 6.
+- Mié 16 (MT): movilidad o descanso.
+- Jue 17 (TN): si entrenas, por la mañana y moderado.
+- Vie 18 (tras TN): descanso y sueño.
+- Sáb 19 (libre): sesión exigente solo si la recuperación lo permite.
+- Dom 20 (MT): suave.
+- Lun 21 (TN): moderado por la mañana.
 
-Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico.
+No es un diagnóstico médico.
