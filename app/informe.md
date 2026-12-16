@@ -1,6 +1,6 @@
-# Informe matutino · 16/12/2026
+# Informe de seguimiento · 16/12/2026
 
-`GR-2026-12-16-0835-a1f1c8` · cita este identificador al reenviar el informe.
+`GR-2026-12-16-1654-76b33c` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟠 ámbar — Entrenar con control.** RPE ≤ 7 · volumen 70–80 %.
 >
@@ -36,7 +36,7 @@ _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conser
 
 ## Cómo ajustar tu sesión de hoy
 
-<details open><summary>Reglas por tipo de sesión</summary>
+<details><summary>Reglas por tipo de sesión</summary>
 
 Aplica la regla del tipo de sesión que decidas hacer (sobre tu prescripción habitual):
 
@@ -55,36 +55,30 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-16-0403-703569 (16/12 04:03):
-- **Decisión:** pendiente → **ámbar**.
-- Nueva noche registrada: HRV — → 53 ms, sueño — → 6,72 h, FC reposo 59 → 58 lpm.
+Frente al informe GR-2026-12-16-0835-a1f1c8 (16/12 08:35):
+- Sin cambios en los datos.
 
-## Qué ha cambiado respecto a tu línea base
+## Actividad de hoy
 
-- **HRV:** 53 ms esta noche (-0 % vs. base 53 ms); media de 7 días 57,0 ms, dentro de tu rango normal (47–60 ms).
-- **FC:** reposo 58 lpm (+2 vs. mediana 56); nocturna 64,7 lpm (+2,9).
-- **Sueño:** 6,72 h, puntuación 75; deuda 1,2 h en 3 noches frente a 7,5 h de necesidad.
-- **Estrés Garmin ayer:** 23 de media (tu mediana 33).
+_Sin sesiones registradas._
 
-**Señales coincidentes:** 2 de 5 señales en contra (FC en reposo y nocturna, Carga de entrenamiento); a favor: Estrés del día anterior (Garmin). Sin datos: Sensaciones (Intervals).
+**¿Encaja con la decisión?** Sin sesiones registradas todavía hoy.
 
-## Incertidumbre
+**Carga 7 días:** 123 en 9 sesiones (-49 % vs. semana previa) · sRPE 2.332 · monotonía 0,92.
 
-- Confianza de los datos: **alta**
-- Confianza de la recomendación: **media** (modelo experimental aún sin validar frente a tu rendimiento real (modo sombra))
+## Gráficas
 
-## Plan del día
+![RPE frente al máximo del día](charts/rpe.svg)
 
-- Mantén técnica y fuerza submáxima; reduce volumen un 20–30 % y evita series al fallo y WOD máximos. RPE ≤ 7, volumen 70–80 %.
-- Turno de hoy: MT.
+![Carga](charts/load.svg)
 
-## Tendencias
+![Sesiones](charts/sessions.svg)
 
-![Disponibilidad](charts/readiness.svg)
+_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 4, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
 
 ## Recuperación: tendencias de 28 días
 
-<details open><summary>HRV, FC y sueño</summary>
+<details><summary>HRV, FC y sueño</summary>
 
 ![HRV](charts/hrv.svg)
 
@@ -124,16 +118,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-16-0835-a1f1c8`
+- **Identificador del informe:** `GR-2026-12-16-1654-76b33c`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-16-0830 · datos sincronizados a las 08:34
-- **Antigüedad:** fin del sueño hace 63 min ✓ · última HRV hace 65 min ✓ · última FC hace 20 min ✓ · último Body Battery hace 66 min ✓
+- **Ciclo:** 2026-12-16-1645 · datos sincronizados a las 16:53
+- **Antigüedad:** fin del sueño hace 9,4 h ✓ · última HRV hace 9,4 h ✓ · última FC hace 26 min ✓ · último Body Battery hace 30 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 20/20 (+3 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-16 08:35 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-16 16:54 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
