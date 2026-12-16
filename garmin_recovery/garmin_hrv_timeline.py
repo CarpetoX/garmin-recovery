@@ -202,7 +202,8 @@ def main():
     token_dir = Path.home() / ".garminconnect"
     token_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
     token_file = token_dir / "garmin_tokens.json"
-    token_file.write_bytes(base64.b64decode(token))
+    if not token_file.exists():  # V9.16: conserva el token que Garmin ya renovó en este job
+        token_file.write_bytes(base64.b64decode(token))
     token_file.chmod(0o600)
     from garminconnect import Garmin
     api = Garmin()
