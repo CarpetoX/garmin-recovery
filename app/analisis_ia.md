@@ -1,25 +1,27 @@
-<!-- cycle_id: 2026-12-15-2245 -->
-**En breve:** hoy no hay datos de sueño ni HRV confirmados: sin intensidad alta hasta reevaluar.
-🟢 Recuperación oficial pendiente (datos incompletos); confianza baja.
-🏋️ Carga 7 días 123 en 9 sesiones (-49 % vs. semana previa).
-❤️ FC en reposo 59 lpm, +3 sobre tu mediana (56).
-Orientación: hoy turno MT (08–22): solo técnica ligera o movilidad, RPE ≤ 6; mañana TN, prioriza dormir.
+<!-- cycle_id: 2026-12-16-0830 -->
+**En breve:** recuperación media; hoy toca entrenar con control.
+🟢 Recuperación oficial 73/100, confianza alta.
+🌙 Sueño 6,7 h, puntuación 75.
+🏋️ Carga: 9 sesiones en 7 días, semana un 49 % más ligera que la anterior.
+❤️ HRV de 7 días en 57 ms, dentro de tu rango normal (47–60 ms).
+Orientación: turno MT; RPE ≤ 7 y volumen 70–80 %, sin series al fallo ni WOD máximos.
 
-**Qué explica la puntuación.** Sin HRV ni sueño de hoy no hay puntuación oficial ni experimental; el híbrido marca 74 (ámbar). Pesan en contra la FC en reposo (59 lpm, +3) y la forma (-52 %, TSB -8,4). A favor, el estrés de Garmin de ayer (23 de media, mediana 33). Deuda de sueño: 0,47 h en 2 noches.
+**Qué explica la puntuación.** La HRV (57 ms de media, base 53) y el estrés de ayer (23 frente a 33 habitual) suman. Restan la FC en reposo (58 lpm, +2 sobre tu mediana), la nocturna (64,7 lpm, +2,9) y el sueño (6,7 h, deuda de 1,2 h en 3 noches frente a 7,5 h de necesidad). La forma es de -52 %, aunque la carga semanal bajó.
 
-**Carga reciente.** 9 sesiones, sRPE 2332, monotonía 0,92, ACWR 1,06; todas las sesiones tienen RPE. Mucho trabajo el 14–15/12 (clean pull a RPE 9, snatch y presses a 7–7,5).
+**Carga reciente.** 9 sesiones y sRPE 2332 en 7 días, monotonía 0,92, ACWR 1,06. Últimas sesiones: halterofilia y press con RPE 7–7,5 (15/12), fuerza de pecho RPE 6 y clean pull RPE 9 (14/12). El 32 % de las sesiones de 28 días fue de RPE ≥ 8 y hubo 5 veces dos días duros seguidos.
 
 **Prioridades**
-1. Distribución de la intensidad: 12 de 38 sesiones con RPE ≥ 8 (32 %); intercala RPE 5–6 y deja ≥ 48 h entre esfuerzos máximos.
-2. Sueño: suma 30–45 min cada noche y siesta corta antes de la TN.
-3. Registro de sensaciones en Intervals (0 de 14 días): fatiga, agujetas y ánimo cada mañana.
+1. Intercalar sesiones de RPE 5–6 entre las duras, con ≥ 48 h entre esfuerzos máximos.
+2. Cerrar la deuda de sueño (1,2 h), sobre todo antes del TN de mañana.
+3. Registrar sensaciones en Intervals: 0 de los últimos 14 días.
 
-**Plan de 7 días** (la decisión del día manda)
-- Mié 16 (MT): técnica ligera/movilidad, RPE ≤ 6; reevaluar al sincronizar el sueño.
-- Jue 17 (TN): si entrenas, por la mañana y moderado; siesta antes del turno.
-- Vie 18–sáb 19: según turno; como mucho una sesión dura si el sueño se confirma.
+**Plan de 7 días**
+- Mié 16 (MT): RPE ≤ 7, volumen 70–80 %, o movilidad.
+- Jue 17 (TN): si entrenas, por la mañana y moderado; prioriza dormir.
+- Vie 18 (tras TN): descanso.
+- Sáb 19 (libre): sesión exigente solo si la recuperación lo permite.
 - Dom 20 (MT): suave o movilidad.
-- Lun 21 (TN): moderada por la mañana.
-- Mar 22: descanso tras TN; prioriza dormir.
+- Lun 21 (TN): moderado por la mañana.
+- Mar 22 (tras TN): descanso.
 
-_Herramienta de entrenamiento; no es un diagnóstico médico._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico._
