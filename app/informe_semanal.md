@@ -1,11 +1,11 @@
 # Resumen semanal · 10/12–16/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-16-0403-703569`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-16-0835-a1f1c8`)._
 
 ## En una frase
 
-- 9 sesiones (−5); 3 de 6 noches con datos por debajo de 7,5 h de sueño; 1 de 4 días comprobados por encima del RPE máximo.
-- Decisión registrada en 7/7 días: verde 4 · ámbar 2 · pendiente 1.
+- 9 sesiones (−5); HRV de 7 días dentro de tu rango normal; 4 de 7 noches con datos por debajo de 7,5 h de sueño; 1 de 4 días comprobados por encima del RPE máximo.
+- Decisión registrada en 7/7 días: verde 4 · ámbar 3.
 
 ## Gráficas de la semana
 
@@ -38,9 +38,11 @@ Monotonía 0,92 · strain 2135 · ACWR 1,06 · RPE registrado en 9/9 sesiones.
 
 | | Esta semana | Semana previa |
 |---|--:|--:|
-| HRV media | 58,2 ms | 49,4 ms |
-| FC en reposo media | 55,7 lpm | 54,6 lpm |
-| Sueño medio | 7,94 h | 6,84 h |
+| HRV media | 57,4 ms | 49,4 ms |
+| FC en reposo media | 55,6 lpm | 54,6 lpm |
+| Sueño medio | 7,77 h | 6,84 h |
+
+HRV de 7 días hoy: 57,0 ms (rango normal 46,6–60,2 ms). Turnos: M, MT.
 
 ## Fuerza de la semana
 
@@ -69,7 +71,7 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 
 ## Puntualidad de los informes
 
-**18 de 18** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
+**19 de 19** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
 
 | Fecha | Franja | Sync | Informe listo | Margen |
 |---|---|--:|--:|--:|
@@ -91,10 +93,11 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 | 15/12 | 08:30 | 08:53 | 08:54 | 11 min ✓ |
 | 15/12 | 16:45 | 16:50 | 16:50 | 19 min ✓ |
 | 15/12 | 22:45 | 22:49 | 22:50 | 19 min ✓ |
+| 16/12 | 08:30 | 08:34 | 08:35 | 29 min ✓ |
 
 ## Calidad de los datos
 
-- Noches con HRV: 6/7 · con sueño: 6/7.
+- Noches con HRV: 7/7 · con sueño: 7/7.
 - Sesiones con RPE: 9/9.
 
 ## Validación de modelos
