@@ -26,7 +26,7 @@ class Icons(unittest.TestCase):
 class Panel(unittest.TestCase):
     def test_models_tile_and_no_duplicate_wellbeing(self):
         src = Path("garmin_recovery/panel_v9.py").read_text(encoding="utf-8")
-        self.assertIn("¿Coinciden?", src)
+        self.assertIn("modelos de acuerdo", src)
         self.assertNotIn('"coinciden", "partial"', src)
         self.assertNotIn('range_row("Bienestar (encuesta)"', src)
         self.assertIn("text-overflow:ellipsis", src)
