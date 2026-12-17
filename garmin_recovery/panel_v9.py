@@ -386,7 +386,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
     hero = (f'<section class="card hero z-{zc[1]}"><div class="hero-top"><div><p class="eyebrow">Qué hacer hoy</p>'
             f'<h2>{esc(gd.get("label") or "—")}</h2></div><span class="pill {zc[1]}">{esc(zc[0])}</span></div>'
             f'<div class="big3"><div><span>RPE máximo</span><b>{num(gd.get("rpe_max"))}</b></div><div><span>Volumen</span><b>{esc(gd.get("volume") or "—")}</b></div>'
-            f'<div><span>Modelos</span><b>{esc({"total": "coinciden", "partial": "parcial"}.get(dec.get("agreement"), dec.get("agreement") or "—"))}</b></div></div>'
+            f'<div><span>¿Coinciden?</span><b>{esc({"total": "Sí", "partial": "En parte"}.get(dec.get("agreement"), dec.get("agreement") or "—"))}</b></div></div>'
             f'<p>{esc(gd.get("text") or "")}</p>'
             + "".join(f'<p class="muted">{esc(x)}</p>' for x in dec.get("divergence") or [] if "híbrido" in str(x))
             + (('<details><summary>Pautas para el box</summary><ul>' + "".join(f"<li>{esc(x)}</li>" for x in dec.get("crossfit") or []) + "</ul></details>")
@@ -414,13 +414,11 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
               f'<small>{"según turnos" if nxt else "sin hueco esta semana"}</small></div></div>')
 
     # cómo estás frente a tu normal (misma serie que el valor de hoy)
-    wb_rows = [{"date": d, "wb": sn.wellbeing(e)} for d, e in s_by.items()]
     rows_norm = [
         range_row("HRV", tday.get("hrv_ms"), " ms", normal_range(trend, "hrv_ms", today, cal), True),
         range_row("FC en reposo", tday.get("resting_hr"), " lpm", normal_range(trend, "resting_hr", today, cal), False),
         range_row("Sueño", tday.get("sleep_hours"), " h", normal_range(trend, "sleep_hours", today, cal), True, 1),
         range_row("Puntuación de sueño", tday.get("sleep_score"), "", normal_range(trend, "sleep_score", today, cal), True),
-        range_row("Bienestar (encuesta)", an.get("today"), "/100", normal_range(wb_rows, "wb", today), True),
     ]
     bad = sum(1 for r in rows_norm if 'rr-s bad' in r)
     good = sum(1 for r in rows_norm if 'rr-s good' in r)
@@ -979,6 +977,7 @@ background:radial-gradient(130% 120% at 0% 0%,color-mix(in srgb,var(--zc) 17%,tr
 .big3 div{background:color-mix(in srgb,var(--surface) 65%,transparent);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
 .big3 span,.glance span,.gp-i span,.t-l{font-size:10.5px!important;text-transform:uppercase;letter-spacing:.07em;font-weight:600;color:var(--text-3)}
 .big3 b{font-size:24px;font-weight:720;letter-spacing:-.02em}
+.big3 b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero details{margin-top:12px}.hero details ul{color:var(--text-2);font-size:14px;line-height:1.5}
 /* de un vistazo */
 .glance{gap:10px;margin:0}
