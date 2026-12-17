@@ -1,10 +1,10 @@
 # Resumen semanal · 11/12–17/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-17-0018-74f3c3`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-17-0835-894f5a`)._
 
 ## En una frase
 
-- 7 sesiones (−6); 4 de 6 noches con datos por debajo de 7,5 h de sueño; ningún día por encima del RPE máximo (3 de 3 días entrenados comprobados).
+- 7 sesiones (−6); HRV de 7 días dentro de tu rango normal; 5 de 7 noches con datos por debajo de 7,5 h de sueño; ningún día por encima del RPE máximo (3 de 3 días entrenados comprobados).
 - Decisión registrada en 7/7 días: verde 4 · ámbar 2 · pendiente 1.
 
 ## Gráficas de la semana
@@ -36,9 +36,11 @@ Monotonía 0,78 · strain 1653 · ACWR 0,98 · RPE registrado en 7/7 sesiones.
 
 | | Esta semana | Semana previa |
 |---|--:|--:|
-| HRV media | 58,8 ms | 50,6 ms |
+| HRV media | 58,1 ms | 50,6 ms |
 | FC en reposo media | 55,7 lpm | 54,6 lpm |
-| Sueño medio | 7,80 h | 7,25 h |
+| Sueño medio | 7,64 h | 7,25 h |
+
+HRV de 7 días hoy: 57,8 ms (rango normal 47,2–59,5 ms). Turnos: M, MT, TN.
 
 ## Fuerza de la semana
 
@@ -65,7 +67,7 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 
 ## Puntualidad de los informes
 
-**17 de 18** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
+**18 de 19** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
 
 | Fecha | Franja | Sync | Informe listo | Margen |
 |---|---|--:|--:|--:|
@@ -87,10 +89,11 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 | 16/12 | 08:30 | 08:34 | 08:35 | 29 min ✓ |
 | 16/12 | 16:45 | 16:53 | 16:54 | 16 min ✓ |
 | 16/12 | 22:45 | 00:18 | 00:18 | -69 min ⚠️ tarde |
+| 17/12 | 08:30 | 08:34 | 08:35 | 29 min ✓ |
 
 ## Calidad de los datos
 
-- Noches con HRV: 6/7 · con sueño: 6/7.
+- Noches con HRV: 7/7 · con sueño: 7/7.
 - Sesiones con RPE: 7/7.
 
 ## Validación de modelos
