@@ -1,8 +1,6 @@
 # Informe de seguimiento · 17/12/2026
 
-`GR-2026-12-17-1311-8b7ec6` · cita este identificador al reenviar el informe.
-
-> ⚠️ Certificado con avisos: mediciones no recientes: body_battery_live.
+`GR-2026-12-17-1650-266447` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟢 verde — Listo para entrenar.** RPE ≤ 9 · volumen 100 %.
 >
@@ -56,8 +54,8 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-17-1303-63a032 (17/12 13:03):
-- Sesiones con RPE: 18 → 19.
+Frente al informe GR-2026-12-17-1311-8b7ec6 (17/12 13:11):
+- Sin cambios en los datos.
 
 ## Actividad de hoy
 
@@ -123,16 +121,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-17-1311-8b7ec6`
+- **Identificador del informe:** `GR-2026-12-17-1650-266447`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-17-0830-post-sleep · datos sincronizados a las 13:11 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 4,9 h ✓ · última HRV hace 4,9 h ✓ · última FC hace 2,4 h ✓ · último Body Battery hace 3,1 h !
+- **Ciclo:** 2026-12-17-1645 · datos sincronizados a las 16:49
+- **Antigüedad:** fin del sueño hace 8,6 h ✓ · última HRV hace 8,6 h ✓ · última FC hace 39 min ✓ · último Body Battery hace 54 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 19/19 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
-- **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
+- **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-17 13:11 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-17 16:50 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
