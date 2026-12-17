@@ -1,6 +1,8 @@
 # Informe de seguimiento · 17/12/2026
 
-`GR-2026-12-17-1303-63a032` · cita este identificador al reenviar el informe.
+`GR-2026-12-17-1311-8b7ec6` · cita este identificador al reenviar el informe.
+
+> ⚠️ Certificado con avisos: mediciones no recientes: body_battery_live.
 
 > **Hoy: 🟢 verde — Listo para entrenar.** RPE ≤ 9 · volumen 100 %.
 >
@@ -54,21 +56,20 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-17-0853-92431e (17/12 08:53):
-- Híbrido: 83 → 80 (-3).
-- Sesiones nuevas desde entonces: **3** (carga +31).
+Frente al informe GR-2026-12-17-1303-63a032 (17/12 13:03):
+- Sesiones con RPE: 18 → 19.
 
 ## Actividad de hoy
 
 | Fecha | Tipo | Sesión | Min | Carga | FC media / máx. | RPE | sRPE |
 |---|---|---|--:|--:|--:|--:|--:|
-| 17/12 09:52 | Sin detalle | HIIT | 18 | 21 | 157 / 181 | — | — |
-| 17/12 09:28 | Sin detalle | Comba | 13 | 8 | 133 / 175 | — | — |
-| 17/12 09:21 | Sin detalle | HIIT | 5 | 2 | 120 / 146 | — | — |
+| 17/12 09:52 | WOD | WOD 25-20-15-10-5 (TC 13') - DB step up / burpee over DB / 10 TTB | 18 | 21 | 157 / 181 | 9,0 | 163 |
+| 17/12 09:28 | Técnica | Técnica - comba (single/double unders, crossovers) | 13 | 8 | 133 / 175 | — | — |
+| 17/12 09:21 | Calentamiento | Calentamiento general | 5 | 2 | 120 / 146 | — | — |
 
-**¿Encaja con la decisión?** La actividad de hoy (carga 31, RPE máx. 0,0) encaja con la decisión.
+**¿Encaja con la decisión?** La actividad de hoy (carga 31, RPE máx. 9,0) encaja con la decisión.
 
-**Carga 7 días:** 143 en 10 sesiones (-38 % vs. semana previa) · sRPE 2.109 · monotonía —.
+**Carga 7 días:** 143 en 10 sesiones (-38 % vs. semana previa) · sRPE 2.272 · monotonía 0,88.
 
 ## Gráficas
 
@@ -94,9 +95,6 @@ _Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo 
 
 ## Acciones pendientes
 
-- Añade el RPE de la actividad **i223865174** (17/12 09:21, Sin detalle, 5 min, carga 2) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
-- Añade el RPE de la actividad **i223871706** (17/12 09:28, Sin detalle, 13 min, carga 8) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
-- Añade el RPE de la actividad **i223878834** (17/12 09:52, Sin detalle, 18 min, carga 21) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
 - Registra en Intervals.icu fatiga, agujetas, estrés, ánimo y motivación (1 = mejor, 4 = peor).
 
 ## Fuerza (últimos 28 días)
@@ -125,16 +123,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-17-1303-63a032`
+- **Identificador del informe:** `GR-2026-12-17-1311-8b7ec6`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-17-0830-post-sleep · datos sincronizados a las 13:02 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 4,8 h ✓ · última HRV hace 4,8 h ✓ · última FC hace 2,2 h ✓ · último Body Battery hace 3,0 h ✓
-- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 18/21 (+2 sin RPE por diseño: calentamiento/técnica) (sin RPE: 17/12 09:21, 17/12 09:28, 17/12 09:52)
+- **Ciclo:** 2026-12-17-0830-post-sleep · datos sincronizados a las 13:11 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 4,9 h ✓ · última HRV hace 4,9 h ✓ · última FC hace 2,4 h ✓ · último Body Battery hace 3,1 h !
+- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 19/19 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
-- **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
+- **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-17 13:03 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-17 13:11 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
