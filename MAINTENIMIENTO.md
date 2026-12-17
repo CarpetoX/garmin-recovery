@@ -307,3 +307,10 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **Por qué:** Garmin entrega un *refresh token* nuevo cada vez que renueva la sesión (una vez al día) y poco después deja de aceptar el anterior. La app releía siempre el secreto original y Garmin lo rechazó: el 14/12 y otra vez el 16/12/2026, a los dos días de renovarlo.
 - **Qué hace:** dentro de un mismo job, los scripts de Garmin ya no sobrescriben `~/.garminconnect/garmin_tokens.json` si existe, así que usan el token que la librería acaba de renovar. Al final, el paso `token_writeback` (en *Heart Rate Enrichment* y *Historial largo*) cifra el token con la clave pública del repositorio y lo guarda en `GARMIN_TOKENS_B64`, pero solo si cambió y trae un `di_refresh_token`. No imprime el token y nunca hace fallar la cadena.
 - **Requisito:** secreto `GARMIN_SECRET_WRITER`, un token *fine-grained* de GitHub con acceso solo a `garmin-recovery` y permiso **Secrets: Read and write**. Sin él, el paso avisa en el log (`missing_writer`) y no guarda nada. Apunta su caducidad: cuando caduque, vuelve el problema.
+
+## V9.18 — Pestaña «Hoy» compacta
+- Arriba: anillo con la recuperación oficial (v2) y el color de la decisión, la decisión, RPE máximo, volumen y si los modelos coinciden.
+- **Tu semana:** los 7 últimos días con la carga (sRPE), el turno según el calendario y un punto con la zona de la decisión de cada día.
+- **Frente a tu normal:** cada indicador con su línea de 7 días sobre la banda habitual (p10–p90, la misma de antes). Las barras de rango siguen dentro de «Rangos al detalle».
+- **Cómo te sientes:** el índice de bienestar y los ítems peores de la encuesta. La tarjeta completa, el vistazo (carga, molestias, récords, próxima exigente), la carga semanal y «Hoy y mañana» siguen dentro de «Ver todo el detalle»: no se ha quitado nada.
+- Clases nuevas con prefijo propio (`wkx-`, `tx-`) para no chocar con las barras semanales de Entrenos.

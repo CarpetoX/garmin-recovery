@@ -133,6 +133,51 @@ def takeaway(text: str, cls: str = "") -> str:
     return f'<p class="tk {cls}">{text}</p>'
 
 
+# V9.18: piezas de la pestaña «Hoy» compacta (anillo, tira semanal, indicadores con tendencia)
+ZCOL = {"ok": "var(--ok)", "warn": "var(--warn)", "bad": "var(--bad)"}
+
+
+def ring(score, zcls: str) -> str:
+    v = _fnum(score)
+    if v is None:
+        return ""
+    r, c = 40, 2 * 3.14159 * 40
+    col = ZCOL.get(zcls, "var(--text-3)")
+    return (f'<svg class="ring" viewBox="0 0 100 100" role="img" aria-label="Recuperación {num(v)} de 100">'
+            f'<circle cx="50" cy="50" r="{r}" fill="none" stroke="var(--surface-2)" stroke-width="10"></circle>'
+            f'<circle cx="50" cy="50" r="{r}" fill="none" stroke="{col}" stroke-width="10" stroke-linecap="round" '
+            f'stroke-dasharray="{c * max(0, min(v, 100)) / 100:.1f} {c:.1f}" transform="rotate(-90 50 50)"></circle>'
+            f'<text x="50" y="54" text-anchor="middle" class="ring-v">{num(v)}</text>'
+            f'<text x="50" y="70" text-anchor="middle" class="ring-l">de 100</text></svg>')
+
+
+def spark(vals: list, rng: dict | None) -> str:
+    """Línea de los últimos días sobre la banda habitual (p10–p90); el último punto es hoy."""
+    pts = [(i, _fnum(v)) for i, v in enumerate(vals)]
+    ys = [y for _, y in pts if y is not None] + ([rng["p10"], rng["p90"]] if rng else [])
+    if len([1 for _, y in pts if y is not None]) < 2 or not ys:
+        return '<span class="spk empty"></span>'
+    w, h, n = 110, 34, max(len(vals) - 1, 1)
+    lo, hi = min(ys), max(ys)
+    pad = (hi - lo) * 0.12 or 1
+    lo, hi = lo - pad, hi + pad
+    X = lambda i: 4 + i * (w - 8) / n  # noqa: E731
+    Y = lambda v: h - 3 - (v - lo) / (hi - lo) * (h - 6)  # noqa: E731
+    band = (f'<rect x="0" y="{Y(rng["p90"]):.1f}" width="{w}" height="{Y(rng["p10"]) - Y(rng["p90"]):.1f}" rx="4" class="spk-b"></rect>'
+            if rng else "")
+    line = " ".join(f"{X(i):.1f},{Y(y):.1f}" for i, y in pts if y is not None)
+    last = next(((i, y) for i, y in reversed(pts) if y is not None), None)
+    dot = f'<circle cx="{X(last[0]):.1f}" cy="{Y(last[1]):.1f}" r="3.5" class="spk-d"></circle>' if last else ""
+    return (f'<svg class="spk" width="{w}" height="{h}" viewBox="0 0 {w} {h}" aria-hidden="true">{band}'
+            f'<polyline points="{line}" class="spk-l"></polyline>{dot}</svg>')
+
+
+def trend_row(name: str, value, unit: str, rng: dict | None, higher_is_better: bool, last7: list, dec: int = 0) -> str:
+    cls, txt = verdict(value, rng, higher_is_better)
+    return (f'<div class="tx"><div class="tx-n"><b>{esc(name)}</b><span class="rr-s {cls}">{esc(txt)}</span></div>'
+            f'{spark(last7, rng)}<div class="tx-v">{num(value, dec)}<small>{esc(unit)}</small></div></div>')
+
+
 def _ses(n, zero: str = "sin sesiones") -> str:
     n = _fnum(n) or 0
     return zero if not n else ("1 sesión" if n == 1 else f"{num(n)} sesiones")
@@ -383,10 +428,11 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                    f'semana ligera (≤ {num(dl["threshold"])} de carga, el 70 % de tu media). Orientativo, no un límite.</div>')
 
     # =================== HOY
-    hero = (f'<section class="card hero z-{zc[1]}"><div class="hero-top"><div><p class="eyebrow">Qué hacer hoy</p>'
-            f'<h2>{esc(gd.get("label") or "—")}</h2></div><span class="pill {zc[1]}">{esc(zc[0])}</span></div>'
-            f'<div class="big3"><div><span>RPE máximo</span><b>{num(gd.get("rpe_max"))}</b></div><div><span>Volumen</span><b>{esc(gd.get("volume") or "—")}</b></div>'
-            f'<div><span>¿Coinciden?</span><b>{esc({"total": "Sí", "partial": "En parte"}.get(dec.get("agreement"), dec.get("agreement") or "—"))}</b></div></div>'
+    agree = {"total": "modelos de acuerdo", "partial": "modelos en parte de acuerdo"}.get(dec.get("agreement"), "")
+    hero = (f'<section class="card hero z-{zc[1]}"><div class="hero-r">{ring(ra.get("score"), zc[1])}<div class="hero-m">'
+            f'<span class="pill {zc[1]}">{esc(zc[0])}</span><p class="eyebrow">Qué hacer hoy</p><h2>{esc(gd.get("label") or "—")}</h2>'
+            f'<p class="hero-l">RPE máx. <b>{num(gd.get("rpe_max"))}</b> · volumen <b>{esc(gd.get("volume") or "—")}</b>'
+            + (f' · {esc(agree)}' if agree else "") + '</p></div></div>'
             f'<p>{esc(gd.get("text") or "")}</p>'
             + "".join(f'<p class="muted">{esc(x)}</p>' for x in dec.get("divergence") or [] if "híbrido" in str(x))
             + (('<details><summary>Pautas para el box</summary><ul>' + "".join(f"<li>{esc(x)}</li>" for x in dec.get("crossfit") or []) + "</ul></details>")
@@ -420,14 +466,39 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
         range_row("Sueño", tday.get("sleep_hours"), " h", normal_range(trend, "sleep_hours", today, cal), True, 1),
         range_row("Puntuación de sueño", tday.get("sleep_score"), "", normal_range(trend, "sleep_score", today, cal), True),
     ]
+    last7 = [(t - timedelta(days=i)).isoformat() for i in range(6, -1, -1)]
+    by_d = {r["date"]: r for r in trend}
+    series = lambda k: [(by_d.get(d) or {}).get(k) for d in last7]  # noqa: E731
+    rows_tr = [
+        trend_row("VFC", tday.get("hrv_ms"), " ms", normal_range(trend, "hrv_ms", today, cal), True, series("hrv_ms")),
+        trend_row("FC en reposo", tday.get("resting_hr"), " lpm", normal_range(trend, "resting_hr", today, cal), False, series("resting_hr")),
+        trend_row("Sueño", tday.get("sleep_hours"), " h", normal_range(trend, "sleep_hours", today, cal), True, series("sleep_hours"), 1),
+        trend_row("Puntuación sueño", tday.get("sleep_score"), "", normal_range(trend, "sleep_score", today, cal), True, series("sleep_score")),
+    ]
+    zmap = {"green": "ok", "yellow": "warn", "red": "bad"}
+    sr = [_fnum((by_d.get(d) or {}).get("srpe")) or 0 for d in last7]
+    top = max(sr) or 1
+    cells = ""
+    for d, v in zip(last7, sr, strict=True):
+        dd = _date.fromisoformat(d)
+        ctx = context_of(d, cal)
+        sh = ctx if ctx in ("TN", "MT", "M") else ("post" if ctx == "post-TN" else "—" if ctx == "libre" else "?")
+        zc_d = zmap.get((by_d.get(d) or {}).get("decision_zone") or "", "na")
+        cells += (f'<div class="wkx-d{" today" if d == today else ""}"><span class="wkx-l">{"LMXJVSD"[dd.weekday()]} {dd.day}</span>'
+                  f'<span class="wkx-b"><i style="height:{max(3, round(v / top * 52)) if v else 3}px"{" class=" + chr(34) + "z" + chr(34) if not v else ""}></i></span>'
+                  f'<span class="wkx-n">{num(v) if v else "—"}</span><span class="wkx-s s-{esc(sh)}">{esc(sh)}</span>'
+                  f'<span class="wkx-z {zc_d}"></span></div>')
+    week_card = card("Tu semana", f'<div class="wkx">{cells}</div><p class="muted">7 días: <b>{num(sum(sr))}</b> de sRPE · '
+                     'barra = carga del día · debajo, turno y color de la decisión</p>')
     bad = sum(1 for r in rows_norm if 'rr-s bad' in r)
     good = sum(1 for r in rows_norm if 'rr-s good' in r)
     tk = ("Todo dentro de tu rango habitual." if not bad and not good else
           f"{bad} indicador{'es' if bad != 1 else ''} peor que lo habitual." if bad else f"{good} indicador{'es' if good != 1 else ''} mejor que lo habitual.")
-    normal_card = card("¿Cómo estás frente a tu normal?", takeaway(esc(tk), "bad" if bad else "ok") + "".join(rows_norm)
+    normal_card = card("¿Cómo estás frente a tu normal?", takeaway(esc(tk), "bad" if bad else "ok") + "".join(rows_tr)
+                       + '<details class="det"><summary>Rangos al detalle</summary>' + "".join(rows_norm)
                        + '<p class="legend"><span><i class="sw band"></i>tu rango habitual (10.º–90.º percentil, 28 días)</span>'
-                         '<span><i class="sw med"></i>mediana</span><span><i class="sw dot"></i>hoy</span></p>',
-                       "la banda es lo normal para ti; el punto, hoy")
+                         '<span><i class="sw med"></i>mediana</span><span><i class="sw dot"></i>hoy</span></p></details>',
+                       "últimos 7 días · la banda es lo normal para ti; el punto, hoy")
 
     # carga de 7 días frente a la media semanal de 28 días
     s28 = sum(_fnum(r.get("srpe")) or 0 for r in trend)
@@ -464,6 +535,15 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
     else:
         sens_body = '<p class="hint">Sin encuesta hoy. Te la mando cuando me dictes el entreno.</p>'
     sens_card = card("¿Cómo te sientes?", sens_body, "lo que tú dices · no cambia la puntuación de recuperación")
+    if e_today:
+        worst = sorted(((sn.level(e_today, k), n, labels) for k, n, labels in sn.ITEMS if (sn.level(e_today, k) or 0) >= 2),
+                       key=lambda x: -x[0])[:3]
+        summary = " · ".join(f"{n.lower()}: {lab[lv].lower()}" for lv, n, lab in worst) or "sin nada destacable"
+        wbv = an.get("today") or 0
+        feel_short = (f'<section class="card feel"><div><h2>¿Cómo te sientes?</h2><p class="muted">{esc(summary)}</p></div>'
+                      f'<span class="wb-v {"ok" if wbv >= 70 else "warn" if wbv >= 50 else "bad"}">{num(an.get("today"))}</span></section>')
+    else:
+        feel_short = '<section class="card feel"><div><h2>¿Cómo te sientes?</h2><p class="muted">Sin encuesta hoy.</p></div></section>'
 
     # hoy y mañana
     lines = "".join(f'<li><span class="s-t">{hhmm(s.get("start_local"))}</span><span class="s-n">{esc(s.get("label") or s.get("name"))}'
@@ -486,7 +566,10 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                     + (f'<ul class="sess-l">{lines}</ul>' if lines else '<p class="muted">Sin sesiones registradas hoy.</p>')
                     + f'<div class="shifts"><div><span class="s-d">Hoy</span>{shift(t)}</div><div><span class="s-d">Mañana</span>{shift(t + timedelta(days=1))}</div>'
                       f'<div><span class="s-d">Pasado</span>{shift(t + timedelta(days=2))}</div></div>')
-    tab_hoy = hero + glance + alerts + '<div class="grid">' + normal_card + '<div class="col">' + sens_card + load_card + "</div></div>" + day_card
+    # V9.18: lo esencial arriba; el resto sigue completo dentro de «Ver todo el detalle»
+    tab_hoy = (hero + alerts + week_card + '<div class="grid">' + normal_card + '<div class="col">' + feel_short + "</div></div>"
+               + '<details class="more"><summary>Ver todo el detalle</summary>' + glance + '<div class="grid">' + sens_card
+               + '<div class="col">' + load_card + "</div></div>" + day_card + "</details>")
 
     # =================== RECUPERACIÓN
     hyb, pri = aa.get("readiness_hybrid") or {}, aa.get("personal_recovery_index") or {}
@@ -1046,6 +1129,24 @@ border-radius:16px;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tabs a[data-t=rendimiento]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20V10M10 20V4M16 20v-7M22 20H2'/%3E%3C/svg%3E")}
 }
 @media print{.tabs{display:none}.card{box-shadow:none}}
+/* V9.18: Hoy compacta */
+.hero-r{display:flex;align-items:center;gap:16px}.hero-m{min-width:0;display:flex;flex-direction:column;gap:4px}.hero-m .pill{align-self:flex-start}
+.hero-m h2{margin:0}.hero-l{margin:0!important;font-size:13.5px!important;color:var(--text-2)}
+.ring{width:104px;height:104px;flex:none}.ring-v{font-size:30px;font-weight:800;fill:var(--text)}.ring-l{font-size:10px;fill:var(--text-3)}
+.wkx{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}.wkx-d{display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 0;border-radius:12px}
+.wkx-d.today{background:var(--surface-2)}.wkx-l{font-size:11px;font-weight:600;color:var(--text-3)}.wkx-b{height:54px;display:flex;align-items:flex-end}
+.wkx-b i{display:block;width:16px;border-radius:5px;background:var(--s1)}.wkx-b i.z{background:var(--line)}.wkx-n{font-size:11px;color:var(--text-2)}
+.wkx-s{font-size:10px;font-weight:700;padding:2px 5px;border-radius:6px;background:var(--surface-2);color:var(--text-3)}
+.wkx-s.s-TN{background:#e0e7ff;color:#3730a3}.wkx-s.s-MT,.wkx-s.s-M{background:var(--warn-w);color:#92400e}
+.wkx-z{width:8px;height:8px;border-radius:50%;background:var(--line)}.wkx-z.ok{background:var(--ok)}.wkx-z.warn{background:var(--warn)}.wkx-z.bad{background:var(--bad)}
+.tx{display:grid;grid-template-columns:minmax(0,1fr) 110px 4.6em;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.tx:last-of-type{border-bottom:0}.tx-n{display:flex;flex-direction:column;gap:2px;min-width:0}.tx-n b{font-size:14px}
+.tx-v{text-align:right;font-size:20px;font-weight:720;font-variant-numeric:tabular-nums}.tx-v small{font-size:12px;font-weight:400;color:var(--text-3)}
+.spk-b{fill:var(--s1);opacity:.14}.spk-l{fill:none;stroke:var(--s1);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.spk-d{fill:var(--s1);stroke:var(--surface);stroke-width:1.5}.spk.empty{display:block;width:110px;height:34px}
+.feel{display:flex;align-items:center;justify-content:space-between;gap:12px}.feel h2{margin:0 0 4px}.feel .muted{margin:0}
+.feel .wb-v{font-size:28px;font-weight:800}.det{margin-top:10px}.det summary,.more>summary{cursor:pointer;color:var(--s1);font-weight:600}
+.more{margin:4px 0 0}.more>summary{display:block;text-align:center;padding:12px;border-radius:14px;background:var(--surface);border:1px solid var(--line);margin-bottom:14px}
 """
 
 PAGE = """<!doctype html><html lang="es"><head><meta charset="utf-8">
