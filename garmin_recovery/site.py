@@ -72,12 +72,12 @@ MANIFEST = {
     "background_color": "#07090c", "theme_color": "#07090c",
     "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
               {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
-              {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
+              {"src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
 }
 
 SERVICE_WORKER = """// Red primero (siempre el último informe, sin usar la caché HTTP de 10 min de GitHub Pages); sin red, la última copia guardada.
-const CACHE = 'garmin-recovery-v3';
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'garmin-recovery-v4';
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('garmin-recovery-') && k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {
@@ -327,8 +327,10 @@ def build_site(root: str | Path = ".", out: str | Path = "_site", history: bool 
                                          encoding="utf-8")
     (out / "manifest.webmanifest").write_text(json.dumps(MANIFEST, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "sw.js").write_text(SERVICE_WORKER, encoding="utf-8")
-    for size in (180, 192, 512):
-        (out / f"icon-{size}.png").write_bytes(icon_png(size))
+    assets = Path(__file__).parent / "assets"  # V9.17: icono del rig; si falta, el pulso generado sin dependencias
+    for name, size in (("icon-180.png", 180), ("icon-192.png", 192), ("icon-512.png", 512), ("icon-512-maskable.png", 512)):
+        src = assets / name
+        (out / name).write_bytes(src.read_bytes() if src.exists() else icon_png(size))
     (out / ".nojekyll").write_text("", encoding="utf-8")
     if (root / "app" / "charts").is_dir():
         shutil.copytree(root / "app" / "charts", out / "charts", dirs_exist_ok=True)
