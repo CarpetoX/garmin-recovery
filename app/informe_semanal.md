@@ -1,6 +1,6 @@
 # Resumen semanal · 11/12–17/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-17-1650-266447`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-17-2250-fb98bd`)._
 
 ## En una frase
 
@@ -67,7 +67,7 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 
 ## Puntualidad de los informes
 
-**19 de 20** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
+**20 de 21** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
 
 | Fecha | Franja | Sync | Informe listo | Margen |
 |---|---|--:|--:|--:|
@@ -91,6 +91,7 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 | 16/12 | 22:45 | 00:18 | 00:18 | -69 min ⚠️ tarde |
 | 17/12 | 08:30 | 08:34 | 08:35 | 29 min ✓ |
 | 17/12 | 16:45 | 16:49 | 16:50 | 19 min ✓ |
+| 17/12 | 22:45 | 22:49 | 22:50 | 19 min ✓ |
 
 ## Calidad de los datos
 
