@@ -14,7 +14,7 @@ HEADER = re.compile(r"\A\s*<!--\s*cycle_id:\s*([0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{
 NUM = re.compile(r"(?<![\w.,])\d+(?:[.,]\d+)?")
 SOURCES = ("app/informe_completo.md", "app/informe.md", "app/readiness_v3.json", "recovery_assessment.json",
            "garmin_extended.json", "garmin_stress.json", "garmin_heart_rate.json", "garmin_sleep_history.json",
-           "advanced_analytics.json", "crossfit_insights.json", "shift_calendar.json")
+           "advanced_analytics.json", "crossfit_insights.json", "shift_calendar.json", "garmin_records.json")
 
 
 def _norm(tok: str) -> str:
