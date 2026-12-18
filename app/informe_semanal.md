@@ -1,10 +1,10 @@
 # Resumen semanal · 12/12–18/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-18-1407-6436bf`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-18-1650-75d61c`)._
 
 ## En una frase
 
-- 10 sesiones (+0); HRV de 7 días dentro de tu rango normal; 5 de 7 noches con datos por debajo de 7,5 h de sueño; ningún día por encima del RPE máximo (4 de 4 días entrenados comprobados).
+- 11 sesiones (+1); HRV de 7 días dentro de tu rango normal; 5 de 7 noches con datos por debajo de 7,5 h de sueño; ningún día por encima del RPE máximo (4 de 5 días entrenados comprobados).
 - Decisión registrada en 7/7 días: verde 4 · ámbar 2 · rojo 1.
 
 ## Gráficas de la semana
@@ -25,12 +25,12 @@ _Barras: RPE de la sesión más dura de cada día; raya gris: máximo que permit
 
 | | Esta semana | Semana previa |
 |---|--:|--:|
-| Sesiones | 10 | 10 |
-| Minutos | 329 | 358 |
-| Carga (Intervals) | 143 | 175 |
+| Sesiones | 11 | 10 |
+| Minutos | 364 | 358 |
+| Carga (Intervals) | 158 | 175 |
 | sRPE (RPE × min) | 2272 | 2171 |
 
-Monotonía 0,88 · strain 2005 · ACWR 1,04 · RPE registrado en 8/10 sesiones.
+Monotonía 0,88 · strain 2005 · ACWR 1,04 · RPE registrado en 8/11 sesiones.
 
 ## Recuperación
 
@@ -67,7 +67,7 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 
 ## Puntualidad de los informes
 
-**18 de 19** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
+**19 de 20** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
 
 | Fecha | Franja | Sync | Informe listo | Margen |
 |---|---|--:|--:|--:|
@@ -90,11 +90,12 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 | 17/12 | 16:45 | 16:49 | 16:50 | 19 min ✓ |
 | 17/12 | 22:45 | 22:49 | 22:50 | 19 min ✓ |
 | 18/12 | 08:30 | 08:34 | 08:35 | 30 min ✓ |
+| 18/12 | 16:45 | 16:49 | 16:50 | 19 min ✓ |
 
 ## Calidad de los datos
 
 - Noches con HRV: 7/7 · con sueño: 7/7.
-- Sesiones con RPE: 8/10.
+- Sesiones con RPE: 8/11.
 
 ## Validación de modelos
 
