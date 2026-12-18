@@ -1,10 +1,10 @@
 # Resumen semanal · 12/12–18/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-18-1750-1399d3`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-18-2250-72df5f`)._
 
 ## En una frase
 
-- 12 sesiones (+2); HRV de 7 días dentro de tu rango normal; 5 de 7 noches con datos por debajo de 7,5 h de sueño; ningún día por encima del RPE máximo (4 de 5 días entrenados comprobados).
+- 12 sesiones (+2); HRV de 7 días dentro de tu rango normal; 5 de 7 noches con datos por debajo de 7,5 h de sueño; 1 de 5 días comprobados por encima del RPE máximo.
 - Decisión registrada en 7/7 días: verde 4 · ámbar 2 · rojo 1.
 
 ## Gráficas de la semana
@@ -28,9 +28,11 @@ _Barras: RPE de la sesión más dura de cada día; raya gris: máximo que permit
 | Sesiones | 12 | 10 |
 | Minutos | 380 | 358 |
 | Carga (Intervals) | 171 | 175 |
-| sRPE (RPE × min) | 2272 | 2171 |
+| sRPE (RPE × min) | 2649 | 2171 |
 
-Monotonía 0,88 · strain 2005 · ACWR 1,04 · RPE registrado en 8/12 sesiones.
+Monotonía 1,12 · strain 2958 · ACWR 1,17 · RPE registrado en 10/12 sesiones.
+
+**Días por encima del RPE máximo de la decisión:** 18/12 (RPE 7,5 > 4).
 
 ## Recuperación
 
@@ -62,12 +64,13 @@ HRV de 7 días hoy: 54,4 ms (rango normal 47,7–58,9 ms). Turnos: MT, TN.
 | 15/12 | squat snatch | 66,0 kg | 66 × 3 | 72,6 kg | 3/3 |
 | 15/12 | shoulder press con mancuernas | 45,0 kg | 45 × 5 | 52,5 kg | 4/4 |
 | 15/12 | push press con mancuernas | 45,0 kg | 45 × 5 | 52,5 kg | 4/4 |
+| 18/12 | front squat | 135,0 kg | 135 × 2 | 144,0 kg | 5/5 |
 
 _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es igual o mayor. Solo es comparable con el mismo ejercicio e implemento._
 
 ## Puntualidad de los informes
 
-**19 de 20** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
+**20 de 21** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
 
 | Fecha | Franja | Sync | Informe listo | Margen |
 |---|---|--:|--:|--:|
@@ -91,14 +94,15 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 | 17/12 | 22:45 | 22:49 | 22:50 | 19 min ✓ |
 | 18/12 | 08:30 | 08:34 | 08:35 | 30 min ✓ |
 | 18/12 | 16:45 | 16:49 | 16:50 | 19 min ✓ |
+| 18/12 | 22:45 | 22:49 | 22:50 | 19 min ✓ |
 
 ## Calidad de los datos
 
 - Noches con HRV: 7/7 · con sueño: 7/7.
-- Sesiones con RPE: 8/12.
+- Sesiones con RPE: 10/12.
 
 ## Validación de modelos
 
-El v3 todavía no muestra relación clara con el esfuerzo: se mantiene el v2.
+El v3 es útil, pero no claramente mejor que el v2: se mantiene el v2.
 
 _No es un diagnóstico médico._

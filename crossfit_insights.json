@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-18T17:50:40.600182+01:00",
+  "generated_at": "2026-12-18T22:50:40.643265+01:00",
   "source_measurement_note": "La generación del JSON no es hora de medición",
   "sheet_source": "cycle_snapshot",
   "sheet_error": null,
-  "sheet_rows_loaded": 121,
+  "sheet_rows_loaded": 123,
   "sheet_fetch_policy": "same_advanced_run_sha256_snapshot",
-  "sheet_latest_date": "2026-12-17",
+  "sheet_latest_date": "2026-12-18",
   "latest_activity_date": "2026-12-18",
   "sheet_has_detail_json": true,
   "manual_source_rule": "Advanced RPE snapshot para workflow encadenado; CSV en vivo para ejecución manual.",
@@ -1367,7 +1367,7 @@
       },
       "response": {
         "24h": {
-          "hrv_pct": -43.2,
+          "hrv_pct": -45.5,
           "nighttime_hr_delta": 7.3,
           "resting_hr_delta": 4.0,
           "sleep_hours_delta": -2.78,
@@ -1398,7 +1398,7 @@
         "intervals_training_load": 28.0,
         "garmin_activity_load": 152.6,
         "trimp": 43.9,
-        "session_rpe_load": 0
+        "session_rpe_load": 376.8
       },
       "baseline_previous_3d": {
         "hrv": 55.05,
@@ -1457,7 +1457,7 @@
     "recovery_assessment_state": "assessed"
   },
   "recovery_assessment_v2": {
-    "generated_at": "2026-12-18T17:50:24.243119+01:00",
+    "generated_at": "2026-12-18T22:50:24.115283+01:00",
     "methodology_version": "recovery-reliability-v2.3.1",
     "state": "assessed",
     "status": "red",
@@ -1573,8 +1573,7 @@
       "intensity_guardrail": "avoid_maximum",
       "reason_codes": [
         "post_night_shift",
-        "short_sleep",
-        "live_measurement_uncertain"
+        "short_sleep"
       ],
       "baseline_caution": "day_sleep_baseline_not_mature",
       "note": "V2.3.1 reliability overlay; the V2.2 baseline score is retained unless invalid measurements or a restrictive private guardrail block clearance.",
@@ -1583,26 +1582,26 @@
           "confirmed_sleep": {
             "state": "recent",
             "measured_at": "2026-12-18T13:00:00+01:00",
-            "age_minutes": 290.4,
+            "age_minutes": 590.4,
             "basis": "confirmed_sleep_end",
             "garmin_episode_confirmed": true
           },
           "sleep_hrv": {
             "state": "recent",
             "measured_at": "2026-12-18T13:00:38+01:00",
-            "age_minutes": 289.8,
+            "age_minutes": 589.8,
             "basis": "actual_sleep_hrv_sample"
           },
           "heart_rate_live": {
             "state": "recent",
-            "measured_at": "2026-12-18T17:04:00+01:00",
+            "measured_at": "2026-12-18T22:04:00+01:00",
             "age_minutes": 46.4,
             "basis": "actual_hr_sample"
           },
           "body_battery_live": {
-            "state": "old_measurement",
-            "measured_at": "2026-12-18T13:03:00+01:00",
-            "age_minutes": 287.4,
+            "state": "recent",
+            "measured_at": "2026-12-18T21:51:00+01:00",
+            "age_minutes": 59.4,
             "basis": "actual_body_battery_sample"
           },
           "resting_hr_summary": {
@@ -1613,10 +1612,8 @@
           }
         },
         "invalid_core_episode": false,
-        "live_data_limited": true,
-        "limited_live_metrics": [
-          "body_battery_live"
-        ],
+        "live_data_limited": false,
+        "limited_live_metrics": [],
         "note": "Measurement timestamps are independent from file generation times. Nightly HRV is expected during sleep, not continuously."
       },
       "sleep_fragmentation": {
@@ -1636,7 +1633,7 @@
           "easy_aerobic": "optional_easy_only_if_alert_and_symptoms_allow",
           "mobility": "optional_light_mobility"
         },
-        "recent_sessions_with_declared_rpe": 1,
+        "recent_sessions_with_declared_rpe": 3,
         "recent_high_rpe_sessions": 1,
         "note": "Guidance only; no direct measure of neuromuscular readiness, and sleepiness can affect coordination independently of muscle fatigue."
       }
@@ -1654,14 +1651,90 @@
       "start_local": "2026-12-18T16:41:16",
       "context": "post-TN",
       "name": "HIIT",
-      "manual_match": "unmatched",
-      "manual_blocks": [],
+      "manual_match": "sheet_id",
+      "manual_blocks": [
+        {
+          "activity": "WOD AMRAP 13' - bar muscle-up (escalado a C2B) / DB snatch / goblet squat",
+          "rpe": 7.0,
+          "notes": "AMRAP 13': 5 BMU + 10 DB snatch + 15 goblet squat, 22,5 kg. BMU: ronda 1 en 3+2, ronda 2 solo 1; después escalado a chest to bar (8 en la ronda 2, 10 en las siguientes). Resultado: 4 rondas + 28 (10 C2B, 10 snatch, 8 goblet). Totales: 6 BMU, 38 C2B, 50 snatch, 68 goblet (2.655 kg). RPE 7, ritmo limitado por el antebrazo izquierdo muy cargado (dolor en el braquiorradial al acabar). Garmin 15,9 min (FC media 142, máx. 168).",
+          "sensations": "",
+          "detail_json": {
+            "wod_volume_kg": 2655,
+            "schema_version": 1,
+            "source": "user_in_chat",
+            "type": "metcon",
+            "format": "AMRAP",
+            "duration_minutes": 13,
+            "garmin_activity_id": "i224514033",
+            "rpe": 7,
+            "recorded_garmin_minutes": 15.9,
+            "prescribed_round": [
+              {
+                "name": "bar muscle-up",
+                "reps": 5
+              },
+              {
+                "name": "DB snatch",
+                "reps": 10,
+                "load_kg": 22.5,
+                "load_unit": "kg_mancuerna",
+                "implements": 1
+              },
+              {
+                "name": "goblet squat",
+                "reps": 15,
+                "load_kg": 22.5,
+                "load_unit": "kg_mancuerna",
+                "implements": 1
+              }
+            ],
+            "scaling": {
+              "rx": false,
+              "note": "Rx en pesos; bar muscle-ups escalados a chest to bar desde la ronda 2 (1 BMU + 8 C2B en la ronda 2; 10 C2B en las rondas 3-5)"
+            },
+            "performed": {
+              "rounds_complete": 4,
+              "partial_round": [
+                {
+                  "name": "chest to bar",
+                  "reps": 10
+                },
+                {
+                  "name": "DB snatch",
+                  "reps": 10
+                },
+                {
+                  "name": "goblet squat",
+                  "reps": 8
+                }
+              ],
+              "score": "4 rondas + 28 reps (escalado desde la ronda 2)",
+              "bar_muscle_up_sets": {
+                "round_1": "3+2",
+                "round_2": "1"
+              },
+              "totals": {
+                "bar_muscle_up_reps": 6,
+                "chest_to_bar_reps": 38,
+                "db_snatch_reps": 50,
+                "goblet_squat_reps": 68
+              },
+              "db_volume_kg": 2655
+            },
+            "notes": "AMRAP 13': 5 bar muscle-ups + 10 DB snatch + 15 goblet squat, mancuerna de 22,5 kg (Rx en pesos). BMU: ronda 1 en 3+2, ronda 2 solo 1; desde ahí escalado a chest to bar (8 en la ronda 2, 10 en las siguientes). Resultado: 4 rondas + 10 C2B, 10 snatch y 8 goblet squats. RPE 7, con el ritmo muy limitado por el antebrazo izquierdo muy cargado; al acabar, dolor en el braquiorradial y antebrazo algo hinchado."
+          },
+          "minimum_verified_volume_kg": null,
+          "volume_complete": false,
+          "structured_sets_known": 0,
+          "structured_sets_total": 0
+        }
+      ],
       "manual_rpe_conflict": false,
-      "rpe_used": null,
+      "rpe_used": 7.0,
       "rpe_interval": null,
       "rpe_disagreement": false,
       "recorded_minutes": 15.9,
-      "srpe_using_recorded_minutes": null,
+      "srpe_using_recorded_minutes": 111.3,
       "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
       "external_work": {
         "distance_m": null,
@@ -1686,14 +1759,86 @@
       "start_local": "2026-12-18T16:05:01",
       "context": "post-TN",
       "name": "HIIT",
-      "manual_match": "unmatched",
-      "manual_blocks": [],
+      "manual_match": "sheet_id",
+      "manual_blocks": [
+        {
+          "activity": "Fuerza - calentamiento + front squat 5x2 hasta 135 kg",
+          "rpe": 7.5,
+          "notes": "Calentamiento + front squat. Calentamiento en series de 2: barra vacía (20), 40, 60, 80 kg. Efectivas 5x2: 100, 110, 120, 130, 135 kg (1.190 kg). RPE 7,5. Garmin 35,4 min.",
+          "sensations": "",
+          "detail_json": {
+            "schema_version": 1,
+            "source": "user_in_chat",
+            "type": "strength",
+            "garmin_activity_id": "i224505389",
+            "rpe": 7.5,
+            "rpe_scope": "sesión completa (calentamiento + front squat)",
+            "recorded_garmin_minutes": 35.4,
+            "exercises": [
+              {
+                "name": "front squat",
+                "load_unit": "kg_total_barra",
+                "bar_empty_load_kg": 20,
+                "warmup_sets": [
+                  {
+                    "reps": 2,
+                    "load_kg": 20,
+                    "bar_empty": true
+                  },
+                  {
+                    "reps": 2,
+                    "load_kg": 40
+                  },
+                  {
+                    "reps": 2,
+                    "load_kg": 60
+                  },
+                  {
+                    "reps": 2,
+                    "load_kg": 80
+                  }
+                ],
+                "sets": [
+                  {
+                    "reps": 2,
+                    "load_kg": 100
+                  },
+                  {
+                    "reps": 2,
+                    "load_kg": 110
+                  },
+                  {
+                    "reps": 2,
+                    "load_kg": 120
+                  },
+                  {
+                    "reps": 2,
+                    "load_kg": 130
+                  },
+                  {
+                    "reps": 2,
+                    "load_kg": 135
+                  }
+                ],
+                "verified_volume_kg": 1190,
+                "top_set_kg": 135,
+                "top_set_rpe": 7.5
+              }
+            ],
+            "notes": "Calentamiento + front squat. Calentamiento en series de 2: barra vacía (20), 40, 60, 80 kg. Efectivas 5x2: 100, 110, 120, 130, 135 kg (1.190 kg). RPE 7,5. Día post-TN."
+          },
+          "minimum_verified_volume_kg": 1190.0,
+          "volume_complete": true,
+          "structured_sets_known": 5,
+          "structured_sets_total": 5
+        }
+      ],
       "manual_rpe_conflict": false,
-      "rpe_used": null,
+      "rpe_used": 7.5,
       "rpe_interval": null,
       "rpe_disagreement": false,
       "recorded_minutes": 35.4,
-      "srpe_using_recorded_minutes": null,
+      "srpe_using_recorded_minutes": 265.5,
       "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
       "external_work": {
         "distance_m": null,
@@ -12248,6 +12393,31 @@
     "source": "explicit manual strength sets only",
     "strength_exercises": [
       {
+        "date": "2026-12-18",
+        "activity_id": "i224505389",
+        "exercise": "front squat",
+        "movement_pattern": "squat",
+        "equipment": "barbell",
+        "load_unit": "kg_total_barra",
+        "external_load_applicable": true,
+        "verified_volume_kg": 1190.0,
+        "known_sets": 5,
+        "total_sets": 5,
+        "volume_complete": true,
+        "volume_status": "complete",
+        "peak_declared_load_kg": 135.0,
+        "laterality_unconfirmed": false,
+        "estimated_1rm_kg": null,
+        "estimated_1rm_status": "set_effort_not_reported",
+        "estimated_1rm_method": null,
+        "top_set_kg": 135.0,
+        "top_set_reps": 2,
+        "e1rm_min_kg": 144.0,
+        "e1rm_min_method": "Epley sin RIR: limite inferior",
+        "rpe": 7.5,
+        "pain": null
+      },
+      {
         "date": "2026-12-15",
         "activity_id": "i222961673",
         "exercise": "3 position squat snatch",
@@ -16025,6 +16195,14 @@
     ],
     "movement_pattern_load": {
       "7d": {
+        "squat": {
+          "verified_volume_kg": 11959.0,
+          "known_sets": 20,
+          "total_sets": 23,
+          "sessions": 4,
+          "volume_complete": false,
+          "mixed_equipment_caution": true
+        },
         "olympic_lift": {
           "verified_volume_kg": 3018.0,
           "known_sets": 14,
@@ -16081,14 +16259,6 @@
           "volume_complete": true,
           "mixed_equipment_caution": true
         },
-        "squat": {
-          "verified_volume_kg": 10769.0,
-          "known_sets": 15,
-          "total_sets": 18,
-          "sessions": 3,
-          "volume_complete": false,
-          "mixed_equipment_caution": true
-        },
         "knee_flexion": {
           "verified_volume_kg": 3780.0,
           "known_sets": 7,
@@ -16099,6 +16269,14 @@
         }
       },
       "28d": {
+        "squat": {
+          "verified_volume_kg": 51390.0,
+          "known_sets": 80,
+          "total_sets": 89,
+          "sessions": 16,
+          "volume_complete": false,
+          "mixed_equipment_caution": true
+        },
         "olympic_lift": {
           "verified_volume_kg": 11484.0,
           "known_sets": 54,
@@ -16155,14 +16333,6 @@
           "volume_complete": true,
           "mixed_equipment_caution": true
         },
-        "squat": {
-          "verified_volume_kg": 50200.0,
-          "known_sets": 75,
-          "total_sets": 84,
-          "sessions": 15,
-          "volume_complete": false,
-          "mixed_equipment_caution": true
-        },
         "knee_flexion": {
           "verified_volume_kg": 16574.0,
           "known_sets": 32,
@@ -16199,6 +16369,14 @@
     },
     "movement_pattern_load_by_equipment": {
       "7d": {
+        "squat:barbell": {
+          "verified_volume_kg": 9879.0,
+          "known_sets": 16,
+          "external_sets_expected": 16,
+          "total_sets": 16,
+          "sessions": 2,
+          "volume_complete": true
+        },
         "olympic_lift:barbell": {
           "verified_volume_kg": 3018.0,
           "known_sets": 14,
@@ -16287,14 +16465,6 @@
           "sessions": 1,
           "volume_complete": true
         },
-        "squat:barbell": {
-          "verified_volume_kg": 8689.0,
-          "known_sets": 11,
-          "external_sets_expected": 11,
-          "total_sets": 11,
-          "sessions": 1,
-          "volume_complete": true
-        },
         "squat:machine_stack": {
           "verified_volume_kg": 2080.0,
           "known_sets": 4,
@@ -16313,6 +16483,14 @@
         }
       },
       "28d": {
+        "squat:barbell": {
+          "verified_volume_kg": 41490.0,
+          "known_sets": 61,
+          "external_sets_expected": 61,
+          "total_sets": 61,
+          "sessions": 8,
+          "volume_complete": true
+        },
         "olympic_lift:barbell": {
           "verified_volume_kg": 11484.0,
           "known_sets": 54,
@@ -16401,14 +16579,6 @@
           "sessions": 3,
           "volume_complete": true
         },
-        "squat:barbell": {
-          "verified_volume_kg": 40300.0,
-          "known_sets": 56,
-          "external_sets_expected": 56,
-          "total_sets": 56,
-          "sessions": 7,
-          "volume_complete": true
-        },
         "squat:machine_stack": {
           "verified_volume_kg": 9900.0,
           "known_sets": 19,
@@ -16493,6 +16663,39 @@
   "training_extensions": {
     "metcon_exposure": {
       "entries": [
+        {
+          "date": "2026-12-18",
+          "activity_id": "i224514033",
+          "movement": "bar muscle-up",
+          "verified_reps": 6,
+          "verified_distance_m": null,
+          "declared_load_kg": null,
+          "evidence": "performed.totals",
+          "time_cap_minutes": null,
+          "recorded_garmin_minutes": 15.9
+        },
+        {
+          "date": "2026-12-18",
+          "activity_id": "i224514033",
+          "movement": "DB snatch",
+          "verified_reps": 50,
+          "verified_distance_m": null,
+          "declared_load_kg": null,
+          "evidence": "performed.totals",
+          "time_cap_minutes": null,
+          "recorded_garmin_minutes": 15.9
+        },
+        {
+          "date": "2026-12-18",
+          "activity_id": "i224514033",
+          "movement": "goblet squat",
+          "verified_reps": 68,
+          "verified_distance_m": null,
+          "declared_load_kg": null,
+          "evidence": "performed.totals",
+          "time_cap_minutes": null,
+          "recorded_garmin_minutes": 15.9
+        },
         {
           "date": "2026-12-17",
           "activity_id": "i223878834",
@@ -17211,6 +17414,21 @@
       ],
       "movement_work": {
         "7d": {
+          "bar muscle-up": {
+            "reps": 6,
+            "distance_m": 0.0,
+            "entries": 1
+          },
+          "db snatch": {
+            "reps": 50,
+            "distance_m": 0.0,
+            "entries": 1
+          },
+          "goblet squat": {
+            "reps": 68,
+            "distance_m": 0.0,
+            "entries": 1
+          },
           "burpee over db": {
             "reps": 70,
             "distance_m": 0.0,
@@ -17243,6 +17461,21 @@
           }
         },
         "28d": {
+          "bar muscle-up": {
+            "reps": 39,
+            "distance_m": 0.0,
+            "entries": 3
+          },
+          "db snatch": {
+            "reps": 50,
+            "distance_m": 0.0,
+            "entries": 1
+          },
+          "goblet squat": {
+            "reps": 68,
+            "distance_m": 0.0,
+            "entries": 1
+          },
           "burpee over db": {
             "reps": 70,
             "distance_m": 0.0,
@@ -17312,11 +17545,6 @@
             "reps": 36,
             "distance_m": 0.0,
             "entries": 1
-          },
-          "bar muscle-up": {
-            "reps": 33,
-            "distance_m": 0.0,
-            "entries": 2
           },
           "thruster alterno con mancuerna": {
             "reps": 56,
@@ -18695,7 +18923,7 @@
           },
           "response": {
             "24h": {
-              "hrv_pct": -43.2,
+              "hrv_pct": -45.5,
               "nighttime_hr_delta": 7.3,
               "resting_hr_delta": 4.0,
               "sleep_hours_delta": -2.78,
@@ -18726,7 +18954,7 @@
             "intervals_training_load": 28.0,
             "garmin_activity_load": 152.6,
             "trimp": 43.9,
-            "session_rpe_load": 0
+            "session_rpe_load": 376.8
           },
           "baseline_previous_3d": {
             "hrv": 55.05,
@@ -18783,20 +19011,20 @@
       "window_summaries": {
         "recent_7d": {
           "sessions": 12,
-          "sessions_with_rpe": 8,
+          "sessions_with_rpe": 10,
           "high_rpe_sessions": 4,
           "recorded_duration_minutes": 380.2,
           "sessions_with_duration": 12,
-          "srpe_from_recorded_duration": 2272.3,
-          "srpe_sessions": 8,
-          "minimum_recorded_external_volume_kg": 14867.0,
-          "strength_blocks_with_quantified_weight": 4,
-          "strength_blocks_missing_quantified_weight": 6,
+          "srpe_from_recorded_duration": 2649.1,
+          "srpe_sessions": 10,
+          "minimum_recorded_external_volume_kg": 16057.0,
+          "strength_blocks_with_quantified_weight": 5,
+          "strength_blocks_missing_quantified_weight": 7,
           "garmin_intervals_load_separate": 171.0,
           "intervals_load_sessions": 12,
           "trimp_separate": 284.5,
           "trimp_sessions": 12,
-          "mean_recorded_rpe": 7.81
+          "mean_recorded_rpe": 7.7
         },
         "previous_7d": {
           "sessions": 10,
@@ -18817,15 +19045,15 @@
         },
         "recent_28d": {
           "sessions": 46,
-          "sessions_with_rpe": 36,
+          "sessions_with_rpe": 38,
           "high_rpe_sessions": 13,
           "recorded_duration_minutes": 1491.8,
           "sessions_with_duration": 46,
-          "srpe_from_recorded_duration": 8712.7,
-          "srpe_sessions": 36,
-          "minimum_recorded_external_volume_kg": 65429.0,
-          "strength_blocks_with_quantified_weight": 18,
-          "strength_blocks_missing_quantified_weight": 27,
+          "srpe_from_recorded_duration": 9089.5,
+          "srpe_sessions": 38,
+          "minimum_recorded_external_volume_kg": 66619.0,
+          "strength_blocks_with_quantified_weight": 19,
+          "strength_blocks_missing_quantified_weight": 28,
           "garmin_intervals_load_separate": 788.0,
           "intervals_load_sessions": 46,
           "trimp_separate": 1315.5,
@@ -18879,27 +19107,27 @@
         {
           "date": "2026-12-18",
           "sessions": 2,
-          "mean_recorded_rpe": null,
+          "mean_recorded_rpe": 7.25,
           "recorded_minutes": 51.3,
-          "srpe_from_recorded_duration": 0.0
+          "srpe_from_recorded_duration": 376.8
         }
       ],
       "latest_session": {
         "date": "2026-12-18",
         "activity_id": "i224514033",
         "name": "HIIT",
-        "rpe": null,
+        "rpe": 7.0,
         "recorded_minutes": 15.9,
         "heart_rate": {
           "average": 142.0,
           "max": 168.0
         },
-        "manual_blocks_recorded": 0
+        "manual_blocks_recorded": 1
       },
       "previous_week_context": {
         "sufficient_for_descriptive_comparison": true,
         "session_count_change": 2,
-        "mean_rpe_change": 0.37,
+        "mean_rpe_change": 0.26,
         "note": "El cambio de número de sesiones o RPE no demuestra mejora física ni equivalencia de entrenamiento."
       },
       "benchmark_comparisons": [],
@@ -18936,35 +19164,25 @@
   },
   "data_quality": {
     "status": "ok",
-    "checked_at": "2026-12-18T17:50:40.600182+01:00",
+    "checked_at": "2026-12-18T22:50:40.643265+01:00",
     "advanced_age_hours": 0.0,
     "latest_activity_date": "2026-12-18",
     "latest_activity_age_days": 0,
-    "sheet_rows": 121,
-    "manual_coverage_7d_pct": 83.3,
-    "flags": [
-      {
-        "severity": "info",
-        "code": "activities_without_manual_rpe",
-        "count": 2,
-        "ids": [
-          "i224514033",
-          "i224505389"
-        ]
-      }
-    ],
+    "sheet_rows": 123,
+    "manual_coverage_7d_pct": 100.0,
+    "flags": [],
     "scope_note": "No activity for 3+ days may reflect rest; freshness of Garmin raw measurements is not verified from this summary alone."
   },
   "weekly_report": {
     "window_start": "2026-12-12",
     "window_end": "2026-12-18",
     "activities": 12,
-    "activities_with_manual_sheet_match": 10,
-    "activities_missing_manual_match": 2,
-    "mean_rpe": 7.81,
-    "recorded_srpe_sum": 2272.3,
+    "activities_with_manual_sheet_match": 12,
+    "activities_missing_manual_match": 0,
+    "mean_rpe": 7.7,
+    "recorded_srpe_sum": 2649.1,
     "recorded_srpe_note": "Only recorded duration x RPE; not equivalent to effective WOD duration, and not comparable with TRIMP.",
-    "minimum_verified_strength_volume_kg": 14867.0,
+    "minimum_verified_strength_volume_kg": 16057.0,
     "strength_blocks_with_missing_weights": 0,
     "readiness_latest": {
       "score": 21,
@@ -18998,19 +19216,19 @@
     "not_a_diagnosis": true
   },
   "report_audit": {
-    "checked_at": "2026-12-18T17:50:40.600182+01:00",
+    "checked_at": "2026-12-18T22:50:40.643265+01:00",
     "status": "ok",
     "sources": {
       "daily_summary.json": {
         "state": "ok",
-        "generated_at": "2026-12-18T17:49:40.965872+01:00",
+        "generated_at": "2026-12-18T22:49:37.836770+01:00",
         "age_hours": 0.02,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "garmin_status.json": {
         "state": "ok",
-        "generated_at": "2026-12-18T17:49:59.963322+01:00",
+        "generated_at": "2026-12-18T22:49:56.507277+01:00",
         "age_hours": 0.01,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit",
@@ -19024,28 +19242,28 @@
       },
       "data_quality.json": {
         "state": "ok",
-        "generated_at": "2026-12-18T17:50:23.051379+01:00",
+        "generated_at": "2026-12-18T22:50:22.911468+01:00",
         "age_hours": 0.0,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "advanced_analytics.json": {
         "state": "ok",
-        "generated_at": "2026-12-18T17:50:23.051379+01:00",
+        "generated_at": "2026-12-18T22:50:22.911468+01:00",
         "age_hours": 0.0,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "weekly_summary.json": {
         "state": "ok",
-        "generated_at": "2026-12-18T17:49:40.965872+01:00",
+        "generated_at": "2026-12-18T22:49:37.836770+01:00",
         "age_hours": 0.02,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "garmin_heart_rate.json": {
         "state": "ok",
-        "generated_at": "2026-12-18T17:49:59.963322+01:00",
+        "generated_at": "2026-12-18T22:49:56.507277+01:00",
         "age_hours": 0.01,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
@@ -19065,7 +19283,7 @@
         "measurement_note": "No verified per-sample timestamp in this audit"
       }
     },
-    "generation_skew_minutes": 0.7,
+    "generation_skew_minutes": 0.8,
     "flags": [],
     "chain_verification": "timestamps_only; GitHub Actions run conclusions not checked",
     "measurement_timestamp_verified": false
