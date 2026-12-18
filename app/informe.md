@@ -1,6 +1,6 @@
 # Informe matutino · 18/12/2026
 
-`GR-2026-12-18-0835-2b9011` · cita este identificador al reenviar el informe.
+`GR-2026-12-18-0938-3d3b65` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🔴 rojo — Prioriza recuperar.** RPE ≤ 4 · volumen 0–50 %.
 >
@@ -54,17 +54,13 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-17-2250-fb98bd (17/12 22:50):
-- **Decisión:** verde → **rojo**.
-- Oficial v2: 78 → 43 (-35).
-- Híbrido: 80 → 36 (-44).
-- Nueva noche registrada: HRV 54 → 57 ms, sueño 6,73 → 1,33 h, FC reposo 56 → 58 lpm.
-- Sesiones con RPE: 19 → 16.
+Frente al informe GR-2026-12-18-0835-2b9011 (18/12 08:35):
+- Sin cambios en los datos.
 
 ## Qué ha cambiado respecto a tu línea base
 
 - **HRV:** 57 ms esta noche (+8 % vs. base 53 ms); media de 7 días 58,1 ms, dentro de tu rango normal (48–59 ms).
-- **FC:** reposo 58 lpm (+2 vs. mediana 56); nocturna 60,9 lpm (-1,1).
+- **FC:** reposo 58 lpm (+2 vs. mediana 56); nocturna 61,0 lpm (-1,0).
 - **Sueño:** 1,33 h, puntuación 28; deuda 7,7 h en 3 noches frente a 7,5 h de necesidad.
 - **Estrés Garmin ayer:** 41 de media (tu mediana 33).
 
@@ -127,16 +123,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-18-0835-2b9011`
+- **Identificador del informe:** `GR-2026-12-18-0938-3d3b65`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-18-0830 · datos sincronizados a las 08:34
-- **Antigüedad:** fin del sueño hace 2,9 h ✓ · última HRV hace 2,9 h ✓ · última FC hace 5 min ✓ · último Body Battery hace 47 min ✓
+- **Ciclo:** 2026-12-18-0830 · datos sincronizados a las 09:37 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 4,0 h ✓ · última HRV hace 4,0 h ✓ · última FC hace 50 min ✓ · último Body Battery hace 1,8 h ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 16/16 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-18 08:35 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-18 09:38 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
