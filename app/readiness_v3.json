@@ -2,7 +2,7 @@
   "schema_version": 1,
   "app_version": "6.1.0",
   "model_version": "readiness-v3.2",
-  "generated_at": "2026-12-18T13:58:23.758560+01:00",
+  "generated_at": "2026-12-18T14:07:48.351246+01:00",
   "timezone": "Europe/Madrid",
   "date": "2026-12-18",
   "decision": {
@@ -61,7 +61,7 @@
         "version": "readiness-v3.2",
         "role": "sombra",
         "used_in_decision": true,
-        "score": 56.0,
+        "score": 54.0,
         "zone": "yellow",
         "state": "assessed",
         "confidence": "media",
@@ -98,7 +98,7 @@
     "date": "2026-12-18",
     "state": "assessed",
     "zone": "yellow",
-    "score": 56.0,
+    "score": 54.0,
     "confidence": "media",
     "data_confidence": {
       "level": "alta",
@@ -133,8 +133,8 @@
     "drivers": [
       {
         "component": "sleep",
-        "z": -2.4944444444444445,
-        "text": "Sueño 4,2 h, puntuación 53, deuda 4,8 h en 3 noches"
+        "z": -3.022222222222222,
+        "text": "Sueño 3,8 h, puntuación 43, deuda 5,3 h en 3 noches"
       },
       {
         "component": "load",
@@ -189,14 +189,14 @@
         "label": "FC en reposo y nocturna"
       },
       "sleep": {
-        "z": -2.4944444444444445,
-        "hours": 4.25,
-        "sleep_score": 53.0,
+        "z": -3.022222222222222,
+        "hours": 3.75,
+        "sleep_score": 43.0,
         "need_hours": 7.5,
-        "debt_hours": 4.8,
+        "debt_hours": 5.3,
         "debt_nights": 3,
         "context": "day_sleep",
-        "score": 43.8,
+        "score": 37.2,
         "weight": 0.25,
         "label": "Sueño"
       },
@@ -277,16 +277,16 @@
     "notes": []
   },
   "certificate": {
-    "generated_at": "2026-12-18T13:58:23.758560+01:00",
+    "generated_at": "2026-12-18T14:07:48.351246+01:00",
     "cycle": {
       "cycle_id": "2026-12-18-0830-post-sleep",
       "slot_at": "2026-12-18T08:30:00+01:00",
       "status": "ready",
       "verified_at": "2026-12-18T13:58:21.240599+01:00",
       "scheduled_cycle_today": true,
-      "data_newer_than_certified_cycle": false,
-      "data_synced_at": "2026-12-18T13:57:33.258682+01:00",
-      "note": null,
+      "data_newer_than_certified_cycle": true,
+      "data_synced_at": "2026-12-18T14:07:03.095538+01:00",
+      "note": "Datos de un Sync posterior al último ciclo programado (p. ej. manual): válidos, sin certificado de franja propio.",
       "chain": {
         "sync": {
           "run_id": 50299889943,
@@ -313,52 +313,52 @@
     "data_age": {
       "confirmed_sleep": {
         "measured_at": "2026-12-18T13:00:00+01:00",
-        "age_minutes": 58.0,
+        "age_minutes": 68.0,
         "state": "reciente",
         "basis": "fuente"
       },
       "sleep_hrv": {
         "measured_at": "2026-12-18T13:00:38+01:00",
-        "age_minutes": 58.0,
+        "age_minutes": 67.0,
         "state": "reciente",
         "basis": "fuente"
       },
       "heart_rate_live": {
-        "measured_at": "2026-12-18T13:40:00+01:00",
-        "age_minutes": 18.0,
+        "measured_at": "2026-12-18T13:58:00+01:00",
+        "age_minutes": 10.0,
         "state": "reciente",
         "basis": "fuente"
       },
       "body_battery_live": {
         "measured_at": "2026-12-18T13:03:00+01:00",
-        "age_minutes": 55.0,
+        "age_minutes": 65.0,
         "state": "reciente",
         "basis": "fuente"
       }
     },
     "rpe_source": {
-      "fetched_at": "2026-12-18T12:57:58.994411+00:00",
+      "fetched_at": "2026-12-18T13:07:25.346811+00:00",
       "latest_date": "2026-12-17",
       "rows_sha256": "80b0227f72d053ad",
-      "advanced_run_id": "50300022925"
+      "advanced_run_id": "50301592171"
     },
     "source_sha256": {
       "wellness.json": "8dea61ba326e6a65",
-      "garmin_hrv_timeline.json": "496347a12e0d35e0",
-      "garmin_sleep_history.json": "0eaf58188dafdeec",
-      "garmin_extended.json": "b13432ce79ce4a60",
-      "garmin_heart_rate.json": "489243b8744a0394",
-      "garmin_stress.json": "a5ba3f96e37f3edc",
-      "garmin_body_battery.json": "d577c6d0a2080cc1",
+      "garmin_hrv_timeline.json": "da6f52854ac5b8c4",
+      "garmin_sleep_history.json": "cce77fc413452eb5",
+      "garmin_extended.json": "fdcd074041407e09",
+      "garmin_heart_rate.json": "8896ca94050d5f04",
+      "garmin_stress.json": "83a484c994a9475d",
+      "garmin_body_battery.json": "77eca34b28404abd",
       "activities.json": "c5099b8ddb30f954",
-      "training_feedback.json": "aab9cde39e634b47",
+      "training_feedback.json": "62ea4488a997b7b5",
       "shift_calendar.json": "6b41614655c4830d",
-      "morning_sleep_status.json": "8e9857c1a85b564d",
-      "recovery_assessment.json": "dd1d0bd54ee248d9",
+      "morning_sleep_status.json": "947f2f6ef331c530",
+      "recovery_assessment.json": "4e9797d3ce397423",
       "report_ready.json": "44a0a2411870facf",
-      "garmin_hr_timeline.json": "5ee09513686d77c4",
-      "daily_summary.json": "f188a0d846ea80c4",
-      "workflow_health.json": "98de39790c502226",
+      "garmin_hr_timeline.json": "965a750c073645f2",
+      "daily_summary.json": "d3057266b5b10570",
+      "workflow_health.json": "b4213a42279f9ca3",
       "recovery.csv": "5e681679857b1cf7"
     },
     "consistency_v3_v2": {
@@ -375,31 +375,31 @@
           "ok": true
         },
         "sleep_hours": {
-          "v3": 4.25,
-          "v2": 4.25,
+          "v3": 3.75,
+          "v2": 3.75,
           "ok": true
         }
       }
     },
     "execution_health": {
       "status": "ok",
-      "checked_at": "2026-12-18T08:35:42.997560+01:00",
+      "checked_at": "2026-12-18T13:58:45.380661+01:00",
       "alerts": [
         {
           "code": "cron_missed_dispatch_recovered",
           "severity": "info",
           "slots": [
-            "2026-12-17T08:30:00+01:00",
             "2026-12-17T16:45:00+01:00",
-            "2026-12-17T22:45:00+01:00"
+            "2026-12-17T22:45:00+01:00",
+            "2026-12-18T08:30:00+01:00"
           ]
         }
       ],
       "missed_slots": [],
       "recovered_slots": [
-        "2026-12-17T08:30:00+01:00",
         "2026-12-17T16:45:00+01:00",
-        "2026-12-17T22:45:00+01:00"
+        "2026-12-17T22:45:00+01:00",
+        "2026-12-18T08:30:00+01:00"
       ]
     },
     "delivery": {
@@ -1303,7 +1303,7 @@
     },
     {
       "date": "2026-12-18",
-      "score": 56.0,
+      "score": 54.0,
       "zone": "yellow",
       "state": "assessed",
       "hrv_ms": 36.0,
@@ -1312,8 +1312,8 @@
       "hrv_high_ms": 58.9,
       "resting_hr": 58.0,
       "night_hr": 67.5,
-      "sleep_hours": 4.25,
-      "sleep_score": 53.0,
+      "sleep_hours": 3.75,
+      "sleep_score": 43.0,
       "load": 0.0,
       "srpe": null,
       "sessions": 0,
@@ -2272,7 +2272,7 @@
     "night_hr": "garmin_heart_rate",
     "resting_hr": "garmin_heart_rate",
     "sleep_hours": "garmin_sleep_history",
-    "sleep_score": "intervals_icu"
+    "sleep_score": "garmin_sleep_history"
   },
   "mode": "shadow",
   "mode_note": "Modelo experimental en paralelo: no sustituye recovery_assessment.json. La recomendación del día es decision.guidance (oficial/experimental, con el híbrido como salvaguarda de un nivel), no readiness.guidance.",

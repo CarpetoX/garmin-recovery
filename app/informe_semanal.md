@@ -1,6 +1,6 @@
 # Resumen semanal · 12/12–18/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-18-1358-5ca89f`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-18-1407-6436bf`)._
 
 ## En una frase
 
@@ -38,7 +38,7 @@ Monotonía 0,88 · strain 2005 · ACWR 1,04 · RPE registrado en 8/10 sesiones.
 |---|--:|--:|
 | HRV media | 55,4 ms | 51,4 ms |
 | FC en reposo media | 55,9 lpm | 54,7 lpm |
-| Sueño medio | 7,22 h | 7,10 h |
+| Sueño medio | 7,15 h | 7,10 h |
 
 HRV de 7 días hoy: 54,4 ms (rango normal 47,7–58,9 ms). Turnos: MT, TN.
 
