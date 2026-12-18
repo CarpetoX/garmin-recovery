@@ -1,27 +1,27 @@
-<!-- cycle_id: 2026-12-18-0830-post-sleep -->
+<!-- cycle_id: 2026-12-18-1645 -->
 **En breve:** hoy toca recuperar: sueño muy corto tras el turno de noche y recuperación oficial muy baja.
 🟢 Recuperación oficial 14/100, confianza alta.
 🌙 Sueño 3,75 h, puntuación 43.
-🏋️ Carga: 10 sesiones en 7 días, 143 (−18 % vs. semana previa).
+🏋️ Carga: 11 sesiones en 7 días, 158 (−10 % vs. semana previa).
 ❤️ Alerta: deuda de sueño de 5,3 h en 3 noches.
-Orientación: tras el turno de noche, descanso o movilidad y zona 2 suave (RPE máx. 4); sin WOD intensos.
+Orientación: hoy libre tras el turno de noche; movilidad o zona 2 suave (RPE ≤ 4) y a dormir.
 
-**Qué explica la puntuación.** Pesa sobre todo el sueño (3,75 h frente a 7,5 h de necesidad) y la forma (−36 %). La FC en reposo (58 lpm, +2 sobre tu mediana) y el estrés de ayer (41 vs. 33) suman algo. La HRV de hoy es 36 ms, pero la media de 7 días (54,4 ms) está dentro de tu rango normal (47,7–58,9). El modelo experimental, más permisivo (54, ámbar), aún no está validado: manda el más conservador (rojo).
+**Qué explica la puntuación.** El sueño (3,8 h frente a 7,5 h de necesidad) y la forma (−45 %) son lo que más pesa. La HRV de 7 días (54,4 ms) está en tu rango normal (47,7–58,9 ms); la FC en reposo, 58 lpm, está +2 sobre tu mediana, y el estrés de ayer fue 41 (mediana 33). El modelo experimental es más permisivo (53, ámbar), pero se aplica la decisión más conservadora: rojo.
 
-**Carga reciente.** 10 sesiones en 7 días, sRPE 2.272, monotonía 0,88. Última sesión dura: WOD de RPE 9 (17/12). Sensaciones: 0 de 14 días registradas.
+**Carga reciente.** 158 de carga en 11 sesiones, sRPE 2.272, monotonía 0,88. Hoy hubo un HIIT de 35 min (carga 15) sin RPE registrado. Además, 13 de 36 sesiones con RPE fueron ≥ 8 y hubo 5 dobles días duros.
 
-**Prioridades**
-1. **Sueño:** adelanta la hora de acostarte 30–45 min y haz siesta corta antes de un TN.
-2. **Intensidad:** 13 de 36 sesiones con RPE ≥ 8 (36 %) y 5 veces dos días duros seguidos; intercala RPE 5–6 y deja ≥ 48 h entre esfuerzos máximos.
-3. **Sensaciones:** anota fatiga, agujetas y ánimo cada mañana en Intervals.
+**3 prioridades**
+1. Sueño: recupera la deuda; acuéstate 30–45 min antes, sobre todo antes de un TN.
+2. Intensidad: intercala sesiones de RPE 5–6 y deja ≥ 48 h entre esfuerzos máximos.
+3. Registro: anota el RPE del HIIT y las sensaciones en Intervals (0 de 14 días).
 
-**Plan 7 días** (orientativo; manda la decisión del día)
-- vie 18: movilidad o descanso, RPE ≤ 4; prioriza dormir.
-- sáb 19 (libre): moderada, RPE 5–6.
+**Plan de 7 días**
+- vie 18: movilidad / zona 2 suave, RPE ≤ 4.
+- sáb 19: libre; moderada solo si el sueño se recupera.
 - dom 20 (MT): movilidad o descanso.
-- lun 21 (TN): moderada por la mañana.
+- lun 21 (TN): si entrenas, por la mañana y moderado.
 - mar 22: descanso, prioriza dormir.
-- mié 23: sesión exigente solo si el sueño se ha recuperado.
+- mié 23: libre; sesión exigente solo si la recuperación vuelve a verde/ámbar.
 - jue 24: moderada.
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico._
+_Herramienta de entrenamiento, no es un diagnóstico médico._
