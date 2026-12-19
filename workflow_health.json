@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-18T23:04:09.543446+01:00",
+  "checked_at": "2026-12-19T06:12:09.466170+01:00",
   "repository": "CarpetoX/garmin-recovery",
   "status": "ok",
   "workflows": {
@@ -7,7 +7,7 @@
       "last_completed_conclusion": "success",
       "last_completed_at": "2026-12-18T21:49:44Z",
       "last_success_at": "2026-12-18T22:49:44+01:00",
-      "last_success_age_hours": 0.24,
+      "last_success_age_hours": 7.37,
       "latest_run_url": "https://github.com/CarpetoX/garmin-recovery/actions/runs/50395496819",
       "latest_run_event": "workflow_dispatch"
     },
@@ -15,7 +15,7 @@
       "last_completed_conclusion": "success",
       "last_completed_at": "2026-12-18T21:50:10Z",
       "last_success_at": "2026-12-18T22:50:10+01:00",
-      "last_success_age_hours": 0.23,
+      "last_success_age_hours": 7.37,
       "latest_run_url": "https://github.com/CarpetoX/garmin-recovery/actions/runs/50395558835",
       "latest_run_event": "workflow_run"
     },
@@ -23,7 +23,7 @@
       "last_completed_conclusion": "success",
       "last_completed_at": "2026-12-18T21:50:31Z",
       "last_success_at": "2026-12-18T22:50:31+01:00",
-      "last_success_age_hours": 0.23,
+      "last_success_age_hours": 7.36,
       "latest_run_url": "https://github.com/CarpetoX/garmin-recovery/actions/runs/50395627600",
       "latest_run_event": "workflow_run"
     },
@@ -31,7 +31,7 @@
       "last_completed_conclusion": "success",
       "last_completed_at": "2026-12-18T21:50:54Z",
       "last_success_at": "2026-12-18T22:50:54+01:00",
-      "last_success_age_hours": 0.22,
+      "last_success_age_hours": 7.35,
       "latest_run_url": "https://github.com/CarpetoX/garmin-recovery/actions/runs/50395687797",
       "latest_run_event": "workflow_run"
     }
@@ -39,11 +39,18 @@
   "alerts": [
     {
       "severity": "info",
+      "code": "no_recent_successful_scheduled_run",
+      "workflow": "sync.yml",
+      "window_hours": 72,
+      "clarification": "data_recovered_by_dispatch; cron_still_unreliable"
+    },
+    {
+      "severity": "info",
       "code": "cron_missed_dispatch_recovered",
       "slots": [
-        "2026-12-17T22:45:00+01:00",
         "2026-12-18T08:30:00+01:00",
-        "2026-12-18T16:45:00+01:00"
+        "2026-12-18T16:45:00+01:00",
+        "2026-12-18T22:45:00+01:00"
       ],
       "dispatch_origin": "apps_script_hmac_verified",
       "dispatch_origin_verified": true,
@@ -51,9 +58,9 @@
       "evidence_level": "hmac_verified_in_run",
       "note": "Apps Script lanzó cada franja con firma verificada; solo falló el cron de GitHub, que es de respaldo.",
       "slots_apps_script_verified": [
-        "2026-12-17T22:45:00+01:00",
         "2026-12-18T08:30:00+01:00",
-        "2026-12-18T16:45:00+01:00"
+        "2026-12-18T16:45:00+01:00",
+        "2026-12-18T22:45:00+01:00"
       ],
       "dispatch_actor_interpretation_v292": "not_proven_manual; see origin_monitor_v292 for current cycle proof"
     }
@@ -65,9 +72,9 @@
     "matched": 0,
     "recovered_count": 3,
     "recovered": [
-      "2026-12-17T22:45:00+01:00",
       "2026-12-18T08:30:00+01:00",
-      "2026-12-18T16:45:00+01:00"
+      "2026-12-18T16:45:00+01:00",
+      "2026-12-18T22:45:00+01:00"
     ],
     "recovered_by_apps_script": [],
     "recovered_by_repository_dispatch_unverified": [],
@@ -75,9 +82,9 @@
     "recovered_by_unattributed": [],
     "dispatch_caller_verified": true,
     "cron_missed": [
-      "2026-12-17T22:45:00+01:00",
       "2026-12-18T08:30:00+01:00",
-      "2026-12-18T16:45:00+01:00"
+      "2026-12-18T16:45:00+01:00",
+      "2026-12-18T22:45:00+01:00"
     ],
     "uncovered": [],
     "missed": [],
@@ -99,9 +106,9 @@
     "effective_date": "2026-10-10",
     "note": "repository_dispatch is compatible with Apps Script but sender unverified; workflow_dispatch caller unverified; only schedule confirms GitHub cron.",
     "recovered_by_apps_script_verified": [
-      "2026-12-17T22:45:00+01:00",
       "2026-12-18T08:30:00+01:00",
-      "2026-12-18T16:45:00+01:00"
+      "2026-12-18T16:45:00+01:00",
+      "2026-12-18T22:45:00+01:00"
     ],
     "dispatch_classification_v292": "workflow_dispatch_without_proof_is_unattributed_not_manual",
     "legacy_recovered_by_manual_meaning": "unattributed_workflow_dispatch_events_not_confirmed_human_actions",
@@ -111,13 +118,13 @@
     "state": "ready",
     "cycle_id": "2026-12-18-2245",
     "last_verified_at": "2026-12-18T22:50:43.878501+01:00",
-    "age_hours": 0.22,
+    "age_hours": 7.36,
     "last_sync_run_id": 50395496819,
     "report_delivered": "not_verified"
   },
   "pipeline_progress": {
     "state": "ready",
-    "age_minutes": 14.8,
+    "age_minutes": 442.8,
     "sync_run_id": 50395496819,
     "current_stage": null,
     "stages": {
@@ -153,7 +160,7 @@
   },
   "operational_quality_v28": {
     "version": "2.8",
-    "checked_at": "2026-12-18T23:04:09.543446+01:00",
+    "checked_at": "2026-12-19T06:12:09.466170+01:00",
     "observation_scope": "monitor_bounded_lookback; not 7d_or_28d_slo",
     "schedule_state": "recovered_without_automatic_cron_proof",
     "due_observed": 3,
@@ -184,7 +191,7 @@
   },
   "origin_monitor_v292": {
     "version": "2.9.2",
-    "checked_at": "2026-12-18T22:04:17.805808+00:00",
+    "checked_at": "2026-12-19T05:12:19.072210+00:00",
     "cycle_id": "2026-12-18-2245",
     "origin": {
       "source": "apps_script_backup",
@@ -207,7 +214,7 @@
   },
   "report_status_v34": {
     "version": "3.4",
-    "checked_at": "2026-12-18T23:04:17.993901+01:00",
+    "checked_at": "2026-12-19T06:12:19.211412+01:00",
     "scheduled_slots": {
       "state": "recovered",
       "due_matured_count": 3,
@@ -252,10 +259,8 @@
       "note": "GitHub JSON publication, not ChatGPT message delivery."
     },
     "post_sleep": {
-      "state": "supplement_data_ready_once",
-      "supplement_ids": [
-        "2026-12-18-0830-post-sleep"
-      ],
+      "state": "no_post_sleep_supplement",
+      "supplement_ids": [],
       "duplicate_certificate_ids": [],
       "orphan_certificate_ids": [],
       "invalid_certificate_ids": [],
@@ -272,10 +277,10 @@
   },
   "monitor_v297": {
     "version": "2.9.7",
-    "checked_at": "2026-12-18T23:04:19.412962+01:00",
+    "checked_at": "2026-12-19T06:12:20.758124+01:00",
     "cycle_id": "2026-12-18-2245",
     "current_cycle": {
-      "state": "verified_ready",
+      "state": "needs_attention",
       "data_ready_verified": true,
       "exact_chain_verified": true,
       "origin": "apps_script_signed_verified",
@@ -295,9 +300,11 @@
     "historical_alerts": {
       "base_monitor_status": "ok",
       "prior_or_unattributed_alert_codes": [
+        "no_recent_successful_scheduled_run"
+      ],
+      "current_slot_alert_codes": [
         "cron_missed_dispatch_recovered"
       ],
-      "current_slot_alert_codes": [],
       "prior_alerts_not_automatically_resolved": true,
       "verified_recovered_incidents": null,
       "consecutive_automatic_successes": null,
