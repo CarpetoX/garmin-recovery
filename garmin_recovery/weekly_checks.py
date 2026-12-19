@@ -1,7 +1,8 @@
 """V9.29: vigilancia semanal del entrenamiento con las reglas acordadas con el atleta.
 
-* ``balance``: series de fuerza por patrón (empuje, tirón, rodilla, bisagra, olímpicos) en 7 y 28 días, sesiones
-  aeróbicas de 20 min o más en 7 días y avisos si el tirón se queda muy por debajo del empuje o falta la zona 2.
+* ``balance``: series de fuerza por patrón (empuje, tirón, rodilla, bisagra, olímpicos) en 7 y 28 días y, para el
+  equilibrio, repeticiones de fuerza + WOD (V9.32); sesiones aeróbicas de 20 min o más en 7 días; avisos si el tirón
+  se queda muy por debajo del empuje o falta la zona 2. Olímpicos: solo barra; mancuernas y kettlebell, a tirón.
 * ``deload``: los criterios del atleta para adelantar la descarga (contexto del 19/12/2026): varios días con
   HRV < 50 ms, FC en reposo > 58 lpm o la decisión en ámbar/rojo fuera de los días post-TN, o molestias nuevas.
 * ``grip``: repeticiones con agarre exigente (tirones gimnásticos, snatch/swing/peso muerto, olímpicos y tirones de
@@ -32,6 +33,76 @@ GRIP_RE = re.compile(r"chest|pull|muscle|toes|t2b|ttb|snatch|swing|deadlift|peso
 GRIP_ZONES = re.compile(r"antebrazo|codo|mu[ñn]eca|mano", re.I)
 
 
+# V9.32: clasificación de los movimientos de los WOD (claves de performed.totals o nombres). Orden = prioridad.
+WOD_SKIP = re.compile(r"^du$|burpee|run|carrera|row_?m|row_?cal|remo_?(m|cal)|ski|bike|echo|assault|du_|double|single|"
+                      r"calor|_m$|_cal$|volume|distance|jump_rope|comba", re.I)
+WOD_RULES = [
+    (re.compile(r"(db|dumbbell|mancuerna|kb|kettlebell).*clean.*(s2oh|jerk|press)|clean_?(and_?)?jerk.*(db|dumbbell)", re.I),
+     ("tiron", "empuje")),
+    (re.compile(r"(db|dumbbell|mancuerna|kb|kettlebell|devil).*(snatch|clean|high_?pull)|devil|sdhp|high_?pull", re.I), ("tiron",)),
+    (re.compile(r"thruster", re.I), ("rodilla", "empuje")),
+    (re.compile(r"snatch|clean|jerk", re.I), ("olimpico",)),
+    (re.compile(r"deadlift|peso_?muerto|swing|rdl|good_?morning", re.I), ("bisagra",)),
+    (re.compile(r"chest|c2b|pull_?up|muscle|bmu|ring_?row|rope|cuerda|dominad|remo_con", re.I), ("tiron",)),
+    (re.compile(r"hspu|handstand|push_?up|flexion|push_?press|s2oh|shoulder|dip|fondos|wall_?walk|press", re.I), ("empuje",)),
+    (re.compile(r"squat|sentadilla|lunge|zancada|step|wall_?ball|box|pistol", re.I), ("rodilla",)),
+    (re.compile(r"toes|t2b|ttb|sit_?up|v_?sit|plank|plancha|ghd|abdom", re.I), ("core",)),
+]
+
+
+def wod_groups(movement: str) -> tuple:
+    m = str(movement or "").strip().lower().replace(" ", "_").replace("-", "_")
+    if not m or WOD_SKIP.search(m):
+        return ()
+    for rx, groups in WOD_RULES:
+        if rx.search(m):
+            return groups
+    return ("otro",)
+
+
+def _totals(detail) -> list[dict]:
+    out = []
+    if isinstance(detail, dict):
+        for k, v in detail.items():
+            if k == "totals" and isinstance(v, dict):
+                out.append(v)
+            else:
+                out += _totals(v)
+    elif isinstance(detail, list):
+        for x in detail:
+            out += _totals(x)
+    return out
+
+
+def wod_rows(crossfit: dict) -> list[dict]:
+    """Repeticiones de cada movimiento de los WOD: de ``performed.totals`` (registro completo) y, si un WOD no los
+    tiene, de la lista resumida ``training_extensions.metcon_exposure``."""
+    rows, with_totals = [], set()
+    for a in (crossfit or {}).get("activities") or []:
+        day = _d(a.get("date"))
+        for b in a.get("manual_blocks") or []:
+            dj = b.get("detail_json") or {}
+            if not isinstance(dj, dict) or dj.get("type") not in ("metcon", "mixed_strength"):
+                continue
+            for tot in _totals(dj):
+                for k, v in tot.items():
+                    n = _num(v)
+                    if not str(k).endswith("_reps") or not n:
+                        continue
+                    mov = str(k)[:-5]
+                    rows.append({"date": day, "movement": mov, "groups": wod_groups(mov), "reps": int(n)})
+                    with_totals.add(str(a.get("activity_id")))
+    entries = (((crossfit or {}).get("training_extensions") or {}).get("metcon_exposure") or {}).get("entries") or []
+    for e in entries:
+        if str(e.get("activity_id")) in with_totals:
+            continue
+        n = _num(e.get("verified_reps"))
+        if n:
+            rows.append({"date": _d(e.get("date")), "movement": e.get("movement"), "groups": wod_groups(e.get("movement")),
+                         "reps": int(n)})
+    return [r for r in rows if r["date"]]
+
+
 def _d(s):
     try:
         return date.fromisoformat(str(s)[:10])
@@ -53,6 +124,10 @@ def group(name: str, root: str | Path = ".") -> str:
     low = str(name or "").lower()
     if "femoral" in low or p == "bisagra":
         return "bisagra"
+    # V9.32: «olímpicos» solo con barra (y complex con barra); con mancuerna o kettlebell, snatch/clean son tirón
+    if "mancuerna" in p or re.search(r"\b(db|dumbbell|mancuerna|kb|kettlebell)\b", low):
+        if re.search(r"snatch|clean|high pull", low) or p.startswith("olímpico") or p.startswith("olimpico"):
+            return "tiron"
     if p.startswith("empuje") or p == "accesorio pecho":
         return "empuje"
     if p.startswith("tirón") or p.startswith("tiron"):
@@ -106,17 +181,28 @@ def strength_rows(crossfit: dict, root: str | Path = ".") -> list[dict]:
 
 
 def balance(crossfit: dict, activities: list, today: str, root: str | Path = ".") -> dict:
+    """Series de fuerza por patrón y, para el equilibrio, repeticiones de fuerza + WOD (V9.32)."""
     t = _d(today)
     rows = strength_rows(crossfit, root)
+    wods = wod_rows(crossfit)
 
     def tally(days):
         since = t - timedelta(days=days - 1)
-        out: dict = {}
+        sets: dict = {}
+        reps = {"fuerza": {}, "wod": {}, "total": {}}
         for r in rows:
             if since <= r["date"] <= t:
-                out[r["group"]] = out.get(r["group"], 0) + r["sets"]
-        return out
-    w7, w28 = tally(7), tally(28)
+                sets[r["group"]] = sets.get(r["group"], 0) + r["sets"]
+                reps["fuerza"][r["group"]] = reps["fuerza"].get(r["group"], 0) + r["reps"]
+        for r in wods:
+            if since <= r["date"] <= t:
+                for g in r["groups"]:
+                    reps["wod"][g] = reps["wod"].get(g, 0) + r["reps"]
+        for part in ("fuerza", "wod"):
+            for g, n in reps[part].items():
+                reps["total"][g] = reps["total"].get(g, 0) + n
+        return sets, reps
+    (w7, r7), (w28, r28) = tally(7), tally(28)
     since7 = t - timedelta(days=6)
     aerobic = []
     for a in activities or []:
@@ -129,18 +215,27 @@ def balance(crossfit: dict, activities: list, today: str, root: str | Path = "."
         if d and since7 <= d <= t and any((b.get("detail_json") or {}).get("type") == "aerobic" for b in a.get("manual_blocks") or []):
             if not any(x["date"] == d.isoformat() for x in aerobic):
                 aerobic.append({"date": d.isoformat(), "type": "aerobic (hoja)", "minutes": None})
-    push, pull = w28.get("empuje", 0), w28.get("tiron", 0)
+    push, pull = r28["total"].get("empuje", 0), r28["total"].get("tiron", 0)
     ratio = round(pull / push, 2) if push else None
     alerts = []
-    if push >= 10 and (ratio or 0) < PULL_PUSH_MIN:
-        alerts.append(f"En 28 días: {pull} series de tirón por {push} de empuje. "
+    if push >= 50 and (ratio or 0) < PULL_PUSH_MIN:
+        alerts.append(f"En 28 días, contando fuerza y WOD: {pull} repeticiones de tirón por {push} de empuje. "
                       "Añade tirón estricto (remo con apoyo, jalón, chin-up) en cada día de fuerza.")
     if not aerobic:
         alerts.append("Ninguna sesión aeróbica de 20 min o más en los últimos 7 días: una de zona 2 (30–40 min, "
                       "remo, bici o caminar rápido) ayuda a recuperar.")
-    return {"series_7d": w7, "series_28d": w28, "tiron_empuje_28d": ratio, "aerobicas_7d": aerobic,
-            "avisos": alerts, "nota": "Series de fuerza registradas en la hoja (sin la barra vacía). Los tirones de "
-                                       "los metcons cuentan aparte, en la carga de agarre."}
+    obs = []
+    s_push, s_pull = w28.get("empuje", 0), w28.get("tiron", 0)
+    if s_push >= 10 and s_pull < PULL_PUSH_MIN * s_push and pull >= PULL_PUSH_MIN * push:
+        obs.append(f"En las series de fuerza el tirón es bajo ({s_pull} series frente a {s_push} de empuje en 28 días): "
+                   "tu tirón llega sobre todo de los WOD, gimnástico y con agarre. Algo de tirón estricto con apoyo "
+                   "reparte mejor la carga del antebrazo.")
+    return {"observaciones": obs, "series_7d": w7, "series_28d": w28, "reps_7d": r7, "reps_28d": r28, "tiron_empuje_28d": ratio,
+            "aerobicas_7d": aerobic, "avisos": alerts,
+            "nota": ("Equilibrio en repeticiones de fuerza (series registradas, sin la barra vacía) más las de los WOD. "
+                     "Olímpicos: solo con barra; snatch y clean con mancuerna o kettlebell cuentan como tirón; los que "
+                     "mezclan dos patrones (clean + shoulder to overhead, thruster) cuentan en los dos. Burpees, "
+                     "carrera, remo, bici y comba no entran.")}
 
 
 def _zones_on(entry) -> list[str]:
@@ -199,11 +294,9 @@ def deload(trend: list, survey: list, today: str) -> dict:
 def grip(crossfit: dict, survey: list, today: str, root: str | Path = ".") -> dict:
     t = _d(today)
     per_day: dict = {}
-    entries = (((crossfit or {}).get("training_extensions") or {}).get("metcon_exposure") or {}).get("entries") or []
-    for e in entries:
-        d = _d(e.get("date"))
-        if d and GRIP_RE.search(str(e.get("movement") or "")):
-            per_day[d] = per_day.get(d, 0) + int(_num(e.get("verified_reps")) or 0)
+    for r in wod_rows(crossfit):  # V9.32: del registro completo del WOD
+        if set(r["groups"]) & {"tiron", "bisagra", "olimpico"} or re.search(r"toes|t2b|ttb", str(r["movement"]), re.I):
+            per_day[r["date"]] = per_day.get(r["date"], 0) + r["reps"]
     for r in strength_rows(crossfit, root):
         if r["group"] in ("tiron", "olimpico") or (r["group"] == "bisagra" and "femoral" not in str(r["name"]).lower()):
             per_day[r["date"]] = per_day.get(r["date"], 0) + r["reps"]
@@ -222,8 +315,8 @@ def grip(crossfit: dict, survey: list, today: str, root: str | Path = ".") -> di
     elif high:
         aviso = f"Agarre alto: {last7} repeticiones en 7 días frente a {mean_prev} de media semanal."
     return {"reps_7d": last7, "media_3_semanas": mean_prev, "semanas_previas": prev, "molestias": zonas, "aviso": aviso,
-            "nota": "Repeticiones de tirones gimnásticos, snatch/swing/peso muerto y olímpicos de los metcons, más los "
-                    "tirones, peso muerto y olímpicos de fuerza. Solo lo registrado."}
+            "nota": "Repeticiones de los WOD con agarre (tirones gimnásticos, snatch y clean con mancuerna, swing, peso "
+                    "muerto, olímpicos, toes to bar) más los tirones, peso muerto y olímpicos de fuerza. Solo lo registrado."}
 
 
 def analyze(root: str | Path, result: dict, crossfit: dict | None = None) -> dict:

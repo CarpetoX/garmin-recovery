@@ -210,9 +210,10 @@ def weekly_message(root: Path, now: datetime | None = None) -> dict | None:
         lines.append(txt + f"; {cur['rpe_8_o_mas']} con RPE ≥ 8.")
     crossfit = _read(root / "crossfit_insights.json")
     w = weekly_checks.analyze(root, result, crossfit)
-    s7 = w["equilibrio"]["series_7d"]
-    lines.append(f"Series: empuje {s7.get('empuje', 0)}, tirón {s7.get('tiron', 0)}, pierna {s7.get('rodilla', 0)}, "
-                 f"bisagra {s7.get('bisagra', 0)}; aeróbicas de 20 min o más: {len(w['equilibrio']['aerobicas_7d'])}.")
+    r7 = (w["equilibrio"].get("reps_7d") or {}).get("total") or {}
+    lines.append(f"Repeticiones (fuerza + WOD): tirón {r7.get('tiron', 0)}, empuje {r7.get('empuje', 0)}, "
+                 f"pierna {r7.get('rodilla', 0)}, bisagra {r7.get('bisagra', 0)}; aeróbicas de 20 min o más: "
+                 f"{len(w['equilibrio']['aerobicas_7d'])}.")
     try:
         from .pr_records import load as _lr
         monday = (datetime.fromisoformat(today) - timedelta(days=datetime.fromisoformat(today).weekday())).date().isoformat()

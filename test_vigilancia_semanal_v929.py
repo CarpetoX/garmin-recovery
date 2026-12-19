@@ -34,7 +34,8 @@ class Balance(unittest.TestCase):
             act(day(40), [{"name": "remo isolateral", "sets": [{"reps": 10}] * 10}])]}
         b = wc.balance(cf, [], TODAY, ROOT)
         self.assertEqual(b["series_28d"], {"empuje": 12, "tiron": 2, "bisagra": 1})
-        self.assertTrue(any("2 series de tirón por 12 de empuje" in a for a in b["avisos"]))
+        self.assertEqual(b["reps_28d"]["total"], {"empuje": 60, "tiron": 20, "bisagra": 10})
+        self.assertTrue(any("20 repeticiones de tirón por 60 de empuje" in a for a in b["avisos"]))
         self.assertTrue(any("aeróbica" in a for a in b["avisos"]))
 
     def test_aerobic_from_activities_or_sheet(self):
@@ -44,6 +45,26 @@ class Balance(unittest.TestCase):
         self.assertEqual([a["type"] for a in b["aerobicas_7d"]], ["Rowing"])
         b2 = wc.balance({"activities": [act(day(3), [], typ="aerobic")]}, [], TODAY, ROOT)
         self.assertEqual(len(b2["aerobicas_7d"]), 1)
+
+
+class WodBalance(unittest.TestCase):
+    def test_wod_reps_count_and_dumbbells_are_not_olympic(self):
+        wod = {"type": "metcon", "performed": {"totals": {"chest_to_bar_reps": 50, "db_snatch_reps": 30,
+               "db_hang_clean_s2oh_reps": 20, "hspu_reps": 40, "thruster_reps": 10, "power_snatch_reps": 15,
+               "burpee_over_bar_reps": 36, "run_m": 1200, "du_reps": 100}}}
+        cf = {"activities": [{"date": day(1), "activity_id": "i1", "manual_blocks": [{"detail_json": wod}]}],
+              "training_extensions": {"metcon_exposure": {"entries": [
+                  {"date": day(1), "activity_id": "i1", "movement": "chest to bar", "verified_reps": 50},  # ya en totals
+                  {"date": day(2), "activity_id": "i2", "movement": "pull-up", "verified_reps": 12}]}}}
+        r = wc.balance(cf, [], TODAY, ROOT)["reps_7d"]["wod"]
+        self.assertEqual(r, {"tiron": 112, "empuje": 70, "rodilla": 10, "olimpico": 15})
+
+    def test_strength_dumbbell_snatch_is_pull(self):
+        self.assertEqual(wc.group("dumbbell snatch", ROOT), "tiron")
+        self.assertEqual(wc.group("power snatch", ROOT), "olimpico")
+        self.assertEqual(wc.wod_groups("devil press alterno con mancuerna"), ("tiron",))
+        self.assertEqual(wc.wod_groups("squat clean"), ("olimpico",))
+        self.assertEqual(wc.wod_groups("burpee over DB"), ())
 
 
 class Deload(unittest.TestCase):
@@ -116,6 +137,7 @@ class Weekly(unittest.TestCase):
         m = notify.weekly_message(ROOT)
         self.assertEqual(m["title"], "Resumen de la semana")
         low = m["message"].lower()
+        self.assertIn("Repeticiones (fuerza + WOD)", m["message"])
         for word in ("hrv", "lpm", " ms", "sueño"):
             self.assertNotIn(word, low)
         self.assertLessEqual(len(m["actions"]), 3)
