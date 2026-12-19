@@ -1,6 +1,6 @@
 # Garmin Recovery · Cierre nocturno
 
-Sábado, 19 de diciembre de 2026 · 22:44 · `GR-2026-12-19-2244-74e09b`
+Sábado, 19 de diciembre de 2026 · 23:01 · `GR-2026-12-19-2301-1710f2`
 
 ```cards
 Decisión|Entrenar con control|RPE máx. 7|yellow
@@ -34,7 +34,7 @@ Carga 7 días|13 sesiones|sRPE 3001|unavailable
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-La calidad describe los datos disponibles, no el software. No se han incorporado mediciones posteriores al ciclo.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (23:00), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
@@ -152,7 +152,7 @@ Cobertura histórica fusionada (días con dato de 28):
 ### Estrés y Body Battery
 
 - Estrés medio: 33, máximo 90.
-- Body Battery: último valor 28/100, medido a las 21:06 (hace 1 h 39 min: no es una medición nueva).
+- Body Battery: último valor 28/100, medido a las 21:06 (hace 1 h 55 min: no es una medición nueva).
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 29,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -376,8 +376,8 @@ Reglas explícitas sobre tus últimos 28 días, sin IA. Son criterios generales 
 - ✅ **Fuerza.** Mejor valor registrado en 28 días: peso muerto 198 kg; sentadilla trasera 185 kg; sentadilla con safety bar 172 kg. Es un mínimo estimado (Epley sin RIR) o la carga máxima declarada: solo se comparan series con las mismas repeticiones.
 - ✅ **Registro.** Sensaciones registradas en 11 de los últimos 14 días (encuesta: 11; Intervals: 0). Las sensaciones son el contraste más barato frente a los números del reloj: sin ellas, la app solo ve la parte objetiva. Además: 0 sesiones de 28 días sin RPE y HRV con dato en 14 de 14 días.
 - 🔴 **Descarga.** Se cumplen tus criterios para adelantar la descarga: molestias nuevas: Antebrazo izquierdo (18/12). Se valora adelantar la descarga si en 3 de los últimos 5 días la HRV está por debajo de 50 ms, la FC en reposo por encima de 58 lpm o la decisión en ámbar/rojo fuera de los días post-TN, o si aparecen molestias nuevas (moderadas o más en una zona que no se había marcado en las 2 semanas previas).
-- ⚠️ **Equilibrio de patrones.** Series de fuerza en 28 días: empuje 74, tirón 20, rodilla 119, bisagra 45, olímpicos 54; sesiones aeróbicas de 20 min o más en 7 días: 0. Series de fuerza registradas en la hoja (sin la barra vacía). Los tirones de los metcons cuentan aparte, en la carga de agarre.
-- ⚠️ **Carga de agarre.** Agarre alto: 458 repeticiones en 7 días frente a 258 de media semanal, con molestias de antebrazo, codo o muñeca en las últimas 2 semanas. Baja el volumen de tirón gimnástico y agarre. Repeticiones de tirones gimnásticos, snatch/swing/peso muerto y olímpicos de los metcons, más los tirones, peso muerto y olímpicos de fuerza. Solo lo registrado.
+- ⚠️ **Equilibrio de patrones.** Repeticiones en 28 días, fuerza + WOD: tirón 785, empuje 1069, pierna 1463, bisagra 597, olímpicos con barra 326; sesiones aeróbicas de 20 min o más en 7 días: 0. Equilibrio en repeticiones de fuerza (series registradas, sin la barra vacía) más las de los WOD. Olímpicos: solo con barra; snatch y clean con mancuerna o kettlebell cuentan como tirón; los que mezclan dos patrones (clean + shoulder to overhead, thruster) cuentan en los dos. Burpees, carrera, remo, bici y comba no entran.
+- ⚠️ **Carga de agarre.** Agarre alto: 526 repeticiones en 7 días frente a 331 de media semanal, con molestias de antebrazo, codo o muñeca en las últimas 2 semanas. Baja el volumen de tirón gimnástico y agarre. Repeticiones de los WOD con agarre (tirones gimnásticos, snatch y clean con mancuerna, swing, peso muerto, olímpicos, toes to bar) más los tirones, peso muerto y olímpicos de fuerza. Solo lo registrado.
 
 ### Constancia semanal (últimas 4 semanas)
 
@@ -436,4 +436,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟡 E
 
 ---
 
-Traza: cierre nocturno · ciclo 2026-12-19-2245 · generado 19/12/2026 22:44 Europe/Madrid · certificado READY · sync_run_id 50543438461.
+Traza: cierre nocturno · ciclo 2026-12-19-2245 · generado 19/12/2026 23:01 Europe/Madrid · certificado READY · sync_run_id 50543438461.
