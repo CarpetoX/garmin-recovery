@@ -13,7 +13,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from statistics import mean, median, pstdev
 
-from . import shift_calendar, sleep_need, week_plan, weekly_compare
+from . import sensations, shift_calendar, sleep_need, week_plan, weekly_compare
 from .config import DEFAULTS
 
 NEED = DEFAULTS["sleep_need_hours"]
@@ -232,21 +232,28 @@ def _strength(crossfit):
 
 
 def _logging(root, trend, sessions, today):
-    rows = [r for r in _csv(root, "daily.csv") if r.get("date", "") <= today][-14:]
+    """Constancia del registro. V9.21: cuenta la encuesta del chat (``sensaciones_registro.json``) además de Intervals."""
+    start = (date.fromisoformat(today) - timedelta(days=13)).isoformat()
+    rows = [r for r in _csv(root, "daily.csv") if start <= r.get("date", "") <= today]
     fields = ("soreness", "fatigue", "stress_subjective", "mood", "motivation")
-    filled = sum(1 for r in rows if any((r.get(f) or "").strip() for f in fields))
+    icu_days = {r["date"] for r in rows if any((r.get(f) or "").strip() for f in fields)}
+    survey_days = {d for d in sensations.by_date(sensations.load(root), today) if start <= d <= today}
+    filled = len(icu_days | survey_days)
     no_rpe = sum(1 for s in sessions if s.get("removed") in (0, "0", None, False) and _num(s.get("rpe")) is None
                  and not s.get("rpe_na")  # técnica y calentamientos no llevan RPE
                  and (s.get("date") or "") >= (date.fromisoformat(today) - timedelta(days=27)).isoformat())
     hrv_days = sum(1 for t in trend[-14:] if _num(t.get("hrv_ms")) is not None)
-    obs = f"Sensaciones (fatiga, agujetas, estrés, ánimo, motivación) registradas en {filled} de los últimos {len(rows)} días."
+    obs = (f"Sensaciones registradas en {filled} de los últimos 14 días "
+           f"(encuesta: {len(survey_days)}; Intervals: {len(icu_days)}).")
     extra = f"Además: {no_rpe} sesiones de 28 días sin RPE y HRV con dato en {hrv_days} de 14 días."
     why = "Las sensaciones son el contraste más barato frente a los números del reloj: sin ellas, la app solo ve la parte objetiva."
-    f = _finding("logging", "Registro de sensaciones", 2, obs, why, "Apunta cada mañana en Intervals 1–5 de fatiga, agujetas y ánimo (20 segundos).", obs)
-    if rows and filled == 0:
-        f["extra"] = extra
-        return f
-    if no_rpe:
+    if (rows or survey_days) and filled == 0:
+        f = _finding("logging", "Registro de sensaciones", 2, obs, why,
+                     "Haz la encuesta de sensaciones (un minuto) cada día que entrenes.", obs)
+    elif filled and filled < 7:
+        f = _finding("logging", "Registro de sensaciones", 1, obs, why,
+                     "Haz la encuesta también los días que no entrenes, para tener con qué comparar.", obs)
+    elif no_rpe:
         f = _finding("logging", "Registro de RPE", 1, obs, why, "Completa el RPE de las sesiones pendientes.", obs)
     else:
         f = _finding("logging", "Registro", 0, obs, why, "Sigue así.", obs)
@@ -346,7 +353,7 @@ def to_markdown(a: dict) -> str:
     L.append(f"1. **Hoy:** respeta la decisión del día ({a.get('label') or '—'}, RPE máx. {_f(rpe)}).")
     L.append("2. **Esfuerzos máximos:** como mucho 2–3 sesiones de RPE ≥ 8 en la semana y separadas ≥ 48 h.")
     L.append("3. **Sueño:** suma 30–45 min cada noche en lugar de una sola noche larga; antes de un turno de noche, siesta corta.")
-    L.append("4. **Registro:** fatiga, agujetas y ánimo cada mañana en Intervals; RPE de cada sesión el mismo día.")
+    L.append("4. **Registro:** la encuesta de sensaciones cada día que entrenes y el RPE de cada sesión el mismo día.")
     L.append("5. **Reevaluación:** dentro de 7 días compara tu HRV media y tu FC en reposo con la referencia de 28 días.")
     L.append("\n_Los puntos 2 y 3 son criterios generales de entrenamiento y descanso, no una prescripción personalizada._")
     return "\n".join(L) + "\n"
