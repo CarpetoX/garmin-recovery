@@ -38,16 +38,20 @@ WOD_SKIP = re.compile(r"^du$|run|carrera|row_?m|row_?cal|remo_?(m|cal)|ski|bike|
                       r"calor|_m$|_cal$|volume|distance|jump_rope|comba", re.I)
 WOD_RULES = [
     (re.compile(r"burpee", re.I), ("empuje",)),  # V9.33: todas las variantes llevan flexión (regla del atleta)
+    # V9.34, reglas del atleta: devil press = tirón + empuje; wall ball = pierna + empuje; toes to bar = core + tirón
+    (re.compile(r"devil", re.I), ("tiron", "empuje")),
+    (re.compile(r"wall_?ball", re.I), ("rodilla", "empuje")),
+    (re.compile(r"toes|t2b|ttb", re.I), ("core", "tiron")),
     (re.compile(r"(db|dumbbell|mancuerna|kb|kettlebell).*clean.*(s2oh|jerk|press)|clean_?(and_?)?jerk.*(db|dumbbell)", re.I),
      ("tiron", "empuje")),
-    (re.compile(r"(db|dumbbell|mancuerna|kb|kettlebell|devil).*(snatch|clean|high_?pull)|devil|sdhp|high_?pull", re.I), ("tiron",)),
+    (re.compile(r"(db|dumbbell|mancuerna|kb|kettlebell).*(snatch|clean|high_?pull)|sdhp|high_?pull", re.I), ("tiron",)),
     (re.compile(r"thruster", re.I), ("rodilla", "empuje")),
     (re.compile(r"snatch|clean|jerk", re.I), ("olimpico",)),
     (re.compile(r"deadlift|peso_?muerto|swing|rdl|good_?morning", re.I), ("bisagra",)),
     (re.compile(r"chest|c2b|pull_?up|muscle|bmu|ring_?row|rope|cuerda|dominad|remo_con", re.I), ("tiron",)),
     (re.compile(r"hspu|handstand|push_?up|flexion|push_?press|s2oh|shoulder|dip|fondos|wall_?walk|press", re.I), ("empuje",)),
     (re.compile(r"squat|sentadilla|lunge|zancada|step|wall_?ball|box|pistol", re.I), ("rodilla",)),
-    (re.compile(r"toes|t2b|ttb|sit_?up|v_?sit|plank|plancha|ghd|abdom", re.I), ("core",)),
+    (re.compile(r"sit_?up|v_?sit|plank|plancha|ghd|abdom", re.I), ("core",)),
 ]
 
 
@@ -177,7 +181,10 @@ def strength_rows(crossfit: dict, root: str | Path = ".") -> list[dict]:
             for name, sets in _exercises(b.get("detail_json")):
                 n, reps = _set_count(sets)
                 if n:
-                    rows.append({"date": day, "name": name, "group": group(name, root), "sets": n, "reps": reps})
+                    g = group(name, root)
+                    # V9.34: combinados (thruster, wall ball, devil press) y core (toes to bar) como en los WOD
+                    groups = (wod_groups(name) or (g,)) if g in ("combinado", "core", "otro") else (g,)
+                    rows.append({"date": day, "name": name, "group": g, "groups": groups, "sets": n, "reps": reps})
     return [r for r in rows if r["date"]]
 
 
@@ -193,8 +200,9 @@ def balance(crossfit: dict, activities: list, today: str, root: str | Path = "."
         reps = {"fuerza": {}, "wod": {}, "total": {}}
         for r in rows:
             if since <= r["date"] <= t:
-                sets[r["group"]] = sets.get(r["group"], 0) + r["sets"]
-                reps["fuerza"][r["group"]] = reps["fuerza"].get(r["group"], 0) + r["reps"]
+                for g in r.get("groups") or (r["group"],):
+                    sets[g] = sets.get(g, 0) + r["sets"]
+                    reps["fuerza"][g] = reps["fuerza"].get(g, 0) + r["reps"]
         for r in wods:
             if since <= r["date"] <= t:
                 for g in r["groups"]:
@@ -298,7 +306,8 @@ def grip(crossfit: dict, survey: list, today: str, root: str | Path = ".") -> di
         if set(r["groups"]) & {"tiron", "bisagra", "olimpico"} or re.search(r"toes|t2b|ttb", str(r["movement"]), re.I):
             per_day[r["date"]] = per_day.get(r["date"], 0) + r["reps"]
     for r in strength_rows(crossfit, root):
-        if r["group"] in ("tiron", "olimpico") or (r["group"] == "bisagra" and "femoral" not in str(r["name"]).lower()):
+        gs = set(r.get("groups") or (r["group"],))
+        if gs & {"tiron", "olimpico"} or ("bisagra" in gs and "femoral" not in str(r["name"]).lower()):
             per_day[r["date"]] = per_day.get(r["date"], 0) + r["reps"]
     last7 = sum(v for d, v in per_day.items() if t - timedelta(days=6) <= d <= t)
     prev = [sum(v for d, v in per_day.items() if t - timedelta(days=6 + 7 * w) <= d <= t - timedelta(days=7 * w))

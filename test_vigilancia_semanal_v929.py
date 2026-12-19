@@ -62,11 +62,23 @@ class WodBalance(unittest.TestCase):
     def test_strength_dumbbell_snatch_is_pull(self):
         self.assertEqual(wc.group("dumbbell snatch", ROOT), "tiron")
         self.assertEqual(wc.group("power snatch", ROOT), "olimpico")
-        self.assertEqual(wc.wod_groups("devil press alterno con mancuerna"), ("tiron",))
+        self.assertEqual(wc.wod_groups("devil press alterno con mancuerna"), ("tiron", "empuje"))
+        self.assertEqual(wc.wod_groups("wall_ball"), ("rodilla", "empuje"))
+        self.assertEqual(wc.wod_groups("toes-to-bar"), ("core", "tiron"))
+        self.assertEqual(wc.wod_groups("sdhp"), ("tiron",))
+        self.assertEqual(wc.wod_groups("db_snatch"), ("tiron",))
         self.assertEqual(wc.wod_groups("squat clean"), ("olimpico",))
         self.assertEqual(wc.wod_groups("burpee over DB"), ("empuje",))
         self.assertEqual(wc.wod_groups("burpee_box_jump"), ("empuje",))
         self.assertEqual(wc.wod_groups("run_m"), ())
+
+
+class StrengthCombined(unittest.TestCase):
+    def test_combined_strength_moves_count_like_wods(self):
+        cf = {"activities": [act(day(1), [{"name": "thruster", "sets": [{"reps": 10, "load_kg": 40}] * 3},
+                                          {"name": "toes to bar", "sets": [{"reps": 10}] * 2}])]}
+        b = wc.balance(cf, [], TODAY, ROOT)
+        self.assertEqual(b["reps_7d"]["fuerza"], {"rodilla": 30, "empuje": 30, "core": 20, "tiron": 20})
 
 
 class Deload(unittest.TestCase):
