@@ -29,7 +29,10 @@ Estas son las instrucciones que sigue la tarea programada «Informe Garmin Recov
 | Estrés y Body Battery | `garmin_stress.json`, `garmin_body_battery.json` |
 | Descansos confirmados por el atleta | `descansos_registro.json` (resumen en `app/readiness_v3.json → rest_days`) |
 | Entrenamientos, RPE, fuerza y WOD con detalle | `crossfit_insights.json` (`activities → manual_blocks → detail_json`, `weekly_report`, `muscle_load`, `training_extensions`) |
-| Turno de hoy y de mañana | `shift_calendar.json` (MT 08–22, TN 15–08) |
+| Turno de hoy y de mañana | `shift_calendar.json` (MT 08–22, TN 15–08; desde el 19/12/2026 los días de MT son de descanso) |
+| Progreso por ejercicio, récords, equilibrio de patrones, descarga, agarre, aeróbico | `app/panel_claude.json` (`progreso`, `mejora`, `semana`, `tests`) |
+| Molestias y sensaciones del atleta | `sensaciones_registro.json` (encuesta: molestias con zona, cansancio, sueño percibido) |
+| Tests de referencia repetidos | `tests_registro.json` y `benchmark` en `detail_json` |
 
 Opcional: `python -m garmin_recovery run --dry-run` recalcula sin escribir.
 
@@ -46,6 +49,28 @@ Título: **Garmin Recovery · <Cierre matinal | Informe de tarde | Cierre noctur
 5. **Rendimiento CrossFit.** Última actividad registrada y huecos. Resumen de 7 días (sesiones, días con actividad, RPE medio, sesiones de RPE alto, minutos grabados, sRPE, TRIMP, carga, volumen mínimo verificado) y de 28 días. Gráfico de barras de texto con el sRPE diario de la semana (`descanso` si está confirmado, `—` sin registro). Indica cuántos descansos confirmados hay en 7 y 28 días. Cita el día de mayor carga.
 6. **Fuerza, halterofilia y metcons.** Por sesión de los últimos 7 días, con fecha, RPE y lo confirmado en `detail_json` (ejercicios, series, cargas); volumen de barra cuantificado; 1RM mínimo estimado solo si consta. Metcons: formato, RPE, resultado y tiempos tal cual constan; no atribuyas desgloses no confirmados y conserva la diferencia entre cronómetro oficial y reloj.
 7. **Balance y orientación.** Contexto laboral de hoy y de mañana, señales favorables y adversas, tres recomendaciones concretas según la hora y la decisión.
+
+## Criterio: explicar, medir la evolución y recomendar con razones
+
+El informe no es un volcado de cifras. Cada bloque responde a tres preguntas: qué dicen los datos, qué significa y qué hacer.
+
+- **Lectura en cada sección.** Tras cada tabla, 2–3 líneas de «Lectura» que expliquen la lógica: qué señal pesa más, si las señales coinciden o se contradicen y por qué. Ejemplo: «duermes más que tu mediana, pero la VFC sigue un 17 % por debajo y la FC nocturna por encima: el descanso todavía no se ha traducido en recuperación».
+- **Decisión explicada.** Di la zona y el RPE máximo de `decision.guidance` y cómo se llegó a ella: qué decían el oficial y el experimental, si el híbrido bajó la zona y con qué señal propia la confirmó (`registry.corroborated`, `corroboration`). Si no la confirmó, di que su rojo es informativo. Nunca presentes el rojo del híbrido como decisión cuando `decision.zone` dice otra cosa.
+- **Evolución real, solo con comparaciones válidas.**
+  - Recuperación: hoy frente a la ventana de 7 días y la referencia de 28; di si la tendencia mejora, se mantiene o empeora y desde cuándo (`trend_28d`).
+  - Fuerza y halterofilia: compara con la mejor ejecución anterior del mismo ejercicio en `app/panel_claude.json → progreso` y di la fecha. Si las repeticiones o la estructura difieren, dilo y compara el 1RM estimado mínimo (Epley ≤ 10 repeticiones) solo como orientación. «Récord» solo si supera la mejor marca registrada del mismo ejercicio; un objetivo no es una marca.
+  - Metcons y gimnasia: solo hay evolución si se repite un benchmark (`tests_registro.json`, `benchmark`) con la misma variante; si no, dilo en una línea.
+  - Al menos una vez por informe, una frase de balance: «mejorando / manteniendo / retrocediendo en <capacidad>, porque <cifras>», o «sin datos comparables».
+- **Recomendaciones con criterio.** Tres, y cada una con la estructura dato → por qué → qué hacer (ejercicio, RPE, volumen o duración concretos), dentro de `decision.guidance`. Ten en cuenta:
+  - el turno de hoy y de mañana;
+  - las molestias abiertas de la encuesta (zona y fecha);
+  - los criterios de descarga y la carga de agarre (`mejora` en `panel_claude.json`);
+  - el equilibrio tirón/empuje, separando fuerza y WOD;
+  - las sesiones aeróbicas suaves (objetivo del atleta: 2 por semana, en zona 2).
+  
+  Prefiere un ajuste concreto («cambia el remo por bici 30 min en zona 2, por el antebrazo izquierdo») a un consejo genérico («prioriza la recuperación»).
+- **Tono.** Explicativo, en primera persona («Mi lectura…»), directo y sin alarmismo. Separa lo confirmado de lo que es interpretación.
+- **Domingo, 23:10.** El cierre nocturno del domingo añade el balance semanal completo: sesiones día a día con sus series y resultados, estímulos por capacidad, equilibrio de patrones, recuperación de la semana, marcas comparables, qué mejorar y qué medir la semana siguiente.
 
 **Conclusión** (2–3 líneas) y, al final, una línea de traza: franja, `cycle_id`, hora de la consulta, estado del certificado, `sync_run_id`.
 
