@@ -1,6 +1,6 @@
 # Garmin Recovery · Informe de tarde
 
-Sábado, 19 de diciembre de 2026 · 21:56 · `GR-2026-12-19-2156-de90f2`
+Sábado, 19 de diciembre de 2026 · 22:25 · `GR-2026-12-19-2225-52b351`
 
 ```cards
 Decisión|Entrenar con control|RPE máx. 7|yellow
@@ -34,7 +34,7 @@ Carga 7 días|13 sesiones|sRPE 3001|unavailable
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (21:56), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (22:24), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
@@ -78,7 +78,7 @@ La HRV está 17 % por debajo de su mediana; la FC en reposo está 2 lpm por enci
 | Modelo de compatibilidad | 🟡 74/100 | compatibilidad |
 | Garmin Training Readiness | ⚪ 1/100 | contexto |
 | Tiempo de recuperación Garmin | 78,7 h | contexto |
-| Índice personal experimental | 11/100 | provisional |
+| Índice personal experimental | 12/100 | provisional |
 
 _Divergencia entre modelos:_ El híbrido marca rojo, pero ni tu HRV ni tu FC en reposo lo confirman: se mantiene ámbar.
 
@@ -88,6 +88,7 @@ Modelo experimental: 71 → 66 (green → yellow). Cambios notables frente a tu 
 
 - HRV: 54 → 46 ms (desfavorable)
 - Sueño: 6,7 → 10,0 h (favorable)
+- Estrés medio: 41 → 33 (favorable)
 
 Son diferencias observadas, no causas.
 
@@ -130,7 +131,7 @@ No se incorporan siestas no confirmadas.
 
 | Ventana | FC diurna | FC nocturna |
 |---|---|---|
-| Hoy* | 81,0 lpm | 63,8 lpm |
+| Hoy* | 75,7 lpm | 63,8 lpm |
 | 3 días | 79,7 lpm | 63,6 lpm |
 | 7 días | 75,9 lpm | 62,1 lpm |
 | 28 días | 76,0 lpm | 60,9 lpm |
@@ -150,8 +151,8 @@ Cobertura histórica fusionada (días con dato de 28):
 
 ### Estrés y Body Battery
 
-- Estrés medio: 35, máximo 90.
-- Body Battery: último valor 29/100, medido a las 18:00 (hace 3 h 57 min: no es una medición nueva).
+- Estrés medio: 33, máximo 90.
+- Body Battery: último valor 28/100, medido a las 21:06.
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 29,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -360,8 +361,9 @@ Reglas explícitas sobre tus últimos 28 días, sin IA. Son criterios generales 
 
 | # | Área | Qué muestran tus datos | Qué hacer |
 |---|---|---|---|
-| 1 | Sueño | Media de 7 noches: 8,0 h (necesidad configurada 7,5 h); 3 de 7 noches más de media hora por debajo; deuda acumulada 5,8 h (cuenta también el sueño diurno tras turno y descuenta las siestas registradas). | Adelanta la hora de acostarte 30–45 min esta semana, sobre todo antes de un turno. |
-| 2 | Distribución de la intensidad | 13 de 39 sesiones con RPE registrado fueron de RPE ≥ 8 (33 %); 5 veces hubo dos días duros seguidos. | Intercala sesiones de RPE 5–6 entre las duras y deja ≥ 48 h entre dos esfuerzos máximos. |
+| 1 | Descarga | Se cumplen tus criterios para adelantar la descarga: molestias nuevas: Antebrazo izquierdo (18/12). | Valora adelantar la semana de descarga (volumen al 50–60 %, sin máximos) o, como mínimo, 2–3 días suaves y sin agarre pesado. |
+| 2 | Sueño | Media de 7 noches: 8,0 h (necesidad configurada 7,5 h); 3 de 7 noches más de media hora por debajo; deuda acumulada 5,8 h (cuenta también el sueño diurno tras turno y descuenta las siestas registradas). | Adelanta la hora de acostarte 30–45 min esta semana, sobre todo antes de un turno. |
+| 3 | Distribución de la intensidad | 13 de 39 sesiones con RPE registrado fueron de RPE ≥ 8 (33 %); 5 veces hubo dos días duros seguidos. | Intercala sesiones de RPE 5–6 entre las duras y deja ≥ 48 h entre dos esfuerzos máximos. |
 
 ### Detalle por área
 
@@ -373,6 +375,9 @@ Reglas explícitas sobre tus últimos 28 días, sin IA. Son criterios generales 
 - ✅ **Respuesta a las sesiones duras.** HRV la mañana siguiente: 57 ms tras sesión de RPE ≥ 8 (n=11) frente a 51 ms tras las demás (n=7); diferencia +6 ms. Es una relación descriptiva con pocos días, no demuestra causa.
 - ✅ **Fuerza.** Mejor valor registrado en 28 días: peso muerto 198 kg; sentadilla trasera 185 kg; sentadilla con safety bar 172 kg. Es un mínimo estimado (Epley sin RIR) o la carga máxima declarada: solo se comparan series con las mismas repeticiones.
 - ✅ **Registro.** Sensaciones registradas en 11 de los últimos 14 días (encuesta: 11; Intervals: 0). Las sensaciones son el contraste más barato frente a los números del reloj: sin ellas, la app solo ve la parte objetiva. Además: 0 sesiones de 28 días sin RPE y HRV con dato en 14 de 14 días.
+- 🔴 **Descarga.** Se cumplen tus criterios para adelantar la descarga: molestias nuevas: Antebrazo izquierdo (18/12). Se valora adelantar la descarga si en 3 de los últimos 5 días la HRV está por debajo de 50 ms, la FC en reposo por encima de 58 lpm o la decisión en ámbar/rojo fuera de los días post-TN, o si aparecen molestias nuevas (moderadas o más en una zona que no se había marcado en las 2 semanas previas).
+- ⚠️ **Equilibrio de patrones.** Series de fuerza en 28 días: empuje 74, tirón 20, rodilla 119, bisagra 45, olímpicos 54; sesiones aeróbicas de 20 min o más en 7 días: 0. Series de fuerza registradas en la hoja (sin la barra vacía). Los tirones de los metcons cuentan aparte, en la carga de agarre.
+- ⚠️ **Carga de agarre.** Agarre alto: 458 repeticiones en 7 días frente a 258 de media semanal, con molestias de antebrazo, codo o muñeca en las últimas 2 semanas. Baja el volumen de tirón gimnástico y agarre. Repeticiones de tirones gimnásticos, snatch/swing/peso muerto y olímpicos de los metcons, más los tirones, peso muerto y olímpicos de fuerza. Solo lo registrado.
 
 ### Constancia semanal (últimas 4 semanas)
 
@@ -431,4 +436,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟡 E
 
 ---
 
-Traza: informe de tarde · ciclo 2026-12-19-1645 · generado 19/12/2026 21:56 Europe/Madrid · certificado READY · sync_run_id 50507100411.
+Traza: informe de tarde · ciclo 2026-12-19-1645 · generado 19/12/2026 22:25 Europe/Madrid · certificado READY · sync_run_id 50507100411.

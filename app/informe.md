@@ -1,8 +1,6 @@
 # Cierre diario · 19/12/2026
 
-`GR-2026-12-19-2156-de90f2` · cita este identificador al reenviar el informe.
-
-> ⚠️ Certificado con avisos: mediciones no recientes: heart_rate_live, body_battery_live.
+`GR-2026-12-19-2225-52b351` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟠 ámbar — Entrenar con control.** RPE ≤ 7 · volumen 70–80 %.
 >
@@ -57,7 +55,7 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-19-2151-06cd7e (19/12 21:51):
+Frente al informe GR-2026-12-19-2156-de90f2 (19/12 21:56):
 - Sin cambios en los datos.
 
 ## Balance del día
@@ -100,6 +98,8 @@ _¿La puntuación de la mañana anticipa cuánto te cuesta entrenar? Se compara 
 | Híbrido | 0,02 | -0,26 a 0,29 | 37 |
 | v3 (en pruebas) | -0,30 | -0,53 a -0,02 | 37 |
 | Decisión operativa | 0,06 | -0,22 a 0,33 | 37 |
+
+- Encuesta: ningún modelo anticipa todavía cómo te encuentras al día siguiente; al contrario, los días con mejor puntuación suelen ir seguidos de una encuesta peor (el más cercano, Híbrido: ρ +0.40, n 35). Probablemente esos días entrenas más fuerte. Es descriptivo. 27 de 36 encuestas son de después de entrenar, así que mezclan el entreno de ese día: para que esta comparación sirva, haz la encuesta por la mañana, antes de entrenar.
 
 - Días entrenados con predicción: 38; por encima del RPE máximo del día: 21.
 
@@ -145,16 +145,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-19-2156-de90f2`
+- **Identificador del informe:** `GR-2026-12-19-2225-52b351`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-19-1645 · datos sincronizados a las 21:56 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 11,7 h ✓ · última HRV hace 11,7 h ✓ · última FC hace 3,5 h ! · último Body Battery hace 4,0 h !
+- **Ciclo:** 2026-12-19-1645 · datos sincronizados a las 22:24 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 12,2 h ✓ · última HRV hace 12,2 h ✓ · última FC hace 19 min ✓ · último Body Battery hace 79 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 18/18 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
-- **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
+- **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-19 21:56 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-19 22:25 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
