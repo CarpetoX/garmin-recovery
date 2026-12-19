@@ -111,9 +111,31 @@ def build_message(root: Path, now: datetime | None = None, max_age_min: float = 
         pend = None
     if pend:
         body += "\n" + pend
+    try:  # V9.29: criterios del atleta para adelantar la descarga (sin cifras en el aviso)
+        dl = deload_tip(root, result)
+    except Exception as exc:  # noqa: BLE001 — opcional
+        from .optional_blocks import failed
+        failed("aviso:descarga", exc)
+        dl = None
+    if dl:
+        body += "\n" + dl
     return {"title": "Informe nuevo · " + now.strftime("%H:%M"), "message": body,
             "priority": priority, "tags": [tag], "click": SITE_URL + "informe_completo.html",
             "actions": actions(root, result, now, bool(pend))}
+
+
+def deload_tip(root: Path, result: dict) -> str | None:
+    """V9.29: aviso si se cumplen los criterios de descarga; solo el tipo de señal, nunca cifras fisiológicas."""
+    from . import sensations, weekly_checks
+    d = weekly_checks.deload(result.get("trend_28d") or [], sensations.load(root), result.get("date") or "")
+    if not d["adelantar"]:
+        return None
+    kinds = []
+    for m in d["motivos"]:
+        kinds.append("HRV baja varios días" if m.startswith("HRV") else "FC en reposo alta varios días" if m.startswith("FC")
+                     else "varios días en ámbar o rojo" if m.startswith("decisión") else
+                     "molestia nueva (" + ", ".join(n["zona"] for n in d["molestias_nuevas"]) + ")")
+    return "⚠️ Se cumplen tus criterios para valorar adelantar la descarga: " + "; ".join(kinds) + "."
 
 
 def actions(root: Path, result: dict, now: datetime, rpe_pending: bool = False) -> list[dict]:
@@ -159,6 +181,66 @@ def watchdog_message(slot: str) -> dict:
             "tags": ["warning"], "click": "https://script.google.com/home"}
 
 
+DOW = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
+KIND = {"light": "suave", "moderate": "moderada", "hard": "exigente", "rest": "descanso"}
+
+
+def is_weekly_slot(root: Path, now: datetime) -> bool:
+    """V9.29: el resumen semanal sale con el informe de las 22:45 del domingo."""
+    cycle = str(_read(root / "report_ready.json").get("cycle_id") or "")
+    return now.weekday() == 6 and cycle.startswith(now.date().isoformat()) and cycle.endswith("-2245")
+
+
+def weekly_message(root: Path, now: datetime | None = None) -> dict | None:
+    """V9.29: resumen de la semana (lunes–domingo) y propuesta para la siguiente, sin datos fisiológicos."""
+    root, now = Path(root), (now or datetime.now(TZ)).astimezone(TZ)
+    result = _read(root / "app" / "readiness_v3.json")
+    if not result:
+        return None
+    from . import improvement, panel_claude, weekly_checks
+    today = result.get("date") or now.date().isoformat()
+    weeks = panel_claude._semanas(root, today)
+    cur = weeks[-1] if weeks and weeks[-1].get("en_curso") else None
+    prev = weeks[-2] if cur and len(weeks) > 1 else None
+    lines = []
+    if cur:
+        txt = f"{cur['sesiones']} sesiones en {cur['dias']} días; sRPE {cur['srpe']:,}".replace(",", ".")
+        if prev and prev.get("srpe"):
+            txt += f" ({(cur['srpe'] - prev['srpe']) / prev['srpe'] * 100:+.0f} % frente a la anterior)"
+        lines.append(txt + f"; {cur['rpe_8_o_mas']} con RPE ≥ 8.")
+    crossfit = _read(root / "crossfit_insights.json")
+    w = weekly_checks.analyze(root, result, crossfit)
+    s7 = w["equilibrio"]["series_7d"]
+    lines.append(f"Series: empuje {s7.get('empuje', 0)}, tirón {s7.get('tiron', 0)}, pierna {s7.get('rodilla', 0)}, "
+                 f"bisagra {s7.get('bisagra', 0)}; aeróbicas de 20 min o más: {len(w['equilibrio']['aerobicas_7d'])}.")
+    try:
+        from .pr_records import load as _lr
+        monday = (datetime.fromisoformat(today) - timedelta(days=datetime.fromisoformat(today).weekday())).date().isoformat()
+        prs = [f"{r['exercise']} {b['reps']}×{b['load']:g} kg" for r in _lr(root) for b in r.get("recent_prs") or []
+               if str(b.get("date")) >= monday]
+    except Exception as exc:  # noqa: BLE001 — opcional
+        from .optional_blocks import failed
+        failed("aviso:semanal_records", exc)
+        prs = []
+    if prs:
+        lines.append("🏆 " + "; ".join(prs[:4]) + ".")
+    if w["descarga"]["adelantar"]:
+        lines.append("⚠️ Se cumplen tus criterios para valorar adelantar la descarga.")
+    for a in w["equilibrio"]["avisos"][:2]:
+        lines.append("• " + a.split(". ")[0].rstrip(".") + ".")
+    plan = [d for d in improvement.analyze(root, result, crossfit).get("plan") or [] if str(d.get("date")) > today][:7]
+    if plan:
+        sh = {"free": "libre"}
+        lines.append("Próxima semana: " + "; ".join(
+            f"{d.get('dow') or DOW[datetime.fromisoformat(d['date']).weekday()]} {sh.get(d.get('shift'), d.get('shift'))} → "
+            f"{KIND.get(d.get('kind'), d.get('kind'))}" for d in plan) + ".")
+    return {"title": "Resumen de la semana", "message": "\n".join(lines)[:1500], "priority": 3, "tags": ["calendar"],
+            "click": REGISTRO_URL + "#analisis",
+            "actions": [{"action": "view", "label": "Análisis", "url": REGISTRO_URL + "#analisis", "clear": True},
+                        {"action": "view", "label": "Progreso", "url": REGISTRO_URL + "#progreso", "clear": True},
+                        {"action": "view", "label": "Panel", "url": SITE_URL, "clear": True}]}
+
+
 def main_watchdog(slot: str) -> int:
     topic = (os.environ.get("NTFY_TOPIC") or "").strip()
     if not topic:
@@ -189,6 +271,11 @@ def main(root: str = ".") -> int:
             return 0
         status = send(msg, topic, os.environ.get("NTFY_SERVER") or "https://ntfy.sh")
         print(json.dumps({"notify": "enviado", "http": status}))
+        if is_weekly_slot(Path(root), datetime.now(TZ)):  # V9.29: domingo, informe de las 22:45
+            weekly = weekly_message(Path(root))
+            if weekly:
+                status = send(weekly, topic, os.environ.get("NTFY_SERVER") or "https://ntfy.sh")
+                print(json.dumps({"notify": "semanal_enviado", "http": status}))
     except Exception as exc:  # noqa: BLE001 — un aviso nunca bloquea la cadena
         print(json.dumps({"notify": "error", "detail": f"{type(exc).__name__}"}))
     return 0

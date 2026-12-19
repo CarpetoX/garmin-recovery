@@ -13,7 +13,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from statistics import mean, median, pstdev
 
-from . import sensations, shift_calendar, sleep_need, week_plan, weekly_compare
+from . import sensations, shift_calendar, sleep_need, week_plan, weekly_checks, weekly_compare
 from .config import DEFAULTS
 
 NEED = DEFAULTS["sleep_need_hours"]
@@ -261,6 +261,34 @@ def _logging(root, trend, sessions, today):
     return f
 
 
+def _weekly_findings(root, result, crossfit) -> list[dict]:
+    """V9.29: descarga (criterios del atleta), equilibrio de patrones y carga de agarre."""
+    w = weekly_checks.analyze(root, result, crossfit)
+    out = []
+    d = w["descarga"]
+    if d["adelantar"]:
+        out.append(_finding("deload", "Descarga", 3, "Se cumplen tus criterios para adelantar la descarga: " + "; ".join(d["motivos"]) + ".",
+                            d["criterio"], "Valora adelantar la semana de descarga (volumen al 50–60 %, sin máximos) "
+                            "o, como mínimo, 2–3 días suaves y sin agarre pesado.", "; ".join(d["motivos"])))
+    else:
+        out.append(_finding("deload", "Descarga", 0, "No se cumplen tus criterios para adelantar la descarga.", d["criterio"],
+                            "Sigue con la descarga prevista.", ""))
+    e = w["equilibrio"]
+    s28 = e["series_28d"]
+    obs = (f"Series de fuerza en 28 días: empuje {s28.get('empuje', 0)}, tirón {s28.get('tiron', 0)}, "
+           f"rodilla {s28.get('rodilla', 0)}, bisagra {s28.get('bisagra', 0)}, olímpicos {s28.get('olimpico', 0)}; "
+           f"sesiones aeróbicas de 20 min o más en 7 días: {len(e['aerobicas_7d'])}.")
+    sev = 2 if any(a.startswith("En 28 días") for a in e["avisos"]) else 1 if e["avisos"] else 0
+    out.append(_finding("balance", "Equilibrio de patrones", sev, obs, e["nota"],
+                        " ".join(e["avisos"]) or "Equilibrio razonable entre patrones.", obs))
+    g = w["agarre"]
+    if g["aviso"]:
+        out.append(_finding("grip", "Carga de agarre", 2 if g["molestias"] else 1, g["aviso"], g["nota"],
+                            "Sustituye parte de los tirones gimnásticos por remo con apoyo o jalón con agarre neutro y usa straps en peso muerto.",
+                            g["aviso"]))
+    return out
+
+
 def _plan(root, result, today, sessions):
     """Plan de 7 días; vacío si no hay calendario de turnos o falla algo (nunca rompe el análisis)."""
     try:
@@ -301,6 +329,11 @@ def analyze(root, result: dict, crossfit: dict | None = None) -> dict:
     items = [_hrv(trend, today, ((result.get("readiness") or {}).get("components") or {}).get("hrv")), _rhr(trend, today), _sleep(trend, today, _ext_days(root)), _regularity(root, today),
              _intensity(sessions, today, coverage), _response(trend, sessions, today), _strength(crossfit),
              _logging(root, trend, sessions, today)]
+    try:  # V9.29: nunca rompe el análisis
+        items += _weekly_findings(root, result, crossfit)
+    except Exception as exc:  # noqa: BLE001
+        from .optional_blocks import failed
+        failed("mejora:vigilancia_semanal", exc)
     findings = [f for f in items if f]
     priorities = sorted((f for f in findings if f["severity"] >= 1), key=lambda f: -f["severity"])[:3]
     good = [f for f in findings if f["severity"] == 0 and f["key"] in ("hrv", "rhr", "sleep", "regularity", "intensity", "response")

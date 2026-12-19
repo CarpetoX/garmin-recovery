@@ -314,6 +314,16 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.29 — Vigilancia semanal, validación con la encuesta y resumen del domingo
+- **`garmin_recovery/weekly_checks.py`:**
+  - *Equilibrio*: series de fuerza por patrón (empuje, tirón, rodilla, bisagra con los curl femoral, olímpicos) en 7 y 28 días, a partir del catálogo; sesiones aeróbicas de ≥ 20 min en 7 días (Intervals o `type: aerobic` en la hoja). Avisa si tirón/empuje < 0,5 en 28 días o no hay aeróbico en 7.
+  - *Descarga*: los criterios del atleta (19/12/2026), en `DELOAD`: en 3 de los últimos 5 días HRV < 50 ms, FC en reposo > 58 lpm o decisión ámbar/roja fuera de los post-TN, o molestias nuevas (moderadas o más en una zona no marcada en las 2 semanas previas, en los últimos 3 días).
+  - *Agarre*: repeticiones de tirones gimnásticos, snatch/swing/peso muerto y olímpicos (metcons y fuerza) en 7 días frente a la media de 3 semanas, con las molestias de antebrazo, codo o muñeca; avisa por encima de 1,5×.
+- Entran en la **sección 8** (Descarga con prioridad 3 si se cumple; Equilibrio y Agarre con 1–2), en `app/panel_claude.json` (`semana`) y en el **aviso del móvil** (solo el tipo de señal, sin cifras).
+- **Validación con la encuesta** (`backtest`): cada modelo frente al índice de la encuesta del día siguiente (media de los 7 ítems, ≥ 5 respondidos); `survey_verdict` en `model_validation`, en la sección de validación del informe y en el panel. Avisa si la mayoría de encuestas son de después de entrenar (19/12: 27 de 36; la correlación sale positiva, probablemente porque los días buenos se entrena más fuerte).
+- **Resumen semanal** (`notify.weekly_message`): con el informe de las 22:45 del domingo, un segundo aviso con sesiones, sRPE frente a la semana anterior, series por patrón, aeróbicas, récords de la semana, criterio de descarga y la propuesta de la semana siguiente según los turnos. Sin datos fisiológicos.
+- Nota a V9.28: CrossFit solo lanza el monitor (y con él la publicación del panel) si `publish_gate` ve cambios; un Sync repetido en la misma franja sin cambios no republica.
+
 ## V9.28 — Una publicación del panel por ciclo
 - `pages.yml` ya no se lanza con el aviso `garmin-monitor` ni con los commits de los bots de la cadena («Garmin Recovery Bot», «github-actions[bot]»): publica cuando termina el monitor que lanza CrossFit Insights (`workflow_run`, solo si ese monitor vino de `repository_dispatch`, no de los vigilantes programados), así que incluye también `delivery_status.json` y `workflow_health.json` del ciclo. Antes cada commit de datos lanzaba otra publicación que cancelaba la anterior: 99 de 244 desde el 30/11.
 - Sigue publicando al momento con los commits que no son de la cadena: análisis de Claude, registros dictados en el chat, fusiones de código y la ejecución manual.

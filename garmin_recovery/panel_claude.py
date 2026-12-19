@@ -10,6 +10,7 @@ hoja y la página lo dibuja. Reúne lo que muestra el panel de GitHub Pages, ya 
 * ``mejora``: prioridades y plan de 7 días del análisis por reglas (sección 8), adherencia y validación de modelos.
 * ``analisis_ia``: el texto del análisis de Claude publicado en la app.
 * ``sensaciones`` y ``peso``: encuesta de 14 días y peso de 90 días.
+* ``semana`` (V9.29): equilibrio de patrones, criterios de descarga y carga de agarre (``weekly_checks``).
 
 Solo copia o resume cifras que ya existen; nunca falla la cadena (si algo falta, esa parte queda vacía).
 """
@@ -21,7 +22,7 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-from . import improvement, pr_records, progression, sensations
+from . import improvement, pr_records, progression, sensations, weekly_checks
 
 OUT = Path("app") / "panel_claude.json"
 MAX_EXERCISES, MAX_POINTS, WEEKS = 16, 20, 10
@@ -153,7 +154,7 @@ def _mejora(root: Path, result: dict, crossfit: dict) -> dict:
             "adherencia": {k: adh.get(k) for k in ("window_days", "trained_days", "over", "over_pct", "over_red",
                                                     "next_v2_after_over", "next_v2_after_within",
                                                     "next_hrv_after_over", "next_hrv_after_within")},
-            "validacion": mv.get("verdict")}
+            "validacion": mv.get("verdict"), "validacion_encuesta": mv.get("survey_verdict")}
 
 
 def _analisis(root: Path) -> dict:
@@ -185,7 +186,8 @@ def build(root: str | Path = ".", result: dict | None = None) -> dict:
     parts = (("hoy", lambda: _hoy(result)), ("tendencia", lambda: _tendencia(result)),
              ("carga", lambda: _carga(result, root, today)), ("progreso", lambda: _progreso(root)),
              ("mejora", lambda: _mejora(root, result, crossfit)), ("analisis_ia", lambda: _analisis(root)),
-             ("sensaciones", lambda: _sensaciones(root, today)), ("peso", lambda: _peso(root, today)))
+             ("sensaciones", lambda: _sensaciones(root, today)), ("peso", lambda: _peso(root, today)),
+             ("semana", lambda: weekly_checks.analyze(root, result, crossfit)))
     for key, fn in parts:
         try:
             out[key] = fn()
