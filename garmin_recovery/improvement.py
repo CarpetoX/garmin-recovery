@@ -274,13 +274,13 @@ def _weekly_findings(root, result, crossfit) -> list[dict]:
         out.append(_finding("deload", "Descarga", 0, "No se cumplen tus criterios para adelantar la descarga.", d["criterio"],
                             "Sigue con la descarga prevista.", ""))
     e = w["equilibrio"]
-    s28 = e["series_28d"]
-    obs = (f"Series de fuerza en 28 días: empuje {s28.get('empuje', 0)}, tirón {s28.get('tiron', 0)}, "
-           f"rodilla {s28.get('rodilla', 0)}, bisagra {s28.get('bisagra', 0)}, olímpicos {s28.get('olimpico', 0)}; "
+    t28 = (e.get("reps_28d") or {}).get("total") or {}
+    obs = (f"Repeticiones en 28 días, fuerza + WOD: tirón {t28.get('tiron', 0)}, empuje {t28.get('empuje', 0)}, "
+           f"pierna {t28.get('rodilla', 0)}, bisagra {t28.get('bisagra', 0)}, olímpicos con barra {t28.get('olimpico', 0)}; "
            f"sesiones aeróbicas de 20 min o más en 7 días: {len(e['aerobicas_7d'])}.")
     sev = 2 if any(a.startswith("En 28 días") for a in e["avisos"]) else 1 if e["avisos"] else 0
-    out.append(_finding("balance", "Equilibrio de patrones", sev, obs, e["nota"],
-                        " ".join(e["avisos"]) or "Equilibrio razonable entre patrones.", obs))
+    action = " ".join(e["avisos"] + e.get("observaciones", [])) or "Equilibrio razonable entre patrones."
+    out.append(_finding("balance", "Equilibrio de patrones", sev, obs, e["nota"], action, obs))
     g = w["agarre"]
     if g["aviso"]:
         out.append(_finding("grip", "Carga de agarre", 2 if g["molestias"] else 1, g["aviso"], g["nota"],
