@@ -160,6 +160,49 @@ def next_morning_feel(daily: dict, d: str):
     return sum(vals) / len(vals) if vals else None
 
 
+SURVEY_MIN_DAYS = 15  # V9.29: días con predicción y encuesta al día siguiente para dar un veredicto
+
+
+def survey_index(root: Path) -> dict:
+    """V9.29: índice de la encuesta por día (media de los 7 ítems, 0 = lo mejor, 3 = lo peor); exige ≥ 5 ítems."""
+    from . import sensations
+    out = {}
+    for d, e in sensations.by_date(sensations.load(root), "9999-12-31").items():
+        vals = [sensations.level(e, k) for k, _, _ in sensations.ITEMS]
+        vals = [v for v in vals if v is not None]
+        if len(vals) >= 5:
+            out[d] = sum(vals) / len(vals)
+    return out
+
+
+def survey_after_share(root: Path) -> tuple[int, int]:
+    """(encuestas respondidas después de entrenar, total con momento indicado)."""
+    from . import sensations
+    es = [e for e in sensations.load(root) if e.get("moment")]
+    return sum(1 for e in es if e.get("moment") == "después del entreno"), len(es)
+
+
+def survey_verdict(models: list[dict], after: tuple[int, int] = (0, 0)) -> str:
+    """Qué modelo anticipa mejor cómo te encuentras al día siguiente (se espera correlación negativa: mejor
+    puntuación → encuesta mejor, más baja). Dice si la mayoría de encuestas son de después de entrenar."""
+    usable = [m for m in models if m.get("next_survey") and m["id"] != "decision"]
+    n = max((m["next_survey"]["n"] for m in usable), default=0)
+    n_after, n_total = after
+    tip = (f" {n_after} de {n_total} encuestas son de después de entrenar, así que mezclan el entreno de ese día: "
+           "para que esta comparación sirva, haz la encuesta por la mañana, antes de entrenar.") if n_total and n_after * 2 > n_total else ""
+    if n < SURVEY_MIN_DAYS:
+        return f"Encuesta: acumulando datos ({n}/{SURVEY_MIN_DAYS} días con predicción y encuesta al día siguiente).{tip}"
+    best = min(usable, key=lambda m: m["next_survey"]["rho"])
+    rho, ci = best["next_survey"]["rho"], best["next_survey"]["ci90"]
+    if rho >= 0:
+        return ("Encuesta: ningún modelo anticipa todavía cómo te encuentras al día siguiente; al contrario, los días con "
+                f"mejor puntuación suelen ir seguidos de una encuesta peor (el más cercano, {best['label']}: ρ {rho:+.2f}, "
+                f"n {best['next_survey']['n']}). Probablemente esos días entrenas más fuerte. Es descriptivo.{tip}")
+    return (f"Encuesta: el modelo que mejor anticipa cómo te encuentras al día siguiente es {best['label']} "
+            f"(ρ {rho:+.2f}, n {best['next_survey']['n']})"
+            + ("." if ci[1] < 0 else ", aunque la relación aún no es clara (el intervalo incluye 0).") + tip)
+
+
 ADHERENCE_DAYS = 28
 ADHERENCE_MIN_GROUP = 3
 
@@ -235,7 +278,8 @@ def spearman(pairs):
 
 
 # ------------------------------------------------------------------ evaluación
-def evaluate(predictions: dict, daily: dict, sessions: dict, today: str, cfg: dict, categorize) -> dict:
+def evaluate(predictions: dict, daily: dict, sessions: dict, today: str, cfg: dict, categorize,
+             survey: dict | None = None, survey_after: tuple[int, int] | None = None) -> dict:
     need = cfg.get("min_validation_days", 20)
     effort = effort_by_day(sessions, categorize)
     max_rpe = max_rpe_by_day(sessions)
@@ -260,7 +304,11 @@ def evaluate(predictions: dict, daily: dict, sessions: dict, today: str, cfg: di
         for d, p in usable.items():
             if d in effort and p.get(zkey):
                 by_zone.setdefault(p[zkey], []).append(effort[d])
+        nxt = lambda d: (date.fromisoformat(d) + timedelta(days=1)).isoformat()  # noqa: E731
+        surv = [(score(p), (survey or {})[nxt(d)]) for d, p in usable.items()
+                if d < today and score(p) is not None and nxt(d) in (survey or {})]
         models.append({"id": key, "label": label, "effort": spearman(eff), "next_feel": spearman(feel),
+                       "next_survey": spearman(surv), "n_survey": len(surv),
                        "n_effort": len(eff), "n_feel": len(feel),
                        "effort_by_zone": {z: {"n": len(v), "mean_z": round(sum(v) / len(v), 2)}
                                           for z, v in sorted(by_zone.items())}})
@@ -292,6 +340,7 @@ def evaluate(predictions: dict, daily: dict, sessions: dict, today: str, cfg: di
         "predictions": len(predictions), "first_prediction": min(predictions) if predictions else None,
         "training_days": len(trained_days), "days_over_cap": len(exceeded), "models": models,
         "adherence": adherence(usable, predictions, daily, max_rpe, today),
+        "survey_verdict": survey_verdict(models, survey_after or (0, 0)),
         "paired": {"n": n_eff, "v2": e2, "v3": e3},
     }
 
@@ -302,4 +351,5 @@ def update(root: Path, result: dict, slot: str, daily: dict, sessions: dict, cfg
     rows = record_prediction(read_predictions(path), result, slot)
     if write:
         write_predictions(path, rows)
-    return evaluate(rows, daily, sessions, result["date"], cfg, categorize)
+    return evaluate(rows, daily, sessions, result["date"], cfg, categorize, survey_index(Path(root)),
+                    survey_after_share(Path(root)))
