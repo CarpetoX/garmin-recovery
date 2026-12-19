@@ -314,6 +314,9 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.27 — Botones en el aviso del informe
+- El aviso al móvil de cada informe nuevo lleva hasta tres botones (acciones `view` de ntfy): **Registrar** (o **Apuntar RPE** si hay sesiones sin RPE) abre la página de Claude en «Entreno»; **Encuesta** si hoy aún no hay encuesta (si ya la hay, **Panel**); **Informe** abre el informe completo. Solo enlaces: ningún dato fisiológico.
+
 ## V9.26 — Recuperación, progreso y análisis en la página de Claude
 - **`garmin_recovery/panel_claude.py`** (paso no bloqueante en *CrossFit Insights*, tras validar la app) escribe `app/panel_claude.json` (~30 KB): decisión y modelos, señales, HRV/FC/sueño de hoy frente a tu rango, 28 días de tendencia, carga (forma, ACWR, monotonía, sRPE de 10 semanas), progreso de los ejercicios (primero los de barra, con 1RM mínimo Epley ≤ 10 reps) y récords por repeticiones, prioridades y plan de la sección 8, adherencia y validación de modelos, análisis de Claude, encuesta de 14 días y peso de 90 días. Solo copia cifras ya calculadas; si una parte falla queda vacía.
 - **`HojaApp.gs` V9.26** copia ese archivo a la pestaña `Panel` (trozos de 40.000 caracteres, con apóstrofo para que la hoja no lo interprete).
