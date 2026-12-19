@@ -1,13 +1,16 @@
 {
-  "generated_at": "2026-12-18T22:50:22.911468+01:00",
-  "score": 100,
-  "status": "good",
-  "confidence": "high",
+  "generated_at": "2026-12-19T08:35:06.394915+01:00",
+  "score": 74,
+  "status": "usable",
+  "confidence": "medium",
   "baseline_maturity": "mature",
   "key_history_days": 28,
   "issues": [],
-  "pending_today": [],
-  "today_availability_state": "evaluated",
+  "pending_today": [
+    "sleep_window_pending_day_start",
+    "night_hr_pending_day_start"
+  ],
+  "today_availability_state": "early_day_pending",
   "coverage_28d": {
     "hrv": {
       "days_present": 28,
@@ -57,15 +60,15 @@
   },
   "today": {
     "heart_rate_partial_day": true,
-    "day_hr_samples": 524,
-    "night_hr_samples": 127,
-    "sleep_window_available": true
+    "day_hr_samples": 63,
+    "night_hr_samples": 0,
+    "sleep_window_available": false
   },
   "source_generated_at": {
-    "heart_rate": "2026-12-18T22:49:56.507277+01:00",
-    "extended": "2026-12-18T22:49:59.227785+01:00",
-    "daily": "2026-12-18T22:49:37.836770+01:00",
-    "weekly": "2026-12-18T22:49:37.836770+01:00"
+    "heart_rate": "2026-12-19T08:34:39.213829+01:00",
+    "extended": "2026-12-19T08:34:41.493076+01:00",
+    "daily": "2026-12-19T08:34:22.078123+01:00",
+    "weekly": "2026-12-19T08:34:22.078123+01:00"
   },
   "recovery_fused_coverage_28d": {
     "hrv_ms": {
@@ -89,37 +92,37 @@
       "pct": 100.0
     }
   },
-  "recovery_v2_status": "assessed",
-  "recovery_v2_confidence": "high",
+  "recovery_v2_status": "pending",
+  "recovery_v2_confidence": "low",
   "recovery_fused_baseline_28d": {
     "hrv_ms": {
       "n": 28,
       "median": 55.5,
-      "last7_mean": 58.14,
+      "last7_mean": 55.43,
       "scope": "overall"
     },
     "sleep_hours": {
       "n": 28,
       "median": 7.21,
-      "last7_mean": 7.64,
+      "last7_mean": 7.15,
       "scope": "overall"
     },
     "sleep_score": {
       "n": 28,
       "median": 79.5,
-      "last7_mean": 80.57,
+      "last7_mean": 75.71,
       "scope": "overall"
     },
     "resting_hr": {
       "n": 28,
       "median": 54.5,
-      "last7_mean": 55.71,
+      "last7_mean": 55.86,
       "scope": "overall"
     },
     "night_hr": {
       "n": 28,
       "median": 60.7,
-      "last7_mean": 61.41,
+      "last7_mean": 62.06,
       "scope": "overall"
     }
   },
