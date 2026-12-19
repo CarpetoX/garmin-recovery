@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Registro Garmin Recovery</title>
-<meta name="claude:search" content="Página personal para registrar entrenamientos de CrossFit, la encuesta diaria de sensaciones, el peso y los días de descanso en una hoja de Google. Se dicta o escribe el entreno, Claude lo estructura en series, cargas y RPE, se revisa y se guarda. Fondo azul marino con acentos celeste y rosa, pensada para el móvil.">
+<meta name="claude:search" content="Página personal para registrar entrenamientos de CrossFit, la encuesta diaria de sensaciones, el peso y los días de descanso en una hoja de Google, y para ver la recuperación, el progreso de fuerza y el análisis de los datos del reloj. Se dicta el entreno y Claude lo estructura; gráficas de HRV, FC, sueño, carga semanal y récords. Fondo azul marino con acentos celeste y rosa, pensada para el móvil.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -66,6 +66,9 @@ textarea{min-height:120px;resize:vertical}
 </style>
 <nav aria-label="Secciones"><div class="wrap" role="tablist">
   <button role="tab" data-tab="entreno" aria-selected="true">Entreno</button>
+  <button role="tab" data-tab="recuperacion" aria-selected="false">Recuperación</button>
+  <button role="tab" data-tab="progreso" aria-selected="false">Progreso</button>
+  <button role="tab" data-tab="analisis" aria-selected="false">Análisis</button>
   <button role="tab" data-tab="encuesta" aria-selected="false">Encuesta</button>
   <button role="tab" data-tab="peso" aria-selected="false">Peso</button>
   <button role="tab" data-tab="descanso" aria-selected="false">Descanso</button>
@@ -130,6 +133,79 @@ textarea{min-height:120px;resize:vertical}
     <div class="btns"><button id="guardar" class="btn main" type="button">Guardar en la hoja</button></div>
     <p id="saveStatus" class="status small" aria-live="polite"></p>
   </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:26px;font-weight:600;line-height:1.1;margin:2px 0}
+.kpi span{color:var(--soft);font-size:14px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--soft)}
+.dot.green{background:var(--green)}.dot.yellow{background:var(--amber)}.dot.red{background:var(--red)}
+.chart{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 10px 4px}
+.chart h3{font-size:16px;font-weight:600;margin:2px 4px 6px}
+.chart svg{display:block;width:100%;height:170px}
+.chart svg text{fill:var(--soft);font-size:11px}
+.legend{color:var(--soft);font-size:13px;margin:4px 4px 6px}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;margin:8px 4px}
+.strip i{height:16px;border-radius:4px;background:#24507e}
+.strip i.green{background:var(--green)}.strip i.yellow{background:var(--amber)}.strip i.red{background:var(--red)}
+.heat{display:grid;gap:3px;margin-top:8px;font-size:12px}
+.heat i{display:block;height:20px;border-radius:4px;background:#1a3d63}
+.heat i.l0{background:#2f7d6b}.heat i.l1{background:#7f9a3a}.heat i.l2{background:#c58a2a}.heat i.l3{background:#c2414f}
+.bars{display:grid;gap:6px;margin-top:8px}
+.bar{display:grid;grid-template-columns:4.5em minmax(0,1fr) 4em;gap:8px;align-items:center;font-size:14px}
+.bar div{height:16px;border-radius:6px;background:var(--sky)}
+.bar div.cur{background:repeating-linear-gradient(45deg,var(--sky) 0 6px,#5aa7d6 6px 12px)}
+.pill{display:inline-block;margin:3px 4px 0 0;padding:4px 10px;border-radius:999px;background:#163a62;font-size:14px}
+.pill.new{background:var(--pink);color:#fff}
+.list li{margin:8px 0}
+.empty{color:var(--soft);margin-top:14px}
+#iaText p{margin:8px 0}
+</style>
+<section id="recuperacion" role="tabpanel" hidden>
+  <h2>Recuperación</h2>
+  <p id="panelAge" class="muted small">Cargando el análisis de GitHub…</p>
+  <div id="recModels" class="grid"></div>
+  <ul id="recSignals" class="list small"></ul>
+  <div id="recToday" class="grid"></div>
+  <div class="chart"><h3>HRV de 28 días</h3><svg id="cHrv" role="img" aria-label="HRV de 28 días con tu rango normal"></svg><p class="legend">Puntos: HRV de cada noche · línea: media de 7 días · banda: tu rango normal.</p></div>
+  <div class="chart"><h3>FC en reposo</h3><svg id="cFc" role="img" aria-label="FC en reposo de 28 días"></svg></div>
+  <div class="chart"><h3>Sueño (horas)</h3><svg id="cSleep" role="img" aria-label="Horas de sueño de 28 días"></svg><p class="legend">Línea discontinua: tu necesidad configurada.</p></div>
+  <div class="chart"><h3>Decisión de cada día</h3><div id="zStrip" class="strip"></div><p id="zLegend" class="legend"></p></div>
+  <h3 style="margin-top:24px;font-size:20px">Carga</h3>
+  <div id="loadKpis" class="grid"></div>
+  <div class="chart"><h3>sRPE por semana</h3><div id="wBars" class="bars"></div><p class="legend">Rayada: semana en curso (incompleta).</p></div>
+  <h3 style="margin-top:24px;font-size:20px">Sensaciones de 14 días</h3>
+  <div id="heat" class="heat"></div>
+  <p class="legend">Verde: lo mejor · rojo: lo peor · vacío: sin encuesta.</p>
+  <div class="chart"><h3>Peso (90 días)</h3><svg id="cPeso" role="img" aria-label="Peso de 90 días"></svg></div>
+</section>
+
+<section id="progreso" role="tabpanel" hidden>
+  <h2>Progreso</h2>
+  <label for="exSel">Ejercicio</label>
+  <select id="exSel"></select>
+  <div class="chart"><h3 id="exTitle"></h3><svg id="cEx" role="img" aria-label="Evolución del ejercicio"></svg><p id="exLegend" class="legend"></p></div>
+  <table class="stack" style="margin-top:10px"><thead><tr><th>Fecha</th><th>Mejor serie</th><th>1RM mín.</th><th>Volumen</th><th>RPE</th></tr></thead><tbody id="exRows"></tbody></table>
+  <h3 style="margin-top:26px;font-size:20px">Tus récords</h3>
+  <p class="muted small">Carga más alta por número de repeticiones. En rosa, los récords de los últimos 14 días.</p>
+  <div id="recs"></div>
+</section>
+
+<section id="analisis" role="tabpanel" hidden>
+  <h2>Análisis</h2>
+  <div class="card"><b>Análisis de Claude</b><div id="iaText" class="small"></div><p id="iaCycle" class="muted small"></p></div>
+  <h3 style="margin-top:22px;font-size:20px">Prioridades</h3>
+  <ol id="prios" class="list"></ol>
+  <h3 style="margin-top:22px;font-size:20px">Lo que va bien</h3>
+  <ul id="good" class="list small"></ul>
+  <h3 style="margin-top:22px;font-size:20px">Plan orientativo de 7 días</h3>
+  <table class="stack"><thead><tr><th>Día</th><th>Turno</th><th>Sesión</th><th>Motivo</th></tr></thead><tbody id="plan"></tbody></table>
+  <h3 style="margin-top:22px;font-size:20px">¿Respetas el plan del día?</h3>
+  <p id="adh" class="small"></p>
+  <p id="valid" class="muted small"></p>
+  <p class="muted small">Análisis por reglas y descriptivo, no un diagnóstico médico. La decisión del día manda sobre el plan.</p>
 </section>
 
 <style>
@@ -464,7 +540,102 @@ function renderUltimos(){
   $('tRpe').innerHTML=rpeRows.slice(-10).reverse().map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')||'<tr><td colspan="3" class="muted">Sin datos</td></tr>';
   $('tReg').innerHTML=regRows.slice(-10).reverse().map(r=>`<tr><td>${esc(r[1])} ${esc(r[2]||'')}</td><td>${esc(r[3])}</td><td>${esc(resumen(r))}</td></tr>`).join('')||'<tr><td colspan="3" class="muted">Aún no hay registros desde la página</td></tr>';
 }
-$('recargar').addEventListener('click',()=>{loadHoy();loadData()});
+$('recargar').addEventListener('click',()=>{loadHoy();loadData();loadPanel()});
+
+// Panel: progreso y análisis de GitHub (pestaña «Panel», copiada por el Apps Script)
+let P=null;
+const ZES={green:'verde',yellow:'ámbar',red:'rojo',unavailable:'pendiente'};
+const fmt=(x,d=0)=>x==null?'—':Number(x).toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const dm=s=>s?`${s.slice(8,10)}/${s.slice(5,7)}`:'';
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e}
+const charts=[];
+function chart(id,opt){charts.push({id,opt});draw(id,opt)}
+function draw(id,{x,series,band,ref,bars,dec=0,minPad=2}){
+  const svg=$(id);if(!svg)return;while(svg.firstChild)svg.removeChild(svg.firstChild);
+  const W=svg.clientWidth||320,H=170,L=34,R=8,T=10,B=22;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const vals=[...series.flatMap(s=>s.v),...(band?band.flatMap(b=>[b[0],b[1]]):[]),...(ref!=null?[ref]:[])].filter(v=>v!=null);
+  if(!vals.length||x.length<2){const t=el('text',{x:W/2,y:H/2,'text-anchor':'middle'},svg);t.textContent='Sin datos suficientes';return}
+  let lo=Math.min(...vals),hi=Math.max(...vals);if(bars)lo=Math.min(0,lo);if(hi-lo<minPad){lo-=minPad/2;hi+=minPad/2}
+  const pad=(hi-lo)*0.08;lo-=bars?0:pad;hi+=pad;
+  const X=i=>L+(W-L-R)*(x.length===1?0.5:i/(x.length-1)),Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+  for(const g of [lo+(hi-lo)*0.1,(lo+hi)/2,hi-(hi-lo)*0.1]){el('line',{x1:L,x2:W-R,y1:Y(g),y2:Y(g),stroke:'#1f4a76','stroke-width':1},svg);const t=el('text',{x:L-4,y:Y(g)+4,'text-anchor':'end'},svg);t.textContent=fmt(g,dec)}
+  if(band){let d='';band.forEach((b,i)=>{if(b[1]!=null)d+=(d?'L':'M')+X(i)+','+Y(b[1])});for(let i=band.length-1;i>=0;i--)if(band[i][0]!=null)d+='L'+X(i)+','+Y(band[i][0]);if(d)el('path',{d:d+'Z',fill:'#8fd3ff',opacity:.15},svg)}
+  if(ref!=null)el('line',{x1:L,x2:W-R,y1:Y(ref),y2:Y(ref),stroke:'#b9cfe6','stroke-dasharray':'4 4'},svg);
+  if(bars){const bw=Math.max(3,(W-L-R)/x.length*0.6);bars.forEach((v,i)=>{if(v!=null)el('rect',{x:X(i)-bw/2,y:Y(v),width:bw,height:Math.max(0,Y(lo)-Y(v)),rx:2,fill:'#8fd3ff'},svg)})}
+  series.forEach(s=>{let d='';s.v.forEach((v,i)=>{if(v==null)return;d+=(d&&s.v[i-1]!=null?'L':'M')+X(i)+','+Y(v)});
+    if(s.line!==false&&d)el('path',{d,fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-linejoin':'round'},svg);
+    if(s.dots)s.v.forEach((v,i)=>{if(v!=null)el('circle',{cx:X(i),cy:Y(v),r:3,fill:s.color},svg)})});
+  const step=Math.ceil(x.length/5),last=x.length-1;
+  x.forEach((d,i)=>{const show=i===last||(i%step===0&&last-i>=step*0.6);if(!show)return;
+    const t=el('text',{x:X(i),y:H-6,'text-anchor':i===0?'start':i===last?'end':'middle'},svg);t.textContent=dm(d)});
+}
+new ResizeObserver(()=>charts.forEach(c=>draw(c.id,c.opt))).observe(document.body);
+
+function kpi(label,value,sub,cls){return `<div class="kpi"><span>${cls?`<i class="dot ${esc(cls)}"></i>`:''}${esc(label)}</span><b>${esc(value)}</b><span>${esc(sub||'')}</span></div>`}
+function inlineMd(parent,text){text.split(/(\*\*[^*]+\*\*)/).forEach(part=>{if(/^\*\*[^*]+\*\*$/.test(part)){const b=document.createElement('b');b.textContent=part.slice(2,-2);parent.appendChild(b)}else parent.appendChild(document.createTextNode(part))})}
+
+function renderPanel(){
+  if(!P){$('panelAge').textContent='Aún no hay análisis en la hoja. Se copia de GitHub cada 15 minutos (pestaña Panel).';return}
+  const h=P.hoy||{};
+  $('panelAge').textContent=`Análisis del ciclo de ${dm(P.fecha)}${P.generado?' a las '+P.generado.slice(11,16):''}. Lo calcula GitHub; aquí solo se muestra.`;
+  $('recModels').innerHTML=(h.modelos||[]).map(m=>kpi(m.nombre,m.puntuacion==null?'—':fmt(m.puntuacion,m.puntuacion%1?1:0),(m.zona?ZES[m.zona]:'contexto')+(m.decide?' · decide':''),m.zona)).join('');
+  $('recSignals').innerHTML=[...(h.divergencias||[]),...(h.senales||[])].map(t=>`<li>${esc(t)}</li>`).join('');
+  const hv=h.hrv||{},fc=h.fc_reposo||{},sl=h.sueno||{};
+  $('recToday').innerHTML=kpi('HRV hoy',hv.hoy==null?'—':fmt(hv.hoy)+' ms',`media 7 d ${fmt(hv.media7)} · rango ${fmt(hv.bajo)}–${fmt(hv.alto)}`)
+    +kpi('FC en reposo',fc.hoy==null?'—':fmt(fc.hoy)+' lpm',`tu mediana ${fmt(fc.base)} · nocturna ${fmt(fc.nocturna)}`)
+    +kpi('Sueño',sl.horas==null?'—':fmt(sl.horas,1)+' h',`puntuación ${fmt(sl.puntuacion)}${sl.deuda?' · deuda '+fmt(sl.deuda,1)+' h':''}`);
+  const t=P.tendencia||[],x=t.map(r=>r.fecha);
+  chart('cHrv',{x,band:t.map(r=>[r.hrv_bajo,r.hrv_alto]),series:[{v:t.map(r=>r.hrv),color:'#ffffff',dots:true,line:false},{v:t.map(r=>r.hrv7),color:'#8fd3ff'}]});
+  chart('cFc',{x,series:[{v:t.map(r=>r.fc),color:'#ff5c8a',dots:true}]});
+  chart('cSleep',{x,bars:t.map(r=>r.sueno),ref:sl.necesidad,series:[],dec:1});
+  $('zStrip').innerHTML=t.map(r=>`<i class="${esc(r.zona||'')}" title="${esc(dm(r.fecha)+' '+(ZES[r.zona]||'sin decisión'))}"></i>`).join('');
+  const zc={};t.forEach(r=>{if(r.zona)zc[r.zona]=(zc[r.zona]||0)+1});
+  $('zLegend').textContent=Object.entries(zc).map(([z,n])=>`${ZES[z]||z}: ${n}`).join(' · ')+` (de ${dm(x[0])} a ${dm(x[x.length-1])})`;
+  const c=P.carga||{};
+  $('loadKpis').innerHTML=kpi('Forma (TSB)',fmt(c.tsb,1),c.form_zone?String(c.form_zone).replace('_',' '):'')+kpi('ACWR',fmt(c.acwr,2),'sRPE 7 d frente a 28 d')+kpi('Monotonía',fmt(c.monotony,2),'semana')+kpi('sRPE 7 días',fmt(c.week_srpe),`${fmt(c.week_sessions)} sesiones`);
+  const ws=c.semanas||[],mx=Math.max(1,...ws.map(w=>w.srpe));
+  $('wBars').innerHTML=ws.map(w=>`<div class="bar"><span>${esc(dm(w.semana))}</span><div class="${w.en_curso?'cur':''}" style="width:${(w.srpe/mx*100).toFixed(1)}%"></div><span>${esc(fmt(w.srpe))}</span></div>`).join('')||'<p class="empty">Sin semanas registradas.</p>';
+  const S=P.sensaciones||[],items=[['sueno','Sueño'],['cansancio','Cansancio'],['agujetas','Agujetas'],['molestias','Molestias'],['estres','Estrés'],['animo','Ánimo'],['motivacion','Ganas']];
+  $('heat').style.gridTemplateColumns=`6.5em repeat(${S.length||1},minmax(0,1fr))`;
+  $('heat').innerHTML=S.length?'<span></span>'+S.map(d=>`<span class="muted" style="text-align:center">${esc(d.date.slice(8,10))}</span>`).join('')+items.map(([k,l])=>`<span>${l}</span>`+S.map(d=>`<i class="${d[k]==null?'':'l'+d[k]}" title="${esc(dm(d.date)+' '+l+': '+(d[k]??'—'))}"></i>`).join('')).join(''):'<p class="empty">Sin encuestas.</p>';
+  const W=P.peso||[];chart('cPeso',{x:W.map(r=>r.fecha),series:[{v:W.map(r=>r.kg),color:'#ffc65c',dots:true}],dec:1});
+  // Progreso
+  const ex=P.progreso?.ejercicios||[];
+  $('exSel').innerHTML=ex.map((e,i)=>`<option value="${i}">${esc(e.nombre)}${e.unidad==='barra'?'':' ('+esc(e.unidad||'')+')'}</option>`).join('');
+  renderEx();
+  const recs=P.progreso?.records||[],lim=new Date();lim.setDate(lim.getDate()-14);const limS=localDay(lim);
+  $('recs').innerHTML=recs.map(r=>`<div class="card"><b>${esc(r.ejercicio)}</b> <span class="muted small">${esc(r.sesiones)} sesiones · última ${esc(dm(r.ultimo))}</span><div>${(r.mejores||[]).map(b=>`<span class="pill ${b.fecha>=limS?'new':''}">${esc(b.reps)} × ${esc(fmt(b.carga,b.carga%1?1:0))} kg</span>`).join('')}</div>${(r.recientes||[]).filter(b=>b.fecha>=limS).map(b=>`<p class="small" style="margin:6px 0 0">Récord el ${esc(dm(b.fecha))}: ${esc(b.reps)} × ${esc(fmt(b.carga,1))} kg${b.antes?' (antes '+esc(fmt(b.antes,1))+')':''}</p>`).join('')}</div>`).join('')||'<p class="empty">Sin récords todavía.</p>';
+  // Análisis
+  const ia=P.analisis_ia||{};const box=$('iaText');box.textContent='';
+  (ia.texto||'Sin análisis publicado.').split('\n').filter(l=>l.trim()).forEach(l=>{const pEl=document.createElement('p');inlineMd(pEl,l.replace(/^#+\s*/,'').replace(/^[-*]\s+/,'• '));box.appendChild(pEl)});
+  $('iaCycle').textContent=ia.ciclo?'Ciclo '+ia.ciclo:'';
+  const m=P.mejora||{};
+  $('prios').innerHTML=(m.prioridades||[]).map(x=>`<li><b>${esc(x.area)}.</b> ${esc(x.observado)} <span style="color:var(--sky)">${esc(x.accion)}</span></li>`).join('')||'<li>Sin prioridades: todo dentro de lo normal.</li>';
+  $('good').innerHTML=(m.bien||[]).map(x=>`<li><b>${esc(x.area)}.</b> ${esc(x.observado)}</li>`).join('');
+  const kind={light:'Suave / movilidad',moderate:'Moderada',hard:'Exigente',rest:'Descanso'},shiftEs={free:'libre'};
+  $('plan').innerHTML=(m.plan||[]).map(d=>`<tr><td>${esc(d.dia)} ${esc(dm(d.fecha))}</td><td>${esc(shiftEs[d.turno]||d.turno)}</td><td>${esc(kind[d.tipo]||d.tipo)}</td><td>${esc(d.motivo)}</td></tr>`).join('');
+  const a=m.adherencia||{};
+  $('adh').textContent=a.trained_days?`En ${a.window_days} días entrenaste ${a.trained_days}; en ${a.over} (${a.over_pct} %) superaste el RPE máximo del día, ${a.over_red} de ellos en rojo.${a.next_v2_after_over!=null?` A la mañana siguiente, recuperación oficial ${fmt(a.next_v2_after_over,1)} tras pasarte frente a ${fmt(a.next_v2_after_within,1)} tras cumplir (descriptivo, no prueba causa).`:''}`:'Aún no hay días suficientes.';
+  $('valid').textContent=m.validacion?'Validación de modelos: '+m.validacion:'';
+}
+function renderEx(){
+  const e=(P?.progreso?.ejercicios||[])[+$('exSel').value||0];
+  if(!e){$('exTitle').textContent='';$('exRows').innerHTML='';return}
+  const pts=e.puntos||[],bar=e.unidad==='barra';
+  $('exTitle').textContent=e.nombre;
+  chart('cEx',{x:pts.map(p=>p.fecha),series:[{v:pts.map(p=>p.carga),color:'#8fd3ff',dots:true},...(bar?[{v:pts.map(p=>p.e1rm_min),color:'#ff5c8a',dots:true}]:[])],dec:0});
+  $('exLegend').textContent=bar?'Celeste: carga de la mejor serie · rosa: 1RM mínimo estimado (Epley, hasta 10 repeticiones; el real es igual o mayor).':'Carga de la mejor serie (máquina o mancuernas: no comparable con barra).';
+  $('exRows').innerHTML=pts.slice().reverse().map(p=>`<tr><td>${esc(dm(p.fecha))}</td><td>${esc(fmt(p.reps))} × ${esc(fmt(p.carga,p.carga%1?1:0))} kg</td><td>${esc(p.e1rm_min==null?'—':fmt(p.e1rm_min,1))}</td><td>${esc(p.volumen==null?'—':fmt(p.volumen))}</td><td>${esc(p.rpe==null?'—':fmt(p.rpe,1))}</td></tr>`).join('');
+}
+$('exSel').addEventListener('change',renderEx);
+async function loadPanel(){
+  try{const rows=await values('Panel!A2:B20');
+    const txt=rows.filter(r=>r[1]).sort((a,b)=>(+a[0])-(+b[0])).map(r=>String(r[1]).replace(/^'/,'')).join('');
+    P=txt?JSON.parse(txt):null}
+  catch(e){P=null}
+  renderPanel();
+}
 
 // Arranque
 (async()=>{
@@ -472,7 +643,7 @@ $('recargar').addEventListener('click',()=>{loadHoy();loadData()});
   try{sample=await window.claude?.use?.('sample')}catch(e){sample=null}
   if(!mcp){banner('Esta página necesita acceso a tu Google Sheets. Ábrela desde Claude con el conector de Google Sheets conectado.');$('zoneTxt').textContent='Sin acceso a la hoja';return}
   if(!sample)$('estructurar').title='Claude no está disponible en esta vista';
-  loadHoy();loadData();
+  loadHoy();loadData();loadPanel();
 })();
 }
 </script>
