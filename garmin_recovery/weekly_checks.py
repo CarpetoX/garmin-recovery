@@ -235,7 +235,7 @@ def balance(crossfit: dict, activities: list, today: str, root: str | Path = "."
             "aerobicas_7d": aerobic, "avisos": alerts,
             "nota": ("Equilibrio en repeticiones de fuerza (series registradas, sin la barra vacía) más las de los WOD. "
                      "Olímpicos: solo con barra; snatch y clean con mancuerna o kettlebell cuentan como tirón; los que "
-                     "mezclan dos patrones (clean + shoulder to overhead, thruster) cuentan en los dos. X")}
+                     "mezclan dos patrones (clean + shoulder to overhead, thruster) cuentan en los dos; los burpees, como empuje. Carrera, remo, bici y comba no entran.")}
 
 
 def _zones_on(entry) -> list[str]:
