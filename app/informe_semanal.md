@@ -1,11 +1,11 @@
 # Resumen semanal · 13/12–19/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-19-2034-2c3a65`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-19-2040-57cac9`)._
 
 ## En una frase
 
-- 13 sesiones (+4); HRV de 7 días dentro de tu rango normal; 4 de 7 noches con datos por debajo de 7,5 h de sueño; 2 de 6 días comprobados por encima del RPE máximo.
-- Decisión registrada en 7/7 días: verde 4 · ámbar 1 · rojo 2.
+- 13 sesiones (+4); HRV de 7 días dentro de tu rango normal; 4 de 7 noches con datos por debajo de 7,5 h de sueño; 1 de 6 días comprobados por encima del RPE máximo.
+- Decisión registrada en 7/7 días: verde 4 · ámbar 2 · rojo 1.
 
 ## Gráficas de la semana
 
@@ -32,7 +32,7 @@ _Barras: RPE de la sesión más dura de cada día; raya gris: máximo que permit
 
 Monotonía 1,44 · strain 4336 · ACWR 1,27 · RPE registrado en 11/13 sesiones.
 
-**Días por encima del RPE máximo de la decisión:** 18/12 (RPE 7,5 > 4), 19/12 (RPE 5,0 > 4).
+**Días por encima del RPE máximo de la decisión:** 18/12 (RPE 7,5 > 6).
 
 ## Recuperación
 

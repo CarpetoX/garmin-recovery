@@ -1,9 +1,9 @@
 # Garmin Recovery · Informe de tarde
 
-Sábado, 19 de diciembre de 2026 · 20:34 · `GR-2026-12-19-2034-2c3a65`
+Sábado, 19 de diciembre de 2026 · 20:40 · `GR-2026-12-19-2040-57cac9`
 
 ```cards
-Decisión|Prioriza recuperar|RPE máx. 4|red
+Decisión|Entrenar con control|RPE máx. 7|yellow
 Recuperación oficial|73/100|confianza high|yellow
 HRV|46 ms|-17 % vs mediana|red
 Sueño|10 h 00 min|puntuación 85|unavailable
@@ -14,10 +14,10 @@ Carga 7 días|13 sesiones|sRPE 3001|unavailable
 ## Resumen ejecutivo
 
 - 🟢 **Certificación:** ciclo 2026-12-19-1645 validado; 4 de 4 procesos finalizados correctamente.
-- 🔴 **Recuperación:** 73/100 (oficial, confianza high). Híbrido: 49/100. **Decisión: Prioriza recuperar**, RPE máx. 4.
+- 🟡 **Recuperación:** 73/100 (oficial, confianza high). Híbrido: 49/100. **Decisión: Entrenar con control**, RPE máx. 7.
 - 🌙 **Sueño:** 10 h 00 min, puntuación 85/100.
 - ❤️ **Principal alerta:** HRV 46 ms, 17,1 % por debajo de tu mediana de 28 días; FC nocturna 63,8 lpm (3,1 sobre la mediana).
-- 🏋️ **Qué hacer:** Movilidad, zona 2 suave (30–40 min) o descanso. Sin cargas máximas ni WOD intensos.
+- 🏋️ **Qué hacer:** Mantén técnica y fuerza submáxima; reduce volumen un 20–30 % y evita series al fallo y WOD máximos.
 
 ## 1. Certificación y calidad
 
@@ -34,7 +34,7 @@ Carga 7 días|13 sesiones|sRPE 3001|unavailable
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (20:33), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (20:39), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
@@ -80,7 +80,7 @@ La HRV está 17 % por debajo de su mediana; la FC en reposo está 2 lpm por enci
 | Tiempo de recuperación Garmin | 78,7 h | contexto |
 | Índice personal experimental | 11/100 | provisional |
 
-_Divergencia entre modelos:_ El modelo experimental (ámbar) es más permisivo que la decisión (rojo); se aplica la más conservadora. El híbrido (Garmin Training Readiness + local) baja la zona un nivel: de ámbar a rojo.
+_Divergencia entre modelos:_ El híbrido marca rojo, pero ni tu HRV ni tu FC en reposo lo confirman: se mantiene ámbar.
 
 **Qué ha cambiado frente a tu última noche comparable (17/12)**
 
@@ -151,7 +151,7 @@ Cobertura histórica fusionada (días con dato de 28):
 ### Estrés y Body Battery
 
 - Estrés medio: 35, máximo 90.
-- Body Battery: último valor 29/100, medido a las 18:00 (hace 2 h 35 min: no es una medición nueva).
+- Body Battery: último valor 29/100, medido a las 18:00 (hace 2 h 40 min: no es una medición nueva).
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 29,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -348,7 +348,7 @@ Turno: hoy libre, mañana MT (08–22).
 
 ### Recomendaciones
 
-1. **Prioriza recuperar** — Movilidad, zona 2 suave (30–40 min) o descanso. Sin cargas máximas ni WOD intensos.
+1. **Entrenar con control** — Mantén técnica y fuerza submáxima; reduce volumen un 20–30 % y evita series al fallo y WOD máximos.
 2. Prioriza el próximo sueño y comprueba al despertar si HRV, FC en reposo y puntuación de sueño se acercan a tus referencias.
 3. Registra sensaciones y fatiga percibida en Intervals: ayudan a contextualizar la recuperación tras varios entrenamientos exigentes.
 
@@ -417,7 +417,7 @@ Plan orientativo por reglas (máx. 3 sesiones con RPE ≥ 8 por semana, separada
 
 ### Reglas para los próximos 7 días
 
-1. **Hoy:** respeta la decisión del día (Prioriza recuperar, RPE máx. 4).
+1. **Hoy:** respeta la decisión del día (Entrenar con control, RPE máx. 7).
 2. **Esfuerzos máximos:** como mucho 2–3 sesiones de RPE ≥ 8 en la semana y separadas ≥ 48 h.
 3. **Sueño:** suma 30–45 min cada noche en lugar de una sola noche larga; antes de un turno de noche, siesta corta.
 4. **Registro:** la encuesta de sensaciones cada día que entrenes y el RPE de cada sesión el mismo día.
@@ -427,8 +427,8 @@ _Los puntos 2 y 3 son criterios generales de entrenamiento y descanso, no una pr
 
 ## Conclusión
 
-Datos suficientes para evaluar la recuperación de hoy: la decisión es **🔴 Prioriza recuperar**. No es un diagnóstico médico. Que el informe esté publicado no prueba que se haya leído una notificación.
+Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟡 Entrenar con control**. No es un diagnóstico médico. Que el informe esté publicado no prueba que se haya leído una notificación.
 
 ---
 
-Traza: informe de tarde · ciclo 2026-12-19-1645 · generado 19/12/2026 20:34 Europe/Madrid · certificado READY · sync_run_id 50507100411.
+Traza: informe de tarde · ciclo 2026-12-19-1645 · generado 19/12/2026 20:40 Europe/Madrid · certificado READY · sync_run_id 50507100411.
