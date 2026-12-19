@@ -79,6 +79,8 @@ Cuando el atleta dicte o muestre una pesada: añade una fila en la pestaña **`P
 
 ## Días de descanso
 
+Desde el 19/12/2026 los días de turno MT son de descanso automáticamente (V9.31): no hace falta registrarlos.
+
 Cuando el atleta diga que un día ha sido de descanso («hoy descanso»): añade una entrada en `descansos_registro.json` del repositorio (`{"date": "AAAA-MM-DD", "source": "dictado en el chat", "registered": "<hoy>", "note": "..."}`), sin fila en la hoja RPE (no hay ID de actividad). Solo esos días cuentan como descanso en la app y los informes; un día sin registro sigue sin demostrar descanso. Si ese día acaba teniendo sesiones sincronizadas, la app lo marca como conflicto y no lo cuenta: pregunta al atleta.
 
 ## Encuesta de sensaciones

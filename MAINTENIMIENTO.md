@@ -314,6 +314,10 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.31 — Los días de MT son de descanso
+- Desde el 19/12/2026 el atleta no entrena los días de turno MT (08–22). `rest_days.load` añade esos días del calendario de turnos (`MT_REST_FROM`) como descansos confirmados (`source: "turno MT"`), sin tocar `descansos_registro.json`; si ese día aparecen sesiones, es un conflicto y no cuenta, como siempre.
+- El plan de 7 días (`week_plan`) pone «descanso» los días de MT (antes, «movilidad o descanso»).
+
 ## V9.30 — Página: sueño desde fotos, tests, corregir filas y aviso del puente
 - **Sueño tras TN desde la página:** fotos del reloj → Claude lee inicio, fin, horas, puntuación, fases y VFC → se revisa → fila `sueno` en `Registros`. `registros_hoja` lo convierte en una entrada de `manual_sleep_overrides.json` con el mismo formato que las del chat (`sleep_start_local`/`sleep_end_local` con zona horaria, `window_confirmed`, `reason`, `registro_id`); valida rangos; **nunca sustituye una corrección hecha por chat** y sí una anterior de la página. El importador se ejecuta también al principio del **Sync** (antes de Garmin), así que la corrección cuenta en ese mismo ciclo.
 - **Tests de referencia desde la página** (fila `test`) → `tests_registro.json` con `coaching.record_test` (ahora admite `extra`: `registro_id`, `source`). El panel de Claude recibe `tests` (`coaching.tests_summary`).
