@@ -1,6 +1,6 @@
 # Cierre diario · 19/12/2026
 
-`GR-2026-12-19-2128-1ca6bf` · cita este identificador al reenviar el informe.
+`GR-2026-12-19-2137-2c99ef` · cita este identificador al reenviar el informe.
 
 > ⚠️ Certificado con avisos: mediciones no recientes: heart_rate_live, body_battery_live.
 
@@ -57,7 +57,7 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-19-2120-762ce3 (19/12 21:20):
+Frente al informe GR-2026-12-19-2128-1ca6bf (19/12 21:28):
 - Sin cambios en los datos.
 
 ## Balance del día
@@ -145,16 +145,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-19-2128-1ca6bf`
+- **Identificador del informe:** `GR-2026-12-19-2137-2c99ef`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-19-1645 · datos sincronizados a las 21:27 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 11,2 h ✓ · última HRV hace 11,2 h ✓ · última FC hace 3,1 h ! · último Body Battery hace 3,5 h !
+- **Ciclo:** 2026-12-19-1645 · datos sincronizados a las 21:36 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 11,3 h ✓ · última HRV hace 11,4 h ✓ · última FC hace 3,2 h ! · último Body Battery hace 3,6 h !
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 18/18 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-19 21:28 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-19 21:37 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
