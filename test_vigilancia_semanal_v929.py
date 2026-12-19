@@ -10,6 +10,7 @@ from garmin_recovery import backtest, notify
 from garmin_recovery import weekly_checks as wc
 
 TODAY = "2026-12-19"
+ROOT = Path(__file__).resolve().parent  # otras pruebas cambian la carpeta de trabajo
 
 
 def day(k):
@@ -31,7 +32,7 @@ class Balance(unittest.TestCase):
             act(day(2), [{"name": "jalón al pecho en polea agarre ancho", "sets": [{"reps": 10, "load_kg": 60}] * 2},
                          {"name": "curl femoral tumbado", "sets": [{"reps": 10, "load_kg": 50}]}], blocks=3),
             act(day(40), [{"name": "remo isolateral", "sets": [{"reps": 10}] * 10}])]}
-        b = wc.balance(cf, [], TODAY)
+        b = wc.balance(cf, [], TODAY, ROOT)
         self.assertEqual(b["series_28d"], {"empuje": 12, "tiron": 2, "bisagra": 1})
         self.assertTrue(any("2 series de tirón por 12 de empuje" in a for a in b["avisos"]))
         self.assertTrue(any("aeróbica" in a for a in b["avisos"]))
@@ -39,9 +40,9 @@ class Balance(unittest.TestCase):
     def test_aerobic_from_activities_or_sheet(self):
         acts = [{"start_date_local": day(2) + "T10:00:00", "type": "Rowing", "moving_time": 1800},
                 {"start_date_local": day(1) + "T10:00:00", "type": "Walk", "moving_time": 600}]
-        b = wc.balance({"activities": []}, acts, TODAY)
+        b = wc.balance({"activities": []}, acts, TODAY, ROOT)
         self.assertEqual([a["type"] for a in b["aerobicas_7d"]], ["Rowing"])
-        b2 = wc.balance({"activities": [act(day(3), [], typ="aerobic")]}, [], TODAY)
+        b2 = wc.balance({"activities": [act(day(3), [], typ="aerobic")]}, [], TODAY, ROOT)
         self.assertEqual(len(b2["aerobicas_7d"]), 1)
 
 
@@ -76,13 +77,13 @@ class Grip(unittest.TestCase):
         ent += [{"date": day(8 + 7 * w), "movement": "toes-to-bar", "verified_reps": 30} for w in range(3)]
         cf = {"activities": [], "training_extensions": {"metcon_exposure": {"entries": ent}}}
         survey = [{"date": day(0), "molestias": {"level": 1, "label": "Leves"}, "zonas": ["Antebrazo izquierdo"]}]
-        g = wc.grip(cf, survey, TODAY)
+        g = wc.grip(cf, survey, TODAY, ROOT)
         self.assertEqual((g["reps_7d"], g["media_3_semanas"]), (100, 30))
         self.assertIn("antebrazo", g["aviso"])
 
     def test_repo_data_never_fails(self):
-        r = json.loads(Path("app/readiness_v3.json").read_text(encoding="utf-8"))
-        out = wc.analyze(".", r)
+        r = json.loads((ROOT / "app/readiness_v3.json").read_text(encoding="utf-8"))
+        out = wc.analyze(ROOT, r)
         self.assertEqual(set(out), {"equilibrio", "descarga", "agarre"})
 
 
@@ -112,7 +113,7 @@ class Weekly(unittest.TestCase):
         self.assertFalse(notify.is_weekly_slot(r, datetime(2026, 12, 20, 22, 50, tzinfo=tz)))
 
     def test_message_from_repo_has_no_physiology(self):
-        m = notify.weekly_message(Path("."))
+        m = notify.weekly_message(ROOT)
         self.assertEqual(m["title"], "Resumen de la semana")
         low = m["message"].lower()
         for word in ("hrv", "lpm", " ms", "sueño"):
