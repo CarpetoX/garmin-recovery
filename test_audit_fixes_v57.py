@@ -27,7 +27,7 @@ class F1RedBeatsPending(unittest.TestCase):
     def test_red_prevails_over_pending(self):
         d = decide("red", "red", "unavailable", v3_state="pending")
         self.assertEqual(d["zone"], "red")
-        self.assertEqual(d["guidance"]["rpe_max"], 4)
+        self.assertEqual(d["guidance"]["rpe_max"], GUIDANCE["red"]["rpe_max"])
 
     def test_pending_without_red_stays_pending(self):
         self.assertEqual(decide("green", "yellow", "unavailable", v3_state="pending")["zone"], "unavailable")
@@ -254,7 +254,7 @@ class ReviewFixes(unittest.TestCase):
     def test_stale_red_still_caps(self):
         d = decide("red", "green", "green", v2_date="2026-10-16")
         self.assertEqual(d["zone"], "red")
-        self.assertEqual(d["guidance"]["rpe_max"], 4)
+        self.assertEqual(d["guidance"]["rpe_max"], GUIDANCE["red"]["rpe_max"])
 
 
 if __name__ == "__main__":

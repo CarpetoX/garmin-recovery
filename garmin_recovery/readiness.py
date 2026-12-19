@@ -214,8 +214,8 @@ GUIDANCE = {
               "text": "Entrena según lo planificado. Intensidad alta permitida si el calentamiento responde bien."},
     "yellow": {"label": "Entrenar con control", "rpe_max": 7, "volume": "70–80 %",
                "text": "Mantén técnica y fuerza submáxima; reduce volumen un 20–30 % y evita series al fallo y WOD máximos."},
-    "red": {"label": "Prioriza recuperar", "rpe_max": 4, "volume": "0–50 %",
-            "text": "Movilidad, zona 2 suave (30–40 min) o descanso. Sin cargas máximas ni WOD intensos."},
+    "red": {"label": "Prioriza recuperar", "rpe_max": 6, "volume": "40–60 %",
+            "text": "Técnica con barra ligera, zona 2 (30–40 min) o fuerza ligera a RPE ≤ 6. Sin WOD, cargas pesadas ni series al fallo."},
     "unavailable": {"label": "Pendiente de datos", "rpe_max": 6, "volume": "según sensaciones",
                     "text": "Faltan datos de hoy: no se autoriza intensidad alta. Reevaluar tras sincronizar el sueño."},
 }

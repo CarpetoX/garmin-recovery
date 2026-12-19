@@ -314,6 +314,12 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.22 — El híbrido necesita confirmación y el rojo es realista
+- **Híbrido:** solo baja la zona un nivel si lo confirma una señal propia: la HRV de 7 días por debajo de tu rango normal (`components.hrv.band == "suprimida"`) o la FC en reposo/nocturna alta (`components.cardiac.z ≤ −1`). Si no, se mantiene la zona base y `divergence` explica que el híbrido no se confirma. El registro del híbrido guarda `corroborated` y `corroboration`; `decision_zone` (y el validador) lo respetan, y sin el campo se comporta como antes.
+- **Por qué:** en la validación del 17/10 al 19/12 (37 días), el híbrido no se relaciona con el esfuerzo relativo real (ρ = 0,02) ni la decisión operativa tampoco (ρ = 0,06); v2 y v3 sí (−0,23 y −0,30). El 19/12, con base ámbar, el híbrido la bajó a rojo sin que la HRV ni la FC lo apoyaran.
+- **Rojo:** RPE máx. 6 y volumen 40–60 %: técnica con barra ligera, zona 2 o fuerza ligera, sin WOD, cargas pesadas ni series al fallo. Antes era RPE 4 y en 28 días se superó 7 veces sin peor recuperación al día siguiente. Los topes guardados en el historial (`rpe_cap`) no cambian.
+- Foto e2e regenerada (`tests_fixtures/e2e_2026-10-17.expected.json`): solo cambian el RPE máximo y la primera línea del resumen en rojo.
+
 ## V9.21 — La sección 8 cuenta la encuesta de sensaciones
 - **Fallo corregido:** «Registro de sensaciones» solo miraba las columnas de Intervals de `history/daily.csv`, así que decía «0 de los últimos 14 días» aunque la encuesta del chat (`sensaciones_registro.json`) se hiciera casi a diario, y ocupaba una de las tres prioridades con un consejo falso (apuntarlas en Intervals).
 - **Ahora:** cuenta los días de calendario de los últimos 14 con encuesta o con datos de Intervals, sin contar dos veces el mismo día, y muestra el desglose. Prioridad 2 si no hay ninguno, 1 si hay menos de 7. La regla 4 del informe pide la encuesta, no Intervals.

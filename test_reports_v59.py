@@ -35,7 +35,7 @@ class SummaryAndDecision(unittest.TestCase):
         r = fake_result()
         lines = [x for x in summary_block(r, r["decision"], r["decision"]["guidance"], "red") if x.startswith("> **")]
         self.assertEqual(len(lines), 3)
-        self.assertIn("RPE ≤ 4", lines[0])
+        self.assertIn("RPE ≤ 6", lines[0])
         self.assertIn("FC en reposo +5 · HRV −11 %", lines[1])
         self.assertNotIn("bien", lines[1])
         self.assertIn(GUIDANCE["red"]["text"], lines[2])
@@ -76,8 +76,8 @@ class Weekly(unittest.TestCase):
         self.assertEqual(w["days_with_decision"], 3)
 
     def test_over_cap_detected(self):
-        w = weekly_summary(fake_result("red"))  # RPE 7 en días con decisión roja (máx. 4)
-        self.assertEqual([o["date"] for o in w["over_cap"]], ["2026-10-15", "2026-10-17"])  # RPE 7 y 6 > 4
+        w = weekly_summary(fake_result("red"))  # días con decisión roja (V9.22: máx. 6)
+        self.assertEqual([o["date"] for o in w["over_cap"]], ["2026-10-15"])  # RPE 7 > 6; el RPE 6 ya cabe
 
     def test_markdown_clean(self):
         md = build_weekly(fake_result(), [{"date": "2026-10-16", "exercise": "Sentadilla", "peak_declared_load_kg": 150,
@@ -85,7 +85,7 @@ class Weekly(unittest.TestCase):
         self.assertTrue(md.startswith("# Resumen semanal · 11/10–17/10"))
         self.assertIn("GR-2026-10-17-2250-abcdef", md)
         self.assertIn("| 16/10 | Sentadilla | 150,0 kg | — | — | 5/5 |", md)
-        self.assertIn("2 de 2 días comprobados por encima del RPE máximo", md)
+        self.assertIn("1 de 2 días comprobados por encima del RPE máximo", md)
         self.assertNotIn("None", md)
 
 
