@@ -1,21 +1,26 @@
 # Garmin Recovery — plataforma de recuperación y CrossFit
 
-Registro Garmin/Intervals + RPE de Google Sheets y resúmenes reproducibles. Zona horaria operativa: **Europe/Madrid**. Arquitectura conservadora: **seis workflows permanentes**; no añadir automatizaciones permanentes por cada actualización.
+Registro Garmin/Intervals + RPE de Google Sheets y resúmenes reproducibles. Zona horaria operativa: **Europe/Madrid**. Arquitectura conservadora: no añadir automatizaciones permanentes por cada actualización.
+
+**Estado (19/12/2026): V9.23.** Panel: https://carpetox.github.io/garmin-recovery/ · Informe del ciclo: `app/informe.md`. Los cambios recientes y su porqué están en `MAINTENIMIENTO.md` (de lo más antiguo a lo más nuevo); las reglas para Claude, en `CLAUDE.md`; renovar el acceso a Garmin, en `GUIA_TOKEN_GARMIN.md`. Las secciones por versión de este README describen cuándo apareció cada función y pueden haber cambiado después.
+
+**Decisión del día (V9.22):** la zona más conservadora entre v2 (oficial) y v3 (experimental). El híbrido (Garmin Training Readiness + local) puede bajarla un nivel solo si lo confirma la HRV de 7 días (bajo tu rango) o la FC en reposo/nocturna (alta). Pautas: verde RPE ≤ 9, ámbar RPE ≤ 7, rojo RPE ≤ 6 (técnica, zona 2 o fuerza ligera, sin WOD ni cargas pesadas), pendiente RPE ≤ 6.
 
 ## Arquitectura y ejecución
 
 | Orden | Workflow | Función |
 |---|---|---|
-| 1 | `sync.yml` | Actividades Intervals y resumen diario/semanal |
-| 2 | `garmin-heart-rate.yml` | FC, HRV y sueño Garmin |
-| 3 | `advanced-analytics-rpe.yml` | RPE, recuperación y calidad de datos |
-| 4 | `crossfit-insights.yml` | Fuerza, WOD, informes y certificados de datos preparados |
-| Independiente | `monitor-monthly.yml` | Control de salud y vigilancia de sincronizaciones |
-| Independiente | `garmin-ci.yml` | Pruebas, sin sincronizar datos personales |
+| 1 | `sync.yml` | Actividades de Intervals y resumen diario/semanal (lo lanza Apps Script en cada franja) |
+| 2 | `garmin-heart-rate.yml` | FC, HRV, sueño, estrés y Body Battery de Garmin; guarda el token renovado (V9.16) |
+| 3 | `advanced-analytics-rpe.yml` | RPE de la hoja, recuperación y calidad de datos |
+| 4 | `crossfit-insights.yml` | Fuerza, WOD, informes, certificado del ciclo y avisos de la cadena |
+| Tras el ciclo | `pages.yml` | Publica el panel en GitHub Pages (aviso `garmin-monitor` o cambios en el código y los registros) |
+| Programado | `monitor-monthly.yml` | Vigilancia 11:05, 19:20 y 01:20: salud de la cadena, franjas perdidas, avisos al móvil, informe mensual |
+| Programado | `backup-monthly.yml` | Copia de seguridad el día 1 de cada mes |
+| Manual | `longterm-history.yml` | Descarga el historial largo de Garmin |
+| PR | `garmin-ci.yml` | Pruebas (`unittest`), sin datos personales |
 
-> Nota: en `.github/workflows` hay hoy **ocho** archivos: los seis permanentes y dos auxiliares sin `schedule` ni `workflow_run`.
-
-## App de seguimiento V5 (nuevo, en modo sombra)
+## App de seguimiento (desde V5)
 
 Paquete `garmin_recovery/` que se ejecuta dentro de *Advanced Analytics* (paso no bloqueante, `continue-on-error`) y genera:
 
