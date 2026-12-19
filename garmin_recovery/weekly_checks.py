@@ -34,9 +34,10 @@ GRIP_ZONES = re.compile(r"antebrazo|codo|mu[ñn]eca|mano", re.I)
 
 
 # V9.32: clasificación de los movimientos de los WOD (claves de performed.totals o nombres). Orden = prioridad.
-WOD_SKIP = re.compile(r"^du$|burpee|run|carrera|row_?m|row_?cal|remo_?(m|cal)|ski|bike|echo|assault|du_|double|single|"
+WOD_SKIP = re.compile(r"^du$|run|carrera|row_?m|row_?cal|remo_?(m|cal)|ski|bike|echo|assault|du_|double|single|"
                       r"calor|_m$|_cal$|volume|distance|jump_rope|comba", re.I)
 WOD_RULES = [
+    (re.compile(r"burpee", re.I), ("empuje",)),  # V9.33: todas las variantes llevan flexión (regla del atleta)
     (re.compile(r"(db|dumbbell|mancuerna|kb|kettlebell).*clean.*(s2oh|jerk|press)|clean_?(and_?)?jerk.*(db|dumbbell)", re.I),
      ("tiron", "empuje")),
     (re.compile(r"(db|dumbbell|mancuerna|kb|kettlebell|devil).*(snatch|clean|high_?pull)|devil|sdhp|high_?pull", re.I), ("tiron",)),
@@ -234,8 +235,7 @@ def balance(crossfit: dict, activities: list, today: str, root: str | Path = "."
             "aerobicas_7d": aerobic, "avisos": alerts,
             "nota": ("Equilibrio en repeticiones de fuerza (series registradas, sin la barra vacía) más las de los WOD. "
                      "Olímpicos: solo con barra; snatch y clean con mancuerna o kettlebell cuentan como tirón; los que "
-                     "mezclan dos patrones (clean + shoulder to overhead, thruster) cuentan en los dos. Burpees, "
-                     "carrera, remo, bici y comba no entran.")}
+                     "mezclan dos patrones (clean + shoulder to overhead, thruster) cuentan en los dos; los burpees, como empuje. Carrera, remo, bici y comba no entran.")}
 
 
 def _zones_on(entry) -> list[str]:

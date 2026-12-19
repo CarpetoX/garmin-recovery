@@ -314,6 +314,9 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.33 — Los burpees cuentan como empuje
+- Regla del atleta (19/12/2026): todas las variantes de burpee (sobre la barra, sobre la mancuerna, al cajón, al disco, sin salto) cuentan como **empuje** en el equilibrio, porque todas llevan la flexión. Antes no entraban en ningún patrón.
+
 ## V9.32 — El equilibrio tirón/empuje cuenta los WOD
 - **Regla del atleta (19/12/2026):** el equilibrio total tirón/empuje cuenta los WOD, y «olímpicos» son solo los movimientos con barra y los complex con barra; snatch y clean con mancuerna o kettlebell son tirón.
 - `weekly_checks.wod_rows` lee las repeticiones de cada movimiento de `performed.totals` del Detalle JSON (antes la lista resumida perdía, p. ej., los 38 chest to bar escalados del 18/12 y los 30 pesos muertos del WOD del 14/12) y usa `metcon_exposure` solo para los WOD sin totales, sin contar dos veces. `wod_groups` clasifica: los que mezclan dos patrones (clean + shoulder to overhead, clean & jerk con mancuerna, thruster) suman en los dos; burpees, carrera, remo, bici y comba no entran; toes to bar, sit-ups y V-sit van a core.
