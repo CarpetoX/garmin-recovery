@@ -1,10 +1,10 @@
 # Resumen semanal · 13/12–19/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-19-1228-528bed`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-19-1309-9c4d5c`)._
 
 ## En una frase
 
-- 13 sesiones (+4); HRV de 7 días dentro de tu rango normal; 4 de 7 noches con datos por debajo de 7,5 h de sueño; 1 de 5 días comprobados por encima del RPE máximo.
+- 13 sesiones (+4); HRV de 7 días dentro de tu rango normal; 4 de 7 noches con datos por debajo de 7,5 h de sueño; 2 de 6 días comprobados por encima del RPE máximo.
 - Decisión registrada en 7/7 días: verde 4 · ámbar 1 · rojo 2.
 
 ## Gráficas de la semana
@@ -28,11 +28,11 @@ _Barras: RPE de la sesión más dura de cada día; raya gris: máximo que permit
 | Sesiones | 13 | 9 |
 | Minutos | 451 | 261 |
 | Carga (Intervals) | 194 | 134 |
-| sRPE (RPE × min) | 2649 | 1491 |
+| sRPE (RPE × min) | 3001 | 1491 |
 
-Monotonía 1,12 · strain 2958 · ACWR 1,17 · RPE registrado en 10/13 sesiones.
+Monotonía 1,44 · strain 4336 · ACWR 1,27 · RPE registrado en 11/13 sesiones.
 
-**Días por encima del RPE máximo de la decisión:** 18/12 (RPE 7,5 > 4).
+**Días por encima del RPE máximo de la decisión:** 18/12 (RPE 7,5 > 4), 19/12 (RPE 5,0 > 4).
 
 ## Recuperación
 
@@ -65,6 +65,10 @@ HRV de 7 días hoy: 52,8 ms (rango normal 47,8–58,8 ms). Turnos: MT, TN.
 | 15/12 | shoulder press con mancuernas | 45,0 kg | 45 × 5 | 52,5 kg | 4/4 |
 | 15/12 | push press con mancuernas | 45,0 kg | 45 × 5 | 52,5 kg | 4/4 |
 | 18/12 | front squat | 135,0 kg | 135 × 2 | 144,0 kg | 5/5 |
+| 19/12 | peso muerto | 190,0 kg | 170 × 4 | 192,7 kg | 9/9 |
+| 19/12 | jalón al pecho en polea, agarre ancho | 75,0 kg | — | — | 3/3 |
+| 19/12 | extensión de cuádriceps sentado unilateral | 45,0 kg | — | — | 4/4 |
+| 19/12 | curl femoral tumbado | 67,0 kg | — | — | 4/4 |
 
 _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es igual o mayor. Solo es comparable con el mismo ejercicio e implemento._
 
@@ -97,7 +101,7 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 ## Calidad de los datos
 
 - Noches con HRV: 7/7 · con sueño: 7/7.
-- Sesiones con RPE: 10/13.
+- Sesiones con RPE: 11/13.
 
 ## Validación de modelos
 

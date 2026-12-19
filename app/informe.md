@@ -1,6 +1,6 @@
-# Informe matutino · 19/12/2026
+# Informe de seguimiento · 19/12/2026
 
-`GR-2026-12-19-1228-528bed` · cita este identificador al reenviar el informe.
+`GR-2026-12-19-1309-9c4d5c` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🔴 rojo — Prioriza recuperar.** RPE ≤ 4 · volumen 0–50 %.
 >
@@ -35,7 +35,7 @@ _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conser
 
 ## Cómo ajustar tu sesión de hoy
 
-<details open><summary>Reglas por tipo de sesión</summary>
+<details><summary>Reglas por tipo de sesión</summary>
 
 Aplica la regla del tipo de sesión que decidas hacer (sobre tu prescripción habitual):
 
@@ -54,37 +54,32 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-19-1048-b14bf4 (19/12 10:48):
-- v3: 67 → 66 (-1).
-- Sesiones nuevas desde entonces: **1** (carga +23).
+Frente al informe GR-2026-12-19-1228-528bed (19/12 12:28):
+- Sesiones con RPE: 17 → 18.
 
-## Qué ha cambiado respecto a tu línea base
+## Actividad de hoy
 
-- **HRV:** 46 ms esta noche (-13 % vs. base 53 ms); media de 7 días 52,8 ms, dentro de tu rango normal (48–59 ms).
-- **FC:** reposo 57 lpm (+1 vs. mediana 56); nocturna 63,8 lpm (+1,8).
-- **Sueño:** 10,00 h, puntuación 85; deuda 4,5 h en 3 noches frente a 7,5 h de necesidad.
-- **Estrés Garmin ayer:** 42 de media (tu mediana 33).
+| Fecha | Tipo | Sesión | Min | Carga | FC media / máx. | RPE | sRPE |
+|---|---|---|--:|--:|--:|--:|--:|
+| 19/12 11:13 | Fuerza | Fuerza - peso muerto hasta 190 kg, jalón al pecho, extensión de cuádriceps + isométrica, curl femoral | 70 | 23 | 112 / 141 | 5,0 | 352 |
 
-**Señales coincidentes:** 2 de 5 señales en contra (Estrés del día anterior (Garmin), Carga de entrenamiento). Sin datos: Sensaciones (Intervals).
+**¿Encaja con la decisión?** ⚠️ RPE 5,0 supera el máximo recomendado (4): reduce o cambia la sesión restante.
 
-## Incertidumbre
+**Carga 7 días:** 194 en 13 sesiones (+45 % vs. semana previa) · sRPE 3.001 · monotonía 1,44.
 
-- Confianza de los datos: **alta**
-- Confianza de la recomendación: **media** (modelo experimental aún sin validar frente a tu rendimiento real (modo sombra))
-- El modelo experimental (ámbar) es más permisivo que la decisión (rojo); se aplica la más conservadora.
-- El híbrido (Garmin Training Readiness + local) baja la zona un nivel: de ámbar a rojo.
+## Gráficas
 
-## Plan del día
+![RPE frente al máximo del día](charts/rpe.svg)
 
-- Movilidad, zona 2 suave (30–40 min) o descanso. Sin cargas máximas ni WOD intensos. RPE ≤ 4, volumen 0–50 %.
+![Carga](charts/load.svg)
 
-## Tendencias
+![Sesiones](charts/sessions.svg)
 
-![Disponibilidad](charts/readiness.svg)
+_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 4, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
 
 ## Recuperación: tendencias de 28 días
 
-<details open><summary>HRV, FC y sueño</summary>
+<details><summary>HRV, FC y sueño</summary>
 
 ![HRV](charts/hrv.svg)
 
@@ -96,7 +91,6 @@ Frente al informe GR-2026-12-19-1048-b14bf4 (19/12 10:48):
 
 ## Acciones pendientes
 
-- Añade el RPE de la actividad **i224817087** (19/12 11:13, Sin detalle, 70 min, carga 23) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
 - Registra en Intervals.icu fatiga, agujetas, estrés, ánimo y motivación (1 = mejor, 4 = peor).
 
 ## Fuerza (últimos 28 días)
@@ -105,6 +99,11 @@ Frente al informe GR-2026-12-19-1048-b14bf4 (19/12 10:48):
 
 | Fecha | Ejercicio | Implemento | Carga máx. | Mejor serie | 1RM mín. | Volumen verificado | Series | RPE sesión |
 |---|---|---|---|--:|--:|--:|--:|--:|
+| 19/12 | peso muerto | barra | 190,0 kg con barra | 170 × 4 | 192,7 kg | 6.470 kg | 9/9 | 5,0 |
+| 19/12 | jalón al pecho en polea, agarre ancho | máquina de placas | 75,0 kg indicados en máquina | — | — | 2.000 kg | 3/3 | 5,0 |
+| 19/12 | extensión de cuádriceps sentado unilateral | máquina de placas | 45,0 kg indicados en máquina | — | — | 2.025 kg | 4/4 | 5,0 |
+| 19/12 | sentadilla isométrica en pared | peso corporal | peso corporal | — | — | — | —/4 | 5,0 |
+| 19/12 | curl femoral tumbado | máquina de placas | 67,0 kg indicados en máquina | — | — | 2.328 kg | 4/4 | 5,0 |
 | 18/12 | front squat | barra | 135,0 kg con barra | 135 × 2 | 144,0 kg | 1.190 kg | 5/5 | 7,5 |
 | 15/12 | 3 position squat snatch | barra | 58,0 kg con barra | 58 × 3 | 63,8 kg | 786 kg | 5/5 | 7,0 |
 | 15/12 | squat snatch | barra | 66,0 kg con barra | 66 × 3 | 72,6 kg | 567 kg | 3/3 | 7,0 |
@@ -112,11 +111,6 @@ Frente al informe GR-2026-12-19-1048-b14bf4 (19/12 10:48):
 | 15/12 | push press con mancuernas | mancuernas (par) | 45,0 kg total (2 × 22,5 kg) | 45 × 5 | 52,5 kg | 900 kg | 4/4 | 7,5 |
 | 15/12 | toes to bar | peso corporal | peso corporal | — | — | — | —/4 | 7,5 |
 | 15/12 | plancha | peso corporal | peso corporal | — | — | — | —/4 | 7,5 |
-| 14/12 | press inclinado con mancuernas | mancuernas (par) | 69,0 kg total (2 × 34,5 kg) | 69 × 8 | 87,4 kg | 4.108 kg | 6/6 | 6,0 |
-| 14/12 | press banca | barra | 80,0 kg con barra | 80 × 8 | 101,3 kg | 3.160 kg | 5/5 | 6,0 |
-| 14/12 | aperturas de pecho en máquina sentado | máquina de placas | 50,0 kg indicados en máquina | — | — | 1.900 kg | 4/4 | 6,0 |
-| 14/12 | press superinclinado isolateral | máquina de discos | 60,0 kg total (dos lados) | — | — | 1.940 kg | 4/4 | 6,0 |
-| 14/12 | extensión de tríceps en máquina sentado | máquina de placas | 60,0 kg indicados en máquina | — | — | 2.042 kg | 4/4 | 6,0 |
 
 _1RM mín. = Epley con tu mejor serie (kg × repeticiones, hasta 10). Si la serie no fue al fallo, tu 1RM real es igual o mayor: es un mínimo, no un máximo. No usa el RPE de la sesión._
 _Volumen = kg × repeticiones de las series con carga conocida. No se comparan implementos distintos (barra, mancuernas, máquinas); las máquinas no son comparables con peso libre; el RPE es de la sesión, no de cada serie._
@@ -125,16 +119,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-19-1228-528bed`
+- **Identificador del informe:** `GR-2026-12-19-1309-9c4d5c`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-19-0830-post-sleep · datos sincronizados a las 12:28 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 2,2 h ✓ · última HRV hace 2,2 h ✓ · última FC hace 87 min ✓ · último Body Battery hace 2,3 h ✓
-- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 17/18 (+4 sin RPE por diseño: calentamiento/técnica) (sin RPE: 19/12 11:13)
+- **Ciclo:** 2026-12-19-0830-post-sleep · datos sincronizados a las 13:08 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 2,9 h ✓ · última HRV hace 2,9 h ✓ · última FC hace 2,1 h ✓ · último Body Battery hace 3,0 h ✓
+- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 18/18 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-19 12:28 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-19 13:09 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
