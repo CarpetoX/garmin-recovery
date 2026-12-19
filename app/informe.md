@@ -1,6 +1,6 @@
 # Cierre diario · 19/12/2026
 
-`GR-2026-12-19-2040-57cac9` · cita este identificador al reenviar el informe.
+`GR-2026-12-19-2045-73547c` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟠 ámbar — Entrenar con control.** RPE ≤ 7 · volumen 70–80 %.
 >
@@ -55,8 +55,8 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-19-2034-2c3a65 (19/12 20:34):
-- **Decisión:** rojo → **ámbar**.
+Frente al informe GR-2026-12-19-2040-57cac9 (19/12 20:40):
+- Sin cambios en los datos.
 
 ## Balance del día
 
@@ -143,16 +143,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-19-2040-57cac9`
+- **Identificador del informe:** `GR-2026-12-19-2045-73547c`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-19-1645 · datos sincronizados a las 20:39 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 10,4 h ✓ · última HRV hace 10,4 h ✓ · última FC hace 2,3 h ✓ · último Body Battery hace 2,7 h ✓
+- **Ciclo:** 2026-12-19-1645 · datos sincronizados a las 20:44 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 10,5 h ✓ · última HRV hace 10,5 h ✓ · última FC hace 2,4 h ✓ · último Body Battery hace 2,8 h ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 18/18 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-19 20:40 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-19 20:45 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._

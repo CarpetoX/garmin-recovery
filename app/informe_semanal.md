@@ -1,6 +1,6 @@
 # Resumen semanal · 13/12–19/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-19-2040-57cac9`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-19-2045-73547c`)._
 
 ## En una frase
 
@@ -48,7 +48,7 @@ HRV de 7 días hoy: 52,8 ms (rango normal 47,8–58,8 ms). Turnos: MT, TN.
 
 | Fecha | Ejercicio | Carga máx. declarada | Mejor serie | 1RM mín. | Series |
 |---|---|--:|--:|--:|--:|
-| 13/12 | extensión de cuádriceps bilateral (calentamiento) | 15,0 kg | — | — | 4/4 |
+| 13/12 | extensión de cuádriceps | 15,0 kg | — | — | 4/4 |
 | 13/12 | sentadilla con safety bar | 150,0 kg | 143 × 6 | 171,6 kg | 11/11 |
 | 13/12 | sentadilla péndulo | 65,0 kg | — | — | 4/4 |
 | 13/12 | extensión de cuádriceps sentado unilateral | 40,0 kg | — | — | 3/3 |
