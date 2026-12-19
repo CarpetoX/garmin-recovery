@@ -314,6 +314,10 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.28 — Una publicación del panel por ciclo
+- `pages.yml` ya no se lanza con el aviso `garmin-monitor` ni con los commits de los bots de la cadena («Garmin Recovery Bot», «github-actions[bot]»): publica cuando termina el monitor que lanza CrossFit Insights (`workflow_run`, solo si ese monitor vino de `repository_dispatch`, no de los vigilantes programados), así que incluye también `delivery_status.json` y `workflow_health.json` del ciclo. Antes cada commit de datos lanzaba otra publicación que cancelaba la anterior: 99 de 244 desde el 30/11.
+- Sigue publicando al momento con los commits que no son de la cadena: análisis de Claude, registros dictados en el chat, fusiones de código y la ejecución manual.
+
 ## V9.27 — Botones en el aviso del informe
 - El aviso al móvil de cada informe nuevo lleva hasta tres botones (acciones `view` de ntfy): **Registrar** (o **Apuntar RPE** si hay sesiones sin RPE) abre la página de Claude en «Entreno»; **Encuesta** si hoy aún no hay encuesta (si ya la hay, **Panel**); **Informe** abre el informe completo. Solo enlaces: ningún dato fisiológico.
 
