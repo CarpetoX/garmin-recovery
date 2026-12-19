@@ -314,6 +314,10 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.21 — La sección 8 cuenta la encuesta de sensaciones
+- **Fallo corregido:** «Registro de sensaciones» solo miraba las columnas de Intervals de `history/daily.csv`, así que decía «0 de los últimos 14 días» aunque la encuesta del chat (`sensaciones_registro.json`) se hiciera casi a diario, y ocupaba una de las tres prioridades con un consejo falso (apuntarlas en Intervals).
+- **Ahora:** cuenta los días de calendario de los últimos 14 con encuesta o con datos de Intervals, sin contar dos veces el mismo día, y muestra el desglose. Prioridad 2 si no hay ninguno, 1 si hay menos de 7. La regla 4 del informe pide la encuesta, no Intervals.
+
 ## V9.18 — Pestaña «Hoy» compacta
 - Arriba: anillo con la recuperación oficial (v2) y el color de la decisión, la decisión, RPE máximo, volumen y si los modelos coinciden.
 - **Tu semana:** los 7 últimos días con la carga (sRPE), el turno según el calendario y un punto con la zona de la decisión de cada día.
