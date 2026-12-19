@@ -2,7 +2,7 @@
 
 Reglas simples y explícitas (no es una prescripción personalizada):
 - como máximo 3 sesiones duras (RPE ≥ 8) por semana móvil, separadas ≥ 48 h;
-- las duras solo en días libres con turno confirmado; nunca tras una TN ni en un turno largo (MT);
+- las duras solo en días libres con turno confirmado; nunca tras una TN; los días de MT son de descanso (V9.31);
 - con zona roja o RPE máximo ≤ 6 hoy no se planifica nada duro;
 - un turno sin confirmar se trata con prudencia (moderado).
 """
@@ -78,7 +78,7 @@ def plan(today: str, shifts: dict, sessions: list, zone: str | None, rpe_max, le
         elif shift == "TN":
             kind, why = "moderate", "TN por la tarde: si entrenas, por la mañana y moderado"
         elif shift == "MT":
-            kind, why = "light", "turno largo: movilidad o descanso"
+            kind, why = "rest", "turno MT: día de descanso"  # V9.31: el atleta no entrena los días de MT
         elif shift == "M":
             kind, why = "moderate", "turno de mañana (08–15): si entrenas, por la tarde y moderado"
         elif shift == "free":

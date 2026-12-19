@@ -42,7 +42,7 @@ class Plan(unittest.TestCase):
         self.assertEqual(by["19"]["kind"], "moderate")   # TN
         self.assertEqual(by["20"]["kind"], "rest")       # post-TN
         self.assertEqual(by["20"]["shift"], "post-TN")
-        self.assertEqual(by["21"]["kind"], "light")      # MT
+        self.assertEqual(by["21"]["kind"], "rest")       # MT: día de descanso (V9.31)
         self.assertEqual(by["22"]["kind"], "moderate")   # turno sin confirmar
         self.assertIn("mañana TN", w.plan("2026-10-18", shifts(18, ["free", "TN"] + ["free"] * 6), [], "green", 9)[0]["why"])
 

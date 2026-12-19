@@ -3,6 +3,10 @@
 Los días vienen de `descansos_registro.json` (lo que el atleta dice en el chat: «hoy descanso»). Solo así un día sin
 sesiones cuenta como descanso: un día sin registro sigue sin demostrar nada. Si un día confirmado tiene sesiones
 sincronizadas, se marca como conflicto y no cuenta como descanso.
+
+V9.31: desde el 19/12/2026 el atleta no entrena los días de turno MT (08–22): esos días del calendario de turnos
+cuentan como descanso confirmado sin tener que decirlo (``source: "turno MT"``). Igual que los demás, si ese día
+aparecen sesiones, es un conflicto y no cuenta.
 """
 from __future__ import annotations
 
@@ -11,6 +15,17 @@ from datetime import date as _date, timedelta
 from pathlib import Path
 
 FILE = "descansos_registro.json"
+SHIFTS = "shift_calendar.json"
+MT_REST_FROM = "2026-12-19"  # desde aquí, los MT son días de descanso (regla del atleta)
+
+
+def mt_days(root: str | Path) -> list[str]:
+    """Fechas con turno MT desde ``MT_REST_FROM`` según el calendario de turnos."""
+    try:
+        days = json.loads((Path(root) / SHIFTS).read_text(encoding="utf-8")).get("days") or {}
+    except (OSError, ValueError, AttributeError):
+        return []
+    return sorted(d for d, v in days.items() if v == "MT" and str(d) >= MT_REST_FROM) if isinstance(days, dict) else []
 
 
 def load(root: str | Path) -> dict | None:
@@ -18,8 +33,17 @@ def load(root: str | Path) -> dict | None:
     try:
         data = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
     except (OSError, ValueError):
-        return None
-    return data if isinstance(data, dict) else None  # una lista o un texto por error de edición no rompe la cadena
+        data = None
+    data = data if isinstance(data, dict) else None  # una lista o un texto por error de edición no rompe la cadena
+    mts = mt_days(root)
+    if not mts:
+        return data
+    data = dict(data or {"entries": []})
+    entries = [e for e in data.get("entries") or [] if isinstance(e, dict)] if isinstance(data.get("entries"), list) else []
+    have = {str(e.get("date"))[:10] for e in entries}
+    data["entries"] = entries + [{"date": d, "source": "turno MT", "note": "Turno MT: día de descanso (regla del atleta)."}
+                                 for d in mts if d not in have]
+    return data
 
 
 def confirmed(registro: dict | None, today: str) -> dict[str, dict]:
