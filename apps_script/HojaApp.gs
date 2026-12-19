@@ -1,5 +1,5 @@
 /**
- * Garmin Recovery V9.24 — HojaApp.gs (NUEVO archivo, 19-12-2026).
+ * Garmin Recovery V9.26 — HojaApp.gs (19-12-2026; V9.24 + pestaña «Panel»).
  *
  * Puente para la página de registro de Claude. Una página de Claude solo puede
  * leer y escribir tu hoja de Google; no puede descargar nada de GitHub. Este
@@ -10,13 +10,15 @@
  *   su ID exacto como se hace en el chat.
  * - Pestaña «Hoy»: la decisión del día (zona, RPE máximo, volumen, pauta) y el
  *   turno de hoy y de mañana.
+ * - Pestaña «Panel» (V9.26): el resumen de progreso y análisis que prepara GitHub
+ *   (app/panel_claude.json), partido en trozos de 40.000 caracteres.
  * - Pestaña «Registros»: la crea vacía si no existe. Ahí guarda la página las
  *   encuestas de sensaciones, pesos y descansos; GitHub las importa a los JSON
  *   del repositorio (secreto REGISTROS_CSV_URL). Este archivo nunca la modifica.
  *
  * Lee solo archivos públicos del repositorio (raw.githubusercontent.com). No usa
  * GITHUB_TOKEN ni GARMIN_ORIGIN_KEY_V291, no lanza Syncs y no toca los demás
- * activadores. Nunca escribe en las pestañas RPE, Planificados, Pendientes ni Peso.
+ * activadores. Nunca escribe en las pestañas RPE, Planificados, Pendientes, Peso ni Registros.
  *
  * Instalación: pegar este archivo, añadir el permiso de hojas de cálculo en
  * appsscript.json y ejecutar UNA VEZ instalarHojaApp().
@@ -31,6 +33,7 @@ const HOJA_APP = Object.freeze({
   tabs: {
     actividades: ['ID actividad', 'Fecha', 'Inicio', 'Minutos', 'Tipo', 'Nombre', 'FC media', 'FC máx', 'Carga'],
     hoy: ['Clave', 'Valor'],
+    panel: ['Parte', 'JSON'],
     registros: ['ID registro', 'Fecha', 'Hora', 'Tipo', 'Datos JSON', 'Registrado']
   }
 });
@@ -121,6 +124,20 @@ function actualizarHojaApp() {
     } catch (e) {
       out.errores.push('turnos: ' + e.message);
     }
+    const shP = hojaAppPestana_(ss, 'Panel', HOJA_APP.tabs.panel);
+    try {
+      const res = UrlFetchApp.fetch(HOJA_APP.raw + 'app/panel_claude.json?t=' + Date.now(),
+                                    { muteHttpExceptions: true, headers: { 'Cache-Control': 'no-cache' } });
+      if (res.getResponseCode() !== 200) throw new Error('HTTP ' + res.getResponseCode());
+      const text = res.getContentText('UTF-8').trim();
+      JSON.parse(text);  // solo se copia si es JSON válido
+      const parts = [];
+      for (let i = 0; i < text.length; i += 40000) parts.push([parts.length + 1, "'" + text.slice(i, i + 40000)]);
+      hojaAppEscribir_(shP, HOJA_APP.tabs.panel, parts);
+      out.panel = parts.length;
+    } catch (e) {
+      out.errores.push('panel: ' + e.message);
+    }
     kv.push(['errores', out.errores.join(' | ')]);
     hojaAppEscribir_(shH, HOJA_APP.tabs.hoy, kv);
   } finally {
@@ -136,7 +153,7 @@ function instalarHojaApp() {
   mine.slice(1).forEach(t => ScriptApp.deleteTrigger(t));
   if (!mine.length) ScriptApp.newTrigger(HOJA_APP.handler).timeBased().everyMinutes(HOJA_APP.everyMinutes).create();
   const res = actualizarHojaApp();
-  const out = { version: '9.24', trigger: HOJA_APP.handler + ' cada ' + HOJA_APP.everyMinutes + ' min', primera_copia: res };
+  const out = { version: '9.26', trigger: HOJA_APP.handler + ' cada ' + HOJA_APP.everyMinutes + ' min', primera_copia: res };
   console.log(JSON.stringify(out));
   return out;
 }

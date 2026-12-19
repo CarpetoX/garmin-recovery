@@ -135,6 +135,12 @@ jobs:
           echo "valid=$valid" >> "$GITHUB_OUTPUT"
           exit 0
 
+      - name: V9.26 - Resumen para la página de Claude (no bloqueante)
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python -m garmin_recovery.panel_claude
+
       - name: Pruebas de regresión V2.4
         run: python -m garmin_recovery.pipeline_regression_tests --stage crossfit
 
@@ -156,7 +162,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add crossfit_insights.json report_history.json
           [ ! -f exercise_history.json ] || git add exercise_history.json
-          for f in app/readiness_v3.json app/dashboard.html app/informe.md app/informe_semanal.md app/informe_completo.md app/validation.json history/daily.csv history/sessions.csv history/reports.csv history/model_predictions.csv; do
+          for f in app/readiness_v3.json app/dashboard.html app/informe.md app/informe_semanal.md app/informe_completo.md app/validation.json app/panel_claude.json history/daily.csv history/sessions.csv history/reports.csv history/model_predictions.csv; do
             [ ! -f "$f" ] || git add "$f"
           done
           [ ! -d app/charts ] || git add app/charts
