@@ -29,8 +29,8 @@ TITLE = "⚠️ Garmin Recovery: atención necesaria"
 TZ = ZoneInfo("Europe/Madrid")
 KEYS_RE = re.compile(r"<!-- garmin-keys:([^>]*) -->")
 SCOPES = {"chain": ("chain_failed", "validation", "stale", "missed:", "garmin", "garmin_token", "garmin_fail",
-                    "intervals", "sheet_dupes"),
-          "watchdog": ("stale", "missed:", "garmin", "garmin_token", "intervals"),
+                    "intervals", "sheet_dupes", "token_save", "writer_expiry"),
+          "watchdog": ("stale", "missed:", "garmin", "garmin_token", "intervals", "token_save", "writer_expiry"),
           # V9.15: el propio Heart Rate avisa al fallar. «garmin_fail» lo cierra la cadena cuando Garmin vuelve a
           # funcionar; la vigilancia no lo toca porque no ve el estado del fallo (no se publica).
           "heart": ("garmin_fail",)}
@@ -140,6 +140,7 @@ def source_problems(root: Path, now: datetime) -> list[dict]:
     if exp.get("state") == "ok" and isinstance(days, (int, float)) and 0 <= days <= TOKEN_WARN_DAYS:
         out.append({"key": "garmin_token", "text": f"El acceso a Garmin caduca el {exp.get('latest_expiry')} (en {days:g} días). "
                     "Renueva el secreto `GARMIN_TOKENS_B64` en GitHub antes de esa fecha."})
+    out += writeback_problems(gs)
     try:
         wellness = json.loads((root / "wellness.json").read_text(encoding="utf-8"))
         # solo cuentan filas con datos de Garmin (HRV, FC en reposo o sueño), no las que traen solo carga
@@ -163,6 +164,33 @@ def source_problems(root: Path, now: datetime) -> list[dict]:
             hit["text"] += " " + text
         else:
             out.append({"key": "intervals", "text": text})
+    return out
+
+
+GUIDE = "Pasos en `GUIA_TOKEN_GARMIN.md`."
+
+
+def writeback_problems(gs: dict) -> list[dict]:
+    """V9.20: el token renovado no se pudo guardar, o ``GARMIN_SECRET_WRITER`` caduca pronto o ya no sirve."""
+    wb = gs.get("token_writeback") if isinstance(gs.get("token_writeback"), dict) else {}
+    if not wb:
+        return []
+    out = []
+    writer = wb.get("writer") if isinstance(wb.get("writer"), dict) else {}
+    result, state = wb.get("result"), writer.get("state")
+    if result == "error":
+        out.append({"key": "token_save", "text": "Garmin renovó el token pero **no se pudo guardar** en `GARMIN_TOKENS_B64` "
+                    f"({wb.get('detail') or 'error'}). Si se repite, Garmin acabará rechazando el antiguo. " + GUIDE})
+    elif result == "missing_writer" or state == "missing":
+        out.append({"key": "token_save", "text": "Falta el secreto `GARMIN_SECRET_WRITER`: el token de Garmin renovado no se "
+                    "guarda y Garmin acabará rechazando el antiguo. " + GUIDE})
+    elif state in ("invalid", "expired"):
+        out.append({"key": "token_save", "text": "`GARMIN_SECRET_WRITER` ya no funciona (caducado o revocado"
+                    + (f", {writer['detail']}" if writer.get("detail") else "") + "): crea uno nuevo. " + GUIDE})
+    days = writer.get("days_left")
+    if state == "ok" and isinstance(days, (int, float)) and 0 <= days <= TOKEN_WARN_DAYS:
+        out.append({"key": "writer_expiry", "text": f"`GARMIN_SECRET_WRITER` caduca el {writer.get('expires')} (en {days:g} días). "
+                    "Créalo de nuevo en GitHub y actualiza el secreto antes de esa fecha. " + GUIDE})
     return out
 
 

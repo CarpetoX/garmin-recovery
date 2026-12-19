@@ -306,7 +306,13 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 ## V9.16 — El token de Garmin renovado se guarda solo
 - **Por qué:** Garmin entrega un *refresh token* nuevo cada vez que renueva la sesión (una vez al día) y poco después deja de aceptar el anterior. La app releía siempre el secreto original y Garmin lo rechazó: el 14/12 y otra vez el 16/12/2026, a los dos días de renovarlo.
 - **Qué hace:** dentro de un mismo job, los scripts de Garmin ya no sobrescriben `~/.garminconnect/garmin_tokens.json` si existe, así que usan el token que la librería acaba de renovar. Al final, el paso `token_writeback` (en *Heart Rate Enrichment* y *Historial largo*) cifra el token con la clave pública del repositorio y lo guarda en `GARMIN_TOKENS_B64`, pero solo si cambió y trae un `di_refresh_token`. No imprime el token y nunca hace fallar la cadena.
-- **Requisito:** secreto `GARMIN_SECRET_WRITER`, un token *fine-grained* de GitHub con acceso solo a `garmin-recovery` y permiso **Secrets: Read and write**. Sin él, el paso avisa en el log (`missing_writer`) y no guarda nada. Apunta su caducidad: cuando caduque, vuelve el problema.
+- **Requisito:** secreto `GARMIN_SECRET_WRITER`, un token *fine-grained* de GitHub con acceso solo a `garmin-recovery` y permiso **Secrets: Read and write**. Sin él, el paso avisa en el log (`missing_writer`) y no guarda nada. Desde V9.20 la app avisa de su caducidad.
+
+## V9.20 — Avisos del guardado del token
+- **Resultado publicado:** `token_writeback` añade a `garmin_status.json` la clave `token_writeback` (`result`, `detail`, `checked_at` y `writer`). Ese archivo lo publica el *Heart Rate Enrichment*, así que la cadena y la vigilancia lo leen sin cambiar ningún workflow. `garmin_metrics` lo reescribe en cada Sync: el aviso refleja siempre el último guardado.
+- **`token_save`:** salta si el guardado falla (`error`), si falta `GARMIN_SECRET_WRITER` o si GitHub lo rechaza (401/403, caducado o revocado).
+- **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
+- Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
 ## V9.18 — Pestaña «Hoy» compacta
 - Arriba: anillo con la recuperación oficial (v2) y el color de la decisión, la decisión, RPE máximo, volumen y si los modelos coinciden.
