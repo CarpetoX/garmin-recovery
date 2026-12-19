@@ -7,8 +7,9 @@ Copia del proyecto **garmin-recovery** de Google Apps Script, que es el disparad
 | `RespaldoGarmin231.gs` | Envía el Sync firmado (HMAC) a la hora de cada franja (08:30, 16:45, 22:45) y reintenta si la cadena falla, hasta 3 veces y 150 min | `verificarRespaldoGarmin231`, cada 5 min |
 | `GarminPostSueno.gs` | Repite el Sync por la mañana mientras el sueño no esté confirmado (08:50, 09:15… 12:15; tras turno de noche, 09:00–18:00) | `vigilarPostSuenoGarmin`, cada 5 min |
 | `ActivadoresGarmin.gs` | Recrea activadores perdidos, elimina duplicados y borra memorias de franjas de más de 14 días | `repararActivadoresGarmin`, diario 07:00–08:00 |
+| `HojaApp.gs` (V9.24) | Copia a la hoja las actividades de 21 días (`Actividades`) y la decisión y los turnos (`Hoy`) para la página de registro de Claude; crea `Registros` si falta. Solo lee archivos públicos de GitHub y no toca `RPE`, `Planificados`, `Pendientes` ni `Peso` | `actualizarHojaApp`, cada 15 min (lo crea `instalarHojaApp()`) |
 | `Code.gs`, `Watchdogs.gs` | Solo diagnóstico; las funciones antiguas no hacen nada | ninguno |
-| `appsscript.json` | Zona Europe/Madrid, V8, permisos `script.external_request` y `script.scriptapp` | — |
+| `appsscript.json` | Zona Europe/Madrid, V8, permisos `script.external_request`, `script.scriptapp` y `spreadsheets` (V9.24) | — |
 
 **Instalar o cambiar intervalos:** pegar los archivos en el editor y ejecutar una vez `instalarActivadoresGarmin()`.
 

@@ -155,9 +155,12 @@ def window(entries: list[dict], today: str, days: int = 14) -> list[dict]:
 
 
 def record(root: str | Path, day: str, answers: dict[str, str], time: str | None = None, note: str | None = None,
-           zones: list[str] | None = None, moment: str | None = None) -> dict:
-    """Guarda una encuesta a partir de las etiquetas elegidas; devuelve la entrada. Rechaza etiquetas desconocidas."""
-    entry: dict = {"date": day, "source": "encuesta en el chat"}
+           zones: list[str] | None = None, moment: str | None = None, source: str = "encuesta en el chat",
+           extra: dict | None = None) -> dict:
+    """Guarda una encuesta a partir de las etiquetas elegidas; devuelve la entrada. Rechaza etiquetas desconocidas.
+
+    V9.24: ``source`` y ``extra`` (p. ej. ``registro_id``) para las encuestas que llegan de la página de registro."""
+    entry: dict = {"date": day, "source": source, **(extra or {})}
     if time:
         entry["time"] = time
     for key, _, _q, labels, _d in CONTEXT:
