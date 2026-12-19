@@ -4,6 +4,9 @@ Solo se envía si hay un tema configurado (secreto ``NTFY_TOPIC``), el informe p
 es de este ciclo (generado hace menos de ``max_age_min`` minutos): una ejecución que no publicó nada
 nuevo no repite el aviso del informe anterior. El mensaje lleva solo la decisión y el enlace al panel,
 nunca datos fisiológicos. Nunca bloquea la cadena.
+
+V9.27: hasta tres botones (acciones «view» de ntfy): registrar en la página de Claude (o apuntar el RPE si hay
+sesiones sin él), hacer la encuesta si hoy aún no hay, y ver el informe o el panel.
 """
 from __future__ import annotations
 
@@ -16,6 +19,7 @@ from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("Europe/Madrid")
 SITE_URL = "https://carpetox.github.io/garmin-recovery/"
+REGISTRO_URL = "https://claude.ai/artifact/AELhwPaRWSdethABamy9WJ"  # página privada de registro (V9.24)
 LOOK = {"red": (4, "red_circle"), "yellow": (3, "yellow_circle"), "green": (3, "green_circle")}
 
 
@@ -108,7 +112,25 @@ def build_message(root: Path, now: datetime | None = None, max_age_min: float = 
     if pend:
         body += "\n" + pend
     return {"title": "Informe nuevo · " + now.strftime("%H:%M"), "message": body,
-            "priority": priority, "tags": [tag], "click": SITE_URL + "informe_completo.html"}
+            "priority": priority, "tags": [tag], "click": SITE_URL + "informe_completo.html",
+            "actions": actions(root, result, now, bool(pend))}
+
+
+def actions(root: Path, result: dict, now: datetime, rpe_pending: bool = False) -> list[dict]:
+    """V9.27: botones del aviso (máx. 3, el límite de ntfy). Solo enlaces; nunca datos."""
+    view = lambda label, url: {"action": "view", "label": label, "url": url, "clear": True}  # noqa: E731
+    out = [view("Apuntar RPE" if rpe_pending else "Registrar", REGISTRO_URL + "#entreno")]
+    try:
+        from . import sensations
+        today = result.get("date") or now.date().isoformat()
+        survey_today = today in sensations.by_date(sensations.load(root), today)
+    except Exception as exc:  # noqa: BLE001 — sin datos de encuesta, se ofrece igual
+        from .optional_blocks import failed
+        failed("aviso:botones_encuesta", exc)
+        survey_today = False
+    out.append(view("Panel", SITE_URL) if survey_today else view("Encuesta", REGISTRO_URL + "#encuesta"))
+    out.append(view("Informe", SITE_URL + "informe_completo.html"))
+    return out
 
 
 def send(msg: dict, topic: str, server: str = "https://ntfy.sh", opener=urllib.request.urlopen) -> int:
