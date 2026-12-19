@@ -260,7 +260,8 @@ def next_aerobic_test(entries: list[dict], today: str) -> dict | None:
     return None
 
 
-def record_test(root: str | Path, day: str, test: str, value: float, note: str | None = None, scaled: str | None = None) -> dict:
+def record_test(root: str | Path, day: str, test: str, value: float, note: str | None = None, scaled: str | None = None,
+                extra: dict | None = None) -> dict:
     if test not in TESTS:
         raise ValueError(f"test desconocido: {test}")
     if not _d(day) or _f(value) is None or abs(_f(value)) >= 1e7:
@@ -272,7 +273,7 @@ def record_test(root: str | Path, day: str, test: str, value: float, note: str |
             raise ValueError
     except (OSError, ValueError):
         data = {"_comentario": "Tests de referencia periódicos (cada 6–8 semanas). Tiempos en segundos, cargas en kg.", "entries": []}
-    entry = {"date": _d(day), "test": test, "value": float(value)}
+    entry = {"date": _d(day), "test": test, "value": float(value), **(extra or {})}  # V9.30: registro_id, source
     if scaled:
         entry["scaled"] = scaled  # p. ej. «thrusters 35 kg»: solo se compara con la misma versión
     if note:

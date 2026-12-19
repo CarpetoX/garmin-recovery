@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Registro Garmin Recovery</title>
-<meta name="claude:search" content="Página personal para registrar entrenamientos de CrossFit, la encuesta diaria de sensaciones, el peso y los días de descanso en una hoja de Google, y para ver la recuperación, el progreso de fuerza y el análisis de los datos del reloj. Se dicta el entreno y Claude lo estructura; gráficas de HRV, FC, sueño, carga semanal y récords. Fondo azul marino con acentos celeste y rosa, pensada para el móvil.">
+<meta name="claude:search" content="Página personal para registrar entrenamientos de CrossFit, la encuesta diaria de sensaciones, el peso, el sueño leído de fotos del reloj, tests de referencia y días de descanso en una hoja de Google, y para ver la recuperación, el progreso de fuerza y el análisis de los datos del reloj. Se dicta el entreno y Claude lo estructura; gráficas de HRV, FC, sueño, carga semanal y récords. Fondo azul marino con acentos celeste y rosa, pensada para el móvil.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -71,6 +71,8 @@ textarea{min-height:120px;resize:vertical}
   <button role="tab" data-tab="analisis" aria-selected="false">Análisis</button>
   <button role="tab" data-tab="encuesta" aria-selected="false">Encuesta</button>
   <button role="tab" data-tab="peso" aria-selected="false">Peso</button>
+  <button role="tab" data-tab="sueno" aria-selected="false">Sueño</button>
+  <button role="tab" data-tab="tests" aria-selected="false">Tests</button>
   <button role="tab" data-tab="descanso" aria-selected="false">Descanso</button>
   <button role="tab" data-tab="ultimos" aria-selected="false">Últimos</button>
 </div></nav>
@@ -115,6 +117,7 @@ textarea{min-height:120px;resize:vertical}
   </div>
 
   <div id="preview" hidden>
+    <p id="editNote" class="card small" hidden></p>
     <label for="actividad">Actividad</label>
     <input id="actividad">
     <div class="row">
@@ -196,6 +199,10 @@ textarea{min-height:120px;resize:vertical}
 <section id="analisis" role="tabpanel" hidden>
   <h2>Análisis</h2>
   <div class="card"><b>Análisis de Claude</b><div id="iaText" class="small"></div><p id="iaCycle" class="muted small"></p></div>
+  <h3 style="margin-top:22px;font-size:20px">Esta semana</h3>
+  <div id="wkDeload" class="card"></div>
+  <div class="card"><b>Equilibrio de patrones (series de fuerza)</b><div id="wkBal" class="bars"></div><p id="wkBalTxt" class="small"></p></div>
+  <div id="wkGrip" class="card"></div>
   <h3 style="margin-top:22px;font-size:20px">Prioridades</h3>
   <ol id="prios" class="list"></ol>
   <h3 style="margin-top:22px;font-size:20px">Lo que va bien</h3>
@@ -205,6 +212,7 @@ textarea{min-height:120px;resize:vertical}
   <h3 style="margin-top:22px;font-size:20px">¿Respetas el plan del día?</h3>
   <p id="adh" class="small"></p>
   <p id="valid" class="muted small"></p>
+  <p id="validS" class="muted small"></p>
   <p class="muted small">Análisis por reglas y descriptivo, no un diagnóstico médico. La decisión del día manda sobre el plan.</p>
 </section>
 
@@ -257,6 +265,51 @@ textarea{min-height:120px;resize:vertical}
   <p id="pesoStatus" class="status small" aria-live="polite"></p>
 </section>
 
+<section id="sueno" role="tabpanel" hidden>
+  <h2>Sueño que Garmin no detecta</h2>
+  <p class="muted small">Para el sueño de día tras un turno de noche (o cualquier noche que Garmin Connect no recoja bien) y que el reloj sí muestra. Sube las fotos del reloj, Claude lee los datos, los revisas y se guardan como corrección. Cuenta en el siguiente ciclo.</p>
+  <div class="btns"><label class="btn" style="margin:0;display:inline-flex;align-items:center" for="sFotos">Fotos del reloj</label>
+    <input id="sFotos" type="file" accept="image/*" multiple hidden><span id="sFotosName" class="muted small" style="align-self:center"></span></div>
+  <div class="btns"><button id="sLeer" class="btn main" type="button">Leer con Claude</button></div>
+  <p id="sStatus" class="status small" aria-live="polite"></p>
+  <div class="row">
+    <div><label for="sFecha">Día en que te despertaste</label><input id="sFecha" type="date"></div>
+    <div><label for="sCtx">Tipo</label><select id="sCtx"><option value="day_sleep">Sueño de día (tras TN)</option><option value="night_sleep">Sueño de noche</option></select></div>
+  </div>
+  <div class="row">
+    <div><label for="sIni">Inicio</label><input id="sIni" type="time"></div>
+    <div><label for="sFin">Fin</label><input id="sFin" type="time"></div>
+    <div><label for="sHoras">Horas dormidas</label><input id="sHoras" inputmode="decimal" placeholder="Ej.: 4,5"></div>
+    <div><label for="sPts">Puntuación</label><input id="sPts" inputmode="numeric"></div>
+  </div>
+  <div class="row">
+    <div><label for="sDeep">Profundo (min)</label><input id="sDeep" inputmode="numeric"></div>
+    <div><label for="sRem">REM (min)</label><input id="sRem" inputmode="numeric"></div>
+    <div><label for="sLight">Ligero (min)</label><input id="sLight" inputmode="numeric"></div>
+    <div><label for="sAwake">Despierto (min)</label><input id="sAwake" inputmode="numeric"></div>
+    <div><label for="sHrv">VFC nocturna (ms)</label><input id="sHrv" inputmode="numeric"></div>
+  </div>
+  <label for="sNota">Nota (opcional)</label><input id="sNota" placeholder="Ej.: tras TN, me desperté a las 11">
+  <div class="btns"><button id="sGuardar" class="btn main" type="button">Guardar corrección</button></div>
+  <p id="sSave" class="status small" aria-live="polite"></p>
+</section>
+
+<section id="tests" role="tabpanel" hidden>
+  <h2>Tests de referencia</h2>
+  <p class="muted small">Repite cada 6–8 semanas la misma prueba para medir el progreso real. Si cambias la carga o el movimiento, anótalo en «Versión»: solo se compara con la misma versión.</p>
+  <div class="row">
+    <div><label for="tTest">Test</label><select id="tTest"></select></div>
+    <div><label for="tFecha">Día</label><input id="tFecha" type="date"></div>
+  </div>
+  <label for="tValor" id="tValorLbl">Resultado</label><input id="tValor" inputmode="decimal">
+  <label for="tScaled">Versión (si no fue Rx)</label><input id="tScaled" placeholder="Ej.: thrusters 35 kg">
+  <label for="tNota">Nota (opcional)</label><input id="tNota">
+  <div class="btns"><button id="tGuardar" class="btn main" type="button">Guardar test</button></div>
+  <p id="tStatus" class="status small" aria-live="polite"></p>
+  <h3 style="margin-top:24px;font-size:20px">Tus marcas</h3>
+  <div id="tList"></div>
+</section>
+
 <section id="descanso" role="tabpanel" hidden>
   <h2>Día de descanso</h2>
   <p class="muted small">Solo los días que confirmas cuentan como descanso en la app y los informes. Puedes marcar hoy, días pasados o hasta una semana por delante; si ese día acaban apareciendo sesiones, la app lo marca como conflicto.</p>
@@ -276,7 +329,7 @@ th{color:var(--soft);font-weight:600}
   <h2>Últimos registros</h2>
   <div class="btns" style="margin-top:4px"><button id="recargar" class="btn" type="button">Actualizar</button></div>
   <h3 style="margin-top:20px;font-size:18px">Entrenos (pestaña RPE)</h3>
-  <table class="stack"><thead><tr><th>Fecha</th><th>Actividad</th><th>RPE</th></tr></thead><tbody id="tRpe"></tbody></table>
+  <table class="stack"><thead><tr><th>Fecha</th><th>Actividad</th><th>RPE</th><th></th></tr></thead><tbody id="tRpe"></tbody></table>
   <h3 style="margin-top:24px;font-size:18px">Encuestas, pesos y descansos</h3>
   <table class="stack"><thead><tr><th>Fecha</th><th>Tipo</th><th>Resumen</th></tr></thead><tbody id="tReg"></tbody></table>
   <p class="muted small" style="margin-top:16px">GitHub importa estos registros en el siguiente ciclo (08:30, 16:45 o 22:45). Lo que registras por chat sigue funcionando igual.</p>
@@ -329,7 +382,7 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(tabs.some(b
 {const h=location.hash.slice(1);if(tabs.some(b=>b.dataset.tab===h))show(h)}
 
 // Fechas por defecto
-['day','pFecha','dFecha'].forEach(id=>{if(!$(id).value)$(id).value=localDay()});
+['day','pFecha','dFecha','sFecha','tFecha'].forEach(id=>{if(!$(id).value)$(id).value=localDay()});
 if(!$('pHora').value)$('pHora').value=localTime();
 
 // Encuesta
@@ -364,6 +417,10 @@ async function loadHoy(){
     $('zoneTxt').textContent=kv.zona_es?`${kv.zona_es[0].toUpperCase()+kv.zona_es.slice(1)} · RPE ≤ ${kv.rpe_max} · ${kv.volumen}${stale?' (del '+kv.fecha_decision.slice(8,10)+'/'+kv.fecha_decision.slice(5,7)+')':''}`:'Sin decisión publicada';
     $('guide').textContent=kv.pauta?`${kv.etiqueta}: ${kv.pauta}`:'';
     $('shift').textContent=[kv.turno_hoy&&'Hoy: '+kv.turno_hoy,kv.turno_manana&&'mañana: '+kv.turno_manana,kv.actualizado&&'actualizado '+kv.actualizado.slice(11,16)].filter(Boolean).join(' · ');
+    // V9.30: el Apps Script copia cada 15 min; más de 60 min sin copia = el puente se ha parado
+    const up=kv.actualizado?new Date(kv.actualizado.replace(' ','T')):null;
+    if(!up||isNaN(up)||Date.now()-up.getTime()>60*60000)banner(`La hoja no se actualiza desde ${kv.actualizado?kv.actualizado.slice(8,10)+'/'+kv.actualizado.slice(5,7)+' '+kv.actualizado.slice(11,16):'hace tiempo'}: las actividades y el análisis pueden estar atrasados. Abre Apps Script y ejecuta instalarHojaApp (si pide permisos, acéptalos).`);
+    else if(kv.errores)banner('El puente con GitHub avisa: '+kv.errores);
   }catch(e){$('zoneTxt').textContent='No se pudo leer la pestaña Hoy'}
 }
 
@@ -448,7 +505,7 @@ async function estructurar(extra){
     set('estStatus',e?.code==='not_granted'?'Necesito tu permiso para usar Claude en esta página.':e?.code==='rate_limited'?'Has llegado al límite de uso por ahora; prueba en un rato.':'No se pudo estructurar: '+(e?.message||e),'err');
   }finally{$('estructurar').disabled=$('reestructurar').disabled=false}
 }
-$('estructurar').addEventListener('click',()=>{lastPrompt=null;estructurar()});
+$('estructurar').addEventListener('click',()=>{lastPrompt=null;endEdit();estructurar()});
 $('reestructurar').addEventListener('click',()=>estructurar($('respuestas').value.trim()));
 function checkJson(){try{const d=JSON.parse($('detail').value||'{}');if(typeof d!=='object'||Array.isArray(d))throw 0;set('jsonStatus','JSON válido.','ok');return d}catch(e){set('jsonStatus','El Detalle JSON no es válido: corrígelo antes de guardar.','err');return null}}
 $('detail').addEventListener('input',checkJson);
@@ -458,12 +515,44 @@ function dupCheck(){
   $('dupTxt').textContent=prev.length?`Esta actividad ya tiene ${prev.length} fila(s): ${prev.map(x=>x[2]).join(' | ')}. No se borra nada.`:'';
 }
 
+let editRow=null,editId=null,editDate=null;
+async function saveEdit(det,act,rpe){
+  $('guardar').disabled=true;set('saveStatus','Guardando la corrección…');
+  try{
+    const range=`RPE!A${editRow}:H${editRow}`;
+    const cur=(await values(range))[0]||[];
+    if(String(cur[1]||'').toLowerCase()!==String(editId).toLowerCase()){set('saveStatus','La fila ha cambiado en la hoja desde que la abriste: no se ha tocado nada. Recarga y vuelve a intentarlo.','err');return}
+    det.garmin_activity_id=det.garmin_activity_id||editId;
+    await call('update_values',{spreadsheetId:SHEET,range,values:[[editDate,editId,act,comma(rpe),$('sens').value.trim(),$('notas').value.trim(),localDay(),JSON.stringify(det)].map(safeCell)]});
+    const back=(await values(range))[0]||[];
+    set('saveStatus',back[2]===act?`Fila ${editRow} corregida y comprobada: ${act}${rpe!=null?' · RPE '+comma(rpe):''}.`:`Corregida, pero al releerla no coincide: revísala en la hoja (fila ${editRow}).`,back[2]===act?'ok':'err');
+    const i=editRow-2;if(rpeRows[i])rpeRows[i]=[editDate,editId,act,comma(rpe)];
+    endEdit();$('preview').hidden=true;renderUltimos();renderActs();
+  }catch(e){set('saveStatus','No se pudo corregir: '+e.message,'err')}
+  finally{$('guardar').disabled=false}
+}
+function endEdit(){editRow=editId=editDate=null;$('editNote').hidden=true;$('guardar').textContent='Guardar en la hoja'}
+async function startEdit(row){
+  try{
+    const r=(await values(`RPE!A${row}:H${row}`))[0]||[];
+    if(!r[1]){set('estStatus','No se pudo leer esa fila.','err');return}
+    editRow=row;editId=r[1];editDate=r[0];
+    $('actividad').value=r[2]||'';$('rpe').value=r[3]||'';$('sens').value=r[4]||'';$('notas').value=r[5]||'';
+    let det={};try{det=JSON.parse(r[7]||'{}')}catch(e){}
+    $('detail').value=JSON.stringify(det,null,2);checkJson();
+    $('dupBox').hidden=true;$('preview').hidden=false;$('editNote').hidden=false;
+    $('editNote').textContent=`Corrigiendo la fila ${row} de la pestaña RPE (${r[0]} · ${r[1]}). Cambia lo que haga falta y guarda: se sustituye esa fila, no se añade otra.`;
+    $('guardar').textContent='Guardar corrección';
+    show('entreno');$('preview').scrollIntoView({behavior:'smooth'});
+  }catch(e){set('estStatus','No se pudo abrir la fila: '+e.message,'err')}
+}
 $('guardar').addEventListener('click',async()=>{
   const det=checkJson();if(!det)return;
   const act=$('actividad').value.trim();if(!act){set('saveStatus','Falta el nombre de la actividad.','err');return}
   const rpeTxt=$('rpe').value.trim(), rpe=num(rpeTxt);
   if(rpeTxt&&(rpe==null||rpe<0||rpe>10)){set('saveStatus','El RPE debe ser un número de 0 a 10.','err');return}
-  if(!$('dupBox').hidden&&!$('dupOk').checked){set('saveStatus','Confirma que es otra parte de la misma actividad.','err');return}
+  if(!editRow&&!$('dupBox').hidden&&!$('dupOk').checked){set('saveStatus','Confirma que es otra parte de la misma actividad.','err');return}
+  if(editRow){await saveEdit(det,act,rpe);return}
   det.rpe=rpe;
   const day=selected?selected[1]:$('day').value;
   $('guardar').disabled=true;set('saveStatus','Guardando…');
@@ -537,9 +626,11 @@ $('guardarDesc').addEventListener('click',async()=>{
 // Últimos
 function resumen(r){try{const d=JSON.parse(r[4]||'{}');if(r[3]==='peso')return `${comma(d.weight_kg)} kg`;if(r[3]==='descanso')return d.note||'Descanso';if(r[3]==='sensaciones')return ['cansancio','agujetas','molestias'].map(k=>d.answers?.[k]).filter(Boolean).join(' · ')}catch(e){}return ''}
 function renderUltimos(){
-  $('tRpe').innerHTML=rpeRows.slice(-10).reverse().map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')||'<tr><td colspan="3" class="muted">Sin datos</td></tr>';
+  const n0=Math.max(0,rpeRows.length-10);
+  $('tRpe').innerHTML=rpeRows.slice(n0).map((r,i)=>[r,n0+i+2]).filter(x=>x[0][1]).reverse().map(([r,row])=>`<tr><td>${esc(r[0])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td><button class="btn" type="button" data-row="${row}" style="min-height:40px;padding:0 12px">Corregir</button></td></tr>`).join('')||'<tr><td colspan="4" class="muted">Sin datos</td></tr>';
   $('tReg').innerHTML=regRows.slice(-10).reverse().map(r=>`<tr><td>${esc(r[1])} ${esc(r[2]||'')}</td><td>${esc(r[3])}</td><td>${esc(resumen(r))}</td></tr>`).join('')||'<tr><td colspan="3" class="muted">Aún no hay registros desde la página</td></tr>';
 }
+$('tRpe').addEventListener('click',e=>{const b=e.target.closest('[data-row]');if(b)startEdit(+b.dataset.row)});
 $('recargar').addEventListener('click',()=>{loadHoy();loadData();loadPanel()});
 
 // Panel: progreso y análisis de GitHub (pestaña «Panel», copiada por el Apps Script)
@@ -618,6 +709,7 @@ function renderPanel(){
   const a=m.adherencia||{};
   $('adh').textContent=a.trained_days?`En ${a.window_days} días entrenaste ${a.trained_days}; en ${a.over} (${a.over_pct} %) superaste el RPE máximo del día, ${a.over_red} de ellos en rojo.${a.next_v2_after_over!=null?` A la mañana siguiente, recuperación oficial ${fmt(a.next_v2_after_over,1)} tras pasarte frente a ${fmt(a.next_v2_after_within,1)} tras cumplir (descriptivo, no prueba causa).`:''}`:'Aún no hay días suficientes.';
   $('valid').textContent=m.validacion?'Validación de modelos: '+m.validacion:'';
+  renderWeek();renderTests();
 }
 function renderEx(){
   const e=(P?.progreso?.ejercicios||[])[+$('exSel').value||0];
@@ -635,6 +727,72 @@ async function loadPanel(){
     P=txt?JSON.parse(txt):null}
   catch(e){P=null}
   renderPanel();
+}
+
+// V9.30: sueño desde fotos del reloj
+let sImgs=[];
+$('sFotos').addEventListener('change',e=>{sImgs=[...(e.target.files||[])].slice(0,4);$('sFotosName').textContent=sImgs.map(f=>f.name).join(', ')});
+const SFIELDS={sIni:'inicio',sFin:'fin',sHoras:'horas',sPts:'puntuacion',sDeep:'profundo',sRem:'rem',sLight:'ligero',sAwake:'despierto',sHrv:'vfc'};
+$('sLeer').addEventListener('click',async()=>{
+  if(!sImgs.length){set('sStatus','Sube primero una o varias fotos del reloj.','err');return}
+  if(!sample){set('sStatus','Esta página no puede usar Claude ahora mismo.','err');return}
+  $('sLeer').disabled=true;set('sStatus','Claude está leyendo las fotos…');
+  try{
+    const out=await sample.json(`Lee los datos de sueño de estas fotos de un reloj Garmin. Devuelve SOLO un objeto JSON con estas claves: {"inicio":"HH:MM","fin":"HH:MM","horas":número (horas dormidas, sin el tiempo despierto),"puntuacion":número,"profundo":minutos,"rem":minutos,"ligero":minutos,"despierto":minutos,"vfc":número (VFC media nocturna en ms),"dudas":[texto]}. Convierte «4 h 25 min» a 4.42 horas y «1 h 10 min» a 70 minutos. Pon null en lo que no se vea; no inventes ni calcules lo que no aparece. En "dudas", lo que no se lee bien.`,{images:sImgs,modelTier:'default'});
+    Object.entries(SFIELDS).forEach(([id,k])=>{const v=out?.[k];$(id).value=v==null?'':(id==='sIni'||id==='sFin'?String(v).slice(0,5):comma(v))});
+    const d=Array.isArray(out?.dudas)?out.dudas.filter(Boolean):[];
+    set('sStatus',d.length?'Revisa: '+d.join(' · '):'Revisa los datos y guarda.',d.length?'err':'ok');
+  }catch(e){set('sStatus',e?.code==='rate_limited'?'Has llegado al límite de uso por ahora.':'No se pudo leer: '+(e?.message||e),'err')}
+  finally{$('sLeer').disabled=false}
+});
+$('sGuardar').addEventListener('click',async()=>{
+  const day=$('sFecha').value||localDay();
+  if(day>localDay()){set('sSave','El día de despertar no puede ser futuro.','err');return}
+  const datos={contexto:$('sCtx').value,note:$('sNota').value.trim()};
+  Object.entries(SFIELDS).forEach(([id,k])=>{const v=$(id).value.trim();if(v)datos[k]=(id==='sIni'||id==='sFin')?v:num(v)});
+  if(datos.horas==null&&!(datos.inicio&&datos.fin)){set('sSave','Hacen falta las horas dormidas o el inicio y el fin.','err');return}
+  if(datos.horas!=null&&(datos.horas<0.5||datos.horas>16)){set('sSave','Las horas no parecen correctas.','err');return}
+  $('sGuardar').disabled=true;set('sSave','Guardando…');
+  try{await saveReg('sueno',day,'',datos);set('sSave',`Sueño del ${day.slice(8,10)}/${day.slice(5,7)} guardado. GitHub lo aplica en el siguiente ciclo (no sustituye una corrección hecha por chat).`,'ok');
+    Object.keys(SFIELDS).forEach(id=>$(id).value='');$('sNota').value='';sImgs=[];$('sFotos').value='';$('sFotosName').textContent=''}
+  catch(e){set('sSave','No se pudo guardar: '+e.message,'err')}finally{$('sGuardar').disabled=false}
+});
+
+// V9.30: tests de referencia
+const TESTS={"fran":["Fran","s"],"grace":["Grace","s"],"helen":["Helen","s"],"remo_500":["Remo 500 m","s"],"dominadas_max":["Dominadas estrictas","reps"],"sentadilla_3rm":["Sentadilla trasera 3RM","kg"],"peso_muerto_3rm":["Peso muerto 3RM","kg"],"banca_3rm":["Press banca 3RM","kg"],"cindy":["Cindy","reps"],"jackie":["Jackie","s"],"karen":["Karen","s"],"remo_2000":["Remo 2000 m","s"]};
+$('tTest').innerHTML=Object.entries(TESTS).map(([k,[n]])=>`<option value="${k}">${esc(n)}</option>`).join('');
+function tUnit(){const u=TESTS[$('tTest').value][1];$('tValorLbl').textContent=u==='s'?'Tiempo (m:ss)':u==='kg'?'Carga (kg)':'Repeticiones';$('tValor').placeholder=u==='s'?'Ej.: 4:12':u==='kg'?'Ej.: 150':'Ej.: 18';$('tValor').inputMode=u==='s'?'text':'decimal'}
+$('tTest').addEventListener('change',tUnit);tUnit();
+const fmtT=(v,u)=>u==='s'?`${Math.floor(v/60)}:${String(Math.round(v%60)).padStart(2,'0')}`:u==='kg'?`${comma(v)} kg`:`${v} reps`;
+$('tGuardar').addEventListener('click',async()=>{
+  const k=$('tTest').value,u=TESTS[k][1],raw=$('tValor').value.trim();
+  let v=null;if(u==='s'){const m=raw.match(/^(\d+):(\d{1,2})$/);v=m?(+m[1])*60+(+m[2]):num(raw)}else v=num(raw);
+  if(v==null||v<=0){set('tStatus',u==='s'?'Escribe el tiempo como m:ss (p. ej. 4:12).':'Escribe un número válido.','err');return}
+  const day=$('tFecha').value||localDay();
+  $('tGuardar').disabled=true;set('tStatus','Guardando…');
+  try{await saveReg('test',day,'',{test:k,value:v,scaled:$('tScaled').value.trim(),note:$('tNota').value.trim()});
+    set('tStatus',`${TESTS[k][0]}: ${fmtT(v,u)} guardado. Aparece en tus marcas tras el siguiente ciclo.`,'ok');['tValor','tScaled','tNota'].forEach(i=>$(i).value='')}
+  catch(e){set('tStatus','No se pudo guardar: '+e.message,'err')}finally{$('tGuardar').disabled=false}
+});
+function renderTests(){
+  const L=P?.tests||[];
+  $('tList').innerHTML=L.map(t=>`<div class="card"><b>${esc(t.name)}</b>${t.scaled?` <span class="muted small">(${esc(t.scaled)})</span>`:''}<p class="small" style="margin:6px 0 0">Última: ${esc(fmtT(t.last,t.unit))} el ${esc(dm(t.last_date))}${t.prev!=null?` · anterior ${esc(fmtT(t.prev,t.unit))}${t.improved==null?'':t.improved?' · mejor':' · peor'}`:''} · mejor marca ${esc(fmtT(t.best,t.unit))}</p>${t.due?'<p class="small" style="margin:4px 0 0;color:var(--amber)">Toca repetirlo (más de 8 semanas).</p>':''}</div>`).join('')||'<p class="empty">Aún no hay tests registrados.</p>';
+}
+
+// V9.29/9.30: vigilancia semanal en Análisis
+function renderWeek(){
+  const w=P?.semana;if(!w){$('wkDeload').textContent='Sin datos de la semana.';return}
+  const d=w.descarga||{};
+  $('wkDeload').style.borderColor=d.adelantar?'var(--pink)':'var(--line)';
+  $('wkDeload').innerHTML=`<b>${d.adelantar?'Se cumplen tus criterios para valorar adelantar la descarga':'No se cumplen tus criterios para adelantar la descarga'}</b>${(d.motivos||[]).map(m=>`<p class="small" style="margin:6px 0 0">• ${esc(m)}</p>`).join('')}<p class="muted small" style="margin:8px 0 0">${esc(d.criterio||'')}</p>`;
+  const e=w.equilibrio||{},s28=e.series_28d||{},s7=e.series_7d||{};
+  const G=[['empuje','Empuje'],['tiron','Tirón'],['rodilla','Pierna (rodilla)'],['bisagra','Bisagra'],['olimpico','Olímpicos']];
+  const mx=Math.max(1,...G.map(([k])=>s28[k]||0));
+  $('wkBal').innerHTML=G.map(([k,l])=>`<div class="bar" style="grid-template-columns:7.5em minmax(0,1fr) 5.5em"><span>${l}</span><div style="width:${((s28[k]||0)/mx*100).toFixed(1)}%;${k==='tiron'?'background:var(--pink)':''}"></div><span>${s28[k]||0} <span class="muted">(${s7[k]||0})</span></span></div>`).join('');
+  $('wkBalTxt').innerHTML=`<span class="muted">28 días (entre paréntesis, 7 días). Aeróbicas de 20 min o más en 7 días: ${(e.aerobicas_7d||[]).length}.</span>`+(e.avisos||[]).map(a=>`<br>• ${esc(a)}`).join('');
+  const g=w.agarre||{};
+  $('wkGrip').innerHTML=`<b>Carga de agarre</b><p class="small" style="margin:6px 0 0">${esc(g.reps_7d??'—')} repeticiones en 7 días${g.media_3_semanas!=null?` · media de las 3 semanas anteriores ${esc(g.media_3_semanas)}`:''}.</p>${g.aviso?`<p class="small" style="margin:6px 0 0;color:var(--pink)">${esc(g.aviso)}</p>`:''}${(g.molestias||[]).length?`<p class="muted small" style="margin:6px 0 0">Molestias de antebrazo, codo o muñeca: ${esc(g.molestias.map(m=>m.zona+' ('+dm(m.fecha)+')').join(', '))}.</p>`:''}<p class="muted small" style="margin:6px 0 0">${esc(g.nota||'')}</p>`;
+  $('validS').textContent=P?.mejora?.validacion_encuesta||'';
 }
 
 // Arranque

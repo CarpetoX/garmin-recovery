@@ -6,7 +6,7 @@ Los datos objetivos (tiempo, FC, carga) llegan solos desde Garmin e Intervals.ic
 
 ## Página de registro (V9.24)
 
-Además del chat, el atleta puede registrar desde la página de Claude «Registro Garmin Recovery». Escribe en los mismos sitios y con las mismas reglas: entrenos en `RPE` (o `Pendientes`), y encuesta, peso y descansos en la pestaña `Registros`, que GitHub importa a los JSON en cada ciclo. Las filas de la página llevan `"source":"user_in_chat"` en el Detalle JSON, como las del chat. Si una encuesta o un peso ya entró por la página (`source: "página de registro"`), no lo repitas por chat.
+Además del chat, el atleta puede registrar desde la página de Claude «Registro Garmin Recovery». Escribe en los mismos sitios y con las mismas reglas: entrenos en `RPE` (o `Pendientes`), y encuesta, peso y descansos en la pestaña `Registros`, que GitHub importa a los JSON en cada ciclo. Las filas de la página llevan `"source":"user_in_chat"` en el Detalle JSON, como las del chat. Desde la página también se registran el sueño leído de fotos del reloj (→ `manual_sleep_overrides.json`, sin sustituir correcciones del chat) y los tests de referencia (→ `tests_registro.json`), y se puede corregir una fila de RPE. Si una encuesta o un peso ya entró por la página (`source: "página de registro"`), no lo repitas por chat.
 
 ## Dónde
 

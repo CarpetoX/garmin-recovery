@@ -314,6 +314,13 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.30 — Página: sueño desde fotos, tests, corregir filas y aviso del puente
+- **Sueño tras TN desde la página:** fotos del reloj → Claude lee inicio, fin, horas, puntuación, fases y VFC → se revisa → fila `sueno` en `Registros`. `registros_hoja` lo convierte en una entrada de `manual_sleep_overrides.json` con el mismo formato que las del chat (`sleep_start_local`/`sleep_end_local` con zona horaria, `window_confirmed`, `reason`, `registro_id`); valida rangos; **nunca sustituye una corrección hecha por chat** y sí una anterior de la página. El importador se ejecuta también al principio del **Sync** (antes de Garmin), así que la corrección cuenta en ese mismo ciclo.
+- **Tests de referencia desde la página** (fila `test`) → `tests_registro.json` con `coaching.record_test` (ahora admite `extra`: `registro_id`, `source`). El panel de Claude recibe `tests` (`coaching.tests_summary`).
+- **Corregir una fila de la pestaña RPE** desde «Últimos»: carga la fila completa, se edita y se sustituye esa misma fila (`update_values`), comprobando antes que el ID no ha cambiado. Nunca borra.
+- **Aviso si el puente se para:** la página avisa si la pestaña `Hoy` lleva más de 60 min sin actualizarse o si el Apps Script anota errores.
+- **Fallo evitado antes de publicar:** el importador leía `manual_sleep_overrides.json` como si tuviera `entries` y, al guardar, habría borrado las correcciones del chat; ahora lo lee por `days` y, si el archivo es ilegible, no lo toca.
+
 ## V9.29 — Vigilancia semanal, validación con la encuesta y resumen del domingo
 - **`garmin_recovery/weekly_checks.py`:**
   - *Equilibrio*: series de fuerza por patrón (empuje, tirón, rodilla, bisagra con los curl femoral, olímpicos) en 7 y 28 días, a partir del catálogo; sesiones aeróbicas de ≥ 20 min en 7 días (Intervals o `type: aerobic` en la hoja). Avisa si tirón/empuje < 0,5 en 28 días o no hay aeróbico en 7.

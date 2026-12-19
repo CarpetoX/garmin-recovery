@@ -22,7 +22,7 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-from . import improvement, pr_records, progression, sensations, weekly_checks
+from . import coaching, improvement, pr_records, progression, sensations, weekly_checks
 
 OUT = Path("app") / "panel_claude.json"
 MAX_EXERCISES, MAX_POINTS, WEEKS = 16, 20, 10
@@ -187,7 +187,8 @@ def build(root: str | Path = ".", result: dict | None = None) -> dict:
              ("carga", lambda: _carga(result, root, today)), ("progreso", lambda: _progreso(root)),
              ("mejora", lambda: _mejora(root, result, crossfit)), ("analisis_ia", lambda: _analisis(root)),
              ("sensaciones", lambda: _sensaciones(root, today)), ("peso", lambda: _peso(root, today)),
-             ("semana", lambda: weekly_checks.analyze(root, result, crossfit)))
+             ("semana", lambda: weekly_checks.analyze(root, result, crossfit)),
+             ("tests", lambda: coaching.tests_summary(coaching.load_tests(root), today)))
     for key, fn in parts:
         try:
             out[key] = fn()
