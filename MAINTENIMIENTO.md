@@ -314,6 +314,10 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.34 — Clasificación de los movimientos combinados
+- Reglas del atleta (19/12/2026) para el equilibrio: **wall ball** = pierna + empuje; **devil press** = tirón + empuje; **SDHP** = tirón; **toes to bar** = core + tirón.
+- En las series de fuerza, los combinados (thruster, wall ball, devil press) y el core (toes to bar) cuentan igual que en los WOD; antes no entraban en ningún patrón.
+
 ## V9.33 — Los burpees cuentan como empuje
 - Regla del atleta (19/12/2026): todas las variantes de burpee (sobre la barra, sobre la mancuerna, al cajón, al disco, sin salto) cuentan como **empuje** en el equilibrio, porque todas llevan la flexión. Antes no entraban en ningún patrón.
 
