@@ -1,10 +1,10 @@
 # Informe matutino · 19/12/2026
 
-`GR-2026-12-19-1048-b14bf4` · cita este identificador al reenviar el informe.
+`GR-2026-12-19-1228-528bed` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🔴 rojo — Prioriza recuperar.** RPE ≤ 4 · volumen 0–50 %.
 >
-> **Por qué:** lo marca Híbrido Garmin + local (49); señales: Forma -36 % (riesgo_alto) · Estrés Garmin ayer 42 de media (tu mediana 33).
+> **Por qué:** lo marca Híbrido Garmin + local (49); señales: Forma -54 % (riesgo_alto) · Estrés Garmin ayer 42 de media (tu mediana 33).
 >
 > **Qué hacer:** Movilidad, zona 2 suave (30–40 min) o descanso. Sin cargas máximas ni WOD intensos.
 
@@ -20,7 +20,7 @@
 |---|--:|---|---|
 | Recuperación oficial | 73 | ámbar | oficial |
 | Híbrido Garmin + local | 49 | rojo | salvaguarda |
-| Modelo experimental | 67 | ámbar | sombra |
+| Modelo experimental | 66 | ámbar | sombra |
 | Modelo de compatibilidad | 74 | ámbar | compatibilidad |
 | Garmin Training Readiness | 1 | — | contexto |
 
@@ -54,10 +54,9 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-19-1013-bf37fa (19/12 10:13):
-- **Decisión:** pendiente → **rojo**.
-- Híbrido: 74 → 49 (-25).
-- Nueva noche registrada: HRV — → 46 ms, sueño — → 10,00 h, FC reposo 60 → 57 lpm.
+Frente al informe GR-2026-12-19-1048-b14bf4 (19/12 10:48):
+- v3: 67 → 66 (-1).
+- Sesiones nuevas desde entonces: **1** (carga +23).
 
 ## Qué ha cambiado respecto a tu línea base
 
@@ -97,6 +96,7 @@ Frente al informe GR-2026-12-19-1013-bf37fa (19/12 10:13):
 
 ## Acciones pendientes
 
+- Añade el RPE de la actividad **i224817087** (19/12 11:13, Sin detalle, 70 min, carga 23) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
 - Registra en Intervals.icu fatiga, agujetas, estrés, ánimo y motivación (1 = mejor, 4 = peor).
 
 ## Fuerza (últimos 28 días)
@@ -125,16 +125,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-19-1048-b14bf4`
+- **Identificador del informe:** `GR-2026-12-19-1228-528bed`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-19-0830-post-sleep · datos sincronizados a las 10:47
-- **Antigüedad:** fin del sueño hace 33 min ✓ · última HRV hace 33 min ✓ · última FC hace 25 min ✓ · último Body Battery hace 37 min ✓
-- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 17/17 (+4 sin RPE por diseño: calentamiento/técnica)
+- **Ciclo:** 2026-12-19-0830-post-sleep · datos sincronizados a las 12:28 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 2,2 h ✓ · última HRV hace 2,2 h ✓ · última FC hace 87 min ✓ · último Body Battery hace 2,3 h ✓
+- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 17/18 (+4 sin RPE por diseño: calentamiento/técnica) (sin RPE: 19/12 11:13)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-19 10:48 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-19 12:28 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
