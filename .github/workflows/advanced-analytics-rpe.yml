@@ -59,6 +59,7 @@ jobs:
           git add sensaciones_registro.json peso_registro.json descansos_registro.json
           [ ! -f manual_sleep_overrides.json ] || git add manual_sleep_overrides.json
           [ ! -f tests_registro.json ] || git add tests_registro.json
+          [ ! -f clasificacion_movimientos.json ] || git add clasificacion_movimientos.json
           if git diff --cached --quiet; then echo "Sin registros nuevos de la página."; exit 0; fi
           BASE=$(git rev-parse HEAD)
           git commit -m "Registros de la página de Claude"

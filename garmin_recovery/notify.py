@@ -119,6 +119,16 @@ def build_message(root: Path, now: datetime | None = None, max_age_min: float = 
         dl = None
     if dl:
         body += "\n" + dl
+    try:  # V9.35: movimientos que la app no sabe clasificar
+        from . import weekly_checks
+        unclassified = weekly_checks.balance(_read(root / "crossfit_insights.json"), [], result.get("date") or "",
+                                             root).get("sin_clasificar") or []
+    except Exception as exc:  # noqa: BLE001 — opcional
+        from .optional_blocks import failed
+        failed("aviso:sin_clasificar", exc)
+        unclassified = []
+    if unclassified:
+        body += "\n❓ ¿Cómo cuento " + ", ".join(x["movimiento"] for x in unclassified[:3]) + "? Clasifícalo en la página (Análisis)."
     return {"title": "Informe nuevo · " + now.strftime("%H:%M"), "message": body,
             "priority": priority, "tags": [tag], "click": SITE_URL + "informe_completo.html",
             "actions": actions(root, result, now, bool(pend))}

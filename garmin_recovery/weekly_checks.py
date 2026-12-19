@@ -55,14 +55,39 @@ WOD_RULES = [
 ]
 
 
-def wod_groups(movement: str) -> tuple:
+CLASS_FILE = "clasificacion_movimientos.json"
+VALID_GROUPS = ("tiron", "empuje", "rodilla", "bisagra", "olimpico", "core", "brazos")
+UNKNOWN = ("?",)  # V9.35: sin clasificar → se pregunta al atleta; nunca cuenta como «otro»
+
+
+def class_key(name) -> str:
+    return exercise_catalog.norm(str(name or "").replace("_", " ").replace("-", " "))
+
+
+def load_classes(root: str | Path = ".") -> dict:
+    """Clasificaciones que decide el atleta (``clasificacion_movimientos.json``): nombre → grupos (vacío = no cuenta)."""
+    try:
+        data = json.loads((Path(root) / CLASS_FILE).read_text(encoding="utf-8")).get("movimientos") or {}
+    except (OSError, ValueError, AttributeError):
+        return {}
+    out = {}
+    for k, v in data.items() if isinstance(data, dict) else []:
+        groups = v.get("grupos") if isinstance(v, dict) else v
+        if isinstance(groups, list):
+            out[class_key(k)] = tuple(g for g in groups if g in VALID_GROUPS)
+    return out
+
+
+def wod_groups(movement: str, classes: dict | None = None) -> tuple:
+    if classes and class_key(movement) in classes:  # lo que decide el atleta manda
+        return classes[class_key(movement)]
     m = str(movement or "").strip().lower().replace(" ", "_").replace("-", "_")
     if not m or WOD_SKIP.search(m):
         return ()
     for rx, groups in WOD_RULES:
         if rx.search(m):
             return groups
-    return ("otro",)
+    return UNKNOWN
 
 
 def _totals(detail) -> list[dict]:
@@ -79,10 +104,11 @@ def _totals(detail) -> list[dict]:
     return out
 
 
-def wod_rows(crossfit: dict) -> list[dict]:
+def wod_rows(crossfit: dict, root: str | Path = ".") -> list[dict]:
     """Repeticiones de cada movimiento de los WOD: de ``performed.totals`` (registro completo) y, si un WOD no los
     tiene, de la lista resumida ``training_extensions.metcon_exposure``."""
     rows, with_totals = [], set()
+    classes = load_classes(root)
     for a in (crossfit or {}).get("activities") or []:
         day = _d(a.get("date"))
         for b in a.get("manual_blocks") or []:
@@ -95,7 +121,7 @@ def wod_rows(crossfit: dict) -> list[dict]:
                     if not str(k).endswith("_reps") or not n:
                         continue
                     mov = str(k)[:-5]
-                    rows.append({"date": day, "movement": mov, "groups": wod_groups(mov), "reps": int(n)})
+                    rows.append({"date": day, "movement": mov, "groups": wod_groups(mov, classes), "reps": int(n)})
                     with_totals.add(str(a.get("activity_id")))
     entries = (((crossfit or {}).get("training_extensions") or {}).get("metcon_exposure") or {}).get("entries") or []
     for e in entries:
@@ -103,7 +129,7 @@ def wod_rows(crossfit: dict) -> list[dict]:
             continue
         n = _num(e.get("verified_reps"))
         if n:
-            rows.append({"date": _d(e.get("date")), "movement": e.get("movement"), "groups": wod_groups(e.get("movement")),
+            rows.append({"date": _d(e.get("date")), "movement": e.get("movement"), "groups": wod_groups(e.get("movement"), classes),
                          "reps": int(n)})
     return [r for r in rows if r["date"]]
 
@@ -175,6 +201,7 @@ def _set_count(sets) -> tuple[int, int]:
 
 def strength_rows(crossfit: dict, root: str | Path = ".") -> list[dict]:
     rows = []
+    classes = load_classes(root)
     for a in (crossfit or {}).get("activities") or []:
         day = _d(a.get("date"))
         for b in a.get("manual_blocks") or []:
@@ -183,7 +210,13 @@ def strength_rows(crossfit: dict, root: str | Path = ".") -> list[dict]:
                 if n:
                     g = group(name, root)
                     # V9.34: combinados (thruster, wall ball, devil press) y core (toes to bar) como en los WOD
-                    groups = (wod_groups(name) or (g,)) if g in ("combinado", "core", "otro") else (g,)
+                    if class_key(name) in classes:
+                        groups = classes[class_key(name)]
+                    elif g in ("combinado", "core", "otro"):
+                        groups = wod_groups(name)
+                        groups = (g,) if g != "otro" and groups == UNKNOWN else groups
+                    else:
+                        groups = (g,)
                     rows.append({"date": day, "name": name, "group": g, "groups": groups, "sets": n, "reps": reps})
     return [r for r in rows if r["date"]]
 
@@ -192,7 +225,14 @@ def balance(crossfit: dict, activities: list, today: str, root: str | Path = "."
     """Series de fuerza por patrón y, para el equilibrio, repeticiones de fuerza + WOD (V9.32)."""
     t = _d(today)
     rows = strength_rows(crossfit, root)
-    wods = wod_rows(crossfit)
+    wods = wod_rows(crossfit, root)
+    pending: dict = {}
+    for r in [*rows, *wods]:
+        if tuple(r.get("groups") or ()) == UNKNOWN:
+            name = str(r.get("movement") or r.get("name") or "").replace("_", " ")
+            p_ = pending.setdefault(class_key(name), {"movimiento": name, "veces": 0, "ultima": None})
+            p_["veces"] += 1
+            p_["ultima"] = max(filter(None, [p_["ultima"], r["date"].isoformat()]))
 
     def tally(days):
         since = t - timedelta(days=days - 1)
@@ -200,13 +240,16 @@ def balance(crossfit: dict, activities: list, today: str, root: str | Path = "."
         reps = {"fuerza": {}, "wod": {}, "total": {}}
         for r in rows:
             if since <= r["date"] <= t:
-                for g in r.get("groups") or (r["group"],):
+                for g in r.get("groups") or ():
+                    if g == "?":
+                        continue
                     sets[g] = sets.get(g, 0) + r["sets"]
                     reps["fuerza"][g] = reps["fuerza"].get(g, 0) + r["reps"]
         for r in wods:
             if since <= r["date"] <= t:
                 for g in r["groups"]:
-                    reps["wod"][g] = reps["wod"].get(g, 0) + r["reps"]
+                    if g != "?":
+                        reps["wod"][g] = reps["wod"].get(g, 0) + r["reps"]
         for part in ("fuerza", "wod"):
             for g, n in reps[part].items():
                 reps["total"][g] = reps["total"].get(g, 0) + n
@@ -239,7 +282,8 @@ def balance(crossfit: dict, activities: list, today: str, root: str | Path = "."
         obs.append(f"En las series de fuerza el tirón es bajo ({s_pull} series frente a {s_push} de empuje en 28 días): "
                    "tu tirón llega sobre todo de los WOD, gimnástico y con agarre. Algo de tirón estricto con apoyo "
                    "reparte mejor la carga del antebrazo.")
-    return {"observaciones": obs, "series_7d": w7, "series_28d": w28, "reps_7d": r7, "reps_28d": r28, "tiron_empuje_28d": ratio,
+    return {"sin_clasificar": sorted(pending.values(), key=lambda x: x["ultima"] or "", reverse=True),
+            "observaciones": obs, "series_7d": w7, "series_28d": w28, "reps_7d": r7, "reps_28d": r28, "tiron_empuje_28d": ratio,
             "aerobicas_7d": aerobic, "avisos": alerts,
             "nota": ("Equilibrio en repeticiones de fuerza (series registradas, sin la barra vacía) más las de los WOD. "
                      "Olímpicos: solo con barra; snatch y clean con mancuerna o kettlebell cuentan como tirón; los que "
@@ -302,7 +346,7 @@ def deload(trend: list, survey: list, today: str) -> dict:
 def grip(crossfit: dict, survey: list, today: str, root: str | Path = ".") -> dict:
     t = _d(today)
     per_day: dict = {}
-    for r in wod_rows(crossfit):  # V9.32: del registro completo del WOD
+    for r in wod_rows(crossfit, root):  # V9.32: del registro completo del WOD
         if set(r["groups"]) & {"tiron", "bisagra", "olimpico"} or re.search(r"toes|t2b|ttb", str(r["movement"]), re.I):
             per_day[r["date"]] = per_day.get(r["date"], 0) + r["reps"]
     for r in strength_rows(crossfit, root):

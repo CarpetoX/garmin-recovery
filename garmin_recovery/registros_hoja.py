@@ -10,6 +10,8 @@ esté, con el mismo formato que usa el chat:
 * ``sueno`` (V9.30) → ``manual_sleep_overrides.json``: sueño que Garmin Connect no detecta y el reloj sí (foto del reloj
   leída en la página). Nunca sustituye una corrección hecha por chat; sí una anterior de la página (corrección).
 * ``test`` (V9.30) → ``tests_registro.json`` (vía ``coaching.record_test``).
+* ``clasificacion`` (V9.35) → ``clasificacion_movimientos.json``: cómo cuenta el atleta un movimiento en el equilibrio
+  (grupos de ``weekly_checks.VALID_GROUPS``; lista vacía = no cuenta). La última respuesta de un movimiento manda.
 
 Cada entrada lleva ``registro_id`` y ``source: "página de registro"``; una fila ya importada no se vuelve a importar.
 No borra nada, ignora filas mal formadas o con fecha futura y nunca hace fallar la cadena: imprime un resumen JSON.
@@ -28,7 +30,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import coaching, sensations
+from . import coaching, sensations, weekly_checks
 
 TZ = ZoneInfo("Europe/Madrid")
 SOURCE = "página de registro"
@@ -184,6 +186,17 @@ def importar(root: str | Path, rows: list[dict], today: str | None = None) -> di
     out = {"sensaciones": 0, "peso": 0, "descanso": 0, "sueno": 0, "test": 0, "ya_importados": 0, "futuros": 0,
            "ignorados": []}
     changed_sleep = False
+    cls_path = root / weekly_checks.CLASS_FILE
+    try:
+        cls = json.loads(cls_path.read_text(encoding="utf-8")) if cls_path.exists() else {}
+    except (OSError, ValueError):
+        cls = None  # ilegible: no se toca
+    if cls is not None and not isinstance(cls.get("movimientos"), dict):
+        cls = {"_comentario": "Cómo cuenta el atleta cada movimiento en el equilibrio tirón/empuje (V9.35). "
+                              "Lista vacía = no cuenta.", "movimientos": {}}
+    cls_ids = {str(v.get("registro_id")) for v in (cls or {}).get("movimientos", {}).values() if isinstance(v, dict)}
+    out["clasificacion"] = 0
+    changed_cls = False
     changed_peso = changed_desc = False
     for r in rows:
         rid, tipo = r.get("ID registro", ""), r.get("Tipo", "").lower()
@@ -282,8 +295,25 @@ def importar(root: str | Path, rows: list[dict], today: str | None = None) -> di
                 continue
             tests_ids.add(rid)
             out["test"] += 1
+        elif tipo == "clasificacion":
+            if rid in cls_ids:
+                out["ya_importados"] += 1
+                continue
+            mov = str(datos.get("movimiento") or "").strip()[:80]
+            grupos = datos.get("grupos")
+            if cls is None or not mov or not isinstance(grupos, list) or any(g not in weekly_checks.VALID_GROUPS for g in grupos):
+                out["ignorados"].append({"id": rid[:40], "motivo": "clasificación no válida"})
+                continue
+            cls["movimientos"][weekly_checks.class_key(mov)] = {"nombre": mov, "grupos": list(dict.fromkeys(grupos)),
+                                                                 "registrado": extra.get("registered", today), "registro_id": rid}
+            cls_ids.add(rid)
+            changed_cls = True
+            out["clasificacion"] += 1
         else:
             out["ignorados"].append({"id": rid[:40], "motivo": f"tipo desconocido: {tipo[:20]}"})
+    if changed_cls:
+        cls["movimientos"] = dict(sorted(cls["movimientos"].items()))
+        cls_path.write_text(json.dumps(cls, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if changed_sleep:
         sleep["days"] = dict(sorted(sleep_days.items()))
         (root / SLEEP_FILE).write_text(json.dumps(sleep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

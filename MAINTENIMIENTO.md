@@ -314,6 +314,10 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.35 — Preguntar cómo clasificar un movimiento nuevo
+- Regla del atleta (19/12/2026): un movimiento que la app no sabe clasificar **no se cuenta como «otro»**: queda fuera del equilibrio y se pregunta. `weekly_checks.wod_groups` devuelve `UNKNOWN` (`("?",)`) y `balance` lo lista en `sin_clasificar`.
+- Se pregunta en la sección 8 («Movimientos por clasificar», prioridad 2), en el aviso del móvil (❓) y en la página (Análisis), donde se elige con un toque. La respuesta va a `Registros` (tipo `clasificacion`) y `registros_hoja` la guarda en `clasificacion_movimientos.json`, que manda sobre las reglas automáticas en los WOD y en las series de fuerza. Desde el chat se edita ese archivo directo a `main` (añadido a `CLAUDE.md`).
+
 ## V9.34 — Clasificación de los movimientos combinados
 - Reglas del atleta (19/12/2026) para el equilibrio: **wall ball** = pierna + empuje; **devil press** = tirón + empuje; **SDHP** = tirón; **toes to bar** = core + tirón.
 - En las series de fuerza, los combinados (thruster, wall ball, devil press) y el core (toes to bar) cuentan igual que en los WOD; antes no entraban en ningún patrón.
