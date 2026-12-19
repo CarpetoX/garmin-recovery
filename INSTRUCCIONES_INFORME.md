@@ -69,6 +69,14 @@ El informe no es un volcado de cifras. Cada bloque responde a tres preguntas: qu
   - las sesiones aeróbicas suaves (objetivo del atleta: 2 por semana, en zona 2).
   
   Prefiere un ajuste concreto («cambia el remo por bici 30 min en zona 2, por el antebrazo izquierdo») a un consejo genérico («prioriza la recuperación»).
+- **Gráficas de texto.** Además del sRPE diario, incluye estas gráficas en bloques de código, para que se alineen en el móvil: barras con `█` (y `▏▎▍▌▋▊▉` para fracciones), máximo 20 caracteres de barra, el valor al final y una línea por día o por punto. Si falta un dato, pon `—`; no lo inventes.
+  1. **VFC de los últimos 7 días** frente a tu rango normal (`trend_28d`: `hrv_ms`, `hrv_low_ms`, `hrv_high_ms`). Marca con `◀ bajo` o `▶ alto` cada noche fuera del rango.
+  2. **FC en reposo y FC nocturna de 7 días**, con la referencia de 28 días en la cabecera.
+  3. **Sueño de 7 noches** (horas y puntuación), con la necesidad de sueño o la mediana como referencia.
+  4. **Progresión del ejercicio principal del día** (o del más pesado de la semana): fecha, mejor serie y 1RM estimado mínimo, desde `app/panel_claude.json → progreso` (los últimos 4–6 puntos).
+  5. **Equilibrio de patrones de 7 días**: tirón, empuje, pierna y core en repeticiones, separando fuerza y WOD (`app/panel_claude.json → semana.equilibrio`).
+  
+  Cada gráfica, con una línea de lectura debajo. En el cierre nocturno del domingo, añade también la carga de las 4 últimas semanas (sRPE semanal).
 - **Tono.** Explicativo, en primera persona («Mi lectura…»), directo y sin alarmismo. Separa lo confirmado de lo que es interpretación.
 - **Domingo, 23:10.** El cierre nocturno del domingo añade el balance semanal completo: sesiones día a día con sus series y resultados, estímulos por capacidad, equilibrio de patrones, recuperación de la semana, marcas comparables, qué mejorar y qué medir la semana siguiente.
 
