@@ -200,6 +200,7 @@ textarea{min-height:120px;resize:vertical}
   <h2>Análisis</h2>
   <div class="card"><b>Análisis de Claude</b><div id="iaText" class="small"></div><p id="iaCycle" class="muted small"></p></div>
   <h3 style="margin-top:22px;font-size:20px">Esta semana</h3>
+  <div id="wkPend" class="card" hidden style="border-color:var(--amber)"></div>
   <div id="wkDeload" class="card"></div>
   <div class="card"><b>Equilibrio de patrones (repeticiones de fuerza + WOD)</b><div id="wkBal" class="bars"></div><p id="wkBalTxt" class="small"></p></div>
   <div id="wkGrip" class="card"></div>
@@ -779,8 +780,31 @@ function renderTests(){
   $('tList').innerHTML=L.map(t=>`<div class="card"><b>${esc(t.name)}</b>${t.scaled?` <span class="muted small">(${esc(t.scaled)})</span>`:''}<p class="small" style="margin:6px 0 0">Última: ${esc(fmtT(t.last,t.unit))} el ${esc(dm(t.last_date))}${t.prev!=null?` · anterior ${esc(fmtT(t.prev,t.unit))}${t.improved==null?'':t.improved?' · mejor':' · peor'}`:''} · mejor marca ${esc(fmtT(t.best,t.unit))}</p>${t.due?'<p class="small" style="margin:4px 0 0;color:var(--amber)">Toca repetirlo (más de 8 semanas).</p>':''}</div>`).join('')||'<p class="empty">Aún no hay tests registrados.</p>';
 }
 
+// V9.35: movimientos que la app no sabe clasificar: se preguntan
+const CLS=[['tiron','Tirón'],['empuje','Empuje'],['rodilla','Pierna'],['bisagra','Bisagra'],['olimpico','Olímpico (barra)'],['core','Core'],['brazos','Brazos']];
+function renderPend(){
+  const L=P?.semana?.equilibrio?.sin_clasificar||[];
+  $('wkPend').hidden=!L.length;if(!L.length)return;
+  $('wkPend').innerHTML=`<b>Movimientos por clasificar</b><p class="small" style="margin:6px 0 0">No sé cómo contarlos en el equilibrio. Marca uno o varios grupos (o «No cuenta») y guarda; la app lo recordará siempre.</p>`+
+    L.map((m,i)=>`<div style="margin-top:12px" data-mov="${i}"><p class="small" style="margin:0 0 6px"><b>${esc(m.movimiento)}</b> <span class="muted">(${esc(m.veces)} vez/veces, última ${esc(dm(m.ultima))})</span></p><div class="chips">${CLS.map(([k,l])=>`<label class="opt"><input type="checkbox" value="${k}" id="cls-${i}-${k}"><span>${l}</span></label>`).join('')}<label class="opt"><input type="checkbox" value="" id="cls-${i}-none"><span>No cuenta</span></label></div><div class="btns" style="margin-top:8px"><button class="btn" type="button" data-save="${i}">Guardar</button><span class="status small" id="cls-st-${i}"></span></div></div>`).join('');
+}
+$('wkPend').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-save]');if(!b)return;
+  const i=+b.dataset.save,m=(P?.semana?.equilibrio?.sin_clasificar||[])[i];if(!m)return;
+  const box=$('wkPend').querySelector(`[data-mov="${i}"]`);
+  const picked=[...box.querySelectorAll('input:checked')].map(x=>x.value);
+  const none=picked.includes(''),grupos=picked.filter(Boolean);
+  const st=$('cls-st-'+i);
+  if(!picked.length){st.textContent='Elige al menos una opción.';st.className='status small err';return}
+  if(none&&grupos.length){st.textContent='«No cuenta» no se combina con otros grupos.';st.className='status small err';return}
+  b.disabled=true;st.textContent='Guardando…';st.className='status small';
+  try{await saveReg('clasificacion',localDay(),'',{movimiento:m.movimiento,grupos});st.textContent='Guardado: cuenta desde el siguiente ciclo.';st.className='status small ok'}
+  catch(err){st.textContent='No se pudo guardar: '+err.message;st.className='status small err';b.disabled=false}
+});
+
 // V9.29/9.30: vigilancia semanal en Análisis
 function renderWeek(){
+  renderPend();
   const w=P?.semana;if(!w){$('wkDeload').textContent='Sin datos de la semana.';return}
   const d=w.descarga||{};
   $('wkDeload').style.borderColor=d.adelantar?'var(--pink)':'var(--line)';

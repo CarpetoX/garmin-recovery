@@ -8,6 +8,10 @@ Los datos objetivos (tiempo, FC, carga) llegan solos desde Garmin e Intervals.ic
 
 Además del chat, el atleta puede registrar desde la página de Claude «Registro Garmin Recovery». Escribe en los mismos sitios y con las mismas reglas: entrenos en `RPE` (o `Pendientes`), y encuesta, peso y descansos en la pestaña `Registros`, que GitHub importa a los JSON en cada ciclo. Las filas de la página llevan `"source":"user_in_chat"` en el Detalle JSON, como las del chat. Desde la página también se registran el sueño leído de fotos del reloj (→ `manual_sleep_overrides.json`, sin sustituir correcciones del chat) y los tests de referencia (→ `tests_registro.json`), y se puede corregir una fila de RPE. Si una encuesta o un peso ya entró por la página (`source: "página de registro"`), no lo repitas por chat.
 
+## Movimientos nuevos: preguntar cómo se clasifican (V9.35)
+
+Si el atleta cuenta un movimiento que no está en `catalogo_ejercicios.json` ni lo reconoce `weekly_checks.wod_groups` (devuelve `("?",)`), **pregúntale cómo contarlo** en el equilibrio: tirón, empuje, pierna (rodilla), bisagra, olímpico (solo con barra), core, brazos, varios a la vez o que no cuente. Nunca lo cuentes como «otro». Guarda su respuesta en `clasificacion_movimientos.json` (`{"movimientos": {"<nombre normalizado>": {"nombre": ..., "grupos": [...], "registrado": "AAAA-MM-DD"}}}`; lista vacía = no cuenta), directo a `main`. Desde la página se hace en Análisis → Movimientos por clasificar. Reglas ya decididas: mancuernas y kettlebell nunca son olímpicos (snatch y clean con mancuerna = tirón); burpees = empuje; wall ball y thruster = pierna + empuje; devil press = tirón + empuje; SDHP = tirón; toes to bar = core + tirón.
+
 ## Dónde
 
 Hoja de Google «RPE CrossFit - Registro», pestaña **`RPE`**, columnas A–H (una fila por actividad):

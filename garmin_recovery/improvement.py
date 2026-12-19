@@ -281,6 +281,15 @@ def _weekly_findings(root, result, crossfit) -> list[dict]:
     sev = 2 if any(a.startswith("En 28 días") for a in e["avisos"]) else 1 if e["avisos"] else 0
     action = " ".join(e["avisos"] + e.get("observaciones", [])) or "Equilibrio razonable entre patrones."
     out.append(_finding("balance", "Equilibrio de patrones", sev, obs, e["nota"], action, obs))
+    pend = e.get("sin_clasificar") or []
+    if pend:  # V9.35: se pregunta, nunca se cuenta como «otro»
+        names = ", ".join(x["movimiento"] for x in pend[:6])
+        out.append(_finding("classify", "Movimientos por clasificar", 2,
+                            f"No sé cómo contar en el equilibrio: {names}. Hasta que me lo digas, no entran.",
+                            "Cada movimiento se clasifica una vez (tirón, empuje, pierna, bisagra, olímpico con barra, core, "
+                            "brazos o que no cuente) y la app lo recuerda.",
+                            "Clasifícalos en la página de registro (Análisis → Movimientos por clasificar) o dímelo en el chat.",
+                            names))
     g = w["agarre"]
     if g["aviso"]:
         out.append(_finding("grip", "Carga de agarre", 2 if g["molestias"] else 1, g["aviso"], g["nota"],
