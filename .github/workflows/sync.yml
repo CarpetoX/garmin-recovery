@@ -87,7 +87,7 @@ jobs:
           GARMIN_ORIGIN_KEY_V291: ${{ secrets.GARMIN_ORIGIN_KEY_V291 }}
         run: python -m garmin_recovery.dispatch_auth --out .garmin_origin_v291.json
 
-      - name: V9.30 - Importar registros de la página de Claude (antes de Garmin: el sueño corregido cuenta en este ciclo)
+      - name: V9.30 - Importar registros de la página de Claude antes de Garmin (el sueño corregido cuenta en este ciclo)
         continue-on-error: true
         timeout-minutes: 3
         env:
