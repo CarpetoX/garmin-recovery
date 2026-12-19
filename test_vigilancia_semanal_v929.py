@@ -57,14 +57,16 @@ class WodBalance(unittest.TestCase):
                   {"date": day(1), "activity_id": "i1", "movement": "chest to bar", "verified_reps": 50},  # ya en totals
                   {"date": day(2), "activity_id": "i2", "movement": "pull-up", "verified_reps": 12}]}}}
         r = wc.balance(cf, [], TODAY, ROOT)["reps_7d"]["wod"]
-        self.assertEqual(r, {"tiron": 112, "empuje": 70, "rodilla": 10, "olimpico": 15})
+        self.assertEqual(r, {"tiron": 112, "empuje": 106, "rodilla": 10, "olimpico": 15})  # burpees: empuje (V9.33)
 
     def test_strength_dumbbell_snatch_is_pull(self):
         self.assertEqual(wc.group("dumbbell snatch", ROOT), "tiron")
         self.assertEqual(wc.group("power snatch", ROOT), "olimpico")
         self.assertEqual(wc.wod_groups("devil press alterno con mancuerna"), ("tiron",))
         self.assertEqual(wc.wod_groups("squat clean"), ("olimpico",))
-        self.assertEqual(wc.wod_groups("burpee over DB"), ())
+        self.assertEqual(wc.wod_groups("burpee over DB"), ("empuje",))
+        self.assertEqual(wc.wod_groups("burpee_box_jump"), ("empuje",))
+        self.assertEqual(wc.wod_groups("run_m"), ())
 
 
 class Deload(unittest.TestCase):
