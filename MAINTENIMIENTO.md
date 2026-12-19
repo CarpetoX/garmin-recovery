@@ -314,6 +314,11 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.23 — Catálogo de ejercicios completo y README al día
+- **Catálogo:** 35 ejercicios nuevos y alias para los que se apuntaban con varios nombres (p. ej. «sentadilla frontal» → front squat; «feet elevated ring row» y «ring row feet elevated» → ring row pies elevados; «chest-to-bar pull-ups» → chest to bar). Patrones nuevos: «tirón horizontal», «combinado», «comba», «olímpico (mancuerna)».
+- **Prueba nueva** (`test_catalogo_v923.py`): falla si un ejercicio registrado (`exercise_history.json` o el detalle de `crossfit_insights.json`) no está en el catálogo o si un alias apunta a dos ejercicios. Si falla tras un registro nuevo, añade el nombre al catálogo.
+- **README:** cabecera con el estado actual, la regla de decisión vigente y los 9 workflows reales. `pyproject.toml` pasa a 9.23.0.
+
 ## V9.22 — El híbrido necesita confirmación y el rojo es realista
 - **Híbrido:** solo baja la zona un nivel si lo confirma una señal propia: la HRV de 7 días por debajo de tu rango normal (`components.hrv.band == "suprimida"`) o la FC en reposo/nocturna alta (`components.cardiac.z ≤ −1`). Si no, se mantiene la zona base y `divergence` explica que el híbrido no se confirma. El registro del híbrido guarda `corroborated` y `corroboration`; `decision_zone` (y el validador) lo respetan, y sin el campo se comporta como antes.
 - **Por qué:** en la validación del 17/10 al 19/12 (37 días), el híbrido no se relaciona con el esfuerzo relativo real (ρ = 0,02) ni la decisión operativa tampoco (ρ = 0,06); v2 y v3 sí (−0,23 y −0,30). El 19/12, con base ámbar, el híbrido la bajó a rojo sin que la HRV ni la FC lo apoyaran.
