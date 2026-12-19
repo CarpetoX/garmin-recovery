@@ -7,6 +7,9 @@ esté, con el mismo formato que usa el chat:
 * ``sensaciones`` → ``sensaciones_registro.json`` (vía ``sensations.record``; etiquetas validadas).
 * ``peso`` → ``peso_registro.json``.
 * ``descanso`` → ``descansos_registro.json`` (un descanso por día; si el día ya está, no se duplica).
+* ``sueno`` (V9.30) → ``manual_sleep_overrides.json``: sueño que Garmin Connect no detecta y el reloj sí (foto del reloj
+  leída en la página). Nunca sustituye una corrección hecha por chat; sí una anterior de la página (corrección).
+* ``test`` (V9.30) → ``tests_registro.json`` (vía ``coaching.record_test``).
 
 Cada entrada lleva ``registro_id`` y ``source: "página de registro"``; una fila ya importada no se vuelve a importar.
 No borra nada, ignora filas mal formadas o con fecha futura y nunca hace fallar la cadena: imprime un resumen JSON.
@@ -25,12 +28,15 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import sensations
+from . import coaching, sensations
 
 TZ = ZoneInfo("Europe/Madrid")
 SOURCE = "página de registro"
 HEADER = ["ID registro", "Fecha", "Hora", "Tipo", "Datos JSON", "Registrado"]
 PESO_FILE, DESCANSO_FILE = "peso_registro.json", "descansos_registro.json"
+SLEEP_FILE = "manual_sleep_overrides.json"
+SLEEP_LIMITS = {"sleep_hours": (0.5, 16), "sleep_score": (0, 100), "deep_minutes": (0, 900), "rem_minutes": (0, 900),
+                "light_minutes": (0, 900), "awake_minutes": (0, 600), "hrv_ms": (10, 250)}
 PESO_KEYS = ("weight_kg", "fat_pct", "muscle_kg", "water_pct")
 
 
@@ -57,6 +63,21 @@ def _load(path: Path, comment: str) -> dict:
     except (OSError, ValueError):
         pass
     return {"_comentario": comment, "entries": []}
+
+
+def _load_sleep(path: Path) -> dict | None:
+    """``manual_sleep_overrides.json`` tiene ``days`` (no ``entries``). None si existe pero no se puede leer."""
+    if not path.exists():
+        return {"_comentario": "Correcciones manuales por fecha de despertar; se aplican sobre lo que devuelva "
+                               "Garmin Connect en cada Sync.", "days": {}}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(data, dict) or not isinstance(data.get("days", {}), dict):
+        return None
+    data.setdefault("days", {})
+    return data
 
 
 def _save(path: Path, data: dict) -> None:
@@ -107,6 +128,43 @@ def _valid_day(s: str) -> bool:
         return False
 
 
+def sleep_override(day: str, datos: dict, rid: str) -> dict:
+    """Corrección de sueño con el mismo formato que las del chat. Lanza ValueError si algo está fuera de rango."""
+    keys = {"horas": "sleep_hours", "puntuacion": "sleep_score", "profundo": "deep_minutes", "rem": "rem_minutes",
+            "ligero": "light_minutes", "despierto": "awake_minutes", "vfc": "hrv_ms"}
+    fix: dict = {}
+    for src, dst in keys.items():
+        v = _num(datos.get(src))
+        if v is None:
+            continue
+        lo, hi = SLEEP_LIMITS[dst]
+        if not lo <= v <= hi:
+            raise ValueError(f"{src} fuera de rango")
+        fix[dst] = round(v, 2) if dst == "sleep_hours" else round(v, 1)
+    ini, fin = str(datos.get("inicio") or "")[:5], str(datos.get("fin") or "")[:5]
+    if ini and fin:
+        try:
+            end = datetime.fromisoformat(f"{day}T{fin}").replace(tzinfo=TZ)
+            start = datetime.fromisoformat(f"{day}T{ini}").replace(tzinfo=TZ)
+        except ValueError as exc:
+            raise ValueError("hora de inicio o fin no válida") from exc
+        if start >= end:
+            start -= timedelta(days=1)  # empezó la noche anterior
+        fix["sleep_start_local"], fix["sleep_end_local"] = start.isoformat(), end.isoformat()
+        fix["window_confirmed"] = True
+        if "sleep_hours" not in fix:
+            mins = (end - start).total_seconds() / 60 - (fix.get("awake_minutes") or 0)
+            fix["sleep_hours"] = round(mins / 60, 2)
+    if "sleep_hours" not in fix:
+        raise ValueError("faltan las horas de sueño o la ventana inicio–fin")
+    if datos.get("contexto") in ("day_sleep", "night_sleep"):
+        fix["sleep_context"] = datos["contexto"]
+    note = str(datos.get("note") or "").strip()[:300]
+    fix["reason"] = "Desde la página de registro (foto del reloj)" + (f": {note}" if note else ".")
+    fix["registro_id"] = rid
+    return fix
+
+
 def importar(root: str | Path, rows: list[dict], today: str | None = None) -> dict:
     root = Path(root)
     today = today or datetime.now(TZ).date().isoformat()
@@ -115,7 +173,17 @@ def importar(root: str | Path, rows: list[dict], today: str | None = None) -> di
     desc = _load(root / DESCANSO_FILE, "Días de descanso confirmados por el atleta.")
     peso_ids, desc_ids = _ids(peso), _ids(desc)
     desc_days = {e.get("date") for e in desc["entries"] if isinstance(e, dict)}
-    out = {"sensaciones": 0, "peso": 0, "descanso": 0, "ya_importados": 0, "futuros": 0, "ignorados": []}
+    sleep = _load_sleep(root / SLEEP_FILE)
+    if sleep is None:  # archivo ilegible: no se toca (nunca se reescribe perdiendo las correcciones del chat)
+        sleep, sleep_locked = {"days": {}}, True
+    else:
+        sleep_locked = False
+    sleep_days = sleep["days"]
+    sleep_ids = {str(v.get("registro_id")) for v in sleep_days.values() if isinstance(v, dict) and v.get("registro_id")}
+    tests_ids = {str(e.get("registro_id")) for e in coaching.load_tests(root) if isinstance(e, dict) and e.get("registro_id")}
+    out = {"sensaciones": 0, "peso": 0, "descanso": 0, "sueno": 0, "test": 0, "ya_importados": 0, "futuros": 0,
+           "ignorados": []}
+    changed_sleep = False
     changed_peso = changed_desc = False
     for r in rows:
         rid, tipo = r.get("ID registro", ""), r.get("Tipo", "").lower()
@@ -182,8 +250,43 @@ def importar(root: str | Path, rows: list[dict], today: str | None = None) -> di
             desc_days.add(day)
             changed_desc = True
             out["descanso"] += 1
+        elif tipo == "sueno":
+            if sleep_locked:
+                out["ignorados"].append({"id": rid[:40], "motivo": "manual_sleep_overrides.json ilegible"})
+                continue
+            if rid in sleep_ids:
+                out["ya_importados"] += 1
+                continue
+            prev = sleep_days.get(day)
+            if isinstance(prev, dict) and not prev.get("registro_id"):
+                out["ignorados"].append({"id": rid[:40], "motivo": "ya hay una corrección de ese día hecha por chat"})
+                continue
+            try:
+                sleep_days[day] = sleep_override(day, datos, rid)
+            except ValueError as exc:
+                out["ignorados"].append({"id": rid[:40], "motivo": str(exc)[:120]})
+                continue
+            sleep_ids.add(rid)
+            changed_sleep = True
+            out["sueno"] += 1
+        elif tipo == "test":
+            if rid in tests_ids:
+                out["ya_importados"] += 1
+                continue
+            try:
+                coaching.record_test(root, day, str(datos.get("test") or ""), _num(datos.get("value")),
+                                     note=note, scaled=str(datos.get("scaled") or "").strip()[:80] or None,
+                                     extra={"registro_id": rid, "source": SOURCE})
+            except (ValueError, TypeError) as exc:
+                out["ignorados"].append({"id": rid[:40], "motivo": str(exc)[:120]})
+                continue
+            tests_ids.add(rid)
+            out["test"] += 1
         else:
             out["ignorados"].append({"id": rid[:40], "motivo": f"tipo desconocido: {tipo[:20]}"})
+    if changed_sleep:
+        sleep["days"] = dict(sorted(sleep_days.items()))
+        (root / SLEEP_FILE).write_text(json.dumps(sleep, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if changed_peso:
         _save(root / PESO_FILE, peso)
     if changed_desc:
