@@ -87,7 +87,14 @@ class BuildSite(unittest.TestCase):
 
     def test_pages_workflow(self):
         wf = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
-        self.assertIn("types: [garmin-monitor]", wf)
+        # V9.28: una publicación por ciclo (fin del monitor lanzado por la cadena) y sin publicar por commits de bots
+        self.assertIn('workflows: ["Garmin Workflow Monitor and Monthly Report"]', wf)
+        self.assertIn("github.event.workflow_run.event == 'repository_dispatch'", wf)
+        self.assertIn('"Garmin Recovery Bot", "github-actions[bot]"', wf)
+        self.assertNotIn("types: [garmin-monitor]", wf)
+        mon = (ROOT / ".github/workflows/monitor-monthly.yml").read_text(encoding="utf-8")
+        self.assertIn("name: Garmin Workflow Monitor and Monthly Report", mon)
+        self.assertIn("types: [garmin-monitor]", mon)
         self.assertIn("python -m garmin_recovery site --out _site", wf)
         self.assertIn("actions/deploy-pages@", wf)
         self.assertIn("fetch-depth: 0", wf)
