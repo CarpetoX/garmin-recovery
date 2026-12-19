@@ -1,6 +1,6 @@
 # Garmin Recovery · Cierre nocturno
 
-Sábado, 19 de diciembre de 2026 · 23:10 · `GR-2026-12-19-2310-09a5af`
+Sábado, 19 de diciembre de 2026 · 23:21 · `GR-2026-12-19-2321-961408`
 
 ```cards
 Decisión|Entrenar con control|RPE máx. 7|yellow
@@ -34,7 +34,7 @@ Carga 7 días|13 sesiones|sRPE 3001|unavailable
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (23:09), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (23:20), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
@@ -78,7 +78,7 @@ La HRV está 17 % por debajo de su mediana; la FC en reposo está 2 lpm por enci
 | Modelo de compatibilidad | 🟡 74/100 | compatibilidad |
 | Garmin Training Readiness | ⚪ 1/100 | contexto |
 | Tiempo de recuperación Garmin | 78,7 h | contexto |
-| Índice personal experimental | 12/100 | provisional |
+| Índice personal experimental | 13/100 | provisional |
 
 _Divergencia entre modelos:_ El híbrido marca rojo, pero ni tu HRV ni tu FC en reposo lo confirman: se mantiene ámbar.
 
@@ -88,7 +88,7 @@ Modelo experimental: 71 → 66 (green → yellow). Cambios notables frente a tu 
 
 - HRV: 54 → 46 ms (desfavorable)
 - Sueño: 6,7 → 10,0 h (favorable)
-- Estrés medio: 41 → 33 (favorable)
+- Estrés medio: 41 → 32 (favorable)
 
 Son diferencias observadas, no causas.
 
@@ -131,7 +131,7 @@ No se incorporan siestas no confirmadas.
 
 | Ventana | FC diurna | FC nocturna |
 |---|---|---|
-| Hoy* | 75,7 lpm | 63,8 lpm |
+| Hoy* | 74,4 lpm | 63,8 lpm |
 | 3 días | 79,7 lpm | 63,6 lpm |
 | 7 días | 75,9 lpm | 62,1 lpm |
 | 28 días | 76,0 lpm | 60,9 lpm |
@@ -151,8 +151,8 @@ Cobertura histórica fusionada (días con dato de 28):
 
 ### Estrés y Body Battery
 
-- Estrés medio: 33, máximo 90.
-- Body Battery: último valor 28/100, medido a las 21:06 (hace 2 h 04 min: no es una medición nueva).
+- Estrés medio: 32, máximo 90.
+- Body Battery: último valor 28/100, medido a las 21:06 (hace 2 h 15 min: no es una medición nueva).
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 29,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -436,4 +436,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟡 E
 
 ---
 
-Traza: cierre nocturno · ciclo 2026-12-19-2245 · generado 19/12/2026 23:10 Europe/Madrid · certificado READY · sync_run_id 50543438461.
+Traza: cierre nocturno · ciclo 2026-12-19-2245 · generado 19/12/2026 23:21 Europe/Madrid · certificado READY · sync_run_id 50543438461.
