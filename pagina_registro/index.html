@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registro Garmin Recovery</title>
+<meta name="claude:search" content="Página personal para registrar entrenamientos de CrossFit, la encuesta diaria de sensaciones, el peso y los días de descanso en una hoja de Google. Se dicta o escribe el entreno, Claude lo estructura en series, cargas y RPE, se revisa y se guarda. Fondo azul marino con acentos celeste y rosa, pensada para el móvil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--panel:#0f2f52;--line:#1f4a76;--ink:#ffffff;--soft:#b9cfe6;--sky:#8fd3ff;--pink:#ff5c8a;--green:#4fd1a1;--amber:#ffc65c;--red:#ff5c6c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.muted{color:var(--soft)}
+.small{font-size:14px}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:22px 0 18px;border-bottom:1px solid var(--line)}
+header h1{font-weight:300;font-size:clamp(32px,8vw,46px);letter-spacing:-.01em}
+.today{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:14px}
+.zone{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-weight:700;background:var(--panel);border:1px solid var(--line)}
+.zone i{width:12px;height:12px;border-radius:50%;background:var(--soft)}
+.zone.green i{background:var(--green)}.zone.yellow i{background:var(--amber)}.zone.red i{background:var(--red)}
+#guide{margin:10px 0 0;max-width:62ch}
+.banner{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#3a1630;border:1px solid var(--pink);display:none}
+</style>
+<header>
+  <div class="wrap">
+    <h1>Registro</h1>
+    <div class="today">
+      <span id="zone" class="zone"><i></i><span id="zoneTxt">Cargando la decisión de hoy…</span></span>
+      <span id="shift" class="muted small"></span>
+    </div>
+    <p id="guide" class="muted small"></p>
+    <p id="banner" class="banner small" role="alert"></p>
+  </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid transparent;background:none;color:var(--soft);font-weight:600;cursor:pointer}
+nav button[aria-selected=true]{background:var(--sky);color:var(--bg)}
+main{padding:20px 0 60px}
+section[hidden]{display:none}
+section h2{font-size:26px;font-weight:600;margin-bottom:6px}
+label{display:block;font-weight:600;margin:16px 0 6px}
+input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-size:16px}
+textarea{min-height:120px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:700;cursor:pointer}
+.btn.main{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.status{margin-top:12px;min-height:1.5em}
+.ok{color:var(--green)}.err{color:var(--pink)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+</style>
+<nav aria-label="Secciones"><div class="wrap" role="tablist">
+  <button role="tab" data-tab="entreno" aria-selected="true">Entreno</button>
+  <button role="tab" data-tab="encuesta" aria-selected="false">Encuesta</button>
+  <button role="tab" data-tab="peso" aria-selected="false">Peso</button>
+  <button role="tab" data-tab="descanso" aria-selected="false">Descanso</button>
+  <button role="tab" data-tab="ultimos" aria-selected="false">Últimos</button>
+</div></nav>
+
+<main class="wrap">
+
+<style>
+.acts{display:grid;gap:8px;margin-top:8px}
+.act{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+.act input{width:22px;min-height:22px;margin-top:2px;flex:none;accent-color:var(--pink)}
+.act b{display:block}
+.act .done{color:var(--amber);font-size:14px}
+.mic{display:none}
+.mic.on{display:inline-block}
+.mic[aria-pressed=true]{background:var(--pink);border-color:var(--pink)}
+#questions li{margin:4px 0}
+#detail{font-family:ui-monospace,Menlo,monospace;font-size:14px;min-height:200px}
+</style>
+<section id="entreno" role="tabpanel">
+  <h2>Entreno</h2>
+  <p class="muted small">Una actividad cada vez. Elige la de Garmin, cuéntala como en el chat y Claude la estructura con las mismas reglas: series, cargas, RPE y formato. Revisas y se guarda en la pestaña RPE.</p>
+  <label for="day">Día</label>
+  <input id="day" type="date">
+  <div id="acts" class="acts" aria-live="polite"></div>
+  <label for="dictado">Qué hiciste</label>
+  <textarea id="dictado" placeholder="Ej.: peso muerto 5 de 3 subiendo de 140 a 170, luego 1 a 190, RPE 8. Jalón al pecho 3x10 con 75."></textarea>
+  <div class="btns">
+    <button id="mic" class="btn mic" aria-pressed="false" type="button">Dictar</button>
+    <label class="btn" style="margin:0;display:inline-flex;align-items:center" for="foto">Foto de la pizarra</label>
+    <input id="foto" type="file" accept="image/*" hidden>
+    <span id="fotoName" class="muted small" style="align-self:center"></span>
+  </div>
+  <div class="btns"><button id="estructurar" class="btn main" type="button">Estructurar con Claude</button></div>
+  <p id="estStatus" class="status small" aria-live="polite"></p>
+
+  <div id="qBox" class="card" hidden>
+    <b>Claude pregunta</b>
+    <ul id="questions"></ul>
+    <label for="respuestas">Tus respuestas</label>
+    <textarea id="respuestas" style="min-height:80px"></textarea>
+    <div class="btns"><button id="reestructurar" class="btn" type="button">Volver a estructurar</button></div>
+  </div>
+
+  <div id="preview" hidden>
+    <label for="actividad">Actividad</label>
+    <input id="actividad">
+    <div class="row">
+      <div><label for="rpe">RPE (vacío si no puntúas)</label><input id="rpe" inputmode="decimal"></div>
+      <div><label for="sens">Sensaciones antes de entrenar</label><input id="sens"></div>
+    </div>
+    <label for="notas">Notas</label>
+    <textarea id="notas" style="min-height:90px"></textarea>
+    <label for="detail">Detalle JSON</label>
+    <textarea id="detail" spellcheck="false"></textarea>
+    <p id="jsonStatus" class="status small"></p>
+    <div id="dupBox" class="card" hidden>
+      <p id="dupTxt" class="small" style="margin:0"></p>
+      <label style="display:flex;gap:10px;align-items:center;font-weight:400"><input id="dupOk" type="checkbox" style="width:22px;min-height:22px">Es otra parte de la misma actividad: añadir otra fila</label>
+    </div>
+    <div class="btns"><button id="guardar" class="btn main" type="button">Guardar en la hoja</button></div>
+    <p id="saveStatus" class="status small" aria-live="polite"></p>
+  </div>
+</section>
+
+<style>
+.q{margin-top:18px}
+.q p{margin:0 0 8px;font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{display:block;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+.opt span small{display:block;color:var(--soft);font-size:13px}
+.opt input:checked+span{border-color:var(--sky);box-shadow:inset 0 0 0 2px var(--sky)}
+.opt input:focus-visible+span{outline:3px solid var(--sky)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .opt span{min-height:44px}
+</style>
+<section id="encuesta" role="tabpanel" hidden>
+  <h2>Encuesta de sensaciones</h2>
+  <p class="muted small">Las mismas preguntas y en el mismo orden que en el chat. Contesta cómo estabas antes de entrenar hoy, o ahora si no entrenas; el sueño, la última noche.</p>
+  <p id="encHoy" class="small" style="color:var(--amber)"></p>
+  <div id="encCore"></div>
+  <div id="zonesBox" class="q" hidden><p>¿Dónde? (agujetas o molestias)</p><div id="zones" class="chips"></div>
+    <label for="zonaOtra">Otra zona</label><input id="zonaOtra" placeholder="Ej.: antebrazo izquierdo"></div>
+  <div id="encCtx"></div>
+  <label for="momento">Momento</label>
+  <select id="momento"><option>antes del entreno</option><option>después del entreno</option><option>sin entreno</option></select>
+  <label for="encNota">Nota (opcional)</label>
+  <input id="encNota">
+  <div class="btns"><button id="guardarEnc" class="btn main" type="button">Guardar encuesta</button></div>
+  <p id="encStatus" class="status small" aria-live="polite"></p>
+</section>
+
+<section id="peso" role="tabpanel" hidden>
+  <h2>Peso</h2>
+  <p class="muted small">Se guarda en la pestaña Peso y en el registro que importa GitHub. Solo lo que muestra la báscula.</p>
+  <div class="row">
+    <div><label for="pFecha">Día</label><input id="pFecha" type="date"></div>
+    <div><label for="pHora">Hora</label><input id="pHora" type="time"></div>
+  </div>
+  <div class="row">
+    <div><label for="pKg">Peso (kg)</label><input id="pKg" inputmode="decimal"></div>
+    <div><label for="pGrasa">Grasa (%)</label><input id="pGrasa" inputmode="decimal"></div>
+    <div><label for="pMusculo">Músculo (kg)</label><input id="pMusculo" inputmode="decimal"></div>
+    <div><label for="pAgua">Agua (%)</label><input id="pAgua" inputmode="decimal"></div>
+  </div>
+  <label for="pFuente">Fuente</label>
+  <select id="pFuente"><option>Zepp Life</option><option>Báscula</option><option>Dictado</option></select>
+  <label for="pNota">Nota (opcional)</label><input id="pNota" placeholder="Ej.: en ayunas, tras entrenar…">
+  <div class="btns"><button id="guardarPeso" class="btn main" type="button">Guardar peso</button></div>
+  <p id="pesoStatus" class="status small" aria-live="polite"></p>
+</section>
+
+<section id="descanso" role="tabpanel" hidden>
+  <h2>Día de descanso</h2>
+  <p class="muted small">Solo los días que confirmas cuentan como descanso en la app y los informes. Si ese día acaban apareciendo sesiones, la app lo marca como conflicto.</p>
+  <label for="dFecha">Día</label><input id="dFecha" type="date">
+  <label for="dNota">Nota (opcional)</label><input id="dNota" placeholder="Ej.: descanso por turno de noche">
+  <div class="btns"><button id="guardarDesc" class="btn main" type="button">Confirmar descanso</button></div>
+  <p id="descStatus" class="status small" aria-live="polite"></p>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:600}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<section id="ultimos" role="tabpanel" hidden>
+  <h2>Últimos registros</h2>
+  <div class="btns" style="margin-top:4px"><button id="recargar" class="btn" type="button">Actualizar</button></div>
+  <h3 style="margin-top:20px;font-size:18px">Entrenos (pestaña RPE)</h3>
+  <table class="stack"><thead><tr><th>Fecha</th><th>Actividad</th><th>RPE</th></tr></thead><tbody id="tRpe"></tbody></table>
+  <h3 style="margin-top:24px;font-size:18px">Encuestas, pesos y descansos</h3>
+  <table class="stack"><thead><tr><th>Fecha</th><th>Tipo</th><th>Resumen</th></tr></thead><tbody id="tReg"></tbody></table>
+  <p class="muted small" style="margin-top:16px">GitHub importa estos registros en el siguiente ciclo (08:30, 16:45 o 22:45). Lo que registras por chat sigue funcionando igual.</p>
+</section>
+
+</main>
+
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+</script>
+<script>
+{
+const SHEET='1vbxls-yyBOs8_gAmp9ld2WI_Ss9jvXNMFbxV5TKWX_k', GS='Google Sheets';
+const $=id=>document.getElementById(id);
+const CATALOGO=["press inclinado con mancuernas","press superinclinado isolateral","curl de bíceps en máquina unilateral","press banca","press banca en máquina sentado","aperturas de pecho en máquina sentado","aperturas en banco inclinado con mancuernas","tríceps en polea","chin up lastrado","jalón al pecho en polea agarre ancho","sentadilla trasera","front squat","sentadilla con safety bar","sentadilla péndulo","prensa horizontal","DB split squat","extensión de cuádriceps sentado unilateral","peso muerto","peso muerto piernas rígidas con mancuernas","peso muerto piernas semirrígidas con mancuernas","curl femoral tumbado","curl femoral de pie unilateral","abdominales en máquina","squat snatch","power snatch","3-position squat snatch","squat clean","power clean","hang power clean","clean pull","split jerk","2 squat cleans + split jerk","squat clean + front squat + split jerk","power clean + squat clean (complex 1+1)","ring row pies elevados","remo isolateral","remo en polea sentado","chest to bar","dominadas estrictas","isometric pull up","jalón frontal isolateral","shoulder press con mancuernas","push press","push press con mancuernas","handstand push-up","fondos de pecho","push-ups","air squat","sentadilla búlgara","sentadilla isométrica en pared","extensión de cuádriceps","curl femoral sentado","clean pull + hang power clean + power clean","dumbbell snatch","thruster","single arm DB thruster","one arm devil press","wall ball","curl de bíceps sentado a 45° con mancuernas","extensión de tríceps en máquina sentado","sit-ups","V-sit up","toes to bar","plancha","single unders","double unders","crossover single under","crossover double unders","triple unders"];
+const CORE=[
+ ["sueno","¿Cómo sientes que dormiste anoche?",["Muy bien","Bien","Regular","Mal"],["Descansado, sin despertares","Bien, algún despertar","Regular, me cuesta arrancar","Mal, apenas descansé"]],
+ ["cansancio","Antes de entrenar hoy (o ahora, si no entrenas), ¿cuánta fatiga general notas?",["Fresco","Algo cansado","Cansado","Muy cansado"],["Ninguna, fresco","Ligera, no afecta","Clara, me pesa","Mucha, agotado"]],
+ ["agujetas","¿Agujetas o dolor muscular?",["Nada","Leves","Moderadas","Fuertes"],["Ninguna","Se notan, no molestan","Molestan al moverme","Limitan el movimiento"]],
+ ["molestias","¿Molestias en articulaciones o tendones (no agujetas)?",["Ninguna","Leves","Moderadas","Fuertes"],["Ninguna","Se notan, no limitan","Limitan algún ejercicio","Duelen al entrenar"]],
+ ["estres","¿Estrés de trabajo o vida hoy?",["Bajo","Normal","Alto","Muy alto"],["Bajo, tranquilo","Normal","Alto, me pesa","Muy alto, me desborda"]],
+ ["animo","¿Ánimo en general (aparte del entreno)?",["Muy bueno","Bueno","Regular","Malo"],["Muy bueno","Bueno","Regular","Malo"]],
+ ["motivacion","¿Ganas de entrenar hoy?",["Con muchas ganas","Normal","Pocas ganas","Sin ganas"],["Muchas","Normales","Pocas","Ninguna"]]];
+const CTX=[
+ ["alimentacion","¿Cómo comiste ayer (cantidad y calidad)?",["Bien","Normal","Regular","Mal"],["Suficiente y de calidad","Lo habitual","Poco o desordenado","Muy poco o muy mal"]],
+ ["hidratacion","¿Cuánto bebiste ayer?",["Bien","Normal","Poco","Muy poco"],["Bebí de sobra","Lo habitual","Menos de lo normal","Casi nada"]],
+ ["alcohol","¿Tomaste alcohol ayer?",["Nada","Una bebida","Dos o tres","Más de tres"],["Sin alcohol","Una cerveza o copa","Dos o tres bebidas","Más de tres bebidas"]],
+ ["rendimiento","¿Cómo te salió el entreno de hoy frente a lo que esperabas? (solo si ya entrenaste)",["Mejor de lo esperado","Como esperaba","Peor de lo esperado","Mucho peor"],["Me sentí fuerte y rápido","Normal para mí","Me costó más de lo normal","Muy por debajo de lo normal"]]];
+const ZONAS=["Rodilla derecha","Rodilla izquierda","Hombro derecho","Hombro izquierdo","Codo derecho","Codo izquierdo","Muñeca derecha","Muñeca izquierda","Tobillo derecho","Tobillo izquierdo","Cadera derecha","Cadera izquierda","Espalda baja","Espalda alta","Cuello"];
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const localDay=(d=new Date())=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const localTime=(d=new Date())=>`${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const stamp=()=>`${localDay()}T${localTime()}`;
+const safeCell=v=>{const s=String(v??'');return /^[=+@-]/.test(s)&&!/^-?\d+([.,]\d+)?$/.test(s)?"'"+s:s};
+const num=v=>{const x=parseFloat(String(v??'').replace(',','.'));return Number.isFinite(x)?x:null};
+const comma=x=>x==null?'':String(x).replace('.',',');
+const rid=p=>`${p}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,6)}`;
+const set=(id,txt,cls)=>{const e=$(id);e.textContent=txt;e.className='status small '+(cls||'')};
+
+let mcp=null, sample=null, actsAll=[], rpeRows=[], regRows=[], selected=null, imgBlob=null;
+
+// Pestañas
+const tabs=[...document.querySelectorAll('[data-tab]')];
+function show(name){tabs.forEach(b=>{const on=b.dataset.tab===name;b.setAttribute('aria-selected',on);$(b.dataset.tab).hidden=!on});if(location.hash.slice(1)!==name)history.replaceState(null,'','#'+name)}
+tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(tabs.some(b=>b.dataset.tab===h))show(h)});
+{const h=location.hash.slice(1);if(tabs.some(b=>b.dataset.tab===h))show(h)}
+
+// Fechas por defecto
+['day','pFecha','dFecha'].forEach(id=>{if(!$(id).value)$(id).value=localDay()});
+if(!$('pHora').value)$('pHora').value=localTime();
+
+// Encuesta
+function qHtml(list,group){return list.map(([k,q,labels,desc])=>`<div class="q" data-key="${k}"><p>${esc(q)}</p><div class="opts">${labels.map((l,i)=>`<label class="opt"><input type="radio" name="${group}-${k}" id="${group}-${k}-${i}" value="${esc(l)}"><span>${esc(l)}<small>${esc(desc[i])}</small></span></label>`).join('')}</div></div>`).join('')}
+$('encCore').innerHTML=qHtml(CORE,'c');
+$('encCtx').innerHTML='<h3 style="margin-top:26px;font-size:18px">Contexto (no entra en el índice)</h3>'+qHtml(CTX,'x');
+$('zones').innerHTML=ZONAS.map((z,i)=>`<label class="opt"><input type="checkbox" id="z-${i}" value="${esc(z)}"><span>${esc(z)}</span></label>`).join('');
+const val=(g,k)=>document.querySelector(`input[name="${g}-${k}"]:checked`)?.value;
+function zonesToggle(){const show=['agujetas','molestias'].some(k=>{const v=val('c',k);return v&&v!=='Nada'&&v!=='Ninguna'});$('zonesBox').hidden=!show}
+document.addEventListener('change',e=>{if(e.target.name==='c-agujetas'||e.target.name==='c-molestias')zonesToggle()});
+
+// Conectores
+function banner(msg){$('banner').textContent=msg;$('banner').style.display=msg?'block':'none'}
+async function call(tool,input){
+  if(!mcp)throw new Error('Sin acceso a Google Sheets en esta página.');
+  try{const r=await mcp.callTool(GS,tool,input);return r.payload?.content??r.payload??{}}
+  catch(e){
+    if(e?.code==='needs_reauth')banner('Vuelve a conectar Google Sheets en Ajustes → Conectores de Claude.');
+    else if(e?.code==='server_not_connected')banner('Conecta Google Sheets en Ajustes → Conectores de Claude para usar esta página.');
+    throw new Error(e?.message||String(e))
+  }
+}
+const values=async range=>((await call('get_values',{spreadsheetId:SHEET,range})).values)||[];
+const append=async(range,rows)=>call('append_values',{spreadsheetId:SHEET,range,values:rows.map(r=>r.map(safeCell))});
+
+// Hoy
+async function loadHoy(){
+  try{
+    const kv=Object.fromEntries((await values('Hoy!A2:B40')).map(r=>[r[0],r[1]??'']));
+    const z=$('zone');z.className='zone '+(kv.zona||'');
+    const stale=kv.fecha_decision&&kv.fecha_decision!==localDay();
+    $('zoneTxt').textContent=kv.zona_es?`${kv.zona_es[0].toUpperCase()+kv.zona_es.slice(1)} · RPE ≤ ${kv.rpe_max} · ${kv.volumen}${stale?' (del '+kv.fecha_decision.slice(8,10)+'/'+kv.fecha_decision.slice(5,7)+')':''}`:'Sin decisión publicada';
+    $('guide').textContent=kv.pauta?`${kv.etiqueta}: ${kv.pauta}`:'';
+    $('shift').textContent=[kv.turno_hoy&&'Hoy: '+kv.turno_hoy,kv.turno_manana&&'mañana: '+kv.turno_manana,kv.actualizado&&'actualizado '+kv.actualizado.slice(11,16)].filter(Boolean).join(' · ');
+  }catch(e){$('zoneTxt').textContent='No se pudo leer la pestaña Hoy'}
+}
+
+// Actividades
+async function loadData(){
+  const [a,r,g]=await Promise.allSettled([values('Actividades!A2:I400'),values('RPE!A2:D3000'),values('Registros!A2:F3000')]);
+  actsAll=a.status==='fulfilled'?a.value:[];
+  rpeRows=r.status==='fulfilled'?r.value:[];
+  regRows=g.status==='fulfilled'?g.value.filter(x=>x[0]):[];
+  if(a.status==='rejected')set('estStatus','No se pudo leer la pestaña Actividades: '+a.reason.message,'err');
+  renderActs();renderUltimos();encHoy();
+}
+function renderActs(){
+  const day=$('day').value, list=actsAll.filter(x=>x[1]===day);
+  const done=id=>rpeRows.filter(x=>String(x[1]||'').toLowerCase()===String(id).toLowerCase());
+  $('acts').innerHTML=list.map((x,i)=>{const d=done(x[0]);return `<label class="act"><input type="radio" name="act" id="act-${i}" value="${esc(x[0])}"><span><b>${esc(x[2])} · ${esc(x[3])} min · ${esc(x[5]||x[4])}</b><span class="muted small">${esc(x[0])}${x[6]?' · FC media '+esc(x[6]):''}</span>${d.length?`<span class="done">Ya registrada: ${esc(d.map(y=>y[2]).join(' | '))}</span>`:''}</span></label>`}).join('')
+   +`<label class="act"><input type="radio" name="act" id="act-none" value=""><span><b>Aún no aparece en Garmin</b><span class="muted small">Se guarda en la pestaña Pendientes y se pasa a RPE cuando llegue la actividad.</span></span></label>`;
+  if(!list.length)$('acts').insertAdjacentHTML('afterbegin','<p class="muted small" style="margin:4px 0">No hay actividades sincronizadas ese día (la pestaña se actualiza cada 15 min).</p>');
+}
+$('day').addEventListener('change',renderActs);
+$('acts').addEventListener('change',e=>{if(e.target.name!=='act')return;const id=e.target.value;selected=id?actsAll.find(x=>x[0]===id)||null:null;dupCheck()});
+
+// Dictado
+(async()=>{
+  try{const d=await window.claude?.use?.('dictation');if(!d)return;
+    const b=$('mic');b.classList.add('on');let base='';
+    d.onPartial(({text})=>{$('dictado').value=(base+' '+text).trim()});
+    d.onFinal(({text})=>{base=(base+' '+text).trim();$('dictado').value=base});
+    d.onState(({state})=>{b.setAttribute('aria-pressed',state==='listening');b.textContent=state==='listening'?'Parar':'Dictar'});
+    b.addEventListener('click',()=>{if(b.getAttribute('aria-pressed')==='true'){d.stop();return}base=$('dictado').value;d.start().catch(e=>{if(e?.code==='not_granted')b.classList.remove('on')})});
+  }catch(e){}
+})();
+$('foto').addEventListener('change',e=>{imgBlob=e.target.files?.[0]||null;$('fotoName').textContent=imgBlob?imgBlob.name:''});
+
+// Claude
+const REGLAS=`Eres el asistente de registro de entrenamientos de un atleta de CrossFit. Conviertes lo que cuenta en UNA fila de su hoja «RPE CrossFit - Registro» con las mismas reglas que usa siempre:
+- No inventes nada: carga, repeticiones o RPE que no dijo = null en el JSON y se anota en las notas. Marca interpretaciones del dictado («167,5 kg interpretado de transcripción oral») y lo no confirmado.
+- RPE: solo el que dice el atleta (0–10, admite medios). Si no da RPE, rpe = null y notas «Sin RPE: sesión no puntuada por decisión del atleta». Nunca estimes el RPE ni el 1RM.
+- Unidades de carga explícitas: kg_total_barra, kg_total_dos_mancuernas (con load_per_dumbbell_kg), kg_indicado_maquina, peso_corporal, lastre_kg. Unilaterales: pregunta si la carga y las repeticiones son por lado si no está claro.
+- Usa el nombre canónico del catálogo si el ejercicio es el mismo: ${CATALOGO.join('; ')}. Si no está, el nombre dictado.
+- Detalle JSON esquema v1: siempre "schema_version":1, "source":"user_in_chat", "type" (strength, metcon, mixed_strength, warmup, skill, aerobic), "garmin_activity_id", "rpe", "recorded_garmin_minutes".
+  strength: exercises:[{name, load_unit, sets:[{reps, load_kg, count?, rir?}]}], "top_set_rir" si solo lo da de la serie más pesada; RPE del ejercicio principal como "top_set_rpe" si lo da distinto del de la sesión.
+  metcon: format (AMRAP, EMOM, For Time, RFT…), duration_minutes o time_cap_minutes, prescribed_round:[{name, reps, load_kg, distance_m?}], performed:{rounds_complete, extra_reps, totals}; For Time: finish_time_seconds; kg del WOD: "wod_volume_kg" (reps hechas × carga del implemento; 0 si solo peso corporal o máquinas).
+  mixed_strength: blocks:[{name, rpe, exercises}]. warmup/skill: exercise, rpe, notes. aerobic: exercise, distance_km.
+  Si el reloj no grabó toda la sesión: "recording":{"complete":false,"actual_seconds":N,"recorded_part":"after|before"}. Si el WOD empieza más tarde dentro de la actividad: "wod_start_offset_seconds". Benchmarks: "benchmark":"<nombre estable>". Calentamiento sin RPE: type warmup, rpe null.
+  Si es otra parte de una actividad que ya tiene fila, añade "segment":{"start_s":…,"end_s":…} solo si el atleta da los tiempos; si no, pregúntalos.
+- Cronómetro oficial del WOD y tiempo del reloj se guardan los dos, sin mezclarlos.
+- "actividad": nombre corto «Tipo - ejercicio o formato» (p. ej. «WOD AMRAP 12 min - carrera / swing», «Fuerza - peso muerto hasta 190 kg, jalón al pecho»).
+- "notas": 1–3 frases con formato, cargas, resultado, tiempo Garmin y, si hay, tiempo oficial; volumen de barra si se puede calcular de lo dicho.
+- "sensaciones": solo lo que cuente de antes de esa sesión; vacío si nada.
+- "preguntas": lo imprescindible que falte o sea dudoso (RPE no dicho, cargas ambiguas, por lado o total, rondas del AMRAP…). Lista vacía si está todo. No preguntes lo que ya está claro.
+Responde SOLO con un objeto JSON: {"actividad": string, "rpe": number|null, "sensaciones": string, "notas": string, "detalle": object, "preguntas": [string]}`;
+let lastPrompt=null;
+async function estructurar(extra){
+  const text=$('dictado').value.trim();
+  if(!text&&!imgBlob){set('estStatus','Cuenta primero qué hiciste.','err');return}
+  if(selected===null&&!document.querySelector('input[name=act]:checked')){set('estStatus','Elige la actividad de Garmin (o «Aún no aparece»).','err');return}
+  if(!sample){set('estStatus','Esta página no puede usar Claude ahora mismo.','err');return}
+  const act=selected?`Actividad de Garmin: ID ${selected[0]}, día ${selected[1]}, inicio ${selected[2]}, ${selected[3]} min grabados, tipo ${selected[4]}, FC media ${selected[6]||'—'}.`:`Sin actividad de Garmin todavía (día ${$('day').value}); garmin_activity_id null.`;
+  const prev=selected?rpeRows.filter(x=>String(x[1]||'').toLowerCase()===selected[0].toLowerCase()).map(x=>x[2]):[];
+  const prompt=`${REGLAS}\n\n${act}${prev.length?`\nEsta actividad ya tiene fila(s): ${prev.join(' | ')}. Esto es otra parte.`:''}\n\nLo que cuenta el atleta:\n"""${text}"""${extra?`\n\nRespuestas del atleta a tus preguntas:\n"""${extra}"""`:''}${lastPrompt&&extra?`\n\nTu propuesta anterior (corrígela con las respuestas):\n${JSON.stringify(lastPrompt)}`:''}`;
+  $('estructurar').disabled=$('reestructurar').disabled=true;set('estStatus','Claude está estructurando el entreno…');
+  try{
+    const opts={modelTier:'default'};
+    if(imgBlob)opts.images=[imgBlob];
+    const out=await sample.json(prompt,opts);
+    if(!out||typeof out!=='object')throw new Error('respuesta vacía');
+    lastPrompt=out;
+    const det=out.detalle&&typeof out.detalle==='object'?out.detalle:{};
+    det.schema_version=1;det.source=det.source||'user_in_chat';
+    if(selected){det.garmin_activity_id=selected[0];if(det.recorded_garmin_minutes==null)det.recorded_garmin_minutes=num(selected[3])}
+    $('actividad').value=out.actividad||'';
+    $('rpe').value=out.rpe==null?'':comma(out.rpe);
+    $('sens').value=out.sensaciones||'';
+    $('notas').value=out.notas||'';
+    $('detail').value=JSON.stringify(det,null,2);
+    $('preview').hidden=false;checkJson();dupCheck();
+    const qs=Array.isArray(out.preguntas)?out.preguntas.filter(Boolean):[];
+    $('qBox').hidden=!qs.length;$('questions').innerHTML=qs.map(q=>`<li>${esc(q)}</li>`).join('');
+    set('estStatus',qs.length?'Revisa la propuesta y contesta lo que falta.':'Revisa la propuesta y guárdala.','ok');
+  }catch(e){
+    set('estStatus',e?.code==='not_granted'?'Necesito tu permiso para usar Claude en esta página.':e?.code==='rate_limited'?'Has llegado al límite de uso por ahora; prueba en un rato.':'No se pudo estructurar: '+(e?.message||e),'err');
+  }finally{$('estructurar').disabled=$('reestructurar').disabled=false}
+}
+$('estructurar').addEventListener('click',()=>{lastPrompt=null;estructurar()});
+$('reestructurar').addEventListener('click',()=>estructurar($('respuestas').value.trim()));
+function checkJson(){try{const d=JSON.parse($('detail').value||'{}');if(typeof d!=='object'||Array.isArray(d))throw 0;set('jsonStatus','JSON válido.','ok');return d}catch(e){set('jsonStatus','El Detalle JSON no es válido: corrígelo antes de guardar.','err');return null}}
+$('detail').addEventListener('input',checkJson);
+function dupCheck(){
+  const prev=selected?rpeRows.filter(x=>String(x[1]||'').toLowerCase()===selected[0].toLowerCase()):[];
+  $('dupBox').hidden=!prev.length;$('dupOk').checked=false;
+  $('dupTxt').textContent=prev.length?`Esta actividad ya tiene ${prev.length} fila(s): ${prev.map(x=>x[2]).join(' | ')}. No se borra nada.`:'';
+}
+
+$('guardar').addEventListener('click',async()=>{
+  const det=checkJson();if(!det)return;
+  const act=$('actividad').value.trim();if(!act){set('saveStatus','Falta el nombre de la actividad.','err');return}
+  const rpeTxt=$('rpe').value.trim(), rpe=num(rpeTxt);
+  if(rpeTxt&&(rpe==null||rpe<0||rpe>10)){set('saveStatus','El RPE debe ser un número de 0 a 10.','err');return}
+  if(!$('dupBox').hidden&&!$('dupOk').checked){set('saveStatus','Confirma que es otra parte de la misma actividad.','err');return}
+  det.rpe=rpe;
+  const day=selected?selected[1]:$('day').value;
+  $('guardar').disabled=true;set('saveStatus','Guardando…');
+  try{
+    let res,range;
+    if(selected){
+      range='RPE!A1';
+      res=await append(range,[[day,selected[0],act,comma(rpe),$('sens').value.trim(),$('notas').value.trim(),localDay(),JSON.stringify(det)]]);
+    }else{
+      range='Pendientes!A1';
+      res=await append(range,[[day,act,'Pendiente de ID',comma(rpe),$('notas').value.trim(),JSON.stringify(det)]]);
+    }
+    const upd=res?.updates?.updatedRange;
+    let check='';
+    if(upd){const back=(await values(upd))[0]||[];check=selected?(back[1]===selected[0]&&back[2]===act?'ok':'diff'):(back[1]===act?'ok':'diff')}
+    set('saveStatus',check==='diff'?`Guardado en ${upd}, pero al releerlo no coincide: revísalo en la hoja.`:`Guardado y comprobado (${upd||range.split('!')[0]}): ${act}${rpe!=null?' · RPE '+comma(rpe):''}. Entra en el informe del siguiente ciclo.`,check==='diff'?'err':'ok');
+    if(selected)rpeRows.push([day,selected[0],act,comma(rpe)]);
+    $('dictado').value='';$('respuestas').value='';$('qBox').hidden=true;$('preview').hidden=true;imgBlob=null;$('foto').value='';$('fotoName').textContent='';lastPrompt=null;
+    renderActs();renderUltimos();
+    if(!regRows.some(x=>x[3]==='sensaciones'&&x[1]===localDay()))$('saveStatus').textContent+=' ¿Haces la encuesta de hoy? Está en la pestaña Encuesta.';
+  }catch(e){set('saveStatus','No se pudo guardar: '+e.message,'err')}
+  finally{$('guardar').disabled=false}
+});
+
+// Registros (encuesta, peso, descanso)
+async function saveReg(tipo,day,hora,datos){
+  const id=rid(tipo.slice(0,3));
+  const row=[id,day,hora||'',tipo,JSON.stringify(datos),stamp()];
+  const res=await append('Registros!A1',[row]);
+  regRows.push(row);renderUltimos();encHoy();
+  return res?.updates?.updatedRange||'Registros';
+}
+function encHoy(){const t=regRows.filter(x=>x[3]==='sensaciones'&&x[1]===localDay());$('encHoy').textContent=t.length?`Ya hay ${t.length} encuesta(s) de hoy en esta página (${t.map(x=>x[2]).join(', ')}). Si guardas otra a otra hora, se guarda aparte.`:''}
+$('guardarEnc').addEventListener('click',async()=>{
+  const answers={};const missing=[];
+  CORE.forEach(([k])=>{const v=val('c',k);if(v)answers[k]=v;else missing.push(k)});
+  if(missing.length){set('encStatus','Contesta las 7 preguntas principales (faltan '+missing.length+').','err');return}
+  CTX.forEach(([k])=>{const v=val('x',k);if(v)answers[k]=v});
+  const zones=[...document.querySelectorAll('#zones input:checked')].map(x=>x.value);
+  if($('zonaOtra').value.trim())zones.push($('zonaOtra').value.trim());
+  const datos={answers,moment:$('momento').value,zones:$('zonesBox').hidden?[]:zones,note:$('encNota').value.trim()};
+  $('guardarEnc').disabled=true;set('encStatus','Guardando…');
+  try{const where=await saveReg('sensaciones',localDay(),localTime(),datos);set('encStatus',`Encuesta guardada (${where}). GitHub la importa en el siguiente ciclo.`,'ok');
+    document.querySelectorAll('#encuesta input[type=radio],#encuesta input[type=checkbox]').forEach(x=>x.checked=false);$('zonaOtra').value=$('encNota').value='';zonesToggle()}
+  catch(e){set('encStatus','No se pudo guardar: '+e.message,'err')}finally{$('guardarEnc').disabled=false}
+});
+$('guardarPeso').addEventListener('click',async()=>{
+  const kg=num($('pKg').value);if(kg==null||kg<30||kg>250){set('pesoStatus','Escribe un peso válido en kg.','err');return}
+  const f=num($('pGrasa').value),m=num($('pMusculo').value),w=num($('pAgua').value);
+  const day=$('pFecha').value||localDay(),hora=$('pHora').value||'';
+  $('guardarPeso').disabled=true;set('pesoStatus','Guardando…');
+  try{
+    await append('Peso!A1',[[day,hora,comma(kg),comma(f),comma(m),comma(w),$('pFuente').value,$('pNota').value.trim()]]);
+    await saveReg('peso',day,hora,{weight_kg:kg,fat_pct:f,muscle_kg:m,water_pct:w,note:[$('pFuente').value,$('pNota').value.trim()].filter(Boolean).join('; ')});
+    set('pesoStatus',`Peso guardado: ${comma(kg)} kg el ${day.slice(8,10)}/${day.slice(5,7)} (pestaña Peso y registro).`,'ok');
+    ['pKg','pGrasa','pMusculo','pAgua','pNota'].forEach(i=>$(i).value='');
+  }catch(e){set('pesoStatus','No se pudo guardar: '+e.message,'err')}finally{$('guardarPeso').disabled=false}
+});
+$('guardarDesc').addEventListener('click',async()=>{
+  const day=$('dFecha').value||localDay();
+  if(day>localDay()){set('descStatus','Solo se confirman días de hoy o anteriores.','err');return}
+  const same=actsAll.filter(x=>x[1]===day);
+  if(regRows.some(x=>x[3]==='descanso'&&x[1]===day)){set('descStatus','Ese día ya está confirmado como descanso.','err');return}
+  $('guardarDesc').disabled=true;set('descStatus','Guardando…');
+  try{await saveReg('descanso',day,'',{note:$('dNota').value.trim()});
+    set('descStatus',`Descanso del ${day.slice(8,10)}/${day.slice(5,7)} confirmado.${same.length?' Ojo: ese día hay '+same.length+' actividad(es) en Garmin; la app lo marcará como conflicto.':''}`,same.length?'err':'ok');$('dNota').value=''}
+  catch(e){set('descStatus','No se pudo guardar: '+e.message,'err')}finally{$('guardarDesc').disabled=false}
+});
+
+// Últimos
+function resumen(r){try{const d=JSON.parse(r[4]||'{}');if(r[3]==='peso')return `${comma(d.weight_kg)} kg`;if(r[3]==='descanso')return d.note||'Descanso';if(r[3]==='sensaciones')return ['cansancio','agujetas','molestias'].map(k=>d.answers?.[k]).filter(Boolean).join(' · ')}catch(e){}return ''}
+function renderUltimos(){
+  $('tRpe').innerHTML=rpeRows.slice(-10).reverse().map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')||'<tr><td colspan="3" class="muted">Sin datos</td></tr>';
+  $('tReg').innerHTML=regRows.slice(-10).reverse().map(r=>`<tr><td>${esc(r[1])} ${esc(r[2]||'')}</td><td>${esc(r[3])}</td><td>${esc(resumen(r))}</td></tr>`).join('')||'<tr><td colspan="3" class="muted">Aún no hay registros desde la página</td></tr>';
+}
+$('recargar').addEventListener('click',()=>{loadHoy();loadData()});
+
+// Arranque
+(async()=>{
+  try{mcp=await window.claude?.use?.('mcp')}catch(e){mcp=null}
+  try{sample=await window.claude?.use?.('sample')}catch(e){sample=null}
+  if(!mcp){banner('Esta página necesita acceso a tu Google Sheets. Ábrela desde Claude con el conector de Google Sheets conectado.');$('zoneTxt').textContent='Sin acceso a la hoja';return}
+  if(!sample)$('estructurar').title='Claude no está disponible en esta vista';
+  loadHoy();loadData();
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

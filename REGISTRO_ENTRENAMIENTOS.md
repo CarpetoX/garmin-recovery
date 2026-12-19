@@ -4,6 +4,10 @@ Cómo se apuntan los entrenamientos que el atleta cuenta hablando o por escrito,
 Los datos objetivos (tiempo, FC, carga) llegan solos desde Garmin e Intervals.icu; lo que se registra aquí es lo que el reloj no sabe:
 **qué se hizo, con qué cargas, qué resultado y qué RPE**.
 
+## Página de registro (V9.24)
+
+Además del chat, el atleta puede registrar desde la página de Claude «Registro Garmin Recovery». Escribe en los mismos sitios y con las mismas reglas: entrenos en `RPE` (o `Pendientes`), y encuesta, peso y descansos en la pestaña `Registros`, que GitHub importa a los JSON en cada ciclo. Las filas de la página llevan `"source":"user_in_chat"` en el Detalle JSON, como las del chat. Si una encuesta o un peso ya entró por la página (`source: "página de registro"`), no lo repitas por chat.
+
 ## Dónde
 
 Hoja de Google «RPE CrossFit - Registro», pestaña **`RPE`**, columnas A–H (una fila por actividad):
