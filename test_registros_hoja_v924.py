@@ -58,9 +58,22 @@ class Importar(unittest.TestCase):
         d = json.loads((r / "descansos_registro.json").read_text(encoding="utf-8"))
         self.assertEqual([e["date"] for e in d["entries"]], ["2026-12-16", "2026-12-17"])
 
+    def test_serial_dates_and_future_rest_v925(self):
+        r = repo()
+        text = (csv_row("s7", "46375", "\"0,8909722222\"", "sensaciones", SURVEY, reg="\"46375,89097\"")
+                + csv_row("d7", "2026-12-20", "", "descanso", {"note": "Turno MT"}))
+        out = self.run_rows(r, text)
+        self.assertEqual((out["sensaciones"], out["descanso"], out["futuros"]), (1, 0, 1))
+        s = [e for e in sensations.load(r) if e.get("registro_id") == "s7"][0]
+        self.assertEqual((s["date"], s["time"], s["registered"]), ("2026-12-19", "21:23", "2026-12-19 21:23"))
+        later = rh.importar(r, rh.parse_csv(HEAD + text), today="2026-12-20")
+        self.assertEqual((later["descanso"], later["futuros"], later["ya_importados"]), (1, 0, 1))
+        d = json.loads((r / "descansos_registro.json").read_text(encoding="utf-8"))
+        self.assertIn("2026-12-20", [e["date"] for e in d["entries"]])
+
     def test_bad_rows_are_skipped_not_fatal(self):
         r = repo()
-        text = (csv_row("f1", "2026-12-25", "", "descanso", {})           # futuro
+        text = (csv_row("f1", "2026-02-30", "", "descanso", {})           # fecha imposible
                 + csv_row("x1", TODAY, "", "peso", {"weight_kg": 5})     # fuera de rango
                 + csv_row("x2", TODAY, "", "sensaciones", {"answers": {"cansancio": "Reventado"}})
                 + 'x3,2026-12-19,,peso,{roto,2026-12-19\n'

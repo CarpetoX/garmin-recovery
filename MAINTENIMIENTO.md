@@ -314,6 +314,10 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.25 — Fechas de la página como texto y descansos previstos
+- **Fallo:** al añadir filas, Google Sheets convertía las fechas y horas que enviaba la página en números de serie («46375», «0,89»), y el importador las habría descartado. La página escribe ahora fechas y horas con apóstrofo (texto), y el importador convierte además cualquier número de serie que llegue.
+- **Descansos previstos:** la página deja marcar descanso hasta una semana por delante; el importador cuenta esas filas como `futuros` y las importa cuando llega el día (antes eran «ignorados»).
+
 ## V9.24 — Página de registro en Claude
 Una página de Claude (privada, «Registro Garmin Recovery») para registrar sin chat: entrenos, encuesta de sensaciones, peso y descansos. **No sustituye nada:** el registro por chat, la hoja, los workflows y el panel siguen igual; la página es otra forma de escribir en los mismos sitios. Copia del código en `pagina_registro/index.html` (la que se usa es la de Claude).
 
