@@ -21,7 +21,7 @@ import os
 import time
 import urllib.parse
 import urllib.request
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -76,9 +76,33 @@ def _num(v):
     return x if x == x else None
 
 
-def _valid_day(s: str, today: str) -> bool:
+def _serial(v: str):
+    """Número de serie de Google Sheets («46375», «0,8909») o None."""
+    x = _num(v)
+    return x if x is not None and str(v).strip()[:1].isdigit() else None
+
+
+def norm_day(v: str) -> str:
+    """V9.25: «2026-12-19» tal cual; una fecha guardada como número de serie (46375) se convierte."""
+    v = str(v or "").strip()
+    x = _serial(v)
+    if x is not None and 30000 <= x < 80000 and "-" not in v:
+        return (date(1899, 12, 30) + timedelta(days=int(x))).isoformat()
+    return v[:10]
+
+
+def norm_time(v: str) -> str:
+    v = str(v or "").strip()
+    x = _serial(v)
+    if x is not None and ":" not in v and 0 <= x % 1 < 1:
+        mins = round((x % 1) * 1440)
+        return f"{mins // 60 % 24:02d}:{mins % 60:02d}"
+    return v[:5]
+
+
+def _valid_day(s: str) -> bool:
     try:
-        return date.fromisoformat(s).isoformat() == s and s <= today
+        return date.fromisoformat(s).isoformat() == s
     except ValueError:
         return False
 
@@ -91,12 +115,16 @@ def importar(root: str | Path, rows: list[dict], today: str | None = None) -> di
     desc = _load(root / DESCANSO_FILE, "Días de descanso confirmados por el atleta.")
     peso_ids, desc_ids = _ids(peso), _ids(desc)
     desc_days = {e.get("date") for e in desc["entries"] if isinstance(e, dict)}
-    out = {"sensaciones": 0, "peso": 0, "descanso": 0, "ya_importados": 0, "ignorados": []}
+    out = {"sensaciones": 0, "peso": 0, "descanso": 0, "ya_importados": 0, "futuros": 0, "ignorados": []}
     changed_peso = changed_desc = False
     for r in rows:
-        rid, day, hora, tipo = r.get("ID registro", ""), r.get("Fecha", ""), r.get("Hora", "")[:5], r.get("Tipo", "").lower()
-        if not rid or not _valid_day(day, today):
-            out["ignorados"].append({"id": rid[:40], "motivo": "sin ID o fecha inválida/futura"})
+        rid, tipo = r.get("ID registro", ""), r.get("Tipo", "").lower()
+        day, hora = norm_day(r.get("Fecha", "")), norm_time(r.get("Hora", ""))
+        if not rid or not _valid_day(day):
+            out["ignorados"].append({"id": rid[:40], "motivo": "sin ID o fecha inválida"})
+            continue
+        if day > today:  # p. ej. un descanso previsto: se importa cuando llega ese día
+            out["futuros"] += 1
             continue
         try:
             datos = json.loads(r.get("Datos JSON") or "{}")
@@ -106,7 +134,10 @@ def importar(root: str | Path, rows: list[dict], today: str | None = None) -> di
             out["ignorados"].append({"id": rid[:40], "motivo": "Datos JSON ilegible"})
             continue
         note = str(datos.get("note") or "").strip()[:500] or None
-        extra = {"registro_id": rid, "registered": (r.get("Registrado") or "")[:16] or None}
+        reg = str(r.get("Registrado") or "").strip()
+        if _serial(reg) is not None and "-" not in reg:
+            reg = f"{norm_day(reg)} {norm_time(reg)}"
+        extra = {"registro_id": rid, "registered": reg[:16] or None}
         extra = {k: v for k, v in extra.items() if v}
         if tipo == "sensaciones":
             if rid in sens_ids:

@@ -183,7 +183,7 @@ textarea{min-height:120px;resize:vertical}
 
 <section id="descanso" role="tabpanel" hidden>
   <h2>Día de descanso</h2>
-  <p class="muted small">Solo los días que confirmas cuentan como descanso en la app y los informes. Si ese día acaban apareciendo sesiones, la app lo marca como conflicto.</p>
+  <p class="muted small">Solo los días que confirmas cuentan como descanso en la app y los informes. Puedes marcar hoy, días pasados o hasta una semana por delante; si ese día acaban apareciendo sesiones, la app lo marca como conflicto.</p>
   <label for="dFecha">Día</label><input id="dFecha" type="date">
   <label for="dNota">Nota (opcional)</label><input id="dNota" placeholder="Ej.: descanso por turno de noche">
   <div class="btns"><button id="guardarDesc" class="btn main" type="button">Confirmar descanso</button></div>
@@ -235,8 +235,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const pad=n=>String(n).padStart(2,'0');
 const localDay=(d=new Date())=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const localTime=(d=new Date())=>`${pad(d.getHours())}:${pad(d.getMinutes())}`;
-const stamp=()=>`${localDay()}T${localTime()}`;
-const safeCell=v=>{const s=String(v??'');return /^[=+@-]/.test(s)&&!/^-?\d+([.,]\d+)?$/.test(s)?"'"+s:s};
+const stamp=()=>`${localDay()} ${localTime()}`;
+// La hoja convierte fechas y horas en números de serie: se escriben como texto (apóstrofo), igual que se leen.
+const safeCell=v=>{const s=String(v??'');if(/^\d{4}-\d{2}-\d{2}( \d{2}:\d{2})?$|^\d{2}:\d{2}$/.test(s))return "'"+s;return /^[=+@-]/.test(s)&&!/^-?\d+([.,]\d+)?$/.test(s)?"'"+s:s};
 const num=v=>{const x=parseFloat(String(v??'').replace(',','.'));return Number.isFinite(x)?x:null};
 const comma=x=>x==null?'':String(x).replace('.',',');
 const rid=p=>`${p}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,6)}`;
@@ -447,12 +448,13 @@ $('guardarPeso').addEventListener('click',async()=>{
 });
 $('guardarDesc').addEventListener('click',async()=>{
   const day=$('dFecha').value||localDay();
-  if(day>localDay()){set('descStatus','Solo se confirman días de hoy o anteriores.','err');return}
+  const lim=new Date();lim.setDate(lim.getDate()+7);
+  if(day>localDay(lim)){set('descStatus','Como mucho, una semana por delante.','err');return}
   const same=actsAll.filter(x=>x[1]===day);
   if(regRows.some(x=>x[3]==='descanso'&&x[1]===day)){set('descStatus','Ese día ya está confirmado como descanso.','err');return}
   $('guardarDesc').disabled=true;set('descStatus','Guardando…');
   try{await saveReg('descanso',day,'',{note:$('dNota').value.trim()});
-    set('descStatus',`Descanso del ${day.slice(8,10)}/${day.slice(5,7)} confirmado.${same.length?' Ojo: ese día hay '+same.length+' actividad(es) en Garmin; la app lo marcará como conflicto.':''}`,same.length?'err':'ok');$('dNota').value=''}
+    set('descStatus',`Descanso del ${day.slice(8,10)}/${day.slice(5,7)} ${day>localDay()?'previsto: cuenta en la app cuando llegue ese día':'confirmado'}.${same.length?' Ojo: ese día hay '+same.length+' actividad(es) en Garmin; la app lo marcará como conflicto.':''}`,same.length?'err':'ok');$('dNota').value=''}
   catch(e){set('descStatus','No se pudo guardar: '+e.message,'err')}finally{$('guardarDesc').disabled=false}
 });
 
