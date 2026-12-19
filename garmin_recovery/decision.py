@@ -13,6 +13,11 @@ rol, regla) y deriva UNA decisión operativa con una regla conservadora:
   18/10–30/11, 24 mañanas): 6 de 7 rojos los forzó la regla «Garmin < 35»,
   con v2 en verde y sensaciones «algo cansado / como esperaba»; Garmin
   Training Readiness ya incluye la carga aguda, que la app cuenta aparte.
+* V9.22: el híbrido solo baja la zona si lo confirma una señal propia: la HRV
+  (media de 7 días) por debajo de tu rango normal o la FC en reposo/nocturna
+  claramente alta (z ≤ −1). Motivo (validación 17/10–19/12, 37 días): el
+  híbrido no se relaciona con el esfuerzo relativo real (ρ = 0,02) y la
+  decisión operativa tampoco (ρ = 0,06), mientras que v2 y v3 sí (−0,23 y −0,30).
 * Orden de prudencia (de más a menos estricto): rojo → pendiente → ámbar →
   verde. Un rojo de cualquier modelo prevalece siempre; si ninguno es rojo y
   alguno está pendiente, sin datos o es de otro día, la decisión es "pendiente"
@@ -23,7 +28,7 @@ exigente que la del modelo más prudente.
 """
 from __future__ import annotations
 
-# Ordenado por la exigencia de su pauta (RPE máx. 4 < 6 < 7 < 9): el menor gana.
+# Orden de prudencia (rojo, pendiente, ámbar, verde): el menor gana.
 ORDER = {"red": 0, "unavailable": 1, "yellow": 2, "green": 3}
 ZONE_ES = {"unavailable": "pendiente", "red": "rojo", "yellow": "ámbar", "green": "verde"}
 
@@ -34,8 +39,9 @@ CROSSFIT = {
     "yellow": ["Halterofilia técnica al ≤ 80 % de tus cargas habituales, sin singles pesados.",
                "Fuerza submáxima: deja 2–3 repeticiones en reserva, sin series al fallo.",
                "WOD a ritmo controlado (sin all-out ni lucha contra el cap); recorta un 20–30 % de volumen."],
-    "red": ["Sin WOD ni cargas pesadas: movilidad, técnica con PVC o barra vacía.",
-            "Si te mueves, zona 2 suave en remo, bici o caminata (30–40 min, poder hablar)."],
+    "red": ["Sin WOD ni cargas pesadas: técnica con barra ligera, movilidad o accesorios a RPE ≤ 6.",
+            "Alternativa: zona 2 en remo, bici o caminata (30–40 min, poder hablar).",
+            "Nada de singles, series al fallo ni WOD all-out."],
     "unavailable": ["Hasta tener datos: solo técnica ligera y movilidad; nada de intensidad alta."],
 }
 
@@ -97,14 +103,31 @@ def operative_zone(zones: list) -> str:
     return min(effective, key=lambda z: ORDER[z])
 
 
-def apply_safeguard(base: str, hybrid_zone) -> str:
-    """El híbrido baja la zona base como mucho un nivel; sin dato, la decisión queda pendiente."""
+CARDIAC_Z_HIGH = -1.0  # FC en reposo/nocturna claramente por encima de tu mediana (z del componente, negativo = peor)
+
+
+def corroboration(readiness_v3: dict) -> list[str]:
+    """V9.22: señales propias que confirman un día peor (vacío si ninguna)."""
+    comp = (readiness_v3 or {}).get("components") or {}
+    hrv, card = comp.get("hrv") or {}, comp.get("cardiac") or {}
+    out = []
+    if hrv.get("band") == "suprimida":
+        out.append("HRV de 7 días por debajo de tu rango normal")
+    z = card.get("z")
+    if isinstance(z, (int, float)) and not isinstance(z, bool) and z <= CARDIAC_Z_HIGH:
+        out.append("FC en reposo o nocturna alta frente a tu mediana")
+    return out
+
+
+def apply_safeguard(base: str, hybrid_zone, corroborated: bool = True) -> str:
+    """El híbrido baja la zona base como mucho un nivel y solo si lo confirma una señal propia (V9.22);
+    sin dato, la decisión queda pendiente."""
     if hybrid_zone not in ORDER or hybrid_zone == "unavailable":
         return operative_zone([base, "unavailable"])
     if base == "unavailable":
         # Sin el oficial no hay nada que matizar: el rojo del híbrido se mantiene (criterio prudente).
         return "red" if hybrid_zone == "red" else base
-    if base == "red" or ORDER[hybrid_zone] >= ORDER[base]:
+    if base == "red" or ORDER[hybrid_zone] >= ORDER[base] or not corroborated:
         return base
     return "yellow" if base == "green" else "red"
 
@@ -113,13 +136,17 @@ def decision_zone(voting: list[dict]) -> str:
     """Zona operativa a partir de los modelos que votan (misma regla que operative_decision)."""
     base = operative_zone([m.get("zone") for m in voting if m.get("id") != "readiness_hybrid"])
     hybrid = next((m for m in voting if m.get("id") == "readiness_hybrid"), None)
-    return apply_safeguard(base, hybrid.get("zone")) if hybrid else base
+    return apply_safeguard(base, hybrid.get("zone"), hybrid.get("corroborated", True)) if hybrid else base
 
 
 def operative_decision(readiness_v3: dict, legacy: dict, daily_summary: dict,
                        garmin_readiness, guidance_table: dict, model_validated: bool,
                        today: str | None = None) -> dict:
     registry = model_registry(readiness_v3, legacy, daily_summary, garmin_readiness, today)
+    signals = corroboration(readiness_v3)
+    for m in registry:
+        if m["id"] == "readiness_hybrid":
+            m.update(corroborated=bool(signals), corroboration=signals)
     voting = [m for m in registry if m["used_in_decision"]]
     missing = [m["id"] for m in voting if m["zone"] is None]
     base_models = [m for m in voting if m["id"] != "readiness_hybrid"]
@@ -134,7 +161,13 @@ def operative_decision(readiness_v3: dict, legacy: dict, daily_summary: dict,
         divergence.append(f"El modelo experimental ({ZONE_ES[v3_zone]}) es más permisivo que la decisión ({ZONE_ES[zone]}); "
                           "se aplica la más conservadora.")
     if zone != base:
-        divergence.append(f"El híbrido (Garmin Training Readiness + local) baja la zona un nivel: de {ZONE_ES[base]} a {ZONE_ES[zone]}.")
+        divergence.append(f"El híbrido (Garmin Training Readiness + local) baja la zona un nivel: de {ZONE_ES[base]} a {ZONE_ES[zone]}"
+                          f" ({'; '.join(signals)}).")
+    hyb = next((m for m in voting if m["id"] == "readiness_hybrid"), {})
+    if (base in ORDER and base not in ("red", "unavailable") and hyb.get("zone") in ORDER
+            and hyb.get("zone") != "unavailable" and ORDER[hyb["zone"]] < ORDER[base] and not signals):
+        divergence.append(f"El híbrido marca {ZONE_ES[hyb['zone']]}, pero ni tu HRV ni tu FC en reposo lo confirman: "
+                          f"se mantiene {ZONE_ES[base]}.")
     spread = [m["zone"] for m in voting if m["zone"] in ORDER]
     agreement = "total" if len(set(spread)) == 1 and not missing else "parcial"
     guidance = dict(guidance_table[zone])
@@ -142,7 +175,7 @@ def operative_decision(readiness_v3: dict, legacy: dict, daily_summary: dict,
         "zone": zone, "zone_es": ZONE_ES[zone], "guidance": guidance, "crossfit": CROSSFIT[zone],
         "official_model": "recovery_assessment_v2" if not model_validated else "readiness_v3",
         "rule": ("Zona operativa = la más conservadora entre el modelo oficial y el experimental; el híbrido (Garmin + local) "
-                 "puede bajarla un nivel, pero no impone un rojo él solo. Si algún modelo está pendiente, sin datos o es de otro "
+                 "puede bajarla un nivel solo si lo confirma tu HRV (bajo tu rango) o tu FC en reposo (alta), y no impone un rojo él solo. Si algún modelo está pendiente, sin datos o es de otro "
                  "día, queda pendiente. Un rojo de otro día sigue limitando hasta que llegue el dato de hoy."),
         "base_zone": base,
         "decided_by": deciding, "missing_models": missing,

@@ -96,7 +96,7 @@ class ReadinessTests(unittest.TestCase):
             daily[(TODAY - timedelta(days=i)).isoformat()]["hrv_ms"] = 38.0
         res = assess(daily, TODAY.isoformat(), self.cfg)
         self.assertEqual(res["zone"], "red")
-        self.assertLessEqual(res["guidance"]["rpe_max"], 4)
+        self.assertLessEqual(res["guidance"]["rpe_max"], 6)
 
     def test_short_sleep_caps_green(self):
         daily = make_daily(hrv=55, today={"sleep_hours": 4.8, "sleep_score": 95.0, "hrv_ms": 70.0})
@@ -283,10 +283,12 @@ class QualityTests(unittest.TestCase):
 class DecisionTests(unittest.TestCase):
     from garmin_recovery.readiness import GUIDANCE as G
 
-    def decide(self, v2, hybrid, v3, v2_state="assessed", v3_state="assessed", validated=False):
+    def decide(self, v2, hybrid, v3, v2_state="assessed", v3_state="assessed", validated=False, hrv_band="suprimida",
+               cardiac_z=0.0):
         from garmin_recovery.decision import operative_decision
         from garmin_recovery.readiness import GUIDANCE
-        return operative_decision({"zone": v3, "state": v3_state, "score": 60, "model_version": "v3"},
+        comps = {"hrv": {"band": hrv_band}, "cardiac": {"z": cardiac_z}}
+        return operative_decision({"zone": v3, "state": v3_state, "score": 60, "model_version": "v3", "components": comps},
                                   {"status": v2, "state": v2_state, "score": 45},
                                   {"readiness_hybrid": {"status": hybrid, "score": 36},
                                    "readiness_model": {"status": "red", "score": 49}},
@@ -295,7 +297,7 @@ class DecisionTests(unittest.TestCase):
     def test_most_conservative_zone_wins(self):
         d = self.decide("red", "red", "yellow")
         self.assertEqual(d["zone"], "red")
-        self.assertLessEqual(d["guidance"]["rpe_max"], 4)
+        self.assertLessEqual(d["guidance"]["rpe_max"], 6)
         self.assertEqual(d["decided_by"], ["recovery_assessment_v2", "readiness_hybrid"])
         self.assertTrue(d["divergence"])
 
@@ -310,6 +312,25 @@ class DecisionTests(unittest.TestCase):
 
     def test_hybrid_yellow_lowers_green_v819(self):
         self.assertEqual(self.decide("green", "yellow", "green")["zone"], "yellow")
+
+    def test_hybrid_needs_own_signal_v922(self):
+        d = self.decide("yellow", "red", "green", hrv_band="normal", cardiac_z=-0.4)
+        self.assertEqual((d["zone"], d["base_zone"]), ("yellow", "yellow"))
+        self.assertNotIn("readiness_hybrid", d["decided_by"])
+        self.assertTrue(any("ni tu HRV ni tu FC en reposo lo confirman" in t for t in d["divergence"]))
+        hyb = next(m for m in d["registry"] if m["id"] == "readiness_hybrid")
+        self.assertEqual((hyb["corroborated"], hyb["corroboration"]), (False, []))
+
+    def test_high_resting_hr_confirms_hybrid_v922(self):
+        d = self.decide("green", "yellow", "green", hrv_band="normal", cardiac_z=-1.2)
+        self.assertEqual(d["zone"], "yellow")
+        self.assertTrue(any("FC en reposo" in t for t in d["divergence"]))
+
+    def test_validator_rule_matches_decision_v922(self):
+        from garmin_recovery.decision import decision_zone
+        for band, z in (("normal", 0.0), ("suprimida", 0.0), ("normal", -1.5)):
+            d = self.decide("green", "red", "green", hrv_band=band, cardiac_z=z)
+            self.assertEqual(decision_zone([m for m in d["registry"] if m["used_in_decision"]]), d["zone"])
 
     def test_v3_can_only_make_it_stricter(self):
         d = self.decide("green", "green", "red")
