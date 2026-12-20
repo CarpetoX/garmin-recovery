@@ -205,6 +205,8 @@ def main(argv=None):
     ap.add_argument('--now', default=None, help='optional timezone-aware ISO instant for deterministic tests')
     args = ap.parse_args(argv)
     ledger = json.loads(Path(args.ledger).read_text(encoding='utf-8'))
+    from .ledger_archive import all_cycles  # V9.44: también los ciclos archivados por meses
+    ledger = dict(ledger, cycles=all_cycles(Path(args.ledger).resolve().parent, ledger))
     now = _dt(args.now) if args.now else datetime.now(timezone.utc)
     if now is None:
         raise SystemExit('Invalid --now; an explicit timezone offset is required')

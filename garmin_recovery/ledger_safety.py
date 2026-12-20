@@ -35,8 +35,11 @@ def read_ledger(path):
         raise LedgerSafetyError('Contador legacy incoherente')
     return data, version
 
-def atomic_write_ledger(path, items):
-    """Write v2 ledger, checking all old records and actual temporary file."""
+def atomic_write_ledger(path, items, archived=None):
+    """Write v2 ledger, checking all old records and actual temporary file.
+
+    V9.44: ``archived`` (cycle_id → certificado releído del archivo mensual) permite que salgan del registro los
+    certificados que ya están, idénticos, en ``archive/report_cycles/``; ningún otro puede desaparecer."""
     path = Path(path)
     if not isinstance(items, list):
         raise LedgerSafetyError('Se esperaba una lista completa de certificados')
@@ -56,6 +59,8 @@ def atomic_write_ledger(path, items):
     for old in old_rows:
         old_id = old['cycle_id']
         if old_id not in new_rows:
+            if archived and old_id in archived and digest(archived[old_id]) == digest(old):
+                continue  # V9.44: archivado y comprobado
             raise LedgerSafetyError('Se intentó descartar un certificado existente: ' + old_id)
         if version >= 2 and digest(new_rows[old_id]) != digest(old):
             raise LedgerSafetyError('Un certificado anterior fue modificado: ' + old_id)

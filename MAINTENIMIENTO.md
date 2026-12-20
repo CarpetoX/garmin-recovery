@@ -314,6 +314,12 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.44 — Archivo mensual del registro de ciclos
+- `report_cycles.json` pesaba 7,8 MB (252 ciclos con su instantánea de ~30 KB) y se reescribía 3 veces al día. Ahora `garmin_recovery/ledger_archive.py` (paso no bloqueante de CrossFit Insights, antes de las copias ligeras) mueve los ciclos con más de 21 días a `archive/report_cycles/AAAA-MM.json`. Con los datos del 20/12: 177 ciclos archivados (octubre 2,4 MB, noviembre 3,1 MB) y 75 en el registro (2,3 MB).
+- Sin pérdidas: cada certificado se valida, el archivo mensual se escribe de forma atómica y se relee por huella SHA-256, y `ledger_safety.atomic_write_ledger(..., archived=…)` solo deja salir del registro los certificados que están idénticos en el archivo. Cualquier otro borrado o cambio sigue prohibido.
+- Para toda la historia: `ledger_archive.all_cycles(root)`. La usan el informe mensual de fiabilidad (`reliability_history`, mismo resultado que antes) y el índice de `ledger_light`. Los demás lectores (puerta del informe, monitor, sync_guard, informe completo) solo miran ciclos recientes.
+- Los JSON grandes de Garmin (`garmin_extended.json`, `garmin_stress.json`, `activities.json`…) empiezan el 06/10/2026: recortarlos a 90 días aún no reduce nada. Revisarlo hacia marzo de 2027.
+
 ## V9.43 — Mini-encuesta al despertar
 - Tres preguntas al levantarse (sueño percibido, cansancio, molestias, con zona), guardadas con `moment="al despertar"` en `sensaciones_registro.json` (`sensations.MORNING`, `morning_by_date`, `morning_index`). No sustituye a la completa: `by_date` sigue quedándose con la última del día.
 - Validación: `backtest.morning_survey_index` y, por modelo, `morning_survey` (puntuación de la mañana frente a la mini-encuesta del mismo día, ρ esperada negativa); veredicto en `model_validation.morning_verdict`, en el informe y en `panel_claude.json` (`mejora.validacion_manana`). Veredicto a partir de 15 mañanas.
