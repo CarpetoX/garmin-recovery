@@ -101,15 +101,6 @@ class OthersPaneV729(unittest.TestCase):
         self.assertEqual({str(a["activity_id"]) for a in cf["activities"]} - shown, set())
         self.assertTrue(all(o["kind"] in ("warmup", "skill", "other") for o in tb["otros"]))
 
-    def test_pane_renders_with_hr_slot(self):
-        from garmin_recovery.dashboard import _others_html
-        out = _others_html([{"date": "2026-10-19", "activity_id": "i9", "kind": "skill", "title": "Técnica - toes to bar",
-                             "rpe": None, "minutes": 47.68, "note": "Sin RPE"}])
-        self.assertIn("Técnica", out)
-        self.assertIn("RPE —", out)
-        self.assertIn("47,7 min", out)
-        self.assertIn('data-id="i9"', out)
-
 
 if __name__ == "__main__":
     unittest.main()

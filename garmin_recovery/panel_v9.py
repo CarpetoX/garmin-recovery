@@ -635,7 +635,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                       + '<p class="muted">Zonas que marcas en la encuesta cuando tienes molestias. Coincidir con una sesión no prueba que la cause.</p>')
                      if zhist else '<p class="muted">Sin molestias por zona en 28 días.</p>', "28 días · lo que dices en la encuesta")
     try:  # V9.39: respiración nocturna (antes solo en el panel antiguo)
-        from .dashboard import _respiration_html
+        from .legacy_cards import _respiration_html
         resp_card = _respiration_html((ex.get("garmin_insights") or {}).get("respiration"))
     except Exception as exc:  # noqa: BLE001 — opcional
         from .optional_blocks import failed
@@ -757,7 +757,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                       takeaway("Ningún grupo muscular acumula sesiones pesadas seguidas en los últimos 4 días.", "ok"),
                       "sesiones de fuerza con RPE 7 o más, barra o mancuernas")
     try:  # V9.39: carreras (antes solo en el panel antiguo)
-        from .dashboard import _runs_html
+        from .legacy_cards import _runs_html
         runs = _runs_html(ex.get("running")).replace('<section class="card"', '<section class="card old"')
     except Exception as exc:  # noqa: BLE001 — opcional
         from .optional_blocks import failed
@@ -1095,7 +1095,7 @@ def tonight_html(t: dict | None) -> str:
 
 def system_tab(root: Path, result: dict, ex: dict, ready: dict) -> str:
     """V9.39: pestaña Sistema (antes en el panel antiguo): ciclo y aviso, puntualidad, modelos y regla, calidad, histórico."""
-    from .dashboard import _days_html, _delivery_html, _history_html, _punctuality_html
+    from .legacy_cards import _days_html, _delivery_html, _history_html, _punctuality_html
     from .optional_blocks import failed
     out = []
     for name, fn, arg in (("ciclo", _delivery_html, ex.get("delivery")), ("puntualidad", _punctuality_html, ex.get("punctuality"))):

@@ -1,7 +1,7 @@
 """V8.3: señales a favor y en contra cuando los modelos discrepan; solo cifras de los datos y sin tocar la decisión."""
 import unittest
 
-from garmin_recovery.dashboard import _signals_html
+from garmin_recovery.panel_v9 import signals_details
 from garmin_recovery.signals import compute
 
 RESULT = {"decision": {"zone": "green", "registry": [{"id": "recovery_assessment_v2", "score": 88},
@@ -24,8 +24,8 @@ class Signals(unittest.TestCase):
         self.assertTrue(any("7 días 46 ms" in x for x in s["restrictive"]))
         self.assertIn("no entra en la decisión", s["why"])
         self.assertIsNotNone(s["advice"])
-        html = _signals_html(s)
-        self.assertIn('id="senales"', html)
+        html = signals_details({"signals": s})  # V9.45: dentro de «¿Qué dicen los modelos?»
+        self.assertIn("Por qué no coinciden", html)
         self.assertIn("En contra", html)
 
     def test_hidden_when_models_agree(self):
@@ -34,7 +34,7 @@ class Signals(unittest.TestCase):
                               "baseline": {"balanced_low": 47, "balanced_upper": 81}}}
         s = compute(RESULT, day)
         self.assertFalse(s["show"])
-        self.assertEqual(_signals_html(s), "")
+        self.assertEqual(signals_details({"signals": s}), "")
         self.assertFalse(compute(RESULT, None)["show"])
 
 

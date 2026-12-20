@@ -99,7 +99,7 @@ class Runs(unittest.TestCase):
         self.assertEqual(len(tail), 1)  # el resto de 15 m al parar el reloj no es un parcial
 
     def test_card_and_report(self):
-        from garmin_recovery.dashboard import _runs_html
+        from garmin_recovery.legacy_cards import _runs_html
         html = _runs_html(self.res)
         for txt in ("Carrera", "5:09", "Metros por latido", "Frente a la del 04/10", "Oscilación vertical", "Contacto con el suelo"):
             self.assertIn(txt, html)

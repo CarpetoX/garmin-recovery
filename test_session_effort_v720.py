@@ -5,7 +5,6 @@ import unittest
 from pathlib import Path
 
 from garmin_recovery import backtest, session_effort
-from garmin_recovery.dashboard import _hr_slot, _lifts_html, _metcons_html
 from garmin_recovery.report import categorize, sessions_table
 
 ROOT = Path(__file__).resolve().parent
@@ -58,30 +57,6 @@ class CycleReport(unittest.TestCase):
         self.assertIn("150 / 175", md)
         self.assertIn(session_effort.TEXT["bajo"], md)
         self.assertNotIn("⚠️", sessions_table(sess, day="2026-10-01", effort={"i8": {"flag": "bajo"}}))
-
-
-class EntrenosCards(unittest.TestCase):
-    def test_cards_carry_activity_slot(self):
-        lift = [{"date": "2026-10-20", "activity_id": "i123", "title": "Fuerza", "rpe": 7, "exercises": []}]
-        self.assertIn('class="hrmini" data-id="i123"', _lifts_html(lift, "Fuerza", ""))
-        metcon = [{"date": "2026-10-20", "activity_id": "i456", "format": "AMRAP", "partner": False, "rpe": 9,
-                   "prescription": [], "timing": [], "minutes": 12, "hr": {"average": 150, "max": 175},
-                   "rounds": None, "result": "", "note": ""}]
-        out = _metcons_html(metcon)
-        self.assertIn('data-id="i456"', out)
-        self.assertIn('class="rx-chip hrchip"', out)  # la web la quita cuando hay curva
-        self.assertEqual(_hr_slot(""), "")
-
-    def test_site_exposes_effort_and_curves(self):
-        from garmin_recovery.dashboard import render
-        result = json.loads((ROOT / "app" / "readiness_v3.json").read_text(encoding="utf-8"))
-        page = render(result, {"session_effort": {"i1": {"z": 2.0, "flag": "alto"}},
-                               "hr_curves": {"step_s": 10, "activities": {}}})
-        self.assertIn('"session_effort"', page)
-        self.assertIn("function miniHr", page)
-        # las constantes de esfuerzo se declaran antes de pintar la tabla de sesiones
-        self.assertLess(page.index("const EFF ="), page.index("$('sessions').innerHTML"))
-
 
 
 class UnscoredSessions(unittest.TestCase):

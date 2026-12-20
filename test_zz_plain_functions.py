@@ -52,4 +52,4 @@ def load_tests(loader, standard_tests, pattern):
 
 class PlainFunctionsDiscovered(unittest.TestCase):
     def test_some_plain_tests_exist(self):
-        self.assertGreaterEqual(sum(1 for _ in _plain_tests()), 40)
+        self.assertGreaterEqual(sum(1 for _ in _plain_tests()), 35)  # V9.45: menos al retirar las pruebas del panel antiguo

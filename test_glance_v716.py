@@ -1,8 +1,7 @@
 import json
 import unittest
-from pathlib import Path
 
-from garmin_recovery import dashboard, glance
+from garmin_recovery import glance
 
 RES = {"date": "2026-10-19",
        "sessions_28d": [
@@ -43,14 +42,6 @@ class Compose(unittest.TestCase):
 
     def test_empty(self):
         self.assertEqual(glance.compose({"date": "2026-10-19"}), [])
-
-
-class Html(unittest.TestCase):
-    def test_in_dashboard(self):
-        res = json.loads((Path(__file__).resolve().parent / "app" / "readiness_v3.json").read_text(encoding="utf-8"))
-        html = dashboard.render(res, {"glance_shifts": {"today": "TN", "tomorrow": "free"}})
-        self.assertIn('aria-label="De un vistazo"', html)
-        self.assertIn("Hoy noche 15–08", html)
 
 
 if __name__ == "__main__":

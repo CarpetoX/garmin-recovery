@@ -345,15 +345,17 @@ def compose(md: str, blocks: dict[str, str]) -> str:
     return "".join(parts)
 
 
-def build(root: str | Path = ".") -> str:
+def build(root: str | Path = ".", rv3: dict | None = None) -> str:
+    """Informe visual del ciclo; con ``rv3`` (instantánea de un día anterior), la página de ese día (V9.45)."""
     root = Path(root)
-    rv3 = vr._load(root, "app/readiness_v3.json")
+    snapshot = rv3 is not None
+    rv3 = rv3 if snapshot else vr._load(root, "app/readiness_v3.json")
     today = str(rv3.get("date") or "")[:10]
     if not today:
         raise ValueError("readiness_v3.json sin fecha")
     panel = vr._load(root, "app/panel_claude.json")
     try:
-        vparts = vr.build(root, parts=True)
+        vparts = vr.build(root, parts=True, rv3=rv3 if snapshot else None)
     except Exception as exc:  # noqa: BLE001 — sin las tarjetas del ciclo, quedan las gráficas propias
         from .optional_blocks import failed
         failed("web:informe_visual_partes", exc)
@@ -387,11 +389,12 @@ def build(root: str | Path = ".") -> str:
              + delta_tile("Carga 7 días", load.get("week_load"), "", load.get("prev_week_load"), "semana anterior", "flat")
              + "</div>")
     blocks = charts(root, rv3, panel, vparts)
-    md, cid = _narrative(root, today)
+    md, cid = (None, None) if snapshot else _narrative(root, today)
     if md is not None:
         body = compose(md, blocks)
     else:
-        msg = ("<b>El análisis de Claude de esta noche aún no está.</b> Llega con el cierre de las 23:10; mientras, aquí tienes las gráficas del día."
+        msg = ("Página del día tal como quedó su último informe: decisión, modelos y gráficas con los datos de entonces." if snapshot else
+               "<b>El análisis de Claude de esta noche aún no está.</b> Llega con el cierre de las 23:10; mientras, aquí tienes las gráficas del día."
                if slot == "Cierre nocturno" else
                "El análisis completo de Claude se añade aquí con el cierre nocturno (23:10). Ahora, las gráficas del ciclo.")
         body = f'<section class="card prose"><p>{msg}</p></section>' + "".join(blocks.values())

@@ -1,7 +1,7 @@
 """V8.13: benchmarks, máximos estimados, gimnasia, historial de carga, intensidad, tipo de día y tramos sugeridos."""
 import unittest
 
-from garmin_recovery import athlete_progress as ap, dashboard_v813 as v, recovery_context as rc, split_detect as sd
+from garmin_recovery import athlete_progress as ap, recovery_context as rc, split_detect as sd
 
 
 def row(d, name, detail, rpe="8", id_="i1"):
@@ -40,7 +40,6 @@ class Maxes(unittest.TestCase):
         self.assertEqual(len(m), 1)  # sin complex ni lastre
         self.assertEqual(m[0]["e1rm"], 198.5)
         self.assertEqual(m[0]["single"], 180)
-        self.assertIn("198,5", v.maxes_html(m))
 
 
 class Skills(unittest.TestCase):
@@ -52,7 +51,6 @@ class Skills(unittest.TestCase):
         s = ap.skills(rows)
         self.assertEqual([x["kind"] for x in s], ["hito", "tecnica"])
         self.assertEqual(s[0]["sub"], "4 repeticiones sueltas")
-        self.assertIn("🏅", v.skills_html(s))
 
 
 class LoadHistory(unittest.TestCase):
@@ -71,7 +69,6 @@ class Intensity(unittest.TestCase):
         self.assertEqual(len(w), 1)
         self.assertEqual((w[0]["sessions"], w[0]["scored"], w[0]["hard"], w[0]["hard_pct"]), (5, 4, 2, 50))
         self.assertEqual(w[0]["easy_days"], 3)  # 27 (RPE 4), 29 y 30 sin sesión
-        self.assertIn("Suaves", v.intensity_html({"weekly": w}))
 
 
 class DayTypes(unittest.TestCase):
@@ -92,7 +89,6 @@ class DayTypes(unittest.TestCase):
                              [{"date": "2026-10-29", "rpe": "8"}], {"2026-10-29": "TN"})
         self.assertEqual(t["type"], "post_tn")
         self.assertEqual(t["over_yesterday"], {"rpe": 8.0, "max": 4})
-        self.assertIn("Post-TN", v.today_html({"today": t}))
 
 
 class Splits(unittest.TestCase):

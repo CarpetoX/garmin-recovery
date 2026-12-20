@@ -38,15 +38,6 @@ class LikeForLike(unittest.TestCase):
         self.assertFalse(c["available"])
         self.assertIn("dormiste de día", c["reason"])
 
-    def test_card_shows_the_note(self):
-        from garmin_recovery.dashboard import _changes_html
-        t = [row("2026-10-30", "day_sleep", 34, 54, 4.18, 19), row("2026-11-03", "day_sleep", 40, 61, 5.15, 31)]
-        c = why_changed.compute(t, "2026-11-03")
-        html = _changes_html(c, (19, 31), t)
-        self.assertIn("chg-note", html)
-        self.assertIn("frente a tu último sueño tras turno de noche (30/10)", html)
-        self.assertIn("chg-card", html)
-
 
 if __name__ == "__main__":
     unittest.main()

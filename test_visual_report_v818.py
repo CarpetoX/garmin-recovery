@@ -109,14 +109,6 @@ def test_load_relation_needs_seven_days(tmp_path):
     assert lr and lr["pairs"] == 9 and lr["after_high"] < lr["after_low"]
 
 
-def test_panel_card_escapes():
-    from garmin_recovery import dashboard as d
-    html = d._sensations_html({"index": 67, "zones": ["<b>rodilla</b>"], "items": [{"name": "Cansancio", "label": "Cansado", "level": 2}],
-                               "observations": ["<script>x</script>"]})
-    assert "Sensaciones de hoy" in html and "<b>rodilla" not in html and "<script>x" not in html and "l2" in html
-    assert d._sensations_html(None) == ""
-
-
 def test_reliability_and_odd_zones(tmp_path):
     from garmin_recovery import sensations as sn
     assert sn.zones_of({"zonas": "Rodilla"}) == ["Rodilla"] and sn.zones_of({"zonas": 3}) == [] and sn.zones_of({"zonas": [None, 4, "Hombro"]}) == ["Hombro"]
