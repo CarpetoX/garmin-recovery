@@ -172,19 +172,10 @@ def _live_extras(root: Path, result: dict) -> dict:
     except Exception as exc:  # noqa: BLE001
         optional_blocks.failed("web:sleep_need", exc)
     try:
-        from . import shift_calendar
-        cal = shift_calendar.load_calendar(str(root / "shift_calendar.json"))
-        d0 = shift_calendar.parse_day(today)
-        out["glance_shifts"] = {"today": shift_calendar.resolve_day(d0, cal)["label"],
-                                "tomorrow": shift_calendar.resolve_day(d0 + timedelta(days=1), cal)["label"]}
-    except Exception as exc:  # noqa: BLE001 — opcional
-        optional_blocks.failed("web:glance_shifts", exc)
-    try:
         from . import progression
         hist = json.loads((root / "exercise_history.json").read_text(encoding="utf-8")) if (root / "exercise_history.json").exists() else None
         cf = json.loads((root / "crossfit_insights.json").read_text(encoding="utf-8")) if (root / "crossfit_insights.json").exists() else None
         built = progression.build(hist, cf)
-        out["progression"] = {"items": built["items"], "summary": built["summary"]}
         from . import training_blocks
         curves_path = root / "activity_hr_curves.json"  # V8.10: FC de cada tramo
         curves = (json.loads(curves_path.read_text(encoding="utf-8")) or {}).get("activities") if curves_path.exists() else None
@@ -260,13 +251,6 @@ def build_site(root: str | Path = ".", out: str | Path = "_site", history: bool 
     except Exception as exc:  # noqa: BLE001 — opcional
         optional_blocks.failed("web:ai_lead", exc)
     try:
-        hc = json.loads((root / "activity_hr_curves.json").read_text(encoding="utf-8"))
-        if isinstance(hc, dict) and hc.get("activities"):
-            extras["hr_curves"] = {"step_s": hc.get("step_s"), "activities": {
-                k: v for k, v in hc["activities"].items() if isinstance(v, dict) and v.get("available")}}
-    except (OSError, ValueError):
-        pass  # aún sin curvas: la tabla de sesiones funciona igual
-    try:
         from . import garmin_insights
         ext = json.loads((root / "garmin_extended.json").read_text(encoding="utf-8")) if (root / "garmin_extended.json").exists() else None
         acts = json.loads((root / "activities.json").read_text(encoding="utf-8")) if (root / "activities.json").exists() else []
@@ -275,13 +259,7 @@ def build_site(root: str | Path = ".", out: str | Path = "_site", history: bool 
         extras["signals"] = signals.compute(result, ((ext or {}).get("days") or {}).get(result.get("date")))
     except Exception as exc:  # noqa: BLE001 — opcional
         optional_blocks.failed("web:garmin_insights", exc)
-    try:
-        from . import session_effort
-        extras["session_effort"] = session_effort.load(root)
-    except Exception as exc:  # noqa: BLE001 — opcional
-        optional_blocks.failed("web:session_effort", exc)
-    extras |= {"pwa": True, "full_report": (root / "app" / "informe_completo.md").exists(),
-              "punctuality": punctuality(reports, date.fromisoformat(result["date"]), gen),
+    extras |= {"punctuality": punctuality(reports, date.fromisoformat(result["date"]), gen),
               "history": report_history(root) if history else []}
     snaps = day_snapshots(root, result["date"]) if history else []
     extras["days"] = [{"date": o["date"], "zone": (o.get("decision") or {}).get("zone"),
@@ -297,19 +275,6 @@ def build_site(root: str | Path = ".", out: str | Path = "_site", history: bool 
         except Exception as exc:  # noqa: BLE001 — un día con datos raros no debe romper la web
             optional_blocks.failed(f"web:dia {o['date']}", exc)
             extras["days"] = [x for x in extras["days"] if x["date"] != o["date"]]
-    try:  # V8.19: encuesta de sensaciones de hoy para la portada
-        from . import sensations as _sn
-        _sv = _sn.load(root)
-        _e = _sn.by_date(_sv, result["date"]).get(result["date"])
-        if _e:
-            _an = _sn.analysis(_sv, result["date"], result.get("trend_28d"), (result.get("decision") or {}).get("zone"))
-            extras["sensations_today"] = {
-                "index": _an.get("today"), "zones": _sn.zones_of(_e),
-                "items": [{"name": n, "label": labels[_sn.level(_e, k)], "level": _sn.level(_e, k)}
-                          for k, n, labels in _sn.ITEMS if _sn.level(_e, k) is not None],
-                "observations": [o["text"] for o in _an.get("observations") or []]}
-    except Exception as exc:  # noqa: BLE001 — opcional
-        optional_blocks.failed("web:sensations", exc)
     visual_html = None
     try:  # V9.39: informe visual unificado (gráficas del ciclo + análisis de Claude de la noche)
         from .informe_noche import build as build_visual
@@ -321,7 +286,6 @@ def build_site(root: str | Path = ".", out: str | Path = "_site", history: bool 
             visual_html = build_simple(root)
         except Exception as exc2:  # noqa: BLE001 — opcional
             optional_blocks.failed("web:informe_visual_sencillo", exc2)
-    extras["visual_report"] = bool(visual_html)
     extras["web_failures"] = optional_blocks.failures()  # se muestran al pie de la web (V7.24)
     index_html = None
     try:  # V9: portada rediseñada; si fallara, la portada es el panel completo

@@ -1,0 +1,190 @@
+# Mapa de dependencias del paquete
+
+Generado por `python -m garmin_recovery.deps_map` (V9.48). No lo edites a mano: regenéralo al añadir o quitar módulos.
+
+135 módulos · 44 lanzados directamente por los workflows · 1 sin uso en la cadena.
+
+## Módulos de los que más dependen otros
+
+Un cambio en estos afecta a más partes: pruébalos con más cuidado.
+
+| Módulo | Lo usan |
+|---|---|
+| `optional_blocks` | 9: advanced_context, fullreport, improvement, informe_noche, ledger_archive, notify, panel_v9, report, site |
+| `sensations` | 9: backtest, discomfort, improvement, notify, panel_claude, panel_v9, registros_hoja, visual_report, weekly_checks |
+| `advanced_core` | 8: advanced, advanced_baselines, advanced_context, advanced_hrr, advanced_load, advanced_models, advanced_quality, advanced_recovery |
+| `shift_calendar` | 8: advanced, advanced_context, advanced_quality, crossfit, fullreport, improvement, panel_v9, recovery_context |
+| `config` | 7: fullreport, improvement, notify, pipeline, site, webreport, weekly_compare |
+| `sleep_stages` | 6: fullreport, garmin_sleep_history, panel_v9, pipeline, report, visual_report |
+| `records` | 5: history, pipeline, rendimiento, rpe_enrichment, session_effort |
+| `segments` | 5: crossfit, data_quality, records, rpe_enrichment, training_blocks |
+| `stats` | 5: backtest, load, quality, readiness, records |
+| `exercise_catalog` | 4: heavy_streak, muscle_load, progression, weekly_checks |
+| `improvement` | 4: fullreport, notify, panel_claude, site |
+| `progression` | 4: panel_claude, session_kind, site, training_blocks |
+
+## No alcanzables desde la cadena
+
+Solo los usan las pruebas; candidatos a retirar con su prueba.
+
+- `glance`
+
+## Descarga de Garmin (Sync)
+
+| Módulo | Lanzado por | Importa |
+|---|---|---|
+| `backup` | backup-monthly.yml | — |
+| `garmin_activity_metrics` | garmin-heart-rate.yml | — |
+| `garmin_hr_timeline` | garmin-heart-rate.yml | — |
+| `garmin_hrv_timeline` | garmin-heart-rate.yml | — |
+| `garmin_insights` | — | — |
+| `garmin_metrics` | garmin-heart-rate.yml | token_health |
+| `garmin_runs` | garmin-heart-rate.yml | — |
+| `garmin_sleep_history` | garmin-heart-rate.yml | sleep_stages |
+| `sync_daily_analysis` | sync.yml | — |
+| `sync_fetch_activities` | sync.yml | ingest |
+| `sync_fetch_wellness` | sync.yml | ingest |
+| `sync_guard` | sync.yml | — |
+| `sync_origin_ledger` | crossfit-insights.yml | — |
+| `token_health` | — | — |
+| `token_writeback` | garmin-heart-rate.yml, longterm-history.yml | — |
+
+## Modelos de recuperación
+
+| Módulo | Lanzado por | Importa |
+|---|---|---|
+| `advanced` | — | advanced_baselines, advanced_context, advanced_core, advanced_hrr, advanced_load, advanced_models, advanced_quality, advanced_recovery, hr_curves, shift_calendar |
+| `advanced_baselines` | — | advanced_core |
+| `advanced_context` | — | advanced_core, optional_blocks, shift_calendar |
+| `advanced_core` | — | — |
+| `advanced_hrr` | — | advanced_core |
+| `advanced_load` | — | advanced_core |
+| `advanced_models` | — | advanced_core |
+| `advanced_quality` | — | advanced_core, shift_calendar |
+| `advanced_recovery` | — | advanced_core, advanced_models |
+| `backtest` | — | report, sensations, stats |
+| `convergence_domains` | — | — |
+| `correlations` | — | — |
+| `decision` | — | — |
+| `history` | — | records |
+| `load` | — | stats |
+| `longterm_history` | longterm-history.yml | garmin_sleep_history |
+| `morning_sleep_gate` | advanced-analytics-rpe.yml | — |
+| `muscle_recovery` | — | — |
+| `quality` | — | sources, stats |
+| `readiness` | — | stats |
+| `recovery_context` | — | shift_calendar |
+| `recovery_v23` | — | — |
+| `recovery_v231` | — | recovery_v23 |
+| `signals` | — | — |
+| `sleep_integration` | crossfit-insights.yml | delivery_gate |
+| `sleep_need` | — | — |
+| `sleep_stages` | — | — |
+| `stats` | — | — |
+| `zone_calibration` | — | correlations |
+
+## Entrenamiento y CrossFit
+
+| Módulo | Lanzado por | Importa |
+|---|---|---|
+| `activity_crosscheck` | — | — |
+| `athlete_progress` | — | — |
+| `coaching` | — | — |
+| `crossfit` | crossfit-insights.yml | data_quality, muscle_load, report_audit, rpe_cycle_snapshot, segments, shift_calendar, training_extensions |
+| `discomfort` | — | sensations |
+| `exercise_catalog` | — | — |
+| `heavy_streak` | — | exercise_catalog, muscle_load |
+| `hr_curves` | — | — |
+| `improvement` | — | config, muscle_recovery, optional_blocks, sensations, shift_calendar, sleep_need, week_plan, weekly_checks, weekly_compare |
+| `muscle_load` | — | exercise_catalog |
+| `performance_enhancements` | crossfit-insights.yml | — |
+| `planned` | — | report |
+| `pr_records` | — | — |
+| `progression` | crossfit-insights.yml | exercise_catalog |
+| `records` | — | quality, reliability, segments, stats |
+| `registros_hoja` | advanced-analytics-rpe.yml, sync.yml | coaching, sensations, weekly_checks |
+| `rendimiento` | — | records |
+| `rest_days` | — | — |
+| `rpe_cycle_snapshot` | — | — |
+| `rpe_enrichment` | advanced-analytics-rpe.yml | advanced, records, rpe_cycle_snapshot, segments |
+| `running` | — | garmin_insights |
+| `segments` | — | — |
+| `sensations` | — | — |
+| `session_effort` | — | backtest, history, records, report |
+| `session_kind` | — | progression |
+| `shift_calendar` | garmin-ci.yml | — |
+| `split_detect` | — | — |
+| `strength_patterns` | — | — |
+| `strength_progress` | — | — |
+| `training_blocks` | — | progression, segments, session_kind, wod_compare |
+| `training_extensions` | — | — |
+| `training_trends` | crossfit-insights.yml | performance_enhancements, performance_report |
+| `week_plan` | — | — |
+| `weight` | — | — |
+| `wod_compare` | — | — |
+
+## Certificado, cadena y monitor
+
+| Módulo | Lanzado por | Importa |
+|---|---|---|
+| `alerts` | — | notify |
+| `archive_report_cycles` | garmin-ci.yml | — |
+| `config` | — | — |
+| `cycle_delivery` | monitor-monthly.yml | — |
+| `cycle_guard` | — | — |
+| `cycle_integration` | — | cycle_guard |
+| `cycle_observer` | monitor-monthly.yml | cycle_integration |
+| `data_quality` | — | segments |
+| `delivery_gate` | — | ledger_safety |
+| `deps_map` | — | — |
+| `dispatch_auth` | sync.yml | — |
+| `ingest` | — | — |
+| `json_contracts` | crossfit-insights.yml | — |
+| `ledger_archive` | crossfit-insights.yml | archive_report_cycles, ledger_safety, optional_blocks |
+| `ledger_light` | crossfit-insights.yml | archive_report_cycles, ledger_archive |
+| `ledger_safety` | — | archive_report_cycles |
+| `monitor` | monitor-monthly.yml | monitor_v231 |
+| `monitor_clarity` | garmin-ci.yml, monitor-monthly.yml | — |
+| `monitor_v231` | garmin-ci.yml | ops_metrics, sync_origin_ledger |
+| `ops_metrics` | — | — |
+| `optional_blocks` | — | — |
+| `origin_integration` | monitor-monthly.yml | origin_monitor |
+| `origin_monitor` | — | — |
+| `pipeline` | — | backtest, config, decision, history, load, planned, quality, readiness, records, report, rest_days, sleep_stages, sources |
+| `pipeline_lineage` | advanced-analytics-rpe.yml, crossfit-insights.yml, garmin-heart-rate.yml, sync.yml | — |
+| `pipeline_regression_tests` | advanced-analytics-rpe.yml, crossfit-insights.yml, garmin-ci.yml | convergence_domains |
+| `publish_gate` | crossfit-insights.yml | — |
+| `reliability` | advanced-analytics-rpe.yml | convergence_domains, recovery_v231 |
+| `reliability_history` | monitor-monthly.yml | ledger_archive |
+| `report_audit` | — | — |
+| `report_monitor` | monitor-monthly.yml | — |
+| `source_health` | — | — |
+| `sources` | — | — |
+| `validate` | — | decision, readiness |
+| `validate_performance` | crossfit-insights.yml | — |
+| `validate_pipeline` | advanced-analytics-rpe.yml | reliability |
+
+## Web y avisos
+
+| Módulo | Lanzado por | Importa |
+|---|---|---|
+| `ai_analysis` | — | — |
+| `brief` | — | — |
+| `fullreport` | — | activity_crosscheck, config, correlations, improvement, muscle_recovery, optional_blocks, running, session_effort, shift_calendar, sleep_need, sleep_stages, source_health, strength_patterns, strength_progress, training_blocks, why_changed, zone_calibration |
+| `glance` | — | session_kind |
+| `informe_noche` | — | ai_analysis, mdhtml, optional_blocks, visual_report |
+| `legacy_cards` | — | running |
+| `mdhtml` | — | — |
+| `notify` | — | config, improvement, optional_blocks, panel_claude, pr_records, sensations, sleep_need, weekly_checks |
+| `notify_claude_routine` | crossfit-insights.yml, garmin-ci.yml | — |
+| `panel_claude` | crossfit-insights.yml | coaching, improvement, pr_records, progression, sensations, weekly_checks |
+| `panel_v9` | — | brief, coaching, discomfort, heavy_streak, legacy_cards, longterm_history, optional_blocks, pr_records, sensations, shift_calendar, sleep_stages, visual_report |
+| `performance_report` | — | — |
+| `report` | — | fullreport, optional_blocks, planned, readiness, session_effort, session_kind, sleep_stages, weekly |
+| `site` | — | ai_analysis, athlete_progress, config, garmin_insights, improvement, informe_noche, mdhtml, notify, optional_blocks, panel_v9, progression, recovery_context, rendimiento, running, signals, sleep_need, split_detect, training_blocks, visual_report, webreport, weekly, weight, why_changed |
+| `visual_report` | — | sensations, sleep_stages |
+| `webreport` | — | config, mdhtml |
+| `weekly` | — | readiness |
+| `weekly_checks` | — | exercise_catalog, sensations |
+| `weekly_compare` | — | config |
+| `why_changed` | — | — |

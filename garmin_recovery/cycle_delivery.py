@@ -100,7 +100,8 @@ def unified(ready: dict, status: dict, health: dict) -> dict:
     cur = ((health.get("monitor_v297") or {}).get("current_cycle") or {})
     same_cycle = (health.get("monitor_v297") or {}).get("cycle_id") == ready.get("cycle_id")
     if same_cycle and cur.get("state") and cur.get("state") != "verified_ready":
-        warn.append(f"monitor: ciclo actual {cur.get('state')}")
+        label = {"cycle_unverified": "el monitor no pudo enlazar los datos publicados con el certificado (p. ej., un Sync manual fuera de franja)"}
+        warn.append(label.get(cur.get("state"), f"monitor: ciclo actual {cur.get('state')}"))
     for a in health.get("alerts") or []:
         if isinstance(a, dict) and a.get("severity") == "error":
             reasons.append(f"monitor: {a.get('code')}")
