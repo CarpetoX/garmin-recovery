@@ -1,27 +1,27 @@
-<!-- cycle_id: 2026-12-20-1645 -->
-**En breve:** recuperación buena y luz verde para entrenar; ojo con la deuda de sueño y la molestia en el antebrazo.
-🟢 Recuperación oficial 81/100, confianza alta en los datos.
+<!-- cycle_id: 2026-12-20-2245 -->
+**En breve:** día verde de recuperación, con el sueño y la carga como puntos a vigilar.
+🟢 Recuperación oficial 81/100, confianza alta.
 🌙 Sueño 6,9 h, puntuación 79.
-🏋️ Carga: 12 sesiones en 7 días, un 9 % menos que la semana anterior.
-❤️ HRV 69 ms, media de 7 días 54,8 ms (+3 % sobre tu base, dentro del rango normal).
-Orientación: hoy turno MT y mañana TN; sesión según lo planificado (RPE ≤ 9) solo si el calentamiento responde, y prioriza dormir.
+🏋️ Carga 7 días: 156 en 12 sesiones (-9 % vs. semana previa).
+❤️ HRV 69 ms, dentro de tu rango normal (media 7 días 54,8 ms).
+Orientación: mañana turno de noche; si entrenas, antes del turno, corto y sin máximos.
 
-**Qué explica la puntuación.** HRV estable (↑) y FC en reposo 55 lpm, 1 por debajo de tu mediana (→). El sueño pesa a la baja: 6,9 h frente a 7,5 h necesarias, con deuda de 4,4 h en 3 noches (↓). Estrés de Garmin 32, como tu mediana (→). La forma de carga está en −37 % (↓). El modelo experimental (73) coincide en verde; el híbrido marca rojo (49) pero ni HRV ni FC lo confirman, así que se mantiene verde. Garmin Training Readiness: 17 (solo contexto).
+**Qué explica la puntuación.** HRV (7 días +3 % vs. tu base) y FC en reposo (55 lpm, -1 vs. mediana) suman; el estrés de Garmin es normal (32 vs. mediana 33). Restan el sueño (deuda 4,4 h en 3 noches) y la forma (-37 %, TSB -6,0). El modelo experimental marca 73 (verde); el híbrido (49, rojo) es solo informativo.
 
-**Carga reciente.** 12 sesiones, carga 156, sRPE 2.377, monotonía 1,06. Faltan sensaciones en Intervals.icu.
+**Carga reciente.** sRPE 7 días 2.377, monotonía 1,06, ACWR 1,01. Última sesión: fuerza el 19/12, RPE 5. Hay molestia nueva en antebrazo izquierdo (18/12) y el análisis por reglas sugiere valorar adelantar la descarga.
 
 **3 prioridades**
-1. Descarga: hay molestias nuevas en el antebrazo izquierdo (18/12) y agarre alto (550 repeticiones en 7 días frente a 345 de media). Valora adelantar la descarga o 2–3 días suaves sin agarre pesado.
-2. Sueño: adelanta 30–45 min la hora de acostarte, sobre todo antes del TN de mañana.
-3. Intensidad: 33 % de sesiones con RPE ≥ 8 y 5 veces dos días duros seguidos; intercala RPE 5–6 y deja ≥ 48 h entre esfuerzos máximos.
+1. Sueño: objetivo 8,5 h esta noche; acostarte 30–45 min antes esta semana, sobre todo antes de un TN.
+2. Distribución de la intensidad: 33 % de sesiones con RPE ≥ 8 y 5 veces dos días duros seguidos; deja ≥ 48 h entre esfuerzos máximos.
+3. Descarga: volumen al 50–60 % o al menos 2–3 días suaves sin agarre pesado.
 
-**Plan de 7 días**
-- Dom 20 (MT): sesión planificada, RPE ≤ 9, sin tirón gimnástico ni agarre pesado. Acuéstate pronto.
-- Lun 21 (TN): descanso o movilidad; siesta antes del turno.
-- Mar 22: suave, RPE 5–6, aeróbico 20 min o más (0 en los últimos 7 días).
-- Mié 23: fuerza de pierna/empuje, RPE ≤ 7.
-- Jue 24: suave o descanso.
-- Vie 25 (turno M): técnica, RPE ≤ 6.
-- Sáb 26 (MT): una sesión dura si HRV y sueño acompañan; si no, ámbar.
+**Plan 7 días** (la decisión de cada día depende de tu sueño y HRV)
+- Lun (TN): corto antes del turno, RPE ≤ 6.
+- Mar: recuperación del TN, movilidad o aeróbico suave.
+- Mié: fuerza moderada, RPE 6–7.
+- Jue: sesión dura (RPE ≤ 9) solo si decisión verde.
+- Vie: suave, RPE 5.
+- Sáb: WOD o técnica, RPE 7.
+- Dom: descanso y 8 h de sueño.
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico._
+Anota sensaciones en Intervals.icu. Herramienta de entrenamiento; no es un diagnóstico médico.
