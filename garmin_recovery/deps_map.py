@@ -18,7 +18,7 @@ LAYERS = {
     "Modelos de recuperación": r"^(recovery_|readiness|advanced|hrv|sleep|stats|signals|baseline|convergence|models?_|backtest)",
     "Entrenamiento y CrossFit": r"^(crossfit|coaching|longitudinal|athlete|rpe_|session|sensations|records|segments|split_|training|exercise|progress|rendimiento|running|weight|benchmarks|movement|shift_)",
     "Certificado, cadena y monitor": r"^(cycle_|report_|publish_|delivery_|monitor|origin_|reliability|ledger|archive_|dispatch_|pipeline|workflow|json_contracts|data_quality|sync_guard|alert)",
-    "Web y avisos": r"^(site|panel_|informe_|visual_report|legacy_cards|notify|charts|glance|ai_analysis|weekly|brief|fullreport|mdhtml|webreport|report$|performance_report|why_changed)",
+    "Web y avisos": r"^(site|panel_|informe_|visual_report|legacy_cards|notify|charts|ai_analysis|weekly|brief|fullreport|mdhtml|webreport|report$|performance_report|why_changed)",
 }
 LAYERS["Modelos de recuperación"] += r"|^(decision|load|quality|correlations|zone_calibration|morning_sleep_gate|muscle_recovery|history|longterm_history)$"
 LAYERS["Entrenamiento y CrossFit"] += r"|^(activity_crosscheck|discomfort|heavy_streak|hr_curves|improvement|muscle_load|planned|pr_records|registros_hoja|rest_days|strength_|week_plan|wod_compare|performance_enhancements)"

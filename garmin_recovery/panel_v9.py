@@ -560,7 +560,16 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                      "hoy y los próximos días según tus turnos · orientativo, por reglas")
     # V9.40: Hoy corto. Lo que antes iba en «Ver todo el detalle» está en su sitio: carga en «Tu semana», molestias en
     # Recuperación, récords en Progreso, próxima sesión exigente en «Tu plan», «Esta noche» en el sueño y las señales en los modelos.
-    tab_hoy = (hero + alerts + week_card + '<div class="grid">' + normal_card + '<div class="col">' + feel_short + "</div></div>" + plan_card)
+    try:  # V9.52: sin mini-encuesta al despertar hoy → acceso directo (3 preguntas) para validar los modelos
+        m_done = today in sn.morning_by_date(survey)
+    except Exception as exc:  # noqa: BLE001 — opcional
+        from .optional_blocks import failed
+        failed("panel_v9:encuesta_manana", exc)
+        m_done = True
+    wake = ('' if m_done else
+            '<a class="card wake" href="https://claude.ai/artifact/AELhwPaRWSdethABamy9WJ#manana"><b>¿Cómo te has levantado?</b>'
+            '<span class="muted">3 preguntas · sirven para saber qué modelo acierta contigo</span></a>')
+    tab_hoy = (hero + alerts + wake + week_card + '<div class="grid">' + normal_card + '<div class="col">' + feel_short + "</div></div>" + plan_card)
 
     # =================== RECUPERACIÓN
     hyb, pri = aa.get("readiness_hybrid") or {}, aa.get("personal_recovery_index") or {}
@@ -1167,7 +1176,8 @@ def _lx_css() -> str:
     return lx
 
 
-CSS = """
+CSS = """.wake{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:inherit;border-left:4px solid var(--accent,#2b6cb0)}
+
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
 .tabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow-x:auto}
 .tabs a{flex:1;text-align:center;padding:8px 10px;border-radius:10px;color:var(--text-2);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
