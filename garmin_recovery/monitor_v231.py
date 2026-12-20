@@ -263,7 +263,9 @@ def enhance_monitor(base, now, repo, token, fetcher):
                            if slots.get('recovered_by_apps_script')
                            else 'workflow_dispatch_caller_unverified'
                            if slots.get('recovered_by_unattributed') else 'unknown')
-        severity = 'warning' if slots.get('recovered_by_manual') else 'info'
+        # V9.47: la franja se recuperó y la cadena terminó: es información, no una incidencia. Que el lanzamiento no
+        # tenga firma (workflow_dispatch) solo dice que no se puede probar quién lo lanzó.
+        severity = 'info'
         alert = {'severity': severity, 'code': 'cron_missed_dispatch_recovered',
                        'slots': slots.get('recovered'),
                        'dispatch_origin': dispatch_origin,

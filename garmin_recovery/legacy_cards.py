@@ -193,9 +193,14 @@ def _delivery_html(d: dict | None) -> str:
     steps = "".join(
         f"<li class='{cls.get(v.get('state'), '')}' title='{_esc(v.get('note') or '')}'><span class='sd' aria-hidden='true'>{icon.get(v.get('state'), '?')}</span>"
         f"{names.get(k, k)}<small>{hour(v.get('at')) or '&nbsp;'}</small></li>" for k, v in d["stages"].items())
+    cy = d.get("ciclo") if isinstance(d.get("ciclo"), dict) else {}  # V9.47: estado único del ciclo
+    if cy.get("estado"):
+        title = {"correcto": "Ciclo correcto", "con avisos": "Ciclo con avisos", "fallido": "Ciclo con fallos",
+                 "en curso": "Ciclo en curso"}.get(cy["estado"], title)
+    why = "".join(f"<li>{_esc(m)}</li>" for m in cy.get("motivos") or [])
     return ('<section class="card" id="ciclo" aria-label="Estado final del ciclo"><h2>' + _esc(title) + '</h2>'
             f'<p class="h2sub">ciclo {_esc(d.get("cycle_id") or "—")} · {_esc(d.get("scope") or "")}</p>'
-            f'<ol class="steps">{steps}</ol></section>')
+            f'<ol class="steps">{steps}</ol>' + (f'<ul class="clean">{why}</ul>' if why else "") + '</section>')
 
 
 def _days_html(days: list | None) -> str:
