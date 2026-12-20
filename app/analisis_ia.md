@@ -1,29 +1,27 @@
-<!-- cycle_id: 2026-12-19-2245 -->
-**En breve:** día ámbar: entrenar con control y priorizar el sueño antes del turno de mañana.
-🟢 Recuperación oficial 73/100, confianza alta.
-🌙 Sueño 10,0 h, puntuación 85.
-🏋️ Carga: 194 en 13 sesiones esta semana (+45 % frente a la anterior).
-❤️ Alerta: forma -54 % (riesgo alto) y estrés Garmin de ayer 42 (tu mediana 33).
-Orientación: mañana turno MT; si entrenas, RPE ≤ 7 y volumen 70–80 %.
+<!-- cycle_id: 2026-12-20-0830 -->
+**En breve:** recuperación buena y luz verde para entrenar, con dos avisos: deuda de sueño y molestia en el antebrazo.
+🟢 Recuperación oficial 81/100 (+8 frente a ayer), confianza alta en los datos.
+🌙 Sueño 6,9 h, puntuación 79.
+🏋️ Carga: 12 sesiones en 7 días, un 9 % menos que la semana anterior.
+❤️ HRV de anoche 69 ms, por encima de tu base (53 ms).
+Orientación: hoy turno MT; entrenar según lo planificado (RPE ≤ 9) solo si el calentamiento responde, y mañana TN.
 
-**Qué explica la puntuación.** HRV de 7 días 52,8 ms frente a base de 53 ms (rango normal 47,8–58,8): estable. FC en reposo 57 lpm (+1 vs. mediana) y nocturna 63,8 lpm. Sueño largo, pero con deuda de 4,5 h en 3 noches. Lo que más resta es la carga (forma -54 %) y el estrés. El modelo experimental da 66 (ámbar); el híbrido marca rojo (49) pero ni HRV ni FC lo confirman, así que se mantiene ámbar.
+**Qué explica la puntuación.** La HRV (media de 7 días 54,8 ms, dentro de tu rango 48–59) y la FC en reposo (55 lpm) empujan hacia arriba. El sueño (deuda 4,4 h en 3 noches frente a 7,5 h de necesidad) y la forma (-37 %) tiran hacia abajo. El modelo experimental da 73 (confianza media, aún sin validar); el híbrido marca rojo, pero ni la HRV ni la FC lo confirman, así que se mantiene verde.
 
-**Carga reciente.** sRPE 7 días 3.001, monotonía 1,44, ATL 25,5, CTL 16,6, TSB -9,0, 3 días seguidos entrenando. Hoy: fuerza de 70 min, RPE 5,0. El análisis por reglas señala molestias nuevas en el antebrazo izquierdo (18/12), agarre alto (526 repeticiones en 7 días frente a 331 de media) y 13 de 39 sesiones con RPE ≥ 8.
+**Carga reciente.** sRPE semanal 2377, monotonía 1,06, ACWR 1,01. Última sesión: fuerza de peso muerto, RPE 5 (19/12). El 18/12 hubo front squat (RPE 7,5) y WOD (RPE 7). No hay sensaciones en Intervals.
 
-**3 prioridades**
-1. Descarga: valorar adelantarla (volumen 50–60 %, sin máximos) o al menos 2–3 días suaves sin agarre pesado.
-2. Sueño: acostarte 30–45 min antes, sobre todo antes de un turno; objetivo de esta noche 8,5 h.
-3. Intensidad: intercalar sesiones de RPE 5–6 y dejar ≥ 48 h entre esfuerzos máximos.
+**Prioridades**
+1. **Descarga:** hay molestia nueva en el antebrazo izquierdo (18/12) y el agarre está alto (550 repeticiones frente a 345 de media). Baja el tirón gimnástico y el agarre pesado.
+2. **Sueño:** adelanta 30–45 min la hora de acostarte, sobre todo antes del TN.
+3. **Intensidad:** el 33 % de las sesiones fueron de RPE ≥ 8, con 5 casos de dos días duros seguidos. Deja ≥ 48 h entre esfuerzos máximos.
 
-**Plan de 7 días** (respeta ámbar: RPE ≤ 7 mientras no cambie la decisión)
-- Dom 20 (MT): suave, movilidad o técnica; RPE ≤ 5, sin agarre.
-- Lun 21 (TN): descanso o aeróbico suave corto; dormir bien antes del turno.
-- Mar 22: recuperar sueño; solo movilidad.
-- Mié 23: fuerza submáxima, RPE ≤ 6, sin fallo ni tirón pesado.
-- Jue 24: aeróbico suave 20–30 min (ahora 0 en 7 días).
-- Vie 25: WOD controlado, RPE ≤ 7, volumen 70–80 %.
-- Sáb 26: suave o descanso. Subir intensidad solo si la decisión vuelve a verde.
+**Plan de 7 días**
+- **Dom 20 (MT):** sesión planificada, calentamiento progresivo; si la barra va lenta, baja a RPE 7. Acuéstate pronto.
+- **Lun 21 (TN):** solo movilidad o técnica suave (RPE ≤ 5) antes del turno; siesta si puedes.
+- **Mar 22:** recuperación del TN, caminata o aeróbico suave; sueño prioritario.
+- **Mié 23:** sesión dura (halterofilia o fuerza) si la HRV vuelve a rango.
+- **Jue 24:** suave, RPE 5–6, sin agarre pesado.
+- **Vie 25:** WOD moderado, RPE ≤ 8.
+- **Sáb 26:** aeróbico suave 20 min o más (hoy hay 0 en 7 días) y movilidad.
 
-Anota tus sensaciones en Intervals.icu.
-
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico._
+Herramienta de entrenamiento; no es un diagnóstico médico.
