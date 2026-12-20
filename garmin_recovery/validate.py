@@ -52,7 +52,7 @@ def validate(root: str | Path = ".", max_age_minutes: float | None = None, now: 
     if voting:
         checks += 1
         _check(errors, dec.get("zone") == decision_zone(voting),
-               "json: la decisión no sigue la regla oficial + experimental con salvaguarda del híbrido")
+               "json: la decisión no sigue la regla oficial + experimental")
     if dec.get("zone") in GUIDANCE:
         checks += 1
         ref = GUIDANCE[dec["zone"]]

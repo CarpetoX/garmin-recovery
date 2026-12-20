@@ -31,7 +31,7 @@ class F1RedBeatsPending(unittest.TestCase):
 
     def test_pending_without_red_stays_pending(self):
         self.assertEqual(decide("green", "yellow", "unavailable", v3_state="pending")["zone"], "unavailable")
-        self.assertEqual(decide("green", None, "green")["zone"], "unavailable")
+        self.assertEqual(decide("green", "green", None)["zone"], "unavailable")  # V9.59: falta el v3 (el híbrido ya no vota)
 
     def test_order_matches_guidance_strictness(self):
         zones = ["red", "unavailable", "yellow", "green"]
@@ -47,7 +47,8 @@ class F12StaleModels(unittest.TestCase):
         self.assertIn("recovery_assessment_v2", d["missing_models"])
 
     def test_stale_but_red_elsewhere_is_red(self):
-        self.assertEqual(decide("green", "red", "green", v2_date="2026-10-16")["zone"], "red")
+        self.assertEqual(decide("green", "red", "red", v2_date="2026-10-16")["zone"], "red")  # V9.59: el rojo del v3
+        self.assertEqual(decide("green", "red", "green", v2_date="2026-10-16")["zone"], "unavailable")  # híbrido: informativo
 
 
 class ValidatorFixes(unittest.TestCase):
