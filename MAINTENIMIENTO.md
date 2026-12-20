@@ -314,6 +314,12 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.48 — Cobertura real y mapa de dependencias
+- Cobertura medida solo sobre el paquete (`--source=garmin_recovery`): 84 % (17.915 líneas, 2.831 sin cubrir) el 20/12. Antes la CI contaba también los ficheros de prueba y la cifra salía inflada. La CI falla si baja del 82 %: una parte nueva tiene que entrar con pruebas.
+- Sin cubrir por diseño: `pipeline_regression_tests.py` (es una prueba que la CI ejecuta aparte) y `sync_daily_analysis.py`, `sync_fetch_*` (solo corren con Garmin real en Sync). Los huecos de verdad: `garmin_metrics` (53 %), `garmin_activity_metrics` (52 %), `recovery_v23` (60 %), `monitor_v231` (66 %), `delivery_gate` (69 %).
+- `DEPENDENCIAS.md`, generado por `python -m garmin_recovery.deps_map`: capas, qué workflow lanza cada módulo, qué importa y los módulos de los que más dependen otros (`optional_blocks`, `sensations`, `advanced_core`, `shift_calendar`). Una prueba falla si el mapa no está al día o un módulo nuevo no tiene capa.
+- Sin uso en la cadena: `glance` (solo lo usan pruebas antiguas). Retirados de `site.py` siete datos que ya no leía ninguna página (turnos de «glance», progresión, curvas de FC, esfuerzo por sesión, sensaciones de hoy, pwa e informe completo); la web generada sale idéntica.
+
 ## V9.47 — Un único estado del ciclo
 - Antes, el certificado decía «ready», la entrega «complete» y el monitor «attention» a la vez (20/12): el monitor contaba como aviso una franja que el cron de GitHub no lanzó pero sí Apps Script o un lanzamiento sin firma, aunque la cadena terminase bien. Ahora una franja recuperada es siempre información (`monitor_v231`).
 - `cycle_delivery.unified` escribe `delivery_status.json → ciclo`: «correcto», «con avisos», «fallido» o «en curso», con sus motivos, a partir del certificado, las etapas (cadena, web, aviso) y el monitor (ciclo actual y alertas de aviso o error). Lo muestra la tarjeta del ciclo en Sistema y lo lee el informe de Claude. Un aviso omitido por no haber novedades (V9.46) no es un fallo.
