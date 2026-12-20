@@ -1,27 +1,27 @@
-<!-- cycle_id: 2026-12-20-0830 -->
-**En breve:** recuperación buena y luz verde para entrenar, con dos avisos: deuda de sueño y molestia en el antebrazo.
-🟢 Recuperación oficial 81/100 (+8 frente a ayer), confianza alta en los datos.
+<!-- cycle_id: 2026-12-20-1645 -->
+**En breve:** recuperación buena y luz verde para entrenar; ojo con la deuda de sueño y la molestia en el antebrazo.
+🟢 Recuperación oficial 81/100, confianza alta en los datos.
 🌙 Sueño 6,9 h, puntuación 79.
 🏋️ Carga: 12 sesiones en 7 días, un 9 % menos que la semana anterior.
-❤️ HRV de anoche 69 ms, por encima de tu base (53 ms).
-Orientación: hoy turno MT; entrenar según lo planificado (RPE ≤ 9) solo si el calentamiento responde, y mañana TN.
+❤️ HRV 69 ms, media de 7 días 54,8 ms (+3 % sobre tu base, dentro del rango normal).
+Orientación: hoy turno MT y mañana TN; sesión según lo planificado (RPE ≤ 9) solo si el calentamiento responde, y prioriza dormir.
 
-**Qué explica la puntuación.** La HRV (media de 7 días 54,8 ms, dentro de tu rango 48–59) y la FC en reposo (55 lpm) empujan hacia arriba. El sueño (deuda 4,4 h en 3 noches frente a 7,5 h de necesidad) y la forma (-37 %) tiran hacia abajo. El modelo experimental da 73 (confianza media, aún sin validar); el híbrido marca rojo, pero ni la HRV ni la FC lo confirman, así que se mantiene verde.
+**Qué explica la puntuación.** HRV estable (↑) y FC en reposo 55 lpm, 1 por debajo de tu mediana (→). El sueño pesa a la baja: 6,9 h frente a 7,5 h necesarias, con deuda de 4,4 h en 3 noches (↓). Estrés de Garmin 32, como tu mediana (→). La forma de carga está en −37 % (↓). El modelo experimental (73) coincide en verde; el híbrido marca rojo (49) pero ni HRV ni FC lo confirman, así que se mantiene verde. Garmin Training Readiness: 17 (solo contexto).
 
-**Carga reciente.** sRPE semanal 2377, monotonía 1,06, ACWR 1,01. Última sesión: fuerza de peso muerto, RPE 5 (19/12). El 18/12 hubo front squat (RPE 7,5) y WOD (RPE 7). No hay sensaciones en Intervals.
+**Carga reciente.** 12 sesiones, carga 156, sRPE 2.377, monotonía 1,06. Faltan sensaciones en Intervals.icu.
 
-**Prioridades**
-1. **Descarga:** hay molestia nueva en el antebrazo izquierdo (18/12) y el agarre está alto (550 repeticiones frente a 345 de media). Baja el tirón gimnástico y el agarre pesado.
-2. **Sueño:** adelanta 30–45 min la hora de acostarte, sobre todo antes del TN.
-3. **Intensidad:** el 33 % de las sesiones fueron de RPE ≥ 8, con 5 casos de dos días duros seguidos. Deja ≥ 48 h entre esfuerzos máximos.
+**3 prioridades**
+1. Descarga: hay molestias nuevas en el antebrazo izquierdo (18/12) y agarre alto (550 repeticiones en 7 días frente a 345 de media). Valora adelantar la descarga o 2–3 días suaves sin agarre pesado.
+2. Sueño: adelanta 30–45 min la hora de acostarte, sobre todo antes del TN de mañana.
+3. Intensidad: 33 % de sesiones con RPE ≥ 8 y 5 veces dos días duros seguidos; intercala RPE 5–6 y deja ≥ 48 h entre esfuerzos máximos.
 
 **Plan de 7 días**
-- **Dom 20 (MT):** sesión planificada, calentamiento progresivo; si la barra va lenta, baja a RPE 7. Acuéstate pronto.
-- **Lun 21 (TN):** solo movilidad o técnica suave (RPE ≤ 5) antes del turno; siesta si puedes.
-- **Mar 22:** recuperación del TN, caminata o aeróbico suave; sueño prioritario.
-- **Mié 23:** sesión dura (halterofilia o fuerza) si la HRV vuelve a rango.
-- **Jue 24:** suave, RPE 5–6, sin agarre pesado.
-- **Vie 25:** WOD moderado, RPE ≤ 8.
-- **Sáb 26:** aeróbico suave 20 min o más (hoy hay 0 en 7 días) y movilidad.
+- Dom 20 (MT): sesión planificada, RPE ≤ 9, sin tirón gimnástico ni agarre pesado. Acuéstate pronto.
+- Lun 21 (TN): descanso o movilidad; siesta antes del turno.
+- Mar 22: suave, RPE 5–6, aeróbico 20 min o más (0 en los últimos 7 días).
+- Mié 23: fuerza de pierna/empuje, RPE ≤ 7.
+- Jue 24: suave o descanso.
+- Vie 25 (turno M): técnica, RPE ≤ 6.
+- Sáb 26 (MT): una sesión dura si HRV y sueño acompañan; si no, ámbar.
 
-Herramienta de entrenamiento; no es un diagnóstico médico.
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico._
