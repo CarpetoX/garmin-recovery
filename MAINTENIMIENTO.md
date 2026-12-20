@@ -314,6 +314,11 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.38 — Informe de la noche con gráficas
+- `garmin_recovery/informe_noche.py` genera `informe_noche.html` en la web (lo llama `site.py`): decisión con anillo de puntuación, VFC/FC en reposo/sueño/carga frente a su referencia, y el texto que Claude guarda a las 23:10 en `app/informe_noche.md`. Las líneas `<!-- grafica:CLAVE -->` del texto se sustituyen por gráficas SVG (recuperacion, vfc, fc, sueno, carga, calendario, semanas, progreso, patrones); la lectura que sigue a la marca va dentro de la tarjeta, y las gráficas no citadas salen al final. Sin texto del día (primera línea `<!-- cycle_id: … -->` de otra fecha), la página muestra solo las gráficas.
+- `pages.yml` publica también con los cambios de `app/informe_noche.md`. El aviso del ciclo de las 22:45 lleva el botón «Informe noche» en lugar de «Informe». Instrucciones para Claude en `INSTRUCCIONES_INFORME.md` (sección «Informe de la noche en el panel»).
+- Ojo (V9.28): un Sync repetido en la misma franja ya no republica el panel, porque CrossFit solo lanza el monitor si `publish_gate` ve cambios.
+
 ## V9.35 — Preguntar cómo clasificar un movimiento nuevo
 - Regla del atleta (19/12/2026): un movimiento que la app no sabe clasificar **no se cuenta como «otro»**: queda fuera del equilibrio y se pregunta. `weekly_checks.wod_groups` devuelve `UNKNOWN` (`("?",)`) y `balance` lo lista en `sin_clasificar`.
 - Se pregunta en la sección 8 («Movimientos por clasificar», prioridad 2), en el aviso del móvil (❓) y en la página (Análisis), donde se elige con un toque. La respuesta va a `Registros` (tipo `clasificacion`) y `registros_hoja` la guarda en `clasificacion_movimientos.json`, que manda sobre las reglas automáticas en los WOD y en las series de fuerza. Desde el chat se edita ese archivo directo a `main` (añadido a `CLAUDE.md`).
