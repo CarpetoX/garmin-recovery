@@ -175,11 +175,37 @@ def survey_index(root: Path) -> dict:
     return out
 
 
+def morning_survey_index(root: Path) -> dict:
+    """V9.43: índice de la mini-encuesta al despertar por día (sueño, cansancio y molestias; 0 = lo mejor)."""
+    from . import sensations
+    out = {}
+    for d, e in sensations.morning_by_date(sensations.load(root)).items():
+        v = sensations.morning_index(e)
+        if v is not None:
+            out[d] = v
+    return out
+
+
 def survey_after_share(root: Path) -> tuple[int, int]:
     """(encuestas respondidas después de entrenar, total con momento indicado)."""
     from . import sensations
     es = [e for e in sensations.load(root) if e.get("moment")]
     return sum(1 for e in es if e.get("moment") == "después del entreno"), len(es)
+
+
+def morning_verdict(models: list[dict]) -> str:
+    """V9.43: ¿coincide la puntuación de la mañana con cómo dices que te levantas? (se espera ρ negativa)."""
+    usable = [m for m in models if m.get("morning_survey") and m["id"] != "decision"]
+    n = max((m["morning_survey"]["n"] for m in usable), default=0)
+    if n < SURVEY_MIN_DAYS:
+        return f"Encuesta al despertar: acumulando datos ({n}/{SURVEY_MIN_DAYS} mañanas con puntuación y mini-encuesta)."
+    best = min(usable, key=lambda m: m["morning_survey"]["rho"])
+    rho, ci = best["morning_survey"]["rho"], best["morning_survey"]["ci90"]
+    if ci[1] < 0:
+        return (f"Encuesta al despertar: el {best['label']} coincide con cómo dices que te levantas (ρ {rho:+.2f}, "
+                f"IC90 {ci[0]:+.2f} a {ci[1]:+.2f}, n {best['morning_survey']['n']}). Es descriptivo.")
+    return (f"Encuesta al despertar: ningún modelo coincide todavía con cómo dices que te levantas "
+            f"(el más cercano, {best['label']}: ρ {rho:+.2f}, n {best['morning_survey']['n']}).")
 
 
 def survey_verdict(models: list[dict], after: tuple[int, int] = (0, 0)) -> str:
@@ -279,7 +305,7 @@ def spearman(pairs):
 
 # ------------------------------------------------------------------ evaluación
 def evaluate(predictions: dict, daily: dict, sessions: dict, today: str, cfg: dict, categorize,
-             survey: dict | None = None, survey_after: tuple[int, int] | None = None) -> dict:
+             survey: dict | None = None, survey_after: tuple[int, int] | None = None, morning: dict | None = None) -> dict:
     need = cfg.get("min_validation_days", 20)
     effort = effort_by_day(sessions, categorize)
     max_rpe = max_rpe_by_day(sessions)
@@ -307,8 +333,10 @@ def evaluate(predictions: dict, daily: dict, sessions: dict, today: str, cfg: di
         nxt = lambda d: (date.fromisoformat(d) + timedelta(days=1)).isoformat()  # noqa: E731
         surv = [(score(p), (survey or {})[nxt(d)]) for d, p in usable.items()
                 if d < today and score(p) is not None and nxt(d) in (survey or {})]
+        morn = [(score(p), (morning or {})[d]) for d, p in usable.items() if score(p) is not None and d in (morning or {})]
         models.append({"id": key, "label": label, "effort": spearman(eff), "next_feel": spearman(feel),
                        "next_survey": spearman(surv), "n_survey": len(surv),
+                       "morning_survey": spearman(morn), "n_morning": len(morn),
                        "n_effort": len(eff), "n_feel": len(feel),
                        "effort_by_zone": {z: {"n": len(v), "mean_z": round(sum(v) / len(v), 2)}
                                           for z, v in sorted(by_zone.items())}})
@@ -341,6 +369,7 @@ def evaluate(predictions: dict, daily: dict, sessions: dict, today: str, cfg: di
         "training_days": len(trained_days), "days_over_cap": len(exceeded), "models": models,
         "adherence": adherence(usable, predictions, daily, max_rpe, today),
         "survey_verdict": survey_verdict(models, survey_after or (0, 0)),
+        "morning_verdict": morning_verdict(models),
         "paired": {"n": n_eff, "v2": e2, "v3": e3},
     }
 
@@ -352,4 +381,4 @@ def update(root: Path, result: dict, slot: str, daily: dict, sessions: dict, cfg
     if write:
         write_predictions(path, rows)
     return evaluate(rows, daily, sessions, result["date"], cfg, categorize, survey_index(Path(root)),
-                    survey_after_share(Path(root)))
+                    survey_after_share(Path(root)), morning_survey_index(Path(root)))

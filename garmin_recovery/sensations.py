@@ -35,7 +35,10 @@ QUESTIONS = {
     "animo": ("¿Ánimo en general (aparte del entreno)?", ["Muy bueno", "Bueno", "Regular", "Malo"]),
     "motivacion": ("¿Ganas de entrenar hoy?", ["Muchas", "Normales", "Pocas", "Ninguna"]),
 }
-MOMENTS = ("antes del entreno", "después del entreno", "sin entreno")
+MOMENTS = ("antes del entreno", "después del entreno", "sin entreno", "al despertar")
+# V9.43: mini-encuesta al levantarse (antes de cualquier entreno): la que sirve para validar los modelos
+MORNING = "al despertar"
+MORNING_ITEMS = ("sueno", "cansancio", "molestias")
 
 # V9: preguntas de contexto. Ayudan a explicar el día, pero NO entran en el índice de bienestar (no son estado físico).
 # Nivel 0 = lo mejor. «rendimiento» solo se pregunta si ya entrenó.
@@ -201,6 +204,23 @@ def record(root: str | Path, day: str, answers: dict[str, str], time: str | None
     data["entries"].sort(key=lambda e: (str(e.get("date")), str(e.get("time") or "")))
     p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return entry
+
+
+def morning_by_date(entries: list[dict]) -> dict[str, dict]:
+    """V9.43: la mini-encuesta al despertar de cada día (la última si hay varias)."""
+    out: dict[str, dict] = {}
+    for e in sorted(entries, key=lambda x: (str(x.get("date")), str(x.get("time") or ""))):
+        if isinstance(e, dict) and e.get("moment") == MORNING and str(e.get("date") or "")[:10]:
+            out[str(e["date"])[:10]] = e
+    return out
+
+
+def morning_index(entry: dict | None) -> float | None:
+    """V9.43: media de sueño percibido, cansancio y molestias (0 = lo mejor, 3 = lo peor); exige las tres."""
+    if not entry:
+        return None
+    vals = [level(entry, k) for k in MORNING_ITEMS]
+    return None if any(v is None for v in vals) else sum(vals) / len(vals)
 
 
 def wellbeing(entry: dict | None) -> int | None:

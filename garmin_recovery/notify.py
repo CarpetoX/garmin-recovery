@@ -160,7 +160,17 @@ def actions(root: Path, result: dict, now: datetime, rpe_pending: bool = False) 
         from .optional_blocks import failed
         failed("aviso:botones_encuesta", exc)
         survey_today = False
-    out.append(view("Panel", SITE_URL) if survey_today else view("Encuesta", REGISTRO_URL + "#encuesta"))
+    morning_done = False
+    try:  # V9.43: por la mañana, la mini-encuesta al despertar (3 preguntas) si aún no está
+        from . import sensations as _sn
+        morning_done = (result.get("date") or now.date().isoformat()) in _sn.morning_by_date(_sn.load(root))
+    except Exception as exc:  # noqa: BLE001 — sin datos, se ofrece igual
+        from .optional_blocks import failed
+        failed("aviso:encuesta_manana", exc)
+    if now.hour < 12 and not morning_done:
+        out.append(view("Al despertar", REGISTRO_URL + "#manana"))
+    else:
+        out.append(view("Panel", SITE_URL) if survey_today else view("Encuesta", REGISTRO_URL + "#encuesta"))
     night = now.hour >= 22 or str(_read(root / "report_ready.json").get("cycle_id") or "").endswith("-2245")
     out.append(view("Informe noche", SITE_URL + "informe_visual.html") if night
                else view("Informe", SITE_URL + "informe_completo.html"))  # V9.38
