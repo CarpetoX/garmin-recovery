@@ -1,6 +1,6 @@
 # Informe matutino · 20/12/2026
 
-`GR-2026-12-20-0835-f56f9b` · cita este identificador al reenviar el informe.
+`GR-2026-12-20-1130-df90af` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟢 verde — Listo para entrenar.** RPE ≤ 9 · volumen 100 %.
 >
@@ -54,11 +54,8 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-19-2321-961408 (19/12 23:21):
-- **Decisión:** ámbar → **verde**.
-- Oficial v2: 73 → 81 (+8).
-- v3: 66 → 73 (+7).
-- Nueva noche registrada: HRV 46 → 69 ms, sueño 10,00 → 6,87 h, FC reposo 57 → 55 lpm.
+Frente al informe GR-2026-12-20-0835-f56f9b (20/12 08:35):
+- Sin cambios en los datos.
 
 ## Qué ha cambiado respecto a tu línea base
 
@@ -126,16 +123,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-20-0835-f56f9b`
+- **Identificador del informe:** `GR-2026-12-20-1130-df90af`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-20-0830 · datos sincronizados a las 08:34
-- **Antigüedad:** fin del sueño hace 64 min ✓ · última HRV hace 69 min ✓ · última FC hace 36 min ✓ · último Body Battery hace 69 min ✓
+- **Ciclo:** 2026-12-20-0830 · datos sincronizados a las 11:29 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 4,0 h ✓ · última HRV hace 4,1 h ✓ · última FC hace 2,4 h ✓ · último Body Battery hace 2,5 h ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 18/18 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-20 08:35 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-20 11:30 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
