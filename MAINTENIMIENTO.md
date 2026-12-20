@@ -314,6 +314,13 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.40 — Portada más corta y sin datos repetidos
+- **Hoy:** héroe, «Tu semana» (con la carga frente a tu media, antes «¿Cuánto estás entrenando?»), «¿Cómo estás frente a tu normal?» (con la línea «Frente a ayer», antes «Cambios recientes»), «¿Cómo te sientes?» y «Tu plan» (sesiones de hoy y próximos 7 días, antes «Hoy y mañana» + «Próximos 7 días»). Fuera «Ver todo el detalle» y el vistazo rápido: cada dato estaba repetido en otra tarjeta.
+- **Recuperación:** las señales a favor y en contra van plegadas en «¿Qué dicen los modelos?» (sin repetir puntuaciones); «Esta noche» dentro del sueño; una sola tarjeta «¿Cómo me afectan los turnos?» (tipo de día + post-TN mes a mes plegado); la respiración va abajo salvo que esté alterada.
+- **Entrenos:** el aviso de grupo muscular solo aparece si hay algo; «Carrera» y «Carreras» en una tarjeta.
+- **Progreso:** absorbe Rendimiento (5 pestañas); HRV y FC mes a mes y semana a semana en una tarjeta; la proyección de halterofilia junto a los olímpicos; récords, fuerza y olímpicos muestran 4 y pliegan el resto (`fold_after`).
+- **Sistema:** la lista de informes anteriores, plegada.
+
 ## V9.39 — Fusión de duplicados en la web
 - **Un solo informe visual:** `informe_visual.html` lo genera ahora `informe_noche.py` con las tarjetas del antiguo informe visual del ciclo (`visual_report.build(root, parts=True)`: modelos, sueño con fases, HRV y FC, estrés y Body Battery, carga con balance Garmin, sesiones de hoy, sensaciones y turnos) más las gráficas de V9.38 y, por la noche, el texto de Claude. `informe_noche.html` redirige a `informe_visual.html`. Si el informe unificado fallara, se publica el sencillo del ciclo. Marcas nuevas: `modelos`, `energia`, `hoy`, `sensaciones`, `turnos`.
 - **Un solo panel:** lo que solo estaba en el panel antiguo pasa a la portada: respiración nocturna (Recuperación), carreras (Entrenos) y una pestaña **Sistema** (ciclo y aviso, puntualidad, modelos y regla de decisión, calidad y trazabilidad, panel de días anteriores, informes anteriores). `panel_completo.html` redirige a `./#sistema`; el panel antiguo solo se publica si la portada falla, y sigue usándose para `dia/AAAA-MM-DD.html`.
