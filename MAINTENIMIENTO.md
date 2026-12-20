@@ -314,6 +314,13 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.42 — Batería de tests del atleta
+- Elegida el 20/12/2026: Fuerza (sentadilla trasera y peso muerto 3RM), Halterofilia (squat snatch y squat clean 1RM), Gimnasia (dominadas estrictas y HSPU, máximo seguido), Motor aeróbico (remo 2000 m) y Metcon (Fran). En `coaching.BATTERY`, con el orden de la semana de tests (`BATTERY_PLAN`, lo pesado separado 48 h) y las reglas de comparabilidad (`BATTERY_RULES`). Tests nuevos en el catálogo: `squat_clean_1rm`, `squat_snatch_1rm`, `hspu_max`.
+- El panel (Progreso → «¿Mejoro en las pruebas de referencia?») muestra el estado de cada test (sin hacer, hecho, toca repetirlo a las 8 semanas). La página de registro de Claude pone la batería al principio de la lista de tests. La primera batería, tras la descarga de enero.
+
+## V9.41 — Instrucciones del informe en una sola fuente
+- `INSTRUCCIONES_INFORME.md` recoge todo (también el análisis de la app de cada franja y el registro de entrenamientos); las instrucciones del proyecto en claude.ai solo dicen que se lea y se siga.
+
 ## V9.40 — Portada más corta y sin datos repetidos
 - **Hoy:** héroe, «Tu semana» (con la carga frente a tu media, antes «¿Cuánto estás entrenando?»), «¿Cómo estás frente a tu normal?» (con la línea «Frente a ayer», antes «Cambios recientes»), «¿Cómo te sientes?» y «Tu plan» (sesiones de hoy y próximos 7 días, antes «Hoy y mañana» + «Próximos 7 días»). Fuera «Ver todo el detalle» y el vistazo rápido: cada dato estaba repetido en otra tarjeta.
 - **Recuperación:** las señales a favor y en contra van plegadas en «¿Qué dicen los modelos?» (sin repetir puntuaciones); «Esta noche» dentro del sueño; una sola tarjeta «¿Cómo me afectan los turnos?» (tipo de día + post-TN mes a mes plegado); la respiración va abajo salvo que esté alterada.
