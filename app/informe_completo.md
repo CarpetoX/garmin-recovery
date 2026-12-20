@@ -1,6 +1,6 @@
 # Garmin Recovery · Cierre matinal
 
-Domingo, 20 de diciembre de 2026 · 12:42 · `GR-2026-12-20-1242-4a9378`
+Domingo, 20 de diciembre de 2026 · 12:50 · `GR-2026-12-20-1250-be3c81`
 
 ```cards
 Decisión|Listo para entrenar|RPE máx. 9|green
@@ -34,7 +34,7 @@ Carga 7 días|12 sesiones|sRPE 2377|unavailable
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (12:42), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (12:49), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
@@ -435,4 +435,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟢 L
 
 ---
 
-Traza: cierre matinal · ciclo 2026-12-20-0830 · generado 20/12/2026 12:42 Europe/Madrid · certificado READY · sync_run_id 50597061508.
+Traza: cierre matinal · ciclo 2026-12-20-0830 · generado 20/12/2026 12:50 Europe/Madrid · certificado READY · sync_run_id 50597061508.
