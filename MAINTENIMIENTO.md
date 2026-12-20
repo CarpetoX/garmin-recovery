@@ -314,6 +314,12 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.49 — Índice longitudinal por dominio
+- `longitudinal.py`: cada test de la batería se compara con tu primera marca válida (misma versión) y con la ronda anterior. Un cambio solo es real si supera su cambio mínimo detectable, CMD = 1,28·√2·error típico (80 % de confianza). Errores típicos prudentes por test (3RM 2 %, 1RM olímpico 2,5 %, dominadas 6 %, HSPU 8 %, remo 2000 m 1,2 %, Fran 4 %): CMD 3,6 %, 4,5 %, 10,9 %, 14,5 %, 2,2 % y 7,2 %. Se eligió el 80 % porque con una batería cada 6–8 semanas el 90 % casi nunca vería un cambio real.
+- Veredicto por dominio: mejora, retrocede, mixto, se mantiene, solo línea base o sin datos. No cuentan los tests hechos tras un TN o con la app en rojo por la mañana (primer informe del día).
+- Señal de apoyo, orientativa y fuera del veredicto: e1RM (sentadilla, peso muerto) o singles (squat snatch, squat clean) de los entrenos, últimas 4 semanas frente a las 4 anteriores.
+- Se ve como primera tarjeta de Progreso («¿Mejoro de verdad en cada dominio?», con la evolución de cada test y su banda de ruido), en la página de Claude (Tests, desde `panel_claude.json → indice`) y en el informe de Claude (`INSTRUCCIONES_INFORME.md`). Arranca con la primera batería tras la descarga de enero.
+
 ## V9.48 — Cobertura real y mapa de dependencias
 - Cobertura medida solo sobre el paquete (`--source=garmin_recovery`): 84 % (17.915 líneas, 2.831 sin cubrir) el 20/12. Antes la CI contaba también los ficheros de prueba y la cifra salía inflada. La CI falla si baja del 82 %: una parte nueva tiene que entrar con pruebas.
 - Sin cubrir por diseño: `pipeline_regression_tests.py` (es una prueba que la CI ejecuta aparte) y `sync_daily_analysis.py`, `sync_fetch_*` (solo corren con Garmin real en Sync). Los huecos de verdad: `garmin_metrics` (53 %), `garmin_activity_metrics` (52 %), `recovery_v23` (60 %), `monitor_v231` (66 %), `delivery_gate` (69 %).

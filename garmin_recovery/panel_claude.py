@@ -178,6 +178,14 @@ def _peso(root: Path, today: str) -> list[dict]:
             if isinstance(e, dict) and start <= str(e.get("date")) <= today and _num(e.get("weight_kg"))]
 
 
+def _indice(root: Path, today: str) -> dict:
+    """V9.49: índice longitudinal por dominio, en corto para la página de Claude."""
+    from . import longitudinal
+    idx = longitudinal.build(root, today, progress={})  # sin la señal de los entrenos: la página ya muestra la progresión
+    return {"resumen": idx["summary"], "dominios": [{"dominio": d["domain"], "veredicto": d["verdict"], "porque": d["why"]}
+                                                     for d in idx["domains"]]}
+
+
 def build(root: str | Path = ".", result: dict | None = None) -> dict:
     root = Path(root)
     result = result if result is not None else _load(root, "app/readiness_v3.json", {})
@@ -189,7 +197,8 @@ def build(root: str | Path = ".", result: dict | None = None) -> dict:
              ("mejora", lambda: _mejora(root, result, crossfit)), ("analisis_ia", lambda: _analisis(root)),
              ("sensaciones", lambda: _sensaciones(root, today)), ("peso", lambda: _peso(root, today)),
              ("semana", lambda: weekly_checks.analyze(root, result, crossfit)),
-             ("tests", lambda: coaching.tests_summary(coaching.load_tests(root), today)))
+             ("tests", lambda: coaching.tests_summary(coaching.load_tests(root), today)),
+             ("indice", lambda: _indice(root, today)))
     for key, fn in parts:
         try:
             out[key] = fn()

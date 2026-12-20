@@ -889,6 +889,14 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                  nxt_txt + (t_rows or '<p class="hint">Aún no hay tests. Cada 6–8 semanas, haz uno o varios de esta batería y dímelo («test Fran 4:12») para comparar de verdad.</p>')
                  + f'<details><summary>Tu batería de tests ({sum(1 for x in bst if x["state"] != "pendiente")} de {len(bst)} hechos)</summary><ul class="obs">{battery}</ul></details>',
                  "lo único que demuestra progreso: repetir la misma prueba")
+    try:  # V9.49: índice longitudinal por dominio (evolución real frente a tu línea base)
+        from . import longitudinal as lx
+        lx_card = card("¿Mejoro de verdad en cada dominio?", lx.card_html(lx.build(root, today, t_entries)),
+                       "solo cuenta lo que supera el ruido del test")
+    except Exception as exc:  # noqa: BLE001 — opcional
+        from .optional_blocks import failed
+        failed("web:indice_longitudinal", exc)
+        lx_card = ""
     gp = garmin_performance(ext)
     gp_card = card("¿Qué dice Garmin de mi forma física?",
                    ('<div class="gp">' + "".join(f'<div class="gp-i"><span>{esc(n)}</span><b>{v}</b><small>{d}</small></div>' for n, v, d in gp) + "</div>"
@@ -954,7 +962,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
               + line_chart(fis, [("vfc_ms", "VFC nocturna (ms)", "s1")], h=150, w=420)
               + '<p class="muted">Medias semanales de Garmin. Una FC en reposo más baja y una VFC más alta suelen acompañar a una mejor forma '
                 'aeróbica, pero también cambian con el sueño, los turnos y el estrés.</p></details></section>')
-    tab_pro = (cmp_card + records_card + '<div class="grid">' + maxes + tests + "</div>" + olympic + proj_card + kg_card + lt + gp_card
+    tab_pro = (lx_card + cmp_card + records_card + '<div class="grid">' + maxes + tests + "</div>" + olympic + proj_card + kg_card + lt + gp_card
                + '<div class="grid">' + skills + weight + "</div>" + wbc)
 
     # =================== montaje
@@ -972,7 +980,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
             '<a href="#sistema">Sistema</a></p>'
             f'<p>Ciclo {esc(ready.get("cycle_id") or "—")} · comparaciones con tu propia serie de 28 días · no es un diagnóstico médico.</p></footer>')
     body = head + nav + panes + foot
-    css = re.search(r"<style>(.*?)</style>", _VR_PAGE, re.S).group(1) + CSS + CSS_THEME
+    css = re.search(r"<style>(.*?)</style>", _VR_PAGE, re.S).group(1) + CSS + CSS_THEME + _lx_css()
     return PAGE.replace("{{CSS}}", css).replace("{{TITLE}}", esc(f"Garmin Recovery · {ddmm(today)}")).replace("{{BODY}}", body)
 
 
@@ -1134,6 +1142,11 @@ def system_tab(root: Path, result: dict, ex: dict, ready: dict) -> str:
         except Exception as exc:  # noqa: BLE001 — opcional
             failed(f"panel_v9:sistema_{name}", exc)
     return "".join(x.replace('<section class="card"', '<section class="card old"', 1) for x in out if x)
+
+
+def _lx_css() -> str:
+    from .longitudinal import CSS as lx
+    return lx
 
 
 CSS = """

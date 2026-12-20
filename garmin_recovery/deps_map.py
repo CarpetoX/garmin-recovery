@@ -16,7 +16,7 @@ ROOT = PKG.parent
 LAYERS = {
     "Descarga de Garmin (Sync)": r"^(sync_|garmin_|token_|backup|wellness|activities)",
     "Modelos de recuperación": r"^(recovery_|readiness|advanced|hrv|sleep|stats|signals|baseline|convergence|models?_|backtest)",
-    "Entrenamiento y CrossFit": r"^(crossfit|coaching|athlete|rpe_|session|sensations|records|segments|split_|training|exercise|progress|rendimiento|running|weight|benchmarks|movement|shift_)",
+    "Entrenamiento y CrossFit": r"^(crossfit|coaching|longitudinal|athlete|rpe_|session|sensations|records|segments|split_|training|exercise|progress|rendimiento|running|weight|benchmarks|movement|shift_)",
     "Certificado, cadena y monitor": r"^(cycle_|report_|publish_|delivery_|monitor|origin_|reliability|ledger|archive_|dispatch_|pipeline|workflow|json_contracts|data_quality|sync_guard|alert)",
     "Web y avisos": r"^(site|panel_|informe_|visual_report|legacy_cards|notify|charts|glance|ai_analysis|weekly|brief|fullreport|mdhtml|webreport|report$|performance_report|why_changed)",
 }
