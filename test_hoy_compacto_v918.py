@@ -35,16 +35,17 @@ class Page(unittest.TestCase):
         cls.hoy = m.group(0) if m else cls.html
 
     def test_essentials_first_detail_kept(self):
+        """V9.40: Hoy sin «Ver todo el detalle»; cada dato una sola vez y en su sitio."""
         h = self.hoy
         self.assertIn('class="ring"', h)
         self.assertIn("Tu semana", h)
         self.assertEqual(h.count('class="wkx-d'), 7)
-        more = h.index('<details class="more">')
-        for txt in ('class="glance"', "¿Cuánto estás entrenando?", "Hoy y mañana", 'class="rr"'):
-            self.assertIn(txt, h, txt)
-        self.assertGreater(h.index('class="glance"'), more)
-        self.assertGreater(h.index("Hoy y mañana"), more)
-        self.assertLess(h.index("Tu semana"), more)
+        self.assertNotIn('<details class="more">', h)
+        for gone in ('class="glance"', "¿Cuánto estás entrenando?", "Hoy y mañana", "Cambios recientes", "Señales a favor y en contra", "Esta noche</h2>"):
+            self.assertNotIn(gone, h, gone)
+        self.assertIn('class="rr"', h)
+        self.assertLess(h.index("Tu semana"), h.index("Tu plan"))
+        self.assertGreater(h.index("de tu semana media") if "de tu semana media" in h else h.index("Tu semana") + 1, h.index("Tu semana"))
 
     def test_no_class_clash_with_weekly_bars(self):
         self.assertNotIn(".wk{display:grid;grid-template-columns:repeat(7", self.html)

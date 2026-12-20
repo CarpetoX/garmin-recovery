@@ -3,7 +3,7 @@
 Cuatro pestañas (Hoy · Recuperación · Entrenos · Progreso). Cada tarjeta responde a una pregunta y dice su conclusión.
 Las comparaciones se hacen contra la **misma serie** de la que sale el valor de hoy (tendencia de 28 días) y, por turno,
 solo con al menos 5 días comparables; semana contra semana solo con semanas completas. Sin fuentes mezcladas, sin
-porcentajes entre ventanas incompletas. V9.39: lo que solo estaba en el panel anterior (respiración, carreras y la pestaña
+porcentajes entre ventanas incompletas. V9.40: cinco pestañas (Rendimiento dentro de Progreso) y sin tarjetas repetidas. V9.39: lo que solo estaba en el panel anterior (respiración, carreras y la pestaña
 Sistema) está aquí; `panel_completo.html` redirige a «Sistema».
 """
 from __future__ import annotations
@@ -408,7 +408,6 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
     an = sn.analysis(survey, today, trend, zone)
     zhist = dsc.zone_history(survey, today)  # V9.7: molestias por zona
     an["observations"] = (an.get("observations") or []) + dsc.observation(zhist)
-    load = result.get("load") or {}
     t = _date.fromisoformat(today)
     # criterio sobre el historial completo (V9.1)
     hist = co.load_sessions(root)
@@ -439,7 +438,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
             + (('<details><summary>Pautas para el box</summary><ul>' + "".join(f"<li>{esc(x)}</li>" for x in dec.get("crossfit") or []) + "</ul></details>")
                if dec.get("crossfit") else "") + "</section>")
 
-    # V8.19: vistazo rápido (carga, molestias, récords, próxima sesión exigente)
+    # récords (los usa «Mis récords» en Progreso)
     try:
         from . import pr_records as _rec
         recs = _rec.load(root)
@@ -448,18 +447,6 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
         failed("web:records", exc)
         recs = []
     n_new = sum(len(r["recent_prs"]) for r in recs)
-    ratio = _fnum(load.get("acwr")) if isinstance(load, dict) else None
-    top_z = zhist[0] if zhist else None
-    nxt = next((r for r in ex.get("plan") or [] if isinstance(r, dict) and r.get("kind") == "hard"), None)
-    glance = ('<div class="glance">'
-              f'<div><span>Carga 7 días</span><b>{num(ratio, 1) + "×" if ratio is not None else num(load.get("week_sessions")) + " ses."}</b>'
-              f'<small>{"de tu media" if ratio is not None else "en 7 días"}</small></div>'
-              f'<div><span>Molestias</span><b>{esc(top_z["label"]) if top_z and top_z["days_7"] else "Ninguna"}</b>'
-              f'<small>{str(top_z["days_7"]) + " de 7 días" if top_z and top_z["days_7"] else "en 7 días"}</small></div>'
-              f'<div><span>Récords</span><b>{"🏆 " + str(n_new) if n_new else "—"}</b><small>en 7 días</small></div>'
-              f'<div><span>Próxima exigente</span><b>{esc(nxt["dow"] + " " + nxt["date"][8:]) if nxt else "—"}</b>'
-              f'<small>{"según turnos" if nxt else "sin hueco esta semana"}</small></div></div>')
-
     # cómo estás frente a tu normal (misma serie que el valor de hoy)
     rows_norm = [
         range_row("HRV", tday.get("hrv_ms"), " ms", normal_range(trend, "hrv_ms", today, cal), True),
@@ -495,7 +482,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
     good = sum(1 for r in rows_norm if 'rr-s good' in r)
     tk = ("Todo dentro de tu rango habitual." if not bad and not good else
           f"{bad} indicador{'es' if bad != 1 else ''} peor que lo habitual." if bad else f"{good} indicador{'es' if good != 1 else ''} mejor que lo habitual.")
-    normal_card = card("¿Cómo estás frente a tu normal?", takeaway(esc(tk), "bad" if bad else "ok") + "".join(rows_tr)
+    normal_card = card("¿Cómo estás frente a tu normal?", takeaway(esc(tk), "bad" if bad else "ok") + vs_yesterday(ex, result, today) + "".join(rows_tr)
                        + '<details class="det"><summary>Rangos al detalle</summary>' + "".join(rows_norm)
                        + '<p class="legend"><span><i class="sw band"></i>tu rango habitual (10.º–90.º percentil, 28 días)</span>'
                          '<span><i class="sw med"></i>mediana</span><span><i class="sw dot"></i>hoy</span></p></details>',
@@ -516,7 +503,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                      + '<p class="muted">La franja marca 0,8–1,3×, una referencia orientativa habitual; no es un límite médico.</p>')
     else:
         load_body = '<p class="muted">Aún no hay 28 días de carga para comparar.</p>'
-    load_card = card("¿Cuánto estás entrenando?", load_body, f'{num(load.get("week_sessions"))} sesiones en 7 días')
+    week_card = week_card[:-len("</section>")] + load_body + "</section>"  # V9.40: antes, tarjeta aparte «¿Cuánto estás entrenando?»
 
     # sensaciones
     e_today = s_by.get(today)
@@ -565,14 +552,15 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
         return f'<span class="chip">{"libre tras TN" if ctx == "post-TN" else "libre"}</span>'
     lead = ex.get("ai_lead") or []
     lead_html = f'<p class="lead">{esc(lead[0])}</p>' if lead and isinstance(lead[0], str) else ""
-    day_card = card("Hoy y mañana", lead_html
-                    + (f'<ul class="sess-l">{lines}</ul>' if lines else '<p class="muted">Sin sesiones registradas hoy.</p>')
-                    + f'<div class="shifts"><div><span class="s-d">Hoy</span>{shift(t)}</div><div><span class="s-d">Mañana</span>{shift(t + timedelta(days=1))}</div>'
-                      f'<div><span class="s-d">Pasado</span>{shift(t + timedelta(days=2))}</div></div>')
-    # V9.18: lo esencial arriba; el resto sigue completo dentro de «Ver todo el detalle»
-    old_hoy = old_today_blocks(result, ex)  # V9.39: lo que solo estaba en «Hoy» del panel antiguo
-    tab_hoy = (hero + alerts + week_card + '<div class="grid">' + normal_card + '<div class="col">' + feel_short + "</div></div>"
-               + '<details class="more"><summary>Ver todo el detalle</summary>' + glance + load_card + day_card + old_hoy + "</details>")
+    plan_card = card("Tu plan", lead_html
+                     + (f'<ul class="sess-l">{lines}</ul>' if lines else "")
+                     + week_plan_html(ex.get("plan")) if ex.get("plan") else
+                     lead_html + f'<div class="shifts"><div><span class="s-d">Hoy</span>{shift(t)}</div>'
+                     f'<div><span class="s-d">Mañana</span>{shift(t + timedelta(days=1))}</div><div><span class="s-d">Pasado</span>{shift(t + timedelta(days=2))}</div></div>',
+                     "hoy y los próximos días según tus turnos · orientativo, por reglas")
+    # V9.40: Hoy corto. Lo que antes iba en «Ver todo el detalle» está en su sitio: carga en «Tu semana», molestias en
+    # Recuperación, récords en Progreso, próxima sesión exigente en «Tu plan», «Esta noche» en el sueño y las señales en los modelos.
+    tab_hoy = (hero + alerts + week_card + '<div class="grid">' + normal_card + '<div class="col">' + feel_short + "</div></div>" + plan_card)
 
     # =================== RECUPERACIÓN
     hyb, pri = aa.get("readiness_hybrid") or {}, aa.get("personal_recovery_index") or {}
@@ -609,10 +597,6 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
     dt = ((ex.get("recovery_context") or {}).get("day_types") or {}).get("rows") or []
     dt_rows = "".join(f'<tr><th>{esc(r.get("label"))}</th><td>{num(r.get("score"))}</td><td>{num(r.get("hrv"))}</td><td>{num(r.get("sleep"), 1)}</td>'
                       f'<td>{num(r.get("rpe"), 1)}</td><td>{num(r.get("days"))}</td></tr>' for r in dt if isinstance(r, dict) and r.get("enough"))
-    shift_card = card("¿Cómo me afecta el turno?",
-                      ('<table class="tbl"><thead><tr><th></th><th>Recup.</th><th>HRV</th><th>Sueño h</th><th>RPE</th><th>días</th></tr></thead>'
-                       f'<tbody>{dt_rows}</tbody></table><p class="muted">Medias por tipo de día; solo tipos con días suficientes. Describe, no prueba causa.</p>')
-                      if dt_rows else '<p class="muted">Aún no hay días suficientes por turno.</p>')
     vals = bb.get("bodyBatteryValuesArray") or []
     bbp = _bb_points(vals)
     last_dt = _ms_local(bbp[-1][0]) if bbp else None
@@ -623,14 +607,6 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
     ptn_rows = "".join(
         f'<tr><th>{MES[int(r["month"][5:7]) - 1]} {r["month"][:4]}</th><td>{num(r["post"]["score"])}</td><td>{num(r["rest"]["score"])}</td>'
         f'<td>{num(r["post"]["rpe"], 1)}</td><td>{num(r["rest"]["rpe"], 1)}</td><td>{r["post"]["days_scored"]} / {r["post"]["sessions"]}</td></tr>' for r in ptn_months)
-    ptn_card = card("¿Cómo entreno tras el turno de noche?",
-                    (takeaway(f'Tras un TN tu recuperación media es <b>{num(ptn["score"])}</b> ({ptn["days"]} días; resto {num(ptn["rest_score"])}), '
-                              f'pero entrenas a RPE <b>{num(ptn["rpe"], 1)}</b> ({ptn["rpe_sessions"]} sesiones). Mejor sesiones suaves esos días.', "warn")
-                     if ptn and (ptn["score"] or 0) < (ptn["rest_score"] or 0) else "")
-                    + ('<table class="tbl"><thead><tr><th>Mes</th><th>Recup. post-TN</th><th>Recup. resto</th><th>RPE post-TN</th><th>RPE resto</th><th>días / ses.</th></tr></thead>'
-                       f'<tbody>{ptn_rows}</tbody></table><p class="muted">Recuperación oficial media (días con puntuación) y RPE medio de las sesiones con RPE de esos días; '
-                       'mes a mes para ver si el cambio funciona. Describe, no prueba causa.</p>' if ptn_rows else
-                       '<p class="muted">Aún no hay días post-TN con datos.</p>'))
     # V9.7: molestias por zona, cruzadas con las sesiones que cargan esa zona
     z_html = ""
     zsess = dsc.sessions_from(cf, result.get("sessions_28d") or [])
@@ -665,8 +641,23 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
         from .optional_blocks import failed
         failed("panel_v9:respiracion", exc)
         resp_card = ""
-    tab_rec = (resp_card.replace('<section class="card', '<section class="card old', 1) if resp_card else "") + ('<div class="grid">' + models + sleep + "</div>" + hrv + ptn_card + '<div class="grid">' + shift_card + energy + "</div>"
-               + zone_card)
+    models = models[:-len("</section>")] + signals_details(ex) + "</section>"
+    sleep = sleep[:-len("</section>")] + tonight_html(ex.get("tonight")) + "</section>"
+    shifts_card = card("¿Cómo me afectan los turnos?",
+                       (takeaway(f'Tras un TN tu recuperación media es <b>{num(ptn["score"])}</b> ({ptn["days"]} días; resto {num(ptn["rest_score"])}), '
+                                 f'pero entrenas a RPE <b>{num(ptn["rpe"], 1)}</b> ({ptn["rpe_sessions"]} sesiones). Mejor sesiones suaves esos días.', "warn")
+                        if ptn and (ptn["score"] or 0) < (ptn["rest_score"] or 0) else "")
+                       + (('<table class="tbl"><thead><tr><th></th><th>Recup.</th><th>HRV</th><th>Sueño h</th><th>RPE</th><th>días</th></tr></thead>'
+                           f'<tbody>{dt_rows}</tbody></table>') if dt_rows else '<p class="muted">Aún no hay días suficientes por turno.</p>')
+                       + (('<details class="det"><summary>Tras el turno de noche, mes a mes</summary><table class="tbl"><thead><tr><th>Mes</th><th>Recup. post-TN</th>'
+                           f'<th>Recup. resto</th><th>RPE post-TN</th><th>RPE resto</th><th>días / ses.</th></tr></thead><tbody>{ptn_rows}</tbody></table></details>')
+                          if ptn_rows else "")
+                       + '<p class="muted">Medias por tipo de día (recuperación oficial y RPE de las sesiones con RPE). Describe, no prueba causa.</p>',
+                       "recuperación, HRV, sueño y esfuerzo según el turno")
+    resp = resp_card.replace('<section class="card', '<section class="card old', 1) if resp_card else ""
+    resp_alert = any(x in resp for x in ("rs-alert", "tone-warn", "tone-bad"))  # arriba solo si está alterada
+    tab_rec = ((resp if resp_alert else "") + '<div class="grid">' + models + sleep + "</div>" + hrv + '<div class="grid">' + shifts_card + energy + "</div>"
+               + zone_card + ("" if resp_alert else resp))
 
     # =================== ENTRENOS
     wk_tk = ""
@@ -772,7 +763,10 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
         from .optional_blocks import failed
         failed("panel_v9:carreras", exc)
         runs = ""
-    tab_ent = train_load + heavy_card + adh_card + '<div class="grid">' + sessions + metcons + "</div>" + runs
+    if "Carreras</h2>" in runs:  # V9.40: el detalle de cada carrera, plegado dentro de la tarjeta de carrera
+        runs = runs.replace('</section><section class="card old"><h2>Carreras</h2>', '<details class="det"><summary>Detalle de cada carrera</summary>', 1)
+        runs = runs[:-len("</section>")] + "</details></section>"
+    tab_ent = train_load + (heavy_card if hv else "") + adh_card + '<div class="grid">' + sessions + metcons + "</div>" + runs
 
     # =================== PROGRESO
     # V8.19: récords con cargas reales (no estimadas) por repeticiones
@@ -784,6 +778,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
         rec_rows += (f'<div class="sk"><b>{esc(str(r["exercise"]).capitalize())}</b>'
                      f'<small>{_ses(r["sessions"])} · última {ddmm(r["last"])} · {r["prs_total"]} '
                      f'{"récord batido" if r["prs_total"] == 1 else "récords batidos"}</small><p>{cells} kg</p>{new}</div>')
+    rec_rows = fold_after(rec_rows, '<div class="sk">', 4, "Ver los demás levantamientos")  # V9.40: lo reciente arriba
     records_card = card("Mis récords",
                         (takeaway(f'<b>{n_new}</b> {"récord nuevo" if n_new == 1 else "récords nuevos"} en los últimos 7 días.', "ok") if n_new else "")
                         + (rec_rows + '<p class="muted">Carga real más alta levantada para cada número de repeticiones (barra, kg totales). '
@@ -808,6 +803,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
         mx_rows += (f'<p class="muted">{esc(str(m.get("name", "")).capitalize())} con repeticiones en reserva: 1RM ≈ <b>{num(m["e1rm_rir"], 1)} kg</b> '
                     f'({f.get("reps"):g}×{num(f.get("load"), 1)} con {num(f.get("rir"), 1)} en reserva, {ddmm(f.get("date"))})'
                     + (" · aproximado: con más de 2 en reserva la estimación es menos precisa" if f.get("approx") else "") + "</p>")
+    mx_rows = fold_after(mx_rows, '<div class="mx1">', 4, "Ver los demás ejercicios")
     maxes = card("¿Me estoy haciendo más fuerte?", (mx_rows or '<p class="muted">Aún no hay series suficientes.</p>')
                  + (f'<details><summary>Cargas orientativas para la próxima sesión</summary><ul class="obs">{sg_rows}</ul>'
                     '<p class="muted">Para dejar 2 repeticiones en reserva, con tu 1RM estimado de las últimas 6 semanas. '
@@ -832,6 +828,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
         f'<li><b>{esc(str(x["name"]).capitalize())}</b> (mejor single {num(x["base"], 1)} kg): técnica {num(x["loads"]["tecnica"], 1)} · '
         f'series de 3 {num(x["loads"]["x3"], 1)} · de 2 {num(x["loads"]["x2"], 1)} · singles {num(x["loads"]["x1"], 1)} kg</li>'
         for x in sug.get("olympic") or [] if isinstance(x, dict))
+    ol_rows = fold_after(ol_rows, '<div class="mx1">', 4, "Ver los demás levantamientos olímpicos")
     olympic = card("¿Cómo van mis levantamientos olímpicos?",
                    (ol_rows + '<p class="muted">Carga real más alta de cada sesión (sin estimar el 1RM: en los olímpicos manda la técnica). '
                     'Los complejos se comparan solo consigo mismos.</p>'
@@ -928,12 +925,6 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                     'repeticiones × carga. Sin máquinas ni peso corporal. En los WOD solo cuentan los kg apuntados en la hoja.</p>')
                    if k_rows else '<p class="muted">Aún no hay semanas con entrenos.</p>', "kg con peso libre por semana")
     fis = [w for w in rd.get("weeks") or [] if w.get("fc_reposo") is not None or w.get("vfc_ms") is not None]
-    heart_card = card("¿Mejora mi forma aeróbica y mi recuperación?",
-                      line_chart(fis, [("fc_reposo", "FC en reposo (ppm)", "s2")], h=150, w=420)
-                      + line_chart(fis, [("vfc_ms", "VFC nocturna (ms)", "s1")], h=150, w=420)
-                      + '<p class="muted">Medias semanales de Garmin. Una FC en reposo más baja y una VFC más alta suelen acompañar a una '
-                        'mejor forma aeróbica, pero también cambian con el sueño, los turnos y el estrés. Para saberlo de verdad, repite una prueba aeróbica de referencia.</p>',
-                      "media por semana")
     pj = rd.get("projection") or {}
     st_txt = {"sin_intento": ("sin intento nuevo", ""), "por_delante": ("por delante", "up"), "en_linea": ("según lo previsto", "up"),
               "por_detras": ("por detrás", "down")}
@@ -949,7 +940,15 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                       f'{ddmm(pj.get("target_date"))}); el progreso se frena con el tiempo. Es una estimación, no una medición: '
                       'el estado compara tu mejor single nuevo con lo previsto para hoy.</p>') if p_rows else
                      '<p class="muted">Sin proyección guardada.</p>', "mejor single real frente a la curva probable")
-    tab_rend = cmp_card + '<div class="grid">' + kg_card + heart_card + "</div>" + proj_card
+    lt = longterm_card(root, today)
+    if fis:  # V9.40: HRV y FC mes a mes y semana a semana, en una tarjeta
+        lt = (lt[:-len("</section>")] + '<details class="det"><summary>Semana a semana</summary>'
+              + line_chart(fis, [("fc_reposo", "FC en reposo (ppm)", "s2")], h=150, w=420)
+              + line_chart(fis, [("vfc_ms", "VFC nocturna (ms)", "s1")], h=150, w=420)
+              + '<p class="muted">Medias semanales de Garmin. Una FC en reposo más baja y una VFC más alta suelen acompañar a una mejor forma '
+                'aeróbica, pero también cambian con el sueño, los turnos y el estrés.</p></details></section>')
+    tab_pro = (cmp_card + records_card + '<div class="grid">' + maxes + tests + "</div>" + olympic + proj_card + kg_card + lt + gp_card
+               + '<div class="grid">' + skills + weight + "</div>" + wbc)
 
     # =================== montaje
     cert_ok = ready.get("status") == "ready"
@@ -958,7 +957,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
             f'<span class="chip">actualizado {hhmm(ready.get("verified_at") or result.get("generated_at"))}</span></div></header>')
     tab_sis = system_tab(root, result, ex, ready)
     tabs = [("hoy", "Hoy", tab_hoy), ("recuperacion", "Recuperación", tab_rec), ("entrenos", "Entrenos", tab_ent), ("progreso", "Progreso", tab_pro),
-            ("rendimiento", "Rendim.", tab_rend), ("sistema", "Sistema", tab_sis)]
+            ("sistema", "Sistema", tab_sis)]
     nav = '<nav class="tabs" role="tablist">' + "".join(
         f'<a role="tab" href="#{k}" data-t="{k}">{esc(n)}</a>' for k, n, _ in tabs) + "</nav>"
     panes = "".join(f'<div class="pane" id="p-{k}" data-p="{k}">{body}</div>' for k, _, body in tabs)
@@ -996,7 +995,7 @@ def hr_curve(e: dict | None, w: int = 600, h: int = 130) -> str:
         if bottom >= hi or top <= lo:
             continue
         y1, y2 = Y(min(top, hi)), Y(max(bottom, lo))
-        g += f'<rect class="hz hz{i + 1}" x="{L}" y="{y1:.1f}" width="{w - L - R}" height="{max(0, y2 - y1):.1f}"/>'
+        g += f'<rect class="hzb hzb{i + 1}" x="{L}" y="{y1:.1f}" width="{w - L - R}" height="{max(0, y2 - y1):.1f}"/>'
     for v in (lo + 5, (lo + hi) / 2, hi - 5):
         g += f'<text class="tick" x="{L - 4}" y="{Y(v) + 4:.1f}" text-anchor="end">{num(v)}</text>'
     line = " ".join(f"{X(p[0]):.1f},{Y(p[1]):.1f}" for p in pts)
@@ -1008,26 +1007,83 @@ def hr_curve(e: dict | None, w: int = 600, h: int = 130) -> str:
 
 
 
-def old_today_blocks(result: dict, ex: dict) -> str:
-    """V9.39: señales a favor y en contra, cambios desde el día anterior, consejo para esta noche y plan de 7 días."""
-    from .dashboard import _changes_html, _plan_html, _signals_html, _tonight_html
-    from .optional_blocks import failed
-    out = []
+
+def fold_after(rows: str, marker: str, n: int, label: str) -> str:
+    """V9.40: deja a la vista los ``n`` primeros bloques que empiezan por ``marker`` y pliega el resto."""
+    parts = rows.split(marker)
+    if len(parts) - 1 <= n + 1:
+        return rows
+    head = parts[0] + "".join(marker + x for x in parts[1:n + 1])
+    rest = "".join(marker + x for x in parts[n + 1:])
+    return f'{head}<details class="det"><summary>{esc(label)} ({len(parts) - 1 - n})</summary>{rest}</details>'
+
+
+def vs_yesterday(ex: dict, result: dict, today: str) -> str:
+    """V9.40: diferencia frente a ayer en una línea (antes, tarjeta «Cambios recientes»)."""
+    c = ex.get("changes") or {}
+    chips = []
     try:
         from .brief import official_change
-        ch = ex.get("changes") or {}
-        official = ((ch["official_from"], ch["official_to"]) if ch.get("official_from") is not None and ch.get("official_to") is not None
-                    else official_change(result.get("trend_28d") or [], result.get("date") or ""))
-        out.append(_changes_html(ex.get("changes"), official, result.get("trend_28d") or []))
-    except Exception as exc:  # noqa: BLE001 — opcional
-        failed("panel_v9:cambios", exc)
-    for name, fn, arg in (("senales", _signals_html, ex.get("signals")), ("esta_noche", _tonight_html, ex.get("tonight")),
-                          ("plan", _plan_html, ex.get("plan"))):
-        try:  # las puntuaciones de los modelos ya están en «¿Qué dicen los modelos?»: se quitan de las señales
-            out.append(re.sub(r'<div class="sg-models">.*?</div></div>', "", fn(arg), count=1, flags=re.S))
-        except Exception as exc:  # noqa: BLE001 — opcional
-            failed(f"panel_v9:{name}", exc)
-    return "".join(x.replace('<section class="card', '<section class="card old', 1) for x in out if x)
+        off = ((c["official_from"], c["official_to"]) if c.get("official_from") is not None and c.get("official_to") is not None
+               else official_change(result.get("trend_28d") or [], today))
+    except Exception:  # noqa: BLE001 — sin la oficial de ayer, solo los indicadores
+        from .optional_blocks import failed
+        failed("panel_v9:frente_a_ayer", RuntimeError("sin recuperación de ayer"))
+        off = None
+    if off and _fnum(off[0]) is not None and _fnum(off[1]) is not None:
+        d = off[1] - off[0]
+        chips.append(("Recuperación", f"{d:+.0f}".replace("-", "−"), d >= 0))
+    for it in c.get("items") or [] if c.get("available") else []:
+        if not isinstance(it, dict):
+            continue
+        d = it.get("delta") if it.get("delta") is not None else (it.get("to") or 0) - (it.get("from") or 0)
+        dec = it.get("dec") or 0
+        chips.append((it.get("label") or "", f"{d:+.{dec}f}".replace(".", ",").replace("-", "−") + (it.get("unit") or ""), bool(it.get("favorable"))))
+    if not chips:
+        return ""
+    label = c.get("compare_label") or "ayer"
+    return (f'<p class="yday"><span class="yday-l">Frente a {esc(label)}:</span>'
+            + "".join(f'<span class="yc {"ok" if ok else "bad"}">{esc(n)} {esc(v)}</span>' for n, v, ok in chips) + "</p>")
+
+
+def week_plan_html(plan: list | None) -> str:
+    """V9.40: los próximos 7 días en una tira compacta (tipo de sesión y turno)."""
+    kind = {"hard": ("Exigente", "bad"), "moderate": ("Moderada", "warn"), "light": ("Suave", "s1"), "rest": ("Descanso", "ok")}
+    sh = {"free": "libre", "post-TN": "tras TN", "unknown": "—", "MT": "MT", "TN": "TN", "M": "M"}
+    rows = ""
+    for r in plan or []:
+        if not isinstance(r, dict) or r.get("kind") not in kind:
+            continue
+        k, cls = kind[r["kind"]]
+        rows += (f'<li><span class="pl-d">{esc(r.get("dow"))}<b>{esc(str(r.get("date", ""))[8:10])}</b></span>'
+                 f'<span class="pl-k {cls}">{k}</span><span class="pl-s">{esc(sh.get(r.get("shift"), r.get("shift") or ""))}</span>'
+                 f'<span class="pl-w">{esc(r.get("why") or "")}</span></li>')
+    return f'<ul class="plan7">{rows}</ul>' if rows else ""
+
+
+def signals_details(ex: dict) -> str:
+    """V9.40: las señales a favor y en contra, plegadas dentro de «¿Qué dicen los modelos?» (sin repetir las puntuaciones)."""
+    sg = ex.get("signals")
+    if not isinstance(sg, dict) or not sg.get("show") or not (sg.get("favorable") or sg.get("restrictive")):
+        return ""
+    col = lambda title, items, cls: (f'<div class="sg-col {cls}"><h3>{title}</h3><ul class="obs">'  # noqa: E731
+                                     + "".join(f"<li>{esc(x)}</li>" for x in items) + "</ul></div>") if items else ""
+    return ('<details class="det"><summary>Por qué no coinciden</summary><div class="sgx">'
+            + col("A favor", sg.get("favorable") or [], "fav") + col("En contra", sg.get("restrictive") or [], "res") + "</div>"
+            + (f'<p class="tk">{esc(sg["advice"])}</p>' if sg.get("advice") else "")
+            + (f'<p class="muted">{esc(sg["why"])}</p>' if sg.get("why") else "") + "</details>")
+
+
+def tonight_html(t: dict | None) -> str:
+    """V9.40: «Esta noche» dentro de la tarjeta de sueño (antes, tarjeta aparte en Hoy)."""
+    n = (t or {}).get("need") if isinstance(t, dict) else None
+    if not isinstance(n, dict) or _fnum(n.get("need_tonight_h")) is None:
+        return ""
+    f = lambda v: num(v, 1)  # noqa: E731
+    return ('<h3>Esta noche</h3>'
+            f'<p class="tonight">Necesitas unas <b>{f(n["need_tonight_h"])} h</b> · deuda de 3 noches {f(n.get("debt_3n_h"))} h, de 7 noches {f(n.get("debt_7n_h"))} h.</p>'
+            + (f'<p class="muted">{esc(t["tip"])}</p>' if t.get("tip") else "")
+            + '<p class="muted">Estimación heurística sin validar (base 7,5 h + carga de ayer + deuda reciente − siestas).</p>')
 
 
 def system_tab(root: Path, result: dict, ex: dict, ready: dict) -> str:
@@ -1062,7 +1118,12 @@ def system_tab(root: Path, result: dict, ex: dict, ready: dict) -> str:
     out += [models, quality]
     for name, fn, arg in (("dias", _days_html, ex.get("days")), ("historico", _history_html, ex.get("history"))):
         try:
-            out.append(fn(arg))
+            h = fn(arg)
+            if name == "historico" and '<ul class="clean hist">' in h:  # V9.40: la lista larga, plegada
+                n = h.count("<li>")
+                h = h.replace('<ul class="clean hist">', f'<details class="det"><summary>Ver los {n} informes</summary><ul class="clean hist">', 1)
+                h = h.replace("</ul></section>", "</ul></details></section>", 1)
+            out.append(h)
         except Exception as exc:  # noqa: BLE001 — opcional
             failed(f"panel_v9:sistema_{name}", exc)
     return "".join(x.replace('<section class="card"', '<section class="card old"', 1) for x in out if x)
@@ -1263,7 +1324,7 @@ border-radius:16px;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tx-v{text-align:right;font-size:20px;font-weight:720;font-variant-numeric:tabular-nums}.tx-v small{font-size:12px;font-weight:400;color:var(--text-3)}
 .spk-b{fill:var(--s1);opacity:.14}.spk-l{fill:none;stroke:var(--s1);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .spk-d{fill:var(--s1);stroke:var(--surface);stroke-width:1.5}.spk.empty{display:block;width:110px;height:34px}
-.hrc{margin:4px 0 2px}.hz{opacity:.13}.hz1{fill:var(--s1)}.hz2{fill:var(--ok)}.hz3{fill:var(--warn)}.hz4{fill:var(--s4)}.hz5{fill:var(--bad)}.old .chg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.old .chg-card{background:var(--surface-2);border-radius:12px;padding:10px 12px;min-width:0}.old .chg-top{display:flex;justify-content:space-between;font-size:12px;color:var(--text-2)}.old .chg-ar{font-style:normal;font-weight:800}.old .chg-card.pos .chg-ar,.old .chg-card.pos .chg-chip{color:var(--ok)}.old .chg-card.neg .chg-ar,.old .chg-card.neg .chg-chip{color:var(--bad)}.old .chg-val b{font-size:22px;font-weight:750}.old .chg-val small{font-size:12px;color:var(--text-3);margin-left:3px}.old .chg-bot{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;font-weight:700}.old .chg-sp{width:64px;height:22px;flex:none}.old .chg-card.pos .chg-sp{stroke:var(--ok);fill:var(--ok)}.old .chg-card.neg .chg-sp{stroke:var(--bad);fill:var(--bad)}.old .chg-sp path{fill:none}.old .chg-note{font-size:12px;color:var(--text-2)}.old .sg-models{display:flex;gap:8px;margin:6px 0 10px}.old .sg-m{flex:1;background:var(--surface-2);border-radius:12px;padding:8px 10px}.old .sg-m b{display:block;font-size:22px}.old .sg-m span{font-size:12px;color:var(--text-2)}.old .sg-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.old .sg-col.fav h3{color:var(--ok)}.old .sg-col.res h3{color:var(--bad)}.old .sg-adv{font-size:14px;margin:10px 0 4px}.old .big{font-size:34px;font-weight:800;margin:4px 0}.old .big small{font-size:14px;color:var(--text-2)}.old ul.parts li{display:flex;justify-content:space-between}.old .tip-line{font-size:13px;background:var(--surface-2);border-radius:10px;padding:8px 10px}.old ol.plan{list-style:none;margin:0;padding:0}.old ol.plan li{display:grid;grid-template-columns:3em 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.old .pd{text-align:center;color:var(--text-3);font-size:11px;line-height:1.2}.old .pd b{font-size:17px;color:var(--text)}.old .why{color:var(--text-3);font-size:12px}.old .k-hard b:first-child{color:var(--bad)}.old .k-mod b:first-child{color:var(--warn)}.old .k-light b:first-child{color:var(--s1)}.old .k-rest b:first-child{color:var(--ok)}th small.role{display:block;font-size:11px;color:var(--text-3);font-weight:400}.old .h2sub{margin:0 0 10px;color:var(--text-2);font-size:13px}.old .scroll{overflow-x:auto}.old table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.old th,.old td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}.old .num{text-align:right}.old .tile{background:var(--surface-2);border-radius:12px;padding:10px 12px;margin:6px 0}.old .tile .value{font-size:26px;font-weight:800}.old .tile .value small{font-size:13px;font-weight:500;color:var(--text-2);margin-left:4px}.old .delta{font-size:12px;color:var(--text-2)}.old ul.clean{list-style:none;margin:0;padding:0}.old ul.clean li{padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}.old a{color:var(--s1)}.old .rs-chip{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--surface-2);font-size:12px;margin:2px 4px 2px 0}.old .rs-alert{color:var(--warn);font-size:13px}.old .steps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0}.old .steps li{background:var(--surface-2);border-radius:8px;padding:4px 8px;font-size:12px}.old .rn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}.old .lf{background:var(--surface-2);border-radius:12px;padding:10px 12px}.old .lf-title{font-weight:700}.old .pg-note{font-size:12px;color:var(--text-3)}
+.hrc{margin:4px 0 2px}.hzb{opacity:.13}.hzb1{fill:var(--s1)}.hzb2{fill:var(--ok)}.hzb3{fill:var(--warn)}.hzb4{fill:var(--s4)}.hzb5{fill:var(--bad)}.old .chg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.old .chg-card{background:var(--surface-2);border-radius:12px;padding:10px 12px;min-width:0}.old .chg-top{display:flex;justify-content:space-between;font-size:12px;color:var(--text-2)}.old .chg-ar{font-style:normal;font-weight:800}.old .chg-card.pos .chg-ar,.old .chg-card.pos .chg-chip{color:var(--ok)}.old .chg-card.neg .chg-ar,.old .chg-card.neg .chg-chip{color:var(--bad)}.old .chg-val b{font-size:22px;font-weight:750}.old .chg-val small{font-size:12px;color:var(--text-3);margin-left:3px}.old .chg-bot{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;font-weight:700}.old .chg-sp{width:64px;height:22px;flex:none}.old .chg-card.pos .chg-sp{stroke:var(--ok);fill:var(--ok)}.old .chg-card.neg .chg-sp{stroke:var(--bad);fill:var(--bad)}.old .chg-sp path{fill:none}.old .chg-note{font-size:12px;color:var(--text-2)}.old .sg-models{display:flex;gap:8px;margin:6px 0 10px}.old .sg-m{flex:1;background:var(--surface-2);border-radius:12px;padding:8px 10px}.old .sg-m b{display:block;font-size:22px}.old .sg-m span{font-size:12px;color:var(--text-2)}.old .sg-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.old .sg-col.fav h3{color:var(--ok)}.old .sg-col.res h3{color:var(--bad)}.old .sg-adv{font-size:14px;margin:10px 0 4px}.old .big{font-size:34px;font-weight:800;margin:4px 0}.old .big small{font-size:14px;color:var(--text-2)}.old ul.parts li{display:flex;justify-content:space-between}.old .tip-line{font-size:13px;background:var(--surface-2);border-radius:10px;padding:8px 10px}.old ol.plan{list-style:none;margin:0;padding:0}.old ol.plan li{display:grid;grid-template-columns:3em 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.old .pd{text-align:center;color:var(--text-3);font-size:11px;line-height:1.2}.old .pd b{font-size:17px;color:var(--text)}.old .why{color:var(--text-3);font-size:12px}.old .k-hard b:first-child{color:var(--bad)}.old .k-mod b:first-child{color:var(--warn)}.old .k-light b:first-child{color:var(--s1)}.old .k-rest b:first-child{color:var(--ok)}.yday{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:12px}.yday-l{color:var(--text-3)}.yc{padding:3px 9px;border-radius:999px;font-weight:650;background:var(--surface-2)}.yc.ok{color:var(--ok);background:var(--ok-w)}.yc.bad{color:var(--bad);background:var(--bad-w)}.plan7{list-style:none;margin:0;padding:0}.plan7 li{display:grid;grid-template-columns:2.6em 6.2em 3.6em 1fr;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13px}.plan7 li:first-child{border-top:0}.pl-d{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--text-3);line-height:1.1;text-transform:capitalize}.pl-d b{font-size:16px;color:var(--text)}.pl-k{font-weight:700;font-size:12px;padding:3px 8px;border-radius:999px;text-align:center}.pl-k.ok{background:var(--ok-w);color:var(--ok)}.pl-k.warn{background:var(--warn-w);color:var(--warn)}.pl-k.bad{background:var(--bad-w);color:var(--bad)}.pl-k.s1{background:color-mix(in srgb,var(--s1) 14%,transparent);color:var(--s1)}.pl-s{font-size:12px;font-weight:650;color:var(--text-2)}.pl-w{font-size:12px;color:var(--text-3)}.sgx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:8px}.sg-col.fav h3{color:var(--ok)}.sg-col.res h3{color:var(--bad)}.tonight{font-size:14px;margin:4px 0}@media (max-width:480px){.plan7 li{grid-template-columns:2.4em 5.8em 1fr}.pl-w{grid-column:2/-1}}.old .rs-svg{width:100%;height:auto;display:block;margin:8px 0}.old .rs-band{fill:var(--s1);opacity:.14}.old .rs-med{stroke:var(--text-3);stroke-dasharray:4 4;stroke-width:1}.old .rs-line,.old .pg-line{fill:none;stroke:var(--s1);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.old .rs-dot{fill:var(--s1)}.old .rs-hot{fill:var(--s4)}.old .rs-last{stroke:var(--surface);stroke-width:2}.old .rs-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}th small.role{display:block;font-size:11px;color:var(--text-3);font-weight:400}.old .h2sub{margin:0 0 10px;color:var(--text-2);font-size:13px}.old .scroll{overflow-x:auto}.old table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.old th,.old td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}.old .num{text-align:right}.old .tile{background:var(--surface-2);border-radius:12px;padding:10px 12px;margin:6px 0}.old .tile .value{font-size:26px;font-weight:800}.old .tile .value small{font-size:13px;font-weight:500;color:var(--text-2);margin-left:4px}.old .delta{font-size:12px;color:var(--text-2)}.old ul.clean{list-style:none;margin:0;padding:0}.old ul.clean li{padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}.old a{color:var(--s1)}.old .rs-chip{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--surface-2);font-size:12px;margin:2px 4px 2px 0}.old .rs-alert{color:var(--warn);font-size:13px}.old .steps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0}.old .steps li{background:var(--surface-2);border-radius:8px;padding:4px 8px;font-size:12px}.old .rn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}.old .lf{background:var(--surface-2);border-radius:12px;padding:10px 12px}.old .lf-title{font-weight:700}.old .pg-note{font-size:12px;color:var(--text-3)}
 .feel{display:flex;align-items:center;justify-content:space-between;gap:12px}summary.feel{cursor:pointer;list-style:none}summary.feel::-webkit-details-marker{display:none}.feel-x[open] summary.feel{margin-bottom:8px}.feel h2{margin:0 0 4px}.feel .muted{margin:0}
 .feel .wb-v{font-size:28px;font-weight:800}.det{margin-top:10px}.det summary,.more>summary{cursor:pointer;color:var(--s1);font-weight:600}
 .more{margin:4px 0 0}.more>summary{display:block;text-align:center;padding:12px;border-radius:14px;background:var(--surface);border:1px solid var(--line);margin-bottom:14px}
