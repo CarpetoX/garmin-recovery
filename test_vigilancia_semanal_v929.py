@@ -128,7 +128,7 @@ class SurveyValidation(unittest.TestCase):
                   {"id": "v3", "label": "v3", "next_survey": {"rho": 0.3, "ci90": [0.0, 0.6], "n": 30}}]
         v = backtest.survey_verdict(models, (20, 30))
         self.assertIn("ningún modelo anticipa", v)
-        self.assertIn("20 de 30 encuestas son de después de entrenar", v)
+        self.assertIn("20 de 30 son de después", v)  # V9.52: texto nuevo
 
     def test_accumulating_and_clear(self):
         few = [{"id": "v2", "label": "v2", "next_survey": {"rho": -0.4, "ci90": [-0.7, -0.1], "n": 8}}]
