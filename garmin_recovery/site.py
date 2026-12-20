@@ -351,5 +351,10 @@ def build_site(root: str | Path = ".", out: str | Path = "_site", history: bool 
         (out / "informe_completo.html").write_text(html_full, encoding="utf-8")
     if visual_html:
         (out / "informe_visual.html").write_text(visual_html, encoding="utf-8")
+    try:  # V9.38: informe de la noche (texto de Claude + gráficas); sin texto de hoy, solo las gráficas
+        from .informe_noche import build as build_night
+        (out / "informe_noche.html").write_text(build_night(root), encoding="utf-8")
+    except Exception as exc:  # noqa: BLE001 — opcional
+        optional_blocks.failed("web:informe_noche", exc)
     return {"out": str(out), "history": len(extras["history"]), "date": result["date"],
             "generated_at": result.get("generated_at")}

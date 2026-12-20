@@ -161,7 +161,9 @@ def actions(root: Path, result: dict, now: datetime, rpe_pending: bool = False) 
         failed("aviso:botones_encuesta", exc)
         survey_today = False
     out.append(view("Panel", SITE_URL) if survey_today else view("Encuesta", REGISTRO_URL + "#encuesta"))
-    out.append(view("Informe", SITE_URL + "informe_completo.html"))
+    night = now.hour >= 22 or str(_read(root / "report_ready.json").get("cycle_id") or "").endswith("-2245")
+    out.append(view("Informe noche", SITE_URL + "informe_noche.html") if night
+               else view("Informe", SITE_URL + "informe_completo.html"))  # V9.38
     return out
 
 

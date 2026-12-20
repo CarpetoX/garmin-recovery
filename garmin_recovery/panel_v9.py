@@ -942,7 +942,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
     nav = '<nav class="tabs" role="tablist">' + "".join(
         f'<a role="tab" href="#{k}" data-t="{k}">{esc(n)}</a>' for k, n, _ in tabs) + "</nav>"
     panes = "".join(f'<div class="pane" id="p-{k}" data-p="{k}">{body}</div>' for k, _, body in tabs)
-    foot = ('<footer class="trace"><p><a href="informe_visual.html">Informe visual</a> · <a href="informe_completo.html">Informe completo</a> · '
+    foot = ('<footer class="trace"><p><a href="informe_noche.html">Informe de la noche</a> · <a href="informe_visual.html">Informe visual</a> · <a href="informe_completo.html">Informe completo</a> · '
             '<a href="panel_completo.html">Panel completo y sistema</a></p>'
             f'<p>Ciclo {esc(ready.get("cycle_id") or "—")} · comparaciones con tu propia serie de 28 días · no es un diagnóstico médico.</p></footer>')
     body = head + nav + panes + foot

@@ -4,7 +4,7 @@ Estas son las instrucciones que sigue la tarea programada «Informe Garmin Recov
 
 ## Reglas
 
-- Solo lectura: no modifiques archivos ni hagas commits. Responde en español.
+- Solo puedes crear o modificar `app/analisis_ia.md` y, en el cierre nocturno, `app/informe_noche.md`; no toques ningún otro archivo. Responde en español.
 - Usa únicamente cifras presentes en los archivos; nunca inventes ni extrapoles. Si falta un dato, dilo.
 - La decisión del día es `app/readiness_v3.json → decision` (`zone`, `guidance`, `registry`, `divergence`): la más conservadora entre v2 oficial y v3, que el híbrido puede bajar un nivel (nunca impone un rojo él solo, V8.19). Nunca uses `readiness.guidance` como decisión.
 - Si `readiness.state` es `pending` o el sueño no está confirmado (`morning_sleep_status.json`), dilo y no autorices intensidad alta.
@@ -104,3 +104,17 @@ Orientación: <una frase: qué conviene hoy y por qué, teniendo en cuenta el tu
 ```
 
 Lenguaje llano; di «oficial» y «experimental» (no v2/v3); solo cifras presentes en los datos; sin causas ni comparaciones porcentuales entre semanas sin cobertura completa; sin diagnóstico. Si falta un dato, omite esa línea. La pestaña Hoy de la app muestra este bloque como «Resumen de hoy · Claude» (y solo usa el resumen por reglas si no hay uno del ciclo vigente). Después va el resto del análisis (qué explica la puntuación, carga reciente, 3 prioridades, plan de 7 días; máx. 300 palabras en total).
+
+
+## Informe de la noche en el panel (V9.38)
+
+En el cierre nocturno (23:10), además del informe en la sesión, guarda el **informe completo** en `app/informe_noche.md`. El panel lo publica en https://carpetox.github.io/garmin-recovery/informe_noche.html con gráficas en color hechas con tus datos (el aviso del móvil de la noche lleva el botón «Informe noche»).
+
+- **Primera línea, exactamente:** `<!-- cycle_id: <cycle_id del bloque routine-fire-payload> -->`. Si el `cycle_id` no es de hoy, la página no muestra el texto.
+- **Contenido:** el mismo informe que redactas en la sesión, con las mismas reglas y la sección «Criterio», salvo la cabecera de certificación, que la página ya muestra. Markdown sencillo: títulos `##`, párrafos, listas, tablas y negrita.
+- **Gráficas:** en lugar de las gráficas de texto, pon en su propia línea la marca de la gráfica donde quieras que aparezca, y justo debajo su lectura (2–3 líneas). La página mete esa lectura dentro de la tarjeta de la gráfica. Marcas disponibles:
+  `<!-- grafica:recuperacion -->` (oficial e híbrido, 28 días) · `<!-- grafica:vfc -->` (VFC por noche frente a tu rango, 14 días) · `<!-- grafica:fc -->` (FC en reposo y nocturna, 28 días) · `<!-- grafica:sueno -->` (horas de sueño, 14 noches) · `<!-- grafica:carga -->` (sRPE diario, 14 días) · `<!-- grafica:calendario -->` (mapa de 28 días con carga, descansos y turnos) · `<!-- grafica:semanas -->` (sRPE semanal, 6 semanas) · `<!-- grafica:progreso -->` (1RM estimado de los levantamientos recientes) · `<!-- grafica:patrones -->` (repeticiones por patrón, fuerza y WOD, con la relación tirón/empuje).
+  Las que no cites salen al final, en «Más gráficas».
+- **Publicar:** en el mismo commit que el análisis:
+  `git pull --rebase origin main && git add app/analisis_ia.md app/informe_noche.md && git commit -m "analisis IA <cycle_id>" && git push origin HEAD:main`
+  Si el push falla, no reintentes más de una vez y dilo en la sesión. En la sesión, enlaza la página.
