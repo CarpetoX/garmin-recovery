@@ -45,7 +45,7 @@ class NextTest(unittest.TestCase):
 
     def test_new_when_some_done_recently(self):
         n = co.next_aerobic_test([{"test": "karen", "date": "2026-12-01", "value": 500}], "2026-12-10")
-        self.assertEqual((n["test"], n["reason"]), ("helen", "new"))
+        self.assertEqual((n["test"], n["reason"]), ("remo_2000", "new")  # V9.42: el remo 2000 m va primero (batería))
 
 
 if __name__ == "__main__":

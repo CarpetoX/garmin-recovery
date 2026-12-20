@@ -760,7 +760,7 @@ $('sGuardar').addEventListener('click',async()=>{
 });
 
 // V9.30: tests de referencia
-const TESTS={"fran":["Fran","s"],"grace":["Grace","s"],"helen":["Helen","s"],"remo_500":["Remo 500 m","s"],"dominadas_max":["Dominadas estrictas","reps"],"sentadilla_3rm":["Sentadilla trasera 3RM","kg"],"peso_muerto_3rm":["Peso muerto 3RM","kg"],"banca_3rm":["Press banca 3RM","kg"],"cindy":["Cindy","reps"],"jackie":["Jackie","s"],"karen":["Karen","s"],"remo_2000":["Remo 2000 m","s"]};
+const TESTS={"sentadilla_3rm":["Batería · Sentadilla trasera 3RM","kg"],"peso_muerto_3rm":["Batería · Peso muerto 3RM","kg"],"squat_snatch_1rm":["Batería · Squat snatch 1RM","kg"],"squat_clean_1rm":["Batería · Squat clean 1RM","kg"],"dominadas_max":["Batería · Dominadas estrictas","reps"],"hspu_max":["Batería · HSPU, máximo seguido","reps"],"remo_2000":["Batería · Remo 2000 m","s"],"fran":["Batería · Fran","s"],"grace":["Grace","s"],"helen":["Helen","s"],"remo_500":["Remo 500 m","s"],"banca_3rm":["Press banca 3RM","kg"],"cindy":["Cindy","reps"],"jackie":["Jackie","s"],"karen":["Karen","s"]};
 $('tTest').innerHTML=Object.entries(TESTS).map(([k,[n]])=>`<option value="${k}">${esc(n)}</option>`).join('');
 function tUnit(){const u=TESTS[$('tTest').value][1];$('tValorLbl').textContent=u==='s'?'Tiempo (m:ss)':u==='kg'?'Carga (kg)':'Repeticiones';$('tValor').placeholder=u==='s'?'Ej.: 4:12':u==='kg'?'Ej.: 150':'Ej.: 18';$('tValor').inputMode=u==='s'?'text':'decimal'}
 $('tTest').addEventListener('change',tUnit);tUnit();

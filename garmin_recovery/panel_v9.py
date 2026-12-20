@@ -871,7 +871,14 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
         t_rows += (f'<div class="mx1"><div><b>{esc(r["name"])}</b><small>{esc(r["scaled"] or "Rx")} · {r["count"]} {"vez" if r["count"] == 1 else "veces"} · '
                    f'última {ddmm(r["last_date"])}{" · <em class=due>toca repetirlo</em>" if r["due"] else ""}</small></div><span></span>'
                    f'<div class="mx1-v">{esc(co.fmt_value(r["last"], r["unit"]))}{chg}</div></div>')
-    battery = "".join(f'<li><b>{esc(n)}</b> · {esc(d)}</li>' for n, _, _, d in co.TESTS.values())
+    bst = co.battery_status(t_entries, today)  # V9.42: la batería elegida, con su estado
+    st_lbl = {"pendiente": ("sin hacer", "na"), "hecho": ("hecho", "ok"), "toca": ("toca repetirlo", "warn")}
+    battery = "".join(f'<li><b>{esc(x["domain"])}</b> · {esc(x["name"])}: '
+                      + (f'{esc(co.fmt_value(x["last"], x["unit"]))} ({ddmm(x["date"])}) ' if x["last"] is not None else "")
+                      + f'<span class="pill {st_lbl[x["state"]][1]}">{st_lbl[x["state"]][0]}</span></li>' for x in bst)
+    plan = "".join(f'<li><b>{esc(d)}</b>: ' + " + ".join(esc(co.TESTS[k][0]) for k in ks) + "</li>" for d, ks in co.BATTERY_PLAN)
+    battery += ('</ul><h3>Semana de tests</h3><ul class="obs">' + plan + '</ul><ul class="obs">'
+                + "".join(f"<li>{esc(r)}</li>" for r in co.BATTERY_RULES))
     nxt_txt = ""
     if nxt:
         why = {"first": "Para saber si mejora tu forma aeróbica hace falta una primera referencia",
@@ -880,7 +887,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
         nxt_txt = takeaway(f'{why}: <b>{esc(nxt["name"])}</b> ({esc(nxt["desc"])}). Dime el resultado y lo comparo con el siguiente.', "")
     tests = card("¿Mejoro en las pruebas de referencia?",
                  nxt_txt + (t_rows or '<p class="hint">Aún no hay tests. Cada 6–8 semanas, haz uno o varios de esta batería y dímelo («test Fran 4:12») para comparar de verdad.</p>')
-                 + f'<details><summary>La batería de tests</summary><ul class="obs">{battery}</ul></details>',
+                 + f'<details><summary>Tu batería de tests ({sum(1 for x in bst if x["state"] != "pendiente")} de {len(bst)} hechos)</summary><ul class="obs">{battery}</ul></details>',
                  "lo único que demuestra progreso: repetir la misma prueba")
     gp = garmin_performance(ext)
     gp_card = card("¿Qué dice Garmin de mi forma física?",
