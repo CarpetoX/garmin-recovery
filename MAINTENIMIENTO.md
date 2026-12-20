@@ -314,8 +314,9 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
-## V9.55 — Dependencias menores
+## V9.55 — Dependencias menores y más datos para validar
 - PyYAML 6.0.4 (validación de workflows en la CI) y `actions/configure-pages` v6 en Pages, en lugar de las PR de Dependabot #181 y #176 (cerradas, igual que #185, ya cubierta por V9.51). Comprobado con la CI y con la publicación de Pages tras fusionar.
+- Aviso de la mañana: si aún no está la mini-encuesta al despertar, una línea «☀️ ¿Cómo te has levantado?» con cuántas mañanas van de las 15 que hacen falta para validar los modelos. En la página, junto a «Momento» de la encuesta, se explica que la de antes de entrenar es la que sirve para comprobar la puntuación.
 
 ## V9.54 — Pruebas de punta a punta de la lectura de Garmin
 - `test_lectura_garmin_v954.py` ejecuta `garmin_metrics.main` y `garmin_activity_metrics.main` como en el Sync (carpeta propia, token en el entorno) con una API simulada que devuelve respuestas con la forma de las reales: escribe todos los JSON, una llamada opcional que falla no tumba la descarga, la segunda pasada es incremental y no pisa el token renovado en el job, el token queda con permisos 600 y un fallo de inicio de sesión deja el estado «error» sin archivos a medias.

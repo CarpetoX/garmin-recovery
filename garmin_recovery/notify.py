@@ -129,6 +129,14 @@ def build_message(root: Path, now: datetime | None = None, max_age_min: float = 
         unclassified = []
     if unclassified:
         body += "\n❓ ¿Cómo cuento " + ", ".join(x["movimiento"] for x in unclassified[:3]) + "? Clasifícalo en la página (Análisis)."
+    try:  # V9.55: por la mañana, recordar la mini-encuesta con cuántas mañanas faltan para validar los modelos
+        line = morning_line(root, result, now)
+    except Exception as exc:  # noqa: BLE001 — opcional
+        from .optional_blocks import failed
+        failed("aviso:linea_manana", exc)
+        line = None
+    if line:
+        body += "\n" + line
     return {"title": "Informe nuevo · " + now.strftime("%H:%M"), "message": body,
             "priority": priority, "tags": [tag], "click": SITE_URL + "informe_completo.html",
             "actions": actions(root, result, now, bool(pend))}
@@ -146,6 +154,22 @@ def deload_tip(root: Path, result: dict) -> str | None:
                      else "varios días en ámbar o rojo" if m.startswith("decisión") else
                      "molestia nueva (" + ", ".join(n["zona"] for n in d["molestias_nuevas"]) + ")")
     return "⚠️ Se cumplen tus criterios para valorar adelantar la descarga: " + "; ".join(kinds) + "."
+
+
+def morning_line(root: Path, result: dict, now: datetime) -> str | None:
+    """V9.55: antes de las 12, si no hay mini-encuesta al despertar, una línea con el progreso de la validación."""
+    if now.hour >= 12:
+        return None
+    from . import sensations
+    today = result.get("date") or now.date().isoformat()
+    if today in sensations.morning_by_date(sensations.load(root)):
+        return None
+    mv = result.get("model_validation") or {}
+    n = max((((m.get("morning_survey") or {}).get("n") or m.get("n_morning") or 0)
+             for m in mv.get("models") or [] if m.get("id") != "decision"), default=0)
+    need = 15
+    tail = f" ({n} de {need} mañanas para saber qué modelo acierta contigo)" if n < need else ""
+    return "☀️ ¿Cómo te has levantado? 3 preguntas en «Al despertar»" + tail + "."
 
 
 def actions(root: Path, result: dict, now: datetime, rpe_pending: bool = False) -> list[dict]:
