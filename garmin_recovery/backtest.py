@@ -303,6 +303,133 @@ def spearman(pairs):
     return {"rho": round(rho, 2), "ci90": [round(lo, 2), round(hi, 2)], "n": n}
 
 
+# ------------------------------------------------------------------ V9.50: respuesta fisiológica a 24–48 h
+PHYSIO_MIN_DAYS = 20
+PHYSIO_BASE_DAYS = 28
+
+
+def response_index(daily: dict) -> dict:
+    """Respuesta de cada mañana: VFC en z menos FC en reposo en z, frente a tus 28 días anteriores (mediana y MAD).
+
+    Más alto = mejor recuperado. Se excluyen las mañanas tras sueño de día (después de un TN): su VFC no es comparable.
+    """
+    days = sorted(daily)
+    out = {}
+    for i, d in enumerate(days):
+        r = daily[d] or {}
+        if r.get("sleep_context") == "day_sleep":
+            continue
+        lo = (date.fromisoformat(d) - timedelta(days=PHYSIO_BASE_DAYS)).isoformat()
+        prev = [daily[x] for x in days[:i] if x >= lo and (daily[x] or {}).get("sleep_context") != "day_sleep"]
+        zs = []
+        for key, sign in (("hrv_ms", 1), ("resting_hr", -1)):
+            v = _f(r.get(key))
+            base = [x for x in (_f(p.get(key)) for p in prev) if x is not None]
+            if v is None or len(base) < 10:
+                continue
+            sd = mad_sigma(base) or 0
+            if sd > 0:
+                zs.append(sign * (v - median(base)) / sd)
+        if zs:
+            out[d] = round(sum(zs) / len(zs), 3)
+    return out
+
+
+def _residuals(y: list[float], xs: list[list[float]]) -> list[float]:
+    """Residuos de una regresión lineal de y sobre xs (con constante), por mínimos cuadrados."""
+    cols = [[1.0] * len(y)] + xs
+    k = len(cols)
+    a = [[sum(ci * cj for ci, cj in zip(cols[i], cols[j], strict=True)) for j in range(k)] for i in range(k)]
+    b = [sum(ci * yi for ci, yi in zip(cols[i], y, strict=True)) for i in range(k)]
+    for i in range(k):  # eliminación de Gauss con pivote parcial
+        piv = max(range(i, k), key=lambda r: abs(a[r][i]))
+        if abs(a[piv][i]) < 1e-12:
+            return y[:]
+        a[i], a[piv], b[i], b[piv] = a[piv], a[i], b[piv], b[i]
+        for r in range(i + 1, k):
+            f = a[r][i] / a[i][i]
+            a[r] = [x - f * yv for x, yv in zip(a[r], a[i], strict=True)]
+            b[r] -= f * b[i]
+    beta = [0.0] * k
+    for i in reversed(range(k)):
+        beta[i] = (b[i] - sum(a[i][j] * beta[j] for j in range(i + 1, k))) / a[i][i]
+    return [yi - sum(beta[j] * cols[j][n] for j in range(k)) for n, yi in enumerate(y)]
+
+
+def partial_spearman(rows: list[tuple]) -> dict | None:
+    """ρ parcial de Spearman entre los dos primeros valores, descontando el resto (rangos y residuos), con IC 90 %."""
+    n = len(rows)
+    if n < 8:
+        return None
+    ranks = [_ranks([r[i] for r in rows]) for i in range(len(rows[0]))]
+    ctrl = ranks[2:]
+    ex, ey = _residuals(ranks[0], ctrl), _residuals(ranks[1], ctrl)
+    mx, my = sum(ex) / n, sum(ey) / n
+    sxy = sum((a - mx) * (b - my) for a, b in zip(ex, ey, strict=True))
+    sxx, syy = sum((a - mx) ** 2 for a in ex), sum((b - my) ** 2 for b in ey)
+    if not sxx or not syy:
+        return None
+    rho = max(-0.999, min(0.999, sxy / math.sqrt(sxx * syy)))
+    se = math.sqrt((1 + rho ** 2 / 2) / (n - 3 - len(ctrl)))
+    z = math.atanh(rho)
+    return {"rho": round(rho, 2), "ci90": [round(math.tanh(z - 1.645 * se), 2), round(math.tanh(z + 1.645 * se), 2)], "n": n}
+
+
+def physiology(usable: dict, daily: dict, today: str, scorer) -> dict:
+    """¿Anticipa la puntuación de la mañana cómo responde tu cuerpo 24 y 48 h después?
+
+    Se espera ρ positiva (mejor puntuación → mejor respuesta). La parcial descuenta la respuesta de esa misma mañana
+    (la puntuación ya la incluye) y la carga de ese día (los días buenos sueles entrenar más fuerte).
+    """
+    resp = response_index(daily)
+    srpe = {d: (_f((daily.get(d) or {}).get("srpe")) or 0.0) for d in daily}
+    out = []
+    for _, key, label in MODELS + [("decision", "decision", "Decisión operativa")]:
+        score = scorer(key)
+        row = {"id": key, "label": label}
+        for h in (1, 2):
+            raw, part = [], []
+            for d, p in usable.items():
+                t = (date.fromisoformat(d) + timedelta(days=h)).isoformat()
+                sc = score(p)
+                if t > today or sc is None or t not in resp:
+                    continue
+                raw.append((sc, resp[t]))
+                if d in resp:  # a 48 h también se descuenta lo que entrenaste el día intermedio
+                    loads = [srpe.get((date.fromisoformat(d) + timedelta(days=k)).isoformat(), 0.0) for k in range(h)]
+                    part.append((sc, resp[t], resp[d], *loads))
+            row[f"h{24 * h}"] = spearman(raw)
+            row[f"h{24 * h}_parcial"] = partial_spearman(part)
+        out.append(row)
+    return {"models": out, "verdict": physiology_verdict(out),
+            "outcome": "VFC (z) − FC en reposo (z) frente a los 28 días previos; sin mañanas tras sueño de día",
+            "expected_sign": "positivo", "min_days": PHYSIO_MIN_DAYS}
+
+
+def physiology_verdict(models: list[dict]) -> str:
+    usable = [m for m in models if m["id"] != "decision" and m.get("h24_parcial")]
+    n = max((m["h24_parcial"]["n"] for m in usable), default=0)
+    if n < PHYSIO_MIN_DAYS:
+        return f"Respuesta fisiológica: acumulando datos ({n}/{PHYSIO_MIN_DAYS} días con puntuación y VFC y FC de la mañana siguiente)."
+    best = max(usable, key=lambda m: m["h24_parcial"]["rho"])
+    r24 = best["h24_parcial"]
+    rev = [m for m in usable for h in ("h24_parcial", "h48_parcial") if m.get(h) and m[h]["ci90"][1] < 0]
+    tail = ""
+    if rev:
+        w = min(((m, h) for m in usable for h in ("h24_parcial", "h48_parcial") if m.get(h)), key=lambda x: x[0][x[1]]["rho"])
+        r = w[0][w[1]]
+        tail = (f". Ojo: con el {w[0]['label']} pasa lo contrario a {'24' if w[1] == 'h24_parcial' else '48'} h "
+                f"(ρ parcial {r['rho']:+.2f}, IC90 {r['ci90'][0]:+.2f} a {r['ci90'][1]:+.2f}): los días con mejor puntuación "
+                "van seguidos de peor respuesta, incluso a igual carga. Es descriptivo, no causal")
+    if r24["ci90"][0] > 0:
+        return (f"Respuesta fisiológica: el {best['label']} anticipa cómo responde tu cuerpo al día siguiente, más allá de cómo "
+                f"amaneciste y de lo que entrenaste (ρ parcial {r24['rho']:+.2f}, IC90 {r24['ci90'][0]:+.2f} a "
+                f"{r24['ci90'][1]:+.2f}, n {r24['n']}){tail}.")
+    return (f"Respuesta fisiológica: ningún modelo anticipa todavía la VFC y la FC de la mañana siguiente más allá de cómo "
+            f"amaneciste y de lo que entrenaste (el más cercano, {best['label']}: ρ parcial {r24['rho']:+.2f}, IC90 "
+            f"{r24['ci90'][0]:+.2f} a {r24['ci90'][1]:+.2f}, n {r24['n']}){tail}.")
+
+
 # ------------------------------------------------------------------ evaluación
 def evaluate(predictions: dict, daily: dict, sessions: dict, today: str, cfg: dict, categorize,
              survey: dict | None = None, survey_after: tuple[int, int] | None = None, morning: dict | None = None) -> dict:
@@ -370,6 +497,7 @@ def evaluate(predictions: dict, daily: dict, sessions: dict, today: str, cfg: di
         "adherence": adherence(usable, predictions, daily, max_rpe, today),
         "survey_verdict": survey_verdict(models, survey_after or (0, 0)),
         "morning_verdict": morning_verdict(models),
+        "physiology": physiology(usable, daily, today, scorer),
         "paired": {"n": n_eff, "v2": e2, "v3": e3},
     }
 

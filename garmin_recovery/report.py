@@ -118,6 +118,16 @@ def validation_block(mv: dict | None) -> list[str]:
         out += [f"- {mv['survey_verdict']}", ""]
     if mv.get("morning_verdict"):  # V9.43
         out += [f"- {mv['morning_verdict']}", ""]
+    ph = mv.get("physiology") or {}
+    if ph.get("verdict"):  # V9.50: respuesta fisiológica a 24–48 h
+        out += [f"- {ph['verdict']}", ""]
+        prow = [m for m in ph.get("models") or [] if m.get("h24_parcial") or m.get("h48_parcial")]
+        if prow:
+            out += ["| Modelo | ρ parcial 24 h | ρ parcial 48 h |", "|---|--:|--:|"]
+            for m in prow:
+                c = [f"{fmt(m[k]['rho'], 2)} (n {m[k]['n']})" if m.get(k) else "—" for k in ("h24_parcial", "h48_parcial")]
+                out.append(f"| {m['label']} | {c[0]} | {c[1]} |")
+            out.append("")
     over = mv.get("days_over_cap")
     if mv.get("training_days"):
         out += [f"- Días entrenados con predicción: {mv['training_days']}; por encima del RPE máximo del día: {over}.", ""]
