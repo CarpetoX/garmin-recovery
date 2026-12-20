@@ -109,10 +109,13 @@ def validation_block(mv: dict | None) -> list[str]:
            f"**{mv.get('verdict', '')}**", ""]
     rows = [m for m in mv.get("models") or [] if m.get("effort")]
     if rows:
-        out += ["| Modelo | ρ esfuerzo | IC 90 % | Días |", "|---|--:|---|--:|"]
+        out += ["| Modelo | ρ esfuerzo | IC 90 % | p bloques | p Holm | Días |", "|---|--:|---|--:|--:|--:|"]
         for m in rows:
             e = m["effort"]
-            out.append(f"| {m['label']} | {fmt(e['rho'], 2)} | {fmt(e['ci90'][0], 2)} a {fmt(e['ci90'][1], 2)} | {e['n']} |")
+            out.append(f"| {m['label']} | {fmt(e['rho'], 2)} | {fmt(e['ci90'][0], 2)} a {fmt(e['ci90'][1], 2)} | "
+                       f"{fmt(e.get('p_bloques'), 2)} | {fmt(e.get('p_holm'), 2)} | {e['n']} |")
+        out += ["", "_p bloques: permutando semanas enteras (los días seguidos se parecen), con semilla fija. p Holm: ajustada "
+                "porque se comparan cuatro modelos a la vez. Un modelo solo cuenta como útil con p Holm < 0,10._"]
         out.append("")
     if mv.get("survey_verdict"):  # V9.29
         out += [f"- {mv['survey_verdict']}", ""]
@@ -125,7 +128,8 @@ def validation_block(mv: dict | None) -> list[str]:
         if prow:
             out += ["| Modelo | ρ parcial 24 h | ρ parcial 48 h |", "|---|--:|--:|"]
             for m in prow:
-                c = [f"{fmt(m[k]['rho'], 2)} (n {m[k]['n']})" if m.get(k) else "—" for k in ("h24_parcial", "h48_parcial")]
+                c = [f"{fmt(m[k]['rho'], 2)} (n {m[k]['n']}, p Holm {fmt(m[k].get('p_holm'), 2)})" if m.get(k) else "—"
+                     for k in ("h24_parcial", "h48_parcial")]
                 out.append(f"| {m['label']} | {c[0]} | {c[1]} |")
             out.append("")
     over = mv.get("days_over_cap")
