@@ -309,6 +309,7 @@ textarea{min-height:120px;resize:vertical}
 
 <section id="tests" role="tabpanel" hidden>
   <h2>Tests de referencia</h2>
+  <div id="tIdx"></div>
   <p class="muted small">Repite cada 6–8 semanas la misma prueba para medir el progreso real. Si cambias la carga o el movimiento, anótalo en «Versión»: solo se compara con la misma versión.</p>
   <div class="row">
     <div><label for="tTest">Test</label><select id="tTest"></select></div>
@@ -808,6 +809,9 @@ $('tGuardar').addEventListener('click',async()=>{
 });
 function renderTests(){
   const L=P?.tests||[];
+  // V9.49: índice por dominio
+  const I=P?.indice;
+  $('tIdx').innerHTML=I?`<div class="card"><b>¿Mejoro de verdad en cada dominio?</b><p class="small" style="margin:6px 0">${esc(I.resumen)}</p>${(I.dominios||[]).map(d=>`<p class="small" style="margin:4px 0"><b>${esc(d.dominio)}</b> · ${esc(d.veredicto)}<br><span class="muted">${esc(d.porque)}</span></p>`).join('')}</div>`:'';
   $('tList').innerHTML=L.map(t=>`<div class="card"><b>${esc(t.name)}</b>${t.scaled?` <span class="muted small">(${esc(t.scaled)})</span>`:''}<p class="small" style="margin:6px 0 0">Última: ${esc(fmtT(t.last,t.unit))} el ${esc(dm(t.last_date))}${t.prev!=null?` · anterior ${esc(fmtT(t.prev,t.unit))}${t.improved==null?'':t.improved?' · mejor':' · peor'}`:''} · mejor marca ${esc(fmtT(t.best,t.unit))}</p>${t.due?'<p class="small" style="margin:4px 0 0;color:var(--amber)">Toca repetirlo (más de 8 semanas).</p>':''}</div>`).join('')||'<p class="empty">Aún no hay tests registrados.</p>';
 }
 

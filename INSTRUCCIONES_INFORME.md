@@ -32,7 +32,7 @@ Estas son las instrucciones que sigue la tarea programada «Informe Garmin Recov
 | Turno de hoy y de mañana | `shift_calendar.json` (MT 08–22, TN 15–08; desde el 19/12/2026 los días de MT son de descanso) |
 | Progreso por ejercicio, récords, equilibrio de patrones, descarga, agarre, aeróbico | `app/panel_claude.json` (`progreso`, `mejora`, `semana`, `tests`) |
 | Molestias y sensaciones del atleta | `sensaciones_registro.json` (encuesta: molestias con zona, cansancio, sueño percibido) |
-| Tests de referencia repetidos | `tests_registro.json` y `benchmark` en `detail_json` |
+| Tests de referencia repetidos | `tests_registro.json` y `benchmark` en `detail_json`; índice por dominio en `app/panel_claude.json → indice` (V9.49) |
 
 Opcional: `python -m garmin_recovery run --dry-run` recalcula sin escribir.
 
@@ -62,6 +62,7 @@ El informe no es un volcado de cifras. Cada bloque responde a tres preguntas: qu
   - Recuperación: hoy frente a la ventana de 7 días y la referencia de 28; di si la tendencia mejora, se mantiene o empeora y desde cuándo (`trend_28d`).
   - Fuerza y halterofilia: compara con la mejor ejecución anterior del mismo ejercicio en `app/panel_claude.json → progreso` y di la fecha. Si las repeticiones o la estructura difieren, dilo y compara el 1RM estimado mínimo (Epley ≤ 10 repeticiones) solo como orientación. «Récord» solo si supera la mejor marca registrada del mismo ejercicio; un objetivo no es una marca.
   - Metcons y gimnasia: solo hay evolución si se repite un benchmark (`tests_registro.json`, `benchmark`) con la misma variante; si no, dilo en una línea.
+  - Índice por dominio (V9.49): fuerza, halterofilia, gimnasia, motor aeróbico y metcon se juzgan solo con la batería de tests frente a la propia línea base. «Mejora» o «retrocede» solo si el cambio supera el cambio mínimo detectable del test; dentro de ese margen es «se mantiene», aunque el número suba. Un test hecho tras un TN o con la app en rojo no cuenta. Usa el veredicto y su porqué tal cual (`indice.dominios`); la progresión de los entrenos es orientativa y no cambia el veredicto. Hasta la primera batería, di que el índice arranca tras la descarga de enero.
   - Al menos una vez por informe, una frase de balance: «mejorando / manteniendo / retrocediendo en <capacidad>, porque <cifras>», o «sin datos comparables».
 - **Recomendaciones con criterio.** Tres, y cada una con la estructura dato → por qué → qué hacer (ejercicio, RPE, volumen o duración concretos), dentro de `decision.guidance`. Ten en cuenta:
   - el turno de hoy y de mañana;
