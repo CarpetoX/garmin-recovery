@@ -2,7 +2,7 @@
 
 Generado por `python -m garmin_recovery.deps_map` (V9.48). No lo edites a mano: regenéralo al añadir o quitar módulos.
 
-136 módulos · 44 lanzados directamente por los workflows · 1 sin uso en la cadena.
+135 módulos · 44 lanzados directamente por los workflows · 0 sin uso en la cadena.
 
 ## Módulos de los que más dependen otros
 
@@ -27,7 +27,7 @@ Un cambio en estos afecta a más partes: pruébalos con más cuidado.
 
 Solo los usan las pruebas; candidatos a retirar con su prueba.
 
-- `glance`
+- ninguno
 
 ## Descarga de Garmin (Sync)
 
@@ -172,7 +172,6 @@ Solo los usan las pruebas; candidatos a retirar con su prueba.
 | `ai_analysis` | — | — |
 | `brief` | — | — |
 | `fullreport` | — | activity_crosscheck, config, correlations, improvement, muscle_recovery, optional_blocks, running, session_effort, shift_calendar, sleep_need, sleep_stages, source_health, strength_patterns, strength_progress, training_blocks, why_changed, zone_calibration |
-| `glance` | — | session_kind |
 | `informe_noche` | — | ai_analysis, mdhtml, optional_blocks, visual_report |
 | `legacy_cards` | — | running |
 | `mdhtml` | — | — |

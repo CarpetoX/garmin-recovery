@@ -2,16 +2,12 @@
 import unittest
 from pathlib import Path
 
-from garmin_recovery.glance import _n
 from garmin_recovery.records import build_sessions
 
 ROOT = Path(__file__).resolve().parent
 
 
 class Audit(unittest.TestCase):
-    def test_minutes_not_truncated(self):
-        self.assertEqual((_n(69.8, 0), _n(70, 0), _n(7.5), _n(8.0)), ("70", "70", "7,5", "8"))
-
     def test_unscored_session_keeps_sheet_name(self):
         fb = {"activities": {}, "source_rows_AH": [{"ID actividad": "i9", "Actividad": "Técnica - toes to bar", "RPE": "",
                                                     "Notas": "", "Detalle JSON": '{"type": "skill"}'}]}

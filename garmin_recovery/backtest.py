@@ -167,7 +167,9 @@ def survey_index(root: Path) -> dict:
     """V9.29: índice de la encuesta por día (media de los 7 ítems, 0 = lo mejor, 3 = lo peor); exige ≥ 5 ítems."""
     from . import sensations
     out = {}
-    for d, e in sensations.by_date(sensations.load(root), "9999-12-31").items():
+    # V9.52: las encuestas de después de entrenar mezclan el entreno de ese día: no sirven para validar la puntuación
+    clean = [e for e in sensations.load(root) if e.get("moment") not in ("después del entreno", sensations.MORNING)]
+    for d, e in sensations.by_date(clean, "9999-12-31").items():
         vals = [sensations.level(e, k) for k, _, _ in sensations.ITEMS]
         vals = [v for v in vals if v is not None]
         if len(vals) >= 5:
@@ -214,8 +216,8 @@ def survey_verdict(models: list[dict], after: tuple[int, int] = (0, 0)) -> str:
     usable = [m for m in models if m.get("next_survey") and m["id"] != "decision"]
     n = max((m["next_survey"]["n"] for m in usable), default=0)
     n_after, n_total = after
-    tip = (f" {n_after} de {n_total} encuestas son de después de entrenar, así que mezclan el entreno de ese día: "
-           "para que esta comparación sirva, haz la encuesta por la mañana, antes de entrenar.") if n_total and n_after * 2 > n_total else ""
+    tip = (f" Solo cuentan las encuestas de antes de entrenar: {n_after} de {n_total} son de después y mezclan el entreno de "
+           "ese día. Hazla por la mañana, antes de entrenar.") if n_total and n_after * 2 > n_total else ""
     if n < SURVEY_MIN_DAYS:
         return f"Encuesta: acumulando datos ({n}/{SURVEY_MIN_DAYS} días con predicción y encuesta al día siguiente).{tip}"
     best = min(usable, key=lambda m: m["next_survey"]["rho"])
@@ -413,14 +415,19 @@ def physiology_verdict(models: list[dict]) -> str:
         return f"Respuesta fisiológica: acumulando datos ({n}/{PHYSIO_MIN_DAYS} días con puntuación y VFC y FC de la mañana siguiente)."
     best = max(usable, key=lambda m: m["h24_parcial"]["rho"])
     r24 = best["h24_parcial"]
-    rev = [m for m in usable for h in ("h24_parcial", "h48_parcial") if m.get(h) and m[h]["ci90"][1] < 0]
     tail = ""
-    if rev:
-        w = min(((m, h) for m in usable for h in ("h24_parcial", "h48_parcial") if m.get(h)), key=lambda x: x[0][x[1]]["rho"])
-        r = w[0][w[1]]
-        tail = (f". Ojo: con el {w[0]['label']} pasa lo contrario a {'24' if w[1] == 'h24_parcial' else '48'} h "
-                f"(ρ parcial {r['rho']:+.2f}, IC90 {r['ci90'][0]:+.2f} a {r['ci90'][1]:+.2f}): los días con mejor puntuación "
-                "van seguidos de peor respuesta, incluso a igual carga. Es descriptivo, no causal")
+    cand = [(m, h) for m in usable for h in ("h24_parcial", "h48_parcial") if m.get(h) and m[h]["ci90"][1] < 0]
+    if cand:
+        m, h = min(cand, key=lambda x: x[0][x[1]]["rho"])
+        r, raw, hh = m[h], m.get(h.replace("_parcial", "")), h[1:3]
+        if raw and raw["ci90"][1] < 0:  # V9.52: solo «al revés» si también lo dice la relación directa
+            tail = (f". Ojo: con el {m['label']} pasa lo contrario a {hh} h (ρ {raw['rho']:+.2f}; parcial {r['rho']:+.2f}, IC90 "
+                    f"{r['ci90'][0]:+.2f} a {r['ci90'][1]:+.2f}): los días con mejor puntuación van seguidos de peor respuesta. "
+                    "Es descriptivo, no causal")
+        else:
+            tail = (f". A {hh} h, la parte de la puntuación del {m['label']} que no viene de tu VFC y FC de esa mañana va en "
+                    f"contra (ρ parcial {r['rho']:+.2f}), pero sin descontar no hay relación clara (ρ "
+                    f"{raw['rho'] if raw else 0:+.2f}): no indica que tras un día bueno encadenes carga")
     if r24["ci90"][0] > 0:
         return (f"Respuesta fisiológica: el {best['label']} anticipa cómo responde tu cuerpo al día siguiente, más allá de cómo "
                 f"amaneciste y de lo que entrenaste (ρ parcial {r24['rho']:+.2f}, IC90 {r24['ci90'][0]:+.2f} a "

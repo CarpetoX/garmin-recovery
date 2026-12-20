@@ -182,14 +182,5 @@ class StrengthFigures(unittest.TestCase):
         self.assertIn("| Otros |", strength_patterns.to_markdown({"7d": {"other": res["7d"]["core"]}, "28d": {}}))
 
 
-class LastSessionChip(unittest.TestCase):
-    def test_uses_the_sheet_type(self):
-        from garmin_recovery.glance import compose
-        chips = compose({"date": "2026-10-28", "sessions_28d": [
-            {"date": "2026-10-28", "start_local": "2026-10-28T10:21:50", "name": "HIIT", "rpe": 7.5, "duration_min": 55.9,
-             "label": TITLE}]})
-        self.assertTrue(chips[0]["value"].startswith("Halterofilia · RPE 7,5"))
-
-
 if __name__ == "__main__":
     unittest.main()

@@ -314,6 +314,12 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.52 — Qué había detrás del resultado a 48 h, encuestas limpias y limpieza
+- Análisis del «al revés» a 48 h (20/12, n 36): la puntuación v2 se explica en buena parte (ρ 0,78) por la VFC y la FC de esa misma mañana. Sin descontar nada, puntuación frente a respuesta a 48 h da ρ −0,18 (IC90 −0,44 a +0,11, sin relación clara). El −0,46 sale al quitar la respuesta de esa mañana: es la parte de la puntuación que no es fisiología del día (sueño, carga previa). No hay encadenamiento de carga: la puntuación no predice la carga del día siguiente (ρ 0,07) y solo 2 de 24 días con puntuación alta fueron seguidos de dos días fuertes. Conclusión: nada que cambiar en la decisión; el veredicto ya no dice «al revés» salvo que también lo diga la relación directa.
+- La validación con la encuesta solo usa encuestas de antes de entrenar: las de después mezclaban el entreno del día (27 de 37). El ρ +0,39 «al contrario» que salía antes era ese efecto; ahora va por 10/15 días.
+- En Hoy, si no hay mini-encuesta al despertar, un acceso directo («¿Cómo te has levantado?», 3 preguntas).
+- Retirado `glance.py` (sin uso desde V9.45) con sus pruebas.
+
 ## V9.51 — garminconnect 0.3.22
 - Sustituye a la 0.3.17 en `requirements.txt` y en los workflows de FC y del histórico largo. Revisado antes de subir: la librería se reorganizó por dentro (paquetes `client/` y `api/`), pero el archivo del token es el mismo (`garmin_tokens.json` con `di_token`, `di_refresh_token` y `di_client_id`, mismos `dumps`/`loads`), así que no hace falta renovarlo y volver a la 0.3.17 no lo rompe. Los 24 métodos que usa la app existen con los mismos argumentos (`get_endurance_score` solo añade `aggregation` opcional). `Garmin()` comprueba el perfil al iniciar sesión (`verify_login`). Las pruebas pasan con la 0.3.22 instalada. Comprobado con un Sync real (ver PR).
 - Si algo fallara: revertir este PR. Para renovar el token, la guía `GUIA_TOKEN_GARMIN.md` vale con cualquiera de las dos versiones.

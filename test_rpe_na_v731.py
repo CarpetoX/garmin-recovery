@@ -2,7 +2,6 @@
 import unittest
 from datetime import datetime
 
-from garmin_recovery import glance
 from garmin_recovery.notify import TZ, rpe_pending_tip
 from garmin_recovery.records import build_sessions, rpe_pending
 
@@ -25,21 +24,13 @@ class RpeNotApplicable(unittest.TestCase):
         self.assertNotIn("rpe_na", by["i3"])          # sin fila en la hoja: sigue pendiente
         self.assertEqual([s["id"] for s in by.values() if rpe_pending(s)], ["i3"])
 
-    def test_glance_and_notify_ignore_technique(self):
+    def test_notify_ignores_technique(self):
         ss = sessions()
         result = {"date": "2026-10-26", "sessions_28d": ss}
-        reg = next(c for c in glance.compose(result) if c["id"] == "registros")
-        self.assertEqual(reg["value"], "1 de 2 con RPE")
-        self.assertIn("1 sin RPE a propósito", reg["sub"])
         tip = rpe_pending_tip(result, datetime(2026, 10, 26, 15, 0, tzinfo=TZ))
         self.assertTrue(tip.startswith("1 sesión de hoy sin RPE"))
         only_skill = {"date": "2026-10-26", "sessions_28d": [s for s in ss if s["id"] != "i3"]}
         self.assertIsNone(rpe_pending_tip(only_skill, datetime(2026, 10, 26, 15, 0, tzinfo=TZ)))
-        last = next(c for c in glance.compose({"date": "2026-10-26", "sessions_28d": [s for s in ss if s["id"] == "i2"]})
-                    if c["id"] == "ultimo")
-        self.assertIn("no lleva RPE", last["value"])
-        self.assertEqual(last["tone"], "neutral")
-
 
 if __name__ == "__main__":
     unittest.main()
