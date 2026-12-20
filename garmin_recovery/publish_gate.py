@@ -68,6 +68,9 @@ def decide(root: Path, now: datetime) -> dict:
     return {"publish": publish, "reason": reason, "digest": h, "previous_digest": prev.get("published_digest"),
             "checked_at": now.isoformat(), "fingerprint": fp,
             "published_digest": h if publish else prev.get("published_digest"),
+            # V9.46: lo publicado antes de esta publicación, para que el aviso de la tarde sepa si hay algo nuevo
+            "published_fingerprint": fp if publish else prev.get("published_fingerprint"),
+            "previous_published_fingerprint": prev.get("published_fingerprint") if publish else prev.get("previous_published_fingerprint"),
             "published_at": now.isoformat() if publish else prev.get("published_at")}
 
 
