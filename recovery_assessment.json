@@ -1,26 +1,26 @@
 {
-  "generated_at": "2026-12-19T23:21:02.525696+01:00",
+  "generated_at": "2026-12-20T08:35:16.785047+01:00",
   "methodology_version": "recovery-reliability-v2.3.1",
   "state": "assessed",
-  "status": "yellow",
-  "score": 73,
+  "status": "green",
+  "score": 81,
   "confidence": "high",
   "reason": null,
   "missing_essential": [],
   "fresh_sources": true,
   "context": "night_sleep",
-  "work_shift_context": "free",
+  "work_shift_context": "MT",
   "sleep_context": "night_sleep",
   "current": {
-    "date": "2026-12-19",
-    "hrv_ms": 46.0,
-    "sleep_hours": 10.0,
-    "sleep_score": 85.0,
-    "resting_hr": 57.0,
-    "night_hr": 63.8,
+    "date": "2026-12-20",
+    "hrv_ms": 69.0,
+    "sleep_hours": 6.87,
+    "sleep_score": 79.0,
+    "resting_hr": 55.0,
+    "night_hr": 59.9,
     "sleep_context": "night_sleep",
-    "sleep_start_local": "2026-12-19T00:04:46+01:00",
-    "sleep_end_local": "2026-12-19T10:15:46+01:00",
+    "sleep_start_local": "2026-12-20T00:33:22+01:00",
+    "sleep_end_local": "2026-12-20T07:31:22+01:00",
     "sources": {
       "hrv_ms": "garmin_hrv_timeline",
       "sleep_hours": "garmin_sleep_history",
@@ -32,57 +32,55 @@
   "baseline_28d": {
     "hrv_ms": {
       "n": 28,
-      "median": 55.5,
-      "last7_mean": 55.43,
+      "median": 55.0,
+      "last7_mean": 53.86,
       "scope": "overall"
     },
     "sleep_hours": {
       "n": 28,
-      "median": 7.21,
-      "last7_mean": 7.15,
+      "median": 7.26,
+      "last7_mean": 7.67,
       "scope": "overall"
     },
     "sleep_score": {
       "n": 28,
       "median": 79.5,
-      "last7_mean": 75.71,
+      "last7_mean": 77.29,
       "scope": "overall"
     },
     "resting_hr": {
       "n": 28,
-      "median": 54.5,
+      "median": 55.0,
       "last7_mean": 55.86,
       "scope": "overall"
     },
     "night_hr": {
       "n": 28,
-      "median": 60.7,
-      "last7_mean": 62.06,
+      "median": 61.4,
+      "last7_mean": 62.34,
       "scope": "overall"
     }
   },
   "metrics_used": [
     {
       "metric": "hrv_ms",
-      "value": 46.0,
-      "reference": 55.5,
-      "change_pct": -17.1
+      "value": 69.0,
+      "reference": 55.0,
+      "change_pct": 25.5
     },
     {
       "metric": "resting_hr",
-      "value": 57.0,
-      "reference": 54.5,
-      "delta_bpm": 2.5
+      "value": 55.0,
+      "reference": 55.0,
+      "delta_bpm": 0.0
     },
     {
       "metric": "sleep_hours",
-      "value": 10.0,
-      "reference": 7.21
+      "value": 6.87,
+      "reference": 7.26
     }
   ],
-  "warnings": [
-    "hrv_baja_10pct"
-  ],
+  "warnings": [],
   "recommendation": "Interpretar junto con dolor, sensaciones, RPE y rendimiento; no es un diagnóstico.",
   "limitations": [
     "No mide fatiga neuromuscular directamente.",
@@ -91,10 +89,10 @@
   ],
   "v23": {
     "version": "2.3.1",
-    "shift_context": "free",
+    "shift_context": "MT",
     "sleep_integrity": {
       "main_sleep_confirmed": true,
-      "main_sleep_minutes": 600,
+      "main_sleep_minutes": 412,
       "unconfirmed_separate_events": 0,
       "unconfirmed_separate_minutes": 0,
       "overlapping_body_battery_events": 1,
@@ -102,44 +100,42 @@
       "policy": "Body Battery sleep events are candidates only; never add to confirmed Garmin sleep."
     },
     "sleep_score_provenance": {
-      "confirmed_sleep_score": 85.0,
-      "readiness_sleep_field": 85.0,
+      "confirmed_sleep_score": 79.0,
+      "readiness_sleep_field": 79.0,
       "status": "close_values",
       "policy": "Use the confirmed sleep-detail score for the recovery model, not the training-readiness component."
     },
     "subjective_checkin": "not_provided",
     "subjective_values_exported": false,
     "intensity_guardrail": "use_v22_guidance",
-    "reason_codes": [
-      "live_measurement_uncertain"
-    ],
+    "reason_codes": [],
     "baseline_caution": "standard",
     "note": "V2.3.1 reliability overlay; the V2.2 baseline score is retained unless invalid measurements or a restrictive private guardrail block clearance.",
     "measurement_provenance": {
       "sources": {
         "confirmed_sleep": {
           "state": "recent",
-          "measured_at": "2026-12-19T10:15:46+01:00",
-          "age_minutes": 785.3,
+          "measured_at": "2026-12-20T07:31:22+01:00",
+          "age_minutes": 63.9,
           "basis": "confirmed_sleep_end",
           "garmin_episode_confirmed": true
         },
         "sleep_hrv": {
           "state": "recent",
-          "measured_at": "2026-12-19T10:15:39+01:00",
-          "age_minutes": 785.4,
+          "measured_at": "2026-12-20T07:26:32+01:00",
+          "age_minutes": 68.7,
           "basis": "actual_sleep_hrv_sample"
         },
         "heart_rate_live": {
           "state": "recent",
-          "measured_at": "2026-12-19T23:10:00+01:00",
-          "age_minutes": 11.0,
+          "measured_at": "2026-12-20T08:00:00+01:00",
+          "age_minutes": 35.3,
           "basis": "actual_hr_sample"
         },
         "body_battery_live": {
-          "state": "delayed",
-          "measured_at": "2026-12-19T21:06:00+01:00",
-          "age_minutes": 135.0,
+          "state": "recent",
+          "measured_at": "2026-12-20T07:27:00+01:00",
+          "age_minutes": 68.3,
           "basis": "actual_body_battery_sample"
         },
         "resting_hr_summary": {
@@ -150,10 +146,8 @@
         }
       },
       "invalid_core_episode": false,
-      "live_data_limited": true,
-      "limited_live_metrics": [
-        "body_battery_live"
-      ],
+      "live_data_limited": false,
+      "limited_live_metrics": [],
       "note": "Measurement timestamps are independent from file generation times. Nightly HRV is expected during sleep, not continuously."
     },
     "sleep_fragmentation": {
@@ -165,16 +159,16 @@
       "note": "User-confirmed extra naps may inform discussion but are not merged with Garmin HRV, stages or sleep-score baselines."
     },
     "training_guidance": {
-      "guidance_level": "conservative",
+      "guidance_level": "individualize",
       "session_types": {
-        "heavy_strength": "submaximal_technique_no_maximum",
-        "olympic_lifting": "controlled_technique_only",
-        "high_intensity_metcon": "scale_and_verify_warmup",
-        "easy_aerobic": "light_to_moderate_by_perceived_effort",
-        "mobility": "usual_light_mobility"
+        "heavy_strength": "consider_planned_work_after_symptom_and_warmup_check",
+        "olympic_lifting": "consider_planned_technique_after_warmup",
+        "high_intensity_metcon": "consider_planned_session_after_warmup",
+        "easy_aerobic": "usual_program_if_well",
+        "mobility": "usual_program_if_well"
       },
-      "recent_sessions_with_declared_rpe": 4,
-      "recent_high_rpe_sessions": 1,
+      "recent_sessions_with_declared_rpe": 3,
+      "recent_high_rpe_sessions": 0,
       "note": "Guidance only; no direct measure of neuromuscular readiness, and sleepiness can affect coordination independently of muscle fatigue."
     }
   },
