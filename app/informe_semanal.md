@@ -1,6 +1,6 @@
 # Resumen semanal · 14/12–20/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-20-1442-9a13ee`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-20-1500-637e79`)._
 
 ## En una frase
 
@@ -99,6 +99,6 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 
 ## Validación de modelos
 
-El v3 es útil, pero no claramente mejor que el v2: se mantiene el v2.
+El v3 parece relacionarse con el esfuerzo (ρ -0.30), pero no resiste la prueba por bloques con corrección por comparaciones múltiples (p 0.44): los días seguidos se parecen y hay cuatro modelos comparados. El v2 sigue como oficial; el v3 solo puede hacer más prudente la zona del día.
 
 _No es un diagnóstico médico._

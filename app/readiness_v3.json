@@ -2,7 +2,7 @@
   "schema_version": 1,
   "app_version": "6.1.0",
   "model_version": "readiness-v3.2",
-  "generated_at": "2026-12-20T14:42:23.918379+01:00",
+  "generated_at": "2026-12-20T15:00:30.604724+01:00",
   "timezone": "Europe/Madrid",
   "date": "2026-12-20",
   "decision": {
@@ -61,7 +61,7 @@
         "id": "readiness_v3",
         "label": "Modelo experimental",
         "version": "readiness-v3.2",
-        "role": "sombra",
+        "role": "experimental (limita)",
         "used_in_decision": true,
         "score": 73.0,
         "zone": "green",
@@ -117,7 +117,7 @@
       "rolling_nights": 7,
       "model_validated": false,
       "why": [
-        "modelo experimental aún sin validar frente a tu rendimiento real (modo sombra)"
+        "modelo experimental: limita la zona del día junto al oficial, pero aún no lo sustituye"
       ]
     },
     "reasons": [],
@@ -278,7 +278,7 @@
     "notes": []
   },
   "certificate": {
-    "generated_at": "2026-12-20T14:42:23.918379+01:00",
+    "generated_at": "2026-12-20T15:00:30.604724+01:00",
     "cycle": {
       "cycle_id": "2026-12-20-0830",
       "slot_at": "2026-12-20T08:30:00+01:00",
@@ -286,7 +286,7 @@
       "verified_at": "2026-12-20T08:35:38.131436+01:00",
       "scheduled_cycle_today": true,
       "data_newer_than_certified_cycle": true,
-      "data_synced_at": "2026-12-20T14:41:40.315637+01:00",
+      "data_synced_at": "2026-12-20T14:59:44.435910+01:00",
       "note": "Datos de un Sync posterior al último ciclo programado (p. ej. manual): válidos, sin certificado de franja propio.",
       "chain": {
         "sync": {
@@ -314,51 +314,51 @@
     "data_age": {
       "confirmed_sleep": {
         "measured_at": "2026-12-20T07:31:22+01:00",
-        "age_minutes": 431.0,
+        "age_minutes": 449.0,
         "state": "reciente",
         "basis": "fuente"
       },
       "sleep_hrv": {
         "measured_at": "2026-12-20T07:26:32+01:00",
-        "age_minutes": 436.0,
+        "age_minutes": 454.0,
         "state": "reciente",
         "basis": "fuente"
       },
       "heart_rate_live": {
         "measured_at": "2026-12-20T14:36:00+01:00",
-        "age_minutes": 6.0,
+        "age_minutes": 25.0,
         "state": "reciente",
         "basis": "fuente"
       },
       "body_battery_live": {
         "measured_at": "2026-12-20T14:30:00+01:00",
-        "age_minutes": 12.0,
+        "age_minutes": 31.0,
         "state": "reciente",
         "basis": "fuente"
       }
     },
     "rpe_source": {
-      "fetched_at": "2026-12-20T13:42:05.200718+00:00",
+      "fetched_at": "2026-12-20T14:00:07.860553+00:00",
       "latest_date": "2026-12-19",
       "rows_sha256": "ff9d85f99662f643",
-      "advanced_run_id": "50632681980"
+      "advanced_run_id": "50634480963"
     },
     "source_sha256": {
       "wellness.json": "038c0e5803da2488",
-      "garmin_hrv_timeline.json": "b010ba9debb54065",
-      "garmin_sleep_history.json": "c9db849b4940a5f2",
-      "garmin_extended.json": "ef78f3b4e8d5f2e0",
-      "garmin_heart_rate.json": "652d5d277bb18d3c",
-      "garmin_stress.json": "137e941c1b1a6caf",
-      "garmin_body_battery.json": "8d9362ad74070a50",
+      "garmin_hrv_timeline.json": "38b60e2f7b2b92f6",
+      "garmin_sleep_history.json": "2c66b05af72ed9a1",
+      "garmin_extended.json": "ce976ca067a15d91",
+      "garmin_heart_rate.json": "37960fcbb1521fe9",
+      "garmin_stress.json": "9648d335cf933889",
+      "garmin_body_battery.json": "7d99df7d7616cc8c",
       "activities.json": "d94f35f510fbd3a6",
-      "training_feedback.json": "a4440cbdcccc9ab7",
+      "training_feedback.json": "b3f0e814aec7577c",
       "shift_calendar.json": "6b41614655c4830d",
-      "morning_sleep_status.json": "d8e0642f75901efc",
-      "recovery_assessment.json": "e1a04dfef2638ef1",
+      "morning_sleep_status.json": "cd0dbd403a381991",
+      "recovery_assessment.json": "4ff03b101e4fbef2",
       "report_ready.json": "cace9b2846c44947",
-      "garmin_hr_timeline.json": "abbb15236798102c",
-      "daily_summary.json": "ce017469398cffa7",
+      "garmin_hr_timeline.json": "84c780fcb574f26c",
+      "daily_summary.json": "386426cc99977ea1",
       "workflow_health.json": "1c77056b7238f935",
       "recovery.csv": "f122c30f1e1e15a1"
     },
@@ -2328,12 +2328,12 @@
   "mode": "shadow",
   "mode_note": "Modelo experimental en paralelo: no sustituye recovery_assessment.json. La recomendación del día es decision.guidance (oficial/experimental, con el híbrido como salvaguarda de un nivel), no readiness.guidance.",
   "model_validation": {
-    "method": "spearman_ic90_fisher",
+    "method": "spearman_ic90_fisher + permutación por bloques de 7 días (semilla fija) + Holm",
     "outcome": "esfuerzo_relativo_ln_srpe_por_carga_z_por_tipo",
     "expected_sign": "negativo",
     "min_days": 20,
-    "status": "v3_util",
-    "verdict": "El v3 es útil, pero no claramente mejor que el v2: se mantiene el v2.",
+    "status": "v3_no_probado",
+    "verdict": "El v3 parece relacionarse con el esfuerzo (ρ -0.30), pero no resiste la prueba por bloques con corrección por comparaciones múltiples (p 0.44): los días seguidos se parecen y hay cuatro modelos comparados. El v2 sigue como oficial; el v3 solo puede hacer más prudente la zona del día.",
     "predictions": 65,
     "first_prediction": "2026-10-17",
     "training_days": 38,
@@ -2348,7 +2348,9 @@
             -0.48,
             0.05
           ],
-          "n": 37
+          "n": 37,
+          "p_bloques": 0.167,
+          "p_holm": 0.501
         },
         "next_feel": null,
         "next_survey": {
@@ -2361,7 +2363,7 @@
         },
         "n_survey": 10,
         "morning_survey": null,
-        "n_morning": 0,
+        "n_morning": 1,
         "n_effort": 37,
         "n_feel": 0,
         "effort_by_zone": {
@@ -2388,7 +2390,9 @@
             -0.26,
             0.29
           ],
-          "n": 37
+          "n": 37,
+          "p_bloques": 0.928,
+          "p_holm": 1.0
         },
         "next_feel": null,
         "next_survey": {
@@ -2401,7 +2405,7 @@
         },
         "n_survey": 10,
         "morning_survey": null,
-        "n_morning": 0,
+        "n_morning": 1,
         "n_effort": 37,
         "n_feel": 0,
         "effort_by_zone": {
@@ -2428,7 +2432,9 @@
             -0.53,
             -0.02
           ],
-          "n": 37
+          "n": 37,
+          "p_bloques": 0.111,
+          "p_holm": 0.444
         },
         "next_feel": null,
         "next_survey": {
@@ -2441,7 +2447,7 @@
         },
         "n_survey": 10,
         "morning_survey": null,
-        "n_morning": 0,
+        "n_morning": 1,
         "n_effort": 37,
         "n_feel": 0,
         "effort_by_zone": {
@@ -2464,7 +2470,9 @@
             -0.22,
             0.33
           ],
-          "n": 37
+          "n": 37,
+          "p_bloques": 0.779,
+          "p_holm": 1.0
         },
         "next_feel": null,
         "next_survey": {
@@ -2477,7 +2485,7 @@
         },
         "n_survey": 10,
         "morning_survey": null,
-        "n_morning": 0,
+        "n_morning": 1,
         "n_effort": 37,
         "n_feel": 0,
         "effort_by_zone": {
@@ -2692,7 +2700,7 @@
       ],
       "note": "Días entrenados con RPE y decisión previa al entreno. Coincidencias descriptivas: no prueban causa."
     },
-    "survey_verdict": "Encuesta: acumulando datos (10/15 días con predicción y encuesta al día siguiente). Solo cuentan las encuestas de antes de entrenar: 27 de 37 son de después y mezclan el entreno de ese día. Hazla por la mañana, antes de entrenar.",
+    "survey_verdict": "Encuesta: acumulando datos (10/15 días con predicción y encuesta al día siguiente). Solo cuentan las encuestas de antes de entrenar: 27 de 38 son de después y mezclan el entreno de ese día. Hazla por la mañana, antes de entrenar.",
     "morning_verdict": "Encuesta al despertar: acumulando datos (0/15 mañanas con puntuación y mini-encuesta).",
     "physiology": {
       "models": [
@@ -2713,7 +2721,9 @@
               -0.28,
               0.32
             ],
-            "n": 33
+            "n": 33,
+            "p_bloques": 0.888,
+            "p_holm": 0.932
           },
           "h48": {
             "rho": -0.13,
@@ -2729,7 +2739,9 @@
               -0.68,
               -0.16
             ],
-            "n": 33
+            "n": 33,
+            "p_bloques": 0.008,
+            "p_holm": 0.048
           }
         },
         {
@@ -2749,7 +2761,9 @@
               -0.55,
               0.01
             ],
-            "n": 33
+            "n": 33,
+            "p_bloques": 0.107,
+            "p_holm": 0.445
           },
           "h48": {
             "rho": -0.19,
@@ -2765,7 +2779,9 @@
               -0.62,
               -0.06
             ],
-            "n": 33
+            "n": 33,
+            "p_bloques": 0.089,
+            "p_holm": 0.445
           }
         },
         {
@@ -2785,7 +2801,9 @@
               -0.52,
               0.05
             ],
-            "n": 33
+            "n": 33,
+            "p_bloques": 0.142,
+            "p_holm": 0.445
           },
           "h48": {
             "rho": 0.03,
@@ -2801,7 +2819,9 @@
               -0.45,
               0.15
             ],
-            "n": 33
+            "n": 33,
+            "p_bloques": 0.466,
+            "p_holm": 0.932
           }
         },
         {
@@ -2821,7 +2841,8 @@
               -0.51,
               0.07
             ],
-            "n": 33
+            "n": 33,
+            "p_bloques": 0.185
           },
           "h48": {
             "rho": -0.27,
@@ -2837,7 +2858,8 @@
               -0.66,
               -0.12
             ],
-            "n": 33
+            "n": 33,
+            "p_bloques": 0.027
           }
         }
       ],

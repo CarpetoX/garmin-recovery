@@ -1,6 +1,6 @@
 # Garmin Recovery · Cierre matinal
 
-Domingo, 20 de diciembre de 2026 · 14:42 · `GR-2026-12-20-1442-9a13ee`
+Domingo, 20 de diciembre de 2026 · 15:00 · `GR-2026-12-20-1500-637e79`
 
 ```cards
 Decisión|Listo para entrenar|RPE máx. 9|green
@@ -34,7 +34,7 @@ Carga 7 días|12 sesiones|sRPE 2377|unavailable
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (14:41), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (14:59), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
@@ -74,7 +74,7 @@ La HRV está 25 % por encima de su mediana; la FC en reposo coincide con su medi
 |---|---|---|
 | Recuperación oficial | 🟢 81/100 | oficial |
 | Híbrido Garmin + local | 🔴 49/100 | salvaguarda |
-| Modelo experimental | 🟢 73/100 | sombra |
+| Modelo experimental | 🟢 73/100 | experimental (limita) |
 | Modelo de compatibilidad | 🟢 86/100 | compatibilidad |
 | Garmin Training Readiness | ⚪ 17/100 | contexto |
 | Tiempo de recuperación Garmin | 57,4 h | contexto |
@@ -435,4 +435,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟢 L
 
 ---
 
-Traza: cierre matinal · ciclo 2026-12-20-0830 · generado 20/12/2026 14:42 Europe/Madrid · certificado READY · sync_run_id 50597061508.
+Traza: cierre matinal · ciclo 2026-12-20-0830 · generado 20/12/2026 15:00 Europe/Madrid · certificado READY · sync_run_id 50597061508.

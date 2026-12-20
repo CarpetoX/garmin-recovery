@@ -1,6 +1,6 @@
 # Informe de seguimiento · 20/12/2026
 
-`GR-2026-12-20-1442-9a13ee` · cita este identificador al reenviar el informe.
+`GR-2026-12-20-1500-637e79` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟢 verde — Listo para entrenar.** RPE ≤ 9 · volumen 100 %.
 >
@@ -20,7 +20,7 @@
 |---|--:|---|---|
 | Recuperación oficial | 81 | verde | oficial |
 | Híbrido Garmin + local | 49 | rojo | salvaguarda |
-| Modelo experimental | 73 | verde | sombra |
+| Modelo experimental | 73 | verde | experimental (limita) |
 | Modelo de compatibilidad | 86 | verde | compatibilidad |
 | Garmin Training Readiness | 17 | — | contexto |
 
@@ -54,7 +54,7 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-20-1438-5b5c63 (20/12 14:38):
+Frente al informe GR-2026-12-20-1442-9a13ee (20/12 14:42):
 - Sin cambios en los datos.
 
 ## Actividad de hoy
@@ -117,16 +117,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-20-1442-9a13ee`
+- **Identificador del informe:** `GR-2026-12-20-1500-637e79`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-20-0830 · datos sincronizados a las 14:41 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 7,2 h ✓ · última HRV hace 7,3 h ✓ · última FC hace 6 min ✓ · último Body Battery hace 12 min ✓
+- **Ciclo:** 2026-12-20-0830 · datos sincronizados a las 14:59 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 7,5 h ✓ · última HRV hace 7,6 h ✓ · última FC hace 25 min ✓ · último Body Battery hace 31 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 18/18 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-20 14:42 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-20 15:00 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
