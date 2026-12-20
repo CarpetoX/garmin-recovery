@@ -1,6 +1,6 @@
 # Garmin Recovery · Informe de tarde
 
-Domingo, 20 de diciembre de 2026 · 16:50 · `GR-2026-12-20-1650-c1d78c`
+Domingo, 20 de diciembre de 2026 · 17:17 · `GR-2026-12-20-1717-a3e43f`
 
 ```cards
 Decisión|Listo para entrenar|RPE máx. 9|green
@@ -34,7 +34,7 @@ Carga 7 días|12 sesiones|sRPE 2377|unavailable
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-La calidad describe los datos disponibles, no el software. No se han incorporado mediciones posteriores al ciclo.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (17:16), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
@@ -73,14 +73,14 @@ La HRV está 25 % por encima de su mediana; la FC en reposo coincide con su medi
 | Modelo | Resultado | Papel |
 |---|---|---|
 | Recuperación oficial | 🟢 81/100 | oficial |
-| Híbrido Garmin + local | 🔴 49/100 | salvaguarda |
+| Híbrido Garmin + local | 🔴 49/100 | informativo |
 | Modelo experimental | 🟢 73/100 | experimental (limita) |
 | Modelo de compatibilidad | 🟢 86/100 | compatibilidad |
 | Garmin Training Readiness | ⚪ 17/100 | contexto |
 | Tiempo de recuperación Garmin | 57,4 h | contexto |
 | Índice personal experimental | 52/100 | provisional |
 
-_Divergencia entre modelos:_ El híbrido marca rojo, pero ni tu HRV ni tu FC en reposo lo confirman: se mantiene verde.
+_Divergencia entre modelos:_ El híbrido (Garmin + local) marca rojo; es solo informativo y no cambia la zona.
 
 **Qué ha cambiado desde ayer**
 
@@ -93,7 +93,7 @@ Modelo experimental: 66 → 73 (yellow → green). Cambios notables frente a aye
 
 Son diferencias observadas, no causas.
 
-Las puntuaciones no son equivalentes entre sí. La decisión es la zona más conservadora entre el modelo oficial y el experimental, que el híbrido puede bajar un nivel; un rojo del oficial o del experimental prevalece. El índice personal es provisional y no es una medida clínica.
+Las puntuaciones no son equivalentes entre sí. La decisión es la zona más conservadora entre el modelo oficial y el experimental (el híbrido es solo informativo); un rojo del oficial o del experimental prevalece. El índice personal es provisional y no es una medida clínica.
 
 ## 3. Sueño y recuperación nocturna
 
@@ -153,7 +153,7 @@ Cobertura histórica fusionada (días con dato de 28):
 ### Estrés y Body Battery
 
 - Estrés medio: 27, máximo 88.
-- Body Battery: último valor 50/100, medido a las 14:30 (hace 2 h 21 min: no es una medición nueva).
+- Body Battery: último valor 50/100, medido a las 14:30 (hace 2 h 48 min: no es una medición nueva).
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 29,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -435,4 +435,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟢 L
 
 ---
 
-Traza: informe de tarde · ciclo 2026-12-20-1645 · generado 20/12/2026 16:50 Europe/Madrid · certificado READY · sync_run_id 50646153556.
+Traza: informe de tarde · ciclo 2026-12-20-1645 · generado 20/12/2026 17:17 Europe/Madrid · certificado READY · sync_run_id 50646153556.

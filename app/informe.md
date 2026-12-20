@@ -1,6 +1,6 @@
 # Informe de seguimiento · 20/12/2026
 
-`GR-2026-12-20-1650-c1d78c` · cita este identificador al reenviar el informe.
+`GR-2026-12-20-1717-a3e43f` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟢 verde — Listo para entrenar.** RPE ≤ 9 · volumen 100 %.
 >
@@ -19,12 +19,12 @@
 | Modelo | Puntuación | Zona | Papel |
 |---|--:|---|---|
 | Recuperación oficial | 81 | verde | oficial |
-| Híbrido Garmin + local | 49 | rojo | salvaguarda |
+| Híbrido Garmin + local | 49 | rojo | informativo |
 | Modelo experimental | 73 | verde | experimental (limita) |
 | Modelo de compatibilidad | 86 | verde | compatibilidad |
 | Garmin Training Readiness | 17 | — | contexto |
 
-_Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conservadora entre el modelo oficial y el experimental; el híbrido (Garmin + local) puede bajarla un nivel solo si lo confirma tu HRV (bajo tu rango) o tu FC en reposo (alta), y no impone un rojo él solo. Si algún modelo está pendiente, sin datos o es de otro día, queda pendiente. Un rojo de otro día sigue limitando hasta que llegue el dato de hoy._
+_Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conservadora entre el modelo oficial y el experimental. El híbrido (Garmin + local) es solo informativo desde V9.59. Si tu HRV de 7 días está bajo tu rango o tu FC en reposo alta, sale un aviso sin cambiar la zona. Si algún modelo está pendiente, sin datos o es de otro día, queda pendiente. Un rojo de otro día sigue limitando hasta que llegue el dato de hoy._
 
 </details>
 
@@ -54,7 +54,7 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-20-1500-637e79 (20/12 15:00):
+Frente al informe GR-2026-12-20-1650-c1d78c (20/12 16:50):
 - Sin cambios en los datos.
 
 ## Actividad de hoy
@@ -117,16 +117,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-20-1650-c1d78c`
+- **Identificador del informe:** `GR-2026-12-20-1717-a3e43f`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-20-1645 · datos sincronizados a las 16:49
-- **Antigüedad:** fin del sueño hace 9,3 h ✓ · última HRV hace 9,4 h ✓ · última FC hace 2,2 h ✓ · último Body Battery hace 2,4 h ✓
+- **Ciclo:** 2026-12-20-1645 · datos sincronizados a las 17:16 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 9,8 h ✓ · última HRV hace 9,8 h ✓ · última FC hace 2,7 h ✓ · último Body Battery hace 2,8 h ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 18/18 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-20 16:50 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-20 17:17 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
