@@ -217,4 +217,43 @@ def data_quality(records, activities, heart, daily, advanced_inputs, *, today_da
             ),
         },
         "source_generated_at": latest,
+        "completeness": completeness(coverage, pending_today, issues),
+        "freshness": freshness(records, latest, today_date, now_dt),
     }
+
+
+# V9.56: completitud (¿están todos los datos?) y frescura (¿son recientes?) por separado: un día puede tener los 28
+# días completos y, a la vez, datos de Garmin de hace horas, o al revés.
+FRESH_KEYS = (("hrv", "VFC"), ("resting_hr", "FC en reposo"), ("sleep_hours", "sueño"))
+
+
+def completeness(coverage, pending_today, issues):
+    pcts = [c["pct"] for c in coverage.values() if isinstance(c, dict) and c.get("pct") is not None]
+    pct = round(sum(pcts) / len(pcts), 1) if pcts else None
+    gaps = sorted(k for k, c in coverage.items() if isinstance(c, dict) and (c.get("pct") or 0) < 90)
+    missing_today = [i for i in issues if i.startswith(("missing_today", "missing_sleep", "low_"))]
+    state = ("pendiente" if pending_today else "incompleto" if missing_today or (pct is not None and pct < 90)
+             else "completo")
+    return {"pct_28d": pct, "gaps_28d": gaps, "today_missing": missing_today, "today_pending": list(pending_today),
+            "state": state}
+
+
+def freshness(records, latest, today_date, now_dt):
+    from datetime import datetime as _dt
+    ages = {}
+    for name, ts in (latest or {}).items():
+        try:
+            t = _dt.fromisoformat(str(ts))
+            ages[name] = round((now_dt - t).total_seconds() / 3600, 1) if t.tzinfo else None
+        except (TypeError, ValueError):
+            ages[name] = None
+    last = {}
+    for key, _ in FRESH_KEYS:
+        days = [d for d, r in (records or {}).items() if isinstance(r, dict) and num(r.get(key)) is not None]
+        last[key] = max(days) if days else None
+    known = [a for a in ages.values() if a is not None]
+    oldest = max(known) if known else None
+    behind = [label for key, label in FRESH_KEYS if last.get(key) and last[key] < today_date.isoformat()]
+    state = ("sin datos" if oldest is None else "antigua" if oldest > 6 else "con retraso" if behind else "al día")
+    return {"source_age_hours": ages, "oldest_source_hours": oldest, "last_value_date": last,
+            "not_today": behind, "state": state}

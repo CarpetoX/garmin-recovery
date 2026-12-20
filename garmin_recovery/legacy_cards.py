@@ -150,15 +150,21 @@ def _runs_html(run: dict | None) -> str:
 def _punctuality_html(pun: dict | None) -> str:
     if not pun or not pun.get("total"):
         return ""
+    has_origin = any("origin" in x for x in pun["slots"])
     rows = "".join(
         f"<tr><td>{_esc(x['date'][8:10] + '/' + x['date'][5:7])}</td><td>{_esc(x['slot'])}</td>"
-        f"<td class='num'>{_esc(x['sync'] or '—')}</td><td class='num'>{_esc(x['ready'] or 'sin informe')}</td>"
+        + (f"<td>{_esc(x.get('origin') or '—')}</td>" if has_origin else "")
+        + f"<td class='num'>{_esc(x['sync'] or '—')}</td><td class='num'>{_esc(x['ready'] or 'sin informe')}</td>"
         f"<td class='num'>{'—' if x['minutes_margin'] is None else _esc(str(x['minutes_margin']) + ' min')} "
         f"{'<span class=pos>✓</span>' if x['on_time'] else '<span class=neg>!</span>'}</td></tr>" for x in pun["slots"])
-    return (f'<section class="card"><h2>Puntualidad · {pun["on_time"]} de {pun["total"]} a tiempo</h2>'
-            '<p class="h2sub">informe listo antes de que Claude lo lea (09:05, 17:10, 23:10) · últimos 7 días</p>'
-            '<div class="scroll"><table><thead><tr><th>Fecha</th><th>Franja</th><th class="num">Sync</th>'
-            f'<th class="num">Informe</th><th class="num">Margen</th></tr></thead><tbody>{rows}</tbody></table></div></section>')
+    extra = f' · {pun.get("recovered", 0)} recuperadas · {pun.get("missed", 0)} perdidas' if has_origin else ""
+    return (f'<section class="card"><h2>Puntualidad · {pun["on_time"]} de {pun["total"]} a tiempo{extra}</h2>'
+            '<p class="h2sub">informe listo antes de que Claude lo lea (09:05, 17:10, 23:10) · últimos 7 días'
+            + (' · «cron»: lo lanzó GitHub; «Apps Script»: lo lanzó la hoja porque el cron no llegó; «sin firma»: no se puede '
+               'saber quién lo lanzó; «—»: el monitor solo guarda el último día' if has_origin else '') + '</p>'
+            '<div class="scroll"><table><thead><tr><th>Fecha</th><th>Franja</th>' + ('<th>Lanzó</th>' if has_origin else '')
+            + '<th class="num">Sync</th><th class="num">Informe</th><th class="num">Margen</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div></section>')
 
 
 def _history_html(items: list | None) -> str:

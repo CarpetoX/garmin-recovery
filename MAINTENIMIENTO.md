@@ -314,6 +314,11 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.56 — Papel del v3, completitud y frescura, franjas recuperadas
+- El v3 ya limitaba la zona del día (la regla toma la más prudente entre el oficial y el experimental), pero la validación decía «se mantiene el v2» y el registro lo llamaba «sombra». Ahora: rol «experimental (limita)»; la validación dice que el v2 sigue como oficial y el v3 como experimental, que los dos limitan la zona y que el v3 no sustituye al v2. Sin cambios en la decisión.
+- `data_quality.json` añade `completeness` (media de cobertura de 28 días, métricas por debajo del 90 %, lo que falta o está pendiente hoy) y `freshness` (edad de cada fuente, último día con VFC, FC en reposo y sueño; «al día», «con retraso» o «antigua» si alguna fuente tiene más de 6 h). Se ven en Sistema → Calidad y trazabilidad. Cambian los hashes de las pruebas golden (solo por estos campos, comprobado comparando la salida sin ellos, y por el nuevo nombre del rol).
+- Puntualidad: columna «Lanzó» (cron, Apps Script, sin firma, perdida) con los datos del monitor, y recuento de recuperadas y perdidas. El monitor solo guarda el último día: las franjas anteriores salen con «—» en vez de adivinar.
+
 ## V9.55 — Dependencias menores y más datos para validar
 - PyYAML 6.0.4 (validación de workflows en la CI) y `actions/configure-pages` v6 en Pages, en lugar de las PR de Dependabot #181 y #176 (cerradas, igual que #185, ya cubierta por V9.51). Comprobado con la CI y con la publicación de Pages tras fusionar.
 - Aviso de la mañana: si aún no está la mini-encuesta al despertar, una línea «☀️ ¿Cómo te has levantado?» con cuántas mañanas van de las 15 que hacen falta para validar los modelos. En la página, junto a «Momento» de la encuesta, se explica que la de antes de entrenar es la que sirve para comprobar la puntuación.
