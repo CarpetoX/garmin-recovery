@@ -59,11 +59,19 @@ class BuildSite(unittest.TestCase):
             for f in ("index.html", "manifest.webmanifest", "sw.js", "icon-192.png", "icon-512.png", "icon-180.png", ".nojekyll"):
                 self.assertTrue((out / f).exists(), f)
             v9 = (out / "index.html").read_text(encoding="utf-8")  # V9: portada nueva
-            for txt in ('class="tabs"', 'id="p-hoy"', 'id="p-progreso"', "¿Cómo estás frente a tu normal?", 'rel="manifest"', "serviceWorker", "panel_completo.html"):
+            for txt in ('class="tabs"', 'id="p-hoy"', 'id="p-progreso"', "¿Cómo estás frente a tu normal?", 'rel="manifest"', "serviceWorker", 'id="p-sistema"'):
                 self.assertIn(txt, v9)
             self.assertNotIn("{{", v9)
-            html = (out / "panel_completo.html").read_text(encoding="utf-8")
-            for txt in ('rel="manifest"', "serviceWorker", 'id="cal"', 'id="c-rpe"', 'class="tabbar"', 'id="rings"', 'id="porque"', 'id="heroarc"', 'function smooth', 'id="weekload"', 'id="heat"', 'zdonut', 'id="c-stages"', 'id="r-hrv"'):
+            # V9.39: el panel antiguo redirige a la pestaña Sistema de la portada; el informe de la noche, al visual
+            self.assertIn("./#sistema", (out / "panel_completo.html").read_text(encoding="utf-8"))
+            self.assertIn("informe_visual.html", (out / "informe_noche.html").read_text(encoding="utf-8"))
+            self.assertTrue((out / "informe_visual.html").exists())
+            for md in ("informe.md", "informe_semanal.md", "informe_completo.md"):
+                self.assertFalse((out / md).exists(), md)
+            self.assertEqual(v9.count("<h2>¿Cómo te sientes?</h2>"), 1)
+            from garmin_recovery.dashboard import render as classic_render
+            html = classic_render(json.loads((ROOT / "app" / "readiness_v3.json").read_text(encoding="utf-8")), {"pwa": True})
+            for txt in ('id="cal"', 'id="c-rpe"', 'class="tabbar"', 'id="rings"', 'id="porque"', 'id="heroarc"', 'function smooth', 'id="weekload"', 'id="heat"', 'zdonut', 'id="c-stages"', 'id="r-hrv"'):
                 self.assertIn(txt, html)
             self.assertNotIn("{{", html)
             man = json.loads((out / "manifest.webmanifest").read_text(encoding="utf-8"))

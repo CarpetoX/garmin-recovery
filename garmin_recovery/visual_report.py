@@ -284,7 +284,8 @@ def _shift(cal: dict, d: str) -> str | None:
 
 # ---------------------------------------------------------------- página
 
-def build(root: str | Path = ".") -> str:
+def build(root: str | Path = ".", parts: bool = False):
+    """Página del ciclo; con ``parts=True`` devuelve sus tarjetas por nombre (V9.39: las usa el informe visual unificado)."""
     root = Path(root)
     rv3 = _load(root, "app/readiness_v3.json")
     today = str(rv3.get("date") or "")[:10]
@@ -506,6 +507,10 @@ def build(root: str | Path = ".") -> str:
              + '</p><p><a href="./">Panel</a> · <a href="informe_completo.html">Informe completo en texto</a></p>'
              '<p>Solo cifras de los archivos del ciclo; sin causalidad entre comparaciones. No es un diagnóstico médico.</p></footer>')
 
+    if parts:
+        return {"head": head, "slot": slot, "cycle": cycle, "modelos": models_card, "sueno": sleep_card, "fc": hrv_card,
+                "energia": bb_card, "carga": load_card, "hoy": today_card, "sensaciones": sens_card, "turnos": shifts,
+                "trace": trace}
     body = (head + decision + tiles_html + '<div class="grid">' + models_card + sleep_card + "</div>" + hrv_card
             + '<div class="grid">' + bb_card + load_card + "</div>" + today_card + '<div class="grid">' + sens_card + shifts + "</div>" + trace)
     return PAGE.replace("{{TITLE}}", esc(f"{slot} · {ddmm(today)}")).replace("{{BODY}}", body)

@@ -52,8 +52,8 @@ class InformeNocheTest(unittest.TestCase):
     def test_sin_texto_muestra_todas_las_graficas(self):
         with tempfile.TemporaryDirectory() as t:
             html = nz.build(_root(Path(t)))
-        self.assertIn("aún no está", html)
-        for k in nz.ORDER:
+        self.assertIn("23:10", html)  # aviso de que el análisis de Claude llega con el cierre nocturno
+        for k in ("recuperacion", "vfc", "sueno", "fc", "carga", "calendario", "semanas", "progreso", "patrones"):
             self.assertIn(f'id="g-{k}"', html)
         self.assertIn("Entrenar con control", html)
         self.assertNotIn("<b>y</b>", html)  # el texto de la pauta se escapa
@@ -63,7 +63,7 @@ class InformeNocheTest(unittest.TestCase):
               "**Mi lectura:** dos noches bajas.\n\n## Recomendaciones\n1. Descanso\n<!-- grafica:noexiste -->\n")
         with tempfile.TemporaryDirectory() as t:
             html = nz.build(_root(Path(t), md))
-        self.assertNotIn("aún no está", html)
+        self.assertNotIn("se añade aquí con el cierre nocturno", html)
         self.assertNotIn("<script>x", html)
         self.assertNotIn("grafica:", html)
         vfc = html[html.index('id="g-vfc"'):]
@@ -77,7 +77,7 @@ class InformeNocheTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             html = nz.build(_root(Path(t), md))
         self.assertNotIn("Texto viejo", html)
-        self.assertIn("aún no está", html)
+        self.assertIn("23:10", html)
 
     def test_vfc_colorea_fuera_de_rango(self):
         svg = nz.vfc_bars(_trend())
@@ -118,7 +118,7 @@ class InformeNocheTest(unittest.TestCase):
             night = notify.actions(r, {"date": TODAY}, datetime(2026, 12, 19, 22, 46, tzinfo=ZoneInfo("Europe/Madrid")))
             (r / "report_ready.json").write_text(json.dumps({"cycle_id": f"{TODAY}-0830"}), encoding="utf-8")
             morning = notify.actions(r, {"date": TODAY}, datetime(2026, 12, 19, 8, 40, tzinfo=ZoneInfo("Europe/Madrid")))
-        self.assertTrue(night[-1]["url"].endswith("informe_noche.html"))
+        self.assertTrue(night[-1]["url"].endswith("informe_visual.html"))
         self.assertTrue(morning[-1]["url"].endswith("informe_completo.html"))
 
     def test_instrucciones_y_publicacion(self):
@@ -126,13 +126,18 @@ class InformeNocheTest(unittest.TestCase):
         for k in nz.ORDER:
             self.assertIn(f"<!-- grafica:{k} -->", ins)
         self.assertIn("app/informe_noche.md", (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8"))
-        self.assertIn("informe_noche", (ROOT / "garmin_recovery/site.py").read_text(encoding="utf-8"))
+        site_src = (ROOT / "garmin_recovery/site.py").read_text(encoding="utf-8")
+        self.assertIn("informe_noche", site_src)
+        self.assertNotIn('("informe.md", "informe_semanal.md", "informe_completo.md")', site_src)  # V9.39: sin copias .md
 
     def test_pagina_real_del_repositorio(self):
         if not (ROOT / "app/readiness_v3.json").exists():
             self.skipTest("sin datos del repositorio")
         html = nz.build(ROOT)
-        self.assertIn("Informe de la noche", html)
+        self.assertIn("Decisión del día", html)
+        for k in nz.FROM_VR:  # V9.39: tarjetas del antiguo informe visual dentro del unificado
+            self.assertIn(f'id="g-{k}"', html)
+        self.assertEqual(html.count('id="g-sueno"'), 1)
 
 
 if __name__ == "__main__":

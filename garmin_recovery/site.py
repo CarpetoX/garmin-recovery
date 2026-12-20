@@ -237,6 +237,10 @@ def _live_extras(root: Path, result: dict) -> dict:
     return out
 
 
+PANEL_REDIRECT = ('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=./#sistema">'
+                  '<title>Panel</title></head><body><p><a href="./#sistema">Panel</a></p></body></html>')
+
+
 def build_site(root: str | Path = ".", out: str | Path = "_site", history: bool = True) -> dict:
     from .dashboard import render
     from .weekly import punctuality
@@ -305,11 +309,16 @@ def build_site(root: str | Path = ".", out: str | Path = "_site", history: bool 
     except Exception as exc:  # noqa: BLE001 — opcional
         optional_blocks.failed("web:sensations", exc)
     visual_html = None
-    try:  # V8.18: informe visual del ciclo; el botón del panel solo aparece si se generó
-        from .visual_report import build as build_visual
+    try:  # V9.39: informe visual unificado (gráficas del ciclo + análisis de Claude de la noche)
+        from .informe_noche import build as build_visual
         visual_html = build_visual(root)
-    except Exception as exc:  # noqa: BLE001 — opcional
+    except Exception as exc:  # noqa: BLE001 — si falla, el informe visual sencillo del ciclo
         optional_blocks.failed("web:informe_visual", exc)
+        try:
+            from .visual_report import build as build_simple
+            visual_html = build_simple(root)
+        except Exception as exc2:  # noqa: BLE001 — opcional
+            optional_blocks.failed("web:informe_visual_sencillo", exc2)
     extras["visual_report"] = bool(visual_html)
     extras["web_failures"] = optional_blocks.failures()  # se muestran al pie de la web (V7.24)
     index_html = None
@@ -320,7 +329,10 @@ def build_site(root: str | Path = ".", out: str | Path = "_site", history: bool 
         optional_blocks.failed("web:panel_v9", exc)
     extras["web_failures"] = optional_blocks.failures()  # incluye un posible fallo de la portada nueva
     classic = render(result, extras)
-    (out / "panel_completo.html").write_text(classic, encoding="utf-8")  # V9: el panel anterior, con todo y la pestaña Sistema
+    if index_html:  # V9.39: lo único del panel anterior está en la portada; el enlace antiguo lleva a «Sistema»
+        (out / "panel_completo.html").write_text(PANEL_REDIRECT, encoding="utf-8")
+    else:
+        (out / "panel_completo.html").write_text(classic, encoding="utf-8")
     index_html = index_html or classic
     (out / "index.html").write_text(index_html, encoding="utf-8")
     (out / "estado_web.json").write_text(json.dumps({"optional_failures": optional_blocks.failures()}, ensure_ascii=False, indent=1),
@@ -334,9 +346,6 @@ def build_site(root: str | Path = ".", out: str | Path = "_site", history: bool 
     (out / ".nojekyll").write_text("", encoding="utf-8")
     if (root / "app" / "charts").is_dir():
         shutil.copytree(root / "app" / "charts", out / "charts", dirs_exist_ok=True)
-    for name in ("informe.md", "informe_semanal.md", "informe_completo.md"):
-        if (root / "app" / name).exists():
-            shutil.copy(root / "app" / name, out / name)
     full = root / "app" / "informe_completo.md"
     if full.exists():
         from .mdhtml import page
@@ -351,10 +360,7 @@ def build_site(root: str | Path = ".", out: str | Path = "_site", history: bool 
         (out / "informe_completo.html").write_text(html_full, encoding="utf-8")
     if visual_html:
         (out / "informe_visual.html").write_text(visual_html, encoding="utf-8")
-    try:  # V9.38: informe de la noche (texto de Claude + gráficas); sin texto de hoy, solo las gráficas
-        from .informe_noche import build as build_night
-        (out / "informe_noche.html").write_text(build_night(root), encoding="utf-8")
-    except Exception as exc:  # noqa: BLE001 — opcional
-        optional_blocks.failed("web:informe_noche", exc)
+    from .informe_noche import REDIRECT
+    (out / "informe_noche.html").write_text(REDIRECT, encoding="utf-8")  # V9.39: el informe de la noche es el informe visual
     return {"out": str(out), "history": len(extras["history"]), "date": result["date"],
             "generated_at": result.get("generated_at")}

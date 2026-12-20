@@ -1,4 +1,8 @@
-"""Informe de la noche (V9.38): el análisis completo de Claude con gráficas en color, en una página del panel.
+"""Informe visual (V9.38, unificado en V9.39): gráficas en color del ciclo y, por la noche, el análisis completo de Claude.
+
+V9.39: reúne en una sola página el antiguo informe visual del ciclo (modelos, sueño con fases, HRV y FC, estrés y
+Body Battery, carga, sesiones de hoy, sensaciones y turnos) y el informe de la noche. Se publica como
+`informe_visual.html`; `informe_noche.html` redirige aquí.
 
 Claude escribe a las 23:10 `app/informe_noche.md` (primera línea `<!-- cycle_id: … -->`) y marca dónde van las
 gráficas con líneas `<!-- grafica:CLAVE -->`. Esta página pinta el texto y sustituye cada marca por la gráfica,
@@ -21,7 +25,9 @@ from .mdhtml import render as md_render
 MD_FILE = "app/informe_noche.md"
 CYCLE = re.compile(r"<!--\s*cycle_id:\s*([0-9]{4}-[0-9]{2}-[0-9]{2}[^\s>]*)\s*-->")
 MARK = re.compile(r"^\s*<!--\s*grafica:\s*([a-z_]+)\s*-->\s*$")
-ORDER = ("recuperacion", "vfc", "fc", "sueno", "carga", "calendario", "semanas", "progreso", "patrones")
+ORDER = ("modelos", "recuperacion", "vfc", "sueno", "fc", "energia", "carga", "calendario", "semanas", "hoy", "sensaciones",
+         "progreso", "patrones", "turnos")
+FROM_VR = ("modelos", "sueno", "fc", "energia", "carga", "hoy", "sensaciones", "turnos")
 GROUPS = (("tiron", "Tirón"), ("empuje", "Empuje"), ("rodilla", "Rodilla"), ("bisagra", "Bisagra"),
           ("olimpico", "Olímpico"), ("core", "Core"))
 
@@ -255,7 +261,12 @@ def patterns(eq: dict) -> str:
 
 # ---------------------------------------------------------------- montaje
 
-def charts(root: Path, rv3: dict, panel: dict) -> dict[str, str]:
+def _tag(card: str, key: str) -> str:
+    """Pone a una tarjeta del informe del ciclo el identificador que usan las marcas."""
+    return card.replace('<section class="card"', f'<section class="card nc" id="g-{key}"', 1)
+
+
+def charts(root: Path, rv3: dict, panel: dict, vparts: dict | None = None) -> dict[str, str]:
     today = str(rv3.get("date"))[:10]
     trend = [r for r in rv3.get("trend_28d") or [] if isinstance(r, dict)]
     t14 = trend[-14:]
@@ -276,7 +287,10 @@ def charts(root: Path, rv3: dict, panel: dict) -> dict[str, str]:
         "progreso": _card("Evolución de tus levantamientos", "", progress_multiples(panel.get("progreso") or {}), "progreso"),
         "patrones": _card("Equilibrio de patrones", "repeticiones de fuerza y de WOD", patterns(eq), "patrones"),
     }
-    return out
+    for k in FROM_VR:  # las tarjetas del informe del ciclo sustituyen a las sencillas cuando están
+        if vparts and vparts.get(k):
+            out[k] = _tag(vparts[k], k)
+    return {k: out[k] for k in ORDER if k in out}
 
 
 def _narrative(root: Path, today: str) -> tuple[str | None, str | None]:
@@ -338,6 +352,12 @@ def build(root: str | Path = ".") -> str:
     if not today:
         raise ValueError("readiness_v3.json sin fecha")
     panel = vr._load(root, "app/panel_claude.json")
+    try:
+        vparts = vr.build(root, parts=True)
+    except Exception as exc:  # noqa: BLE001 — sin las tarjetas del ciclo, quedan las gráficas propias
+        from .optional_blocks import failed
+        failed("web:informe_visual_partes", exc)
+        vparts = {}
     dec = rv3.get("decision") or {}
     zone = dec.get("zone") or ""
     gd = dec.get("guidance") or {}
@@ -348,14 +368,17 @@ def build(root: str | Path = ".") -> str:
     med = lambda k: (base.get(k) or {}).get("median")  # noqa: E731
     load = rv3.get("load") or {}
     dd = _date.fromisoformat(today)
+    slot = vparts.get("slot") or "Informe"
     zname, zcls = vr.ZONE.get(zone, ("pendiente", "na"))
-    head = (f'<header><p class="eyebrow">Garmin Recovery · Informe de la noche</p>'
-            f'<h1>{vr.DIA[dd.weekday()]} {dd.day} {vr.MES[dd.month - 1]}</h1></header>')
+    head = vparts.get("head") or (f'<header><p class="eyebrow">Garmin Recovery · {esc(slot)}</p>'
+                                  f'<h1>{vr.DIA[dd.weekday()]} {dd.day} {vr.MES[dd.month - 1]}</h1></header>')
     hero = (f'<section class="card hero z-{zcls} nh"><div class="nh-g">{ring((reg.get("recovery_assessment_v2") or {}).get("score"), zone, "oficial")}'
             f'<div><p class="eyebrow">Decisión del día</p><h2>{esc(gd.get("label") or "—")}</h2>'
             f'<p class="kv"><span>{vr.zone_pill(zone)}</span><span>RPE máx. <b>{num(gd.get("rpe_max"))}</b></span>'
             f'<span>Volumen <b>{esc(gd.get("volume") or "—")}</b></span></p>'
             f'<p class="sub">{esc(gd.get("text") or "")}</p></div></div>'
+            + (('<details><summary>Pautas para el box</summary><ul>' + "".join(f"<li>{esc(x)}</li>" for x in dec.get("crossfit") or [])
+                + "</ul></details>") if dec.get("crossfit") else "")
             + "".join(f'<p class="muted">{esc(x)}</p>' for x in dec.get("divergence") or []) + "</section>")
     tiles = ('<div class="tiles">'
              + delta_tile("VFC", last.get("hrv_ms"), "ms", med("hrv_ms"), "mediana", "up")
@@ -363,20 +386,29 @@ def build(root: str | Path = ".") -> str:
              + delta_tile("Sueño", last.get("sleep_hours"), "h", med("sleep_hours"), "mediana", "up", 1)
              + delta_tile("Carga 7 días", load.get("week_load"), "", load.get("prev_week_load"), "semana anterior", "flat")
              + "</div>")
-    blocks = charts(root, rv3, panel)
+    blocks = charts(root, rv3, panel, vparts)
     md, cid = _narrative(root, today)
     if md is not None:
         body = compose(md, blocks)
     else:
-        note = ('<section class="card prose"><p><b>El análisis de Claude de esta noche aún no está.</b> '
-                'Llega con el cierre de las 23:10; mientras, aquí tienes las gráficas del día.</p></section>')
-        body = note + "".join(blocks[k] for k in ORDER)
-    trace = (f'<footer class="trace"><p>Fecha de datos {esc(today)}' + (f' · análisis {esc(cid)}' if cid and md is not None else "")
-             + '</p><p><a href="./">Panel</a> · <a href="informe_visual.html">Informe visual del ciclo</a> · '
-             '<a href="informe_completo.html">Informe completo en texto</a></p>'
-             '<p>Solo cifras de los archivos; las comparaciones no prueban causas. No es un diagnóstico médico.</p></footer>')
+        msg = ("<b>El análisis de Claude de esta noche aún no está.</b> Llega con el cierre de las 23:10; mientras, aquí tienes las gráficas del día."
+               if slot == "Cierre nocturno" else
+               "El análisis completo de Claude se añade aquí con el cierre nocturno (23:10). Ahora, las gráficas del ciclo.")
+        body = f'<section class="card prose"><p>{msg}</p></section>' + "".join(blocks.values())
+    links = ('<p><a href="./">Panel</a> · <a href="informe_completo.html">Informe completo en texto</a></p>'
+             '<p>Solo cifras de los archivos; las comparaciones no prueban causas. No es un diagnóstico médico.</p>')
+    trace = vparts.get("trace") or f'<footer class="trace"><p>Fecha de datos {esc(today)}</p></footer>'
+    extra = f'<p>Análisis de Claude: {esc(cid)}</p>' if cid and md is not None else ""
+    trace = re.sub(r"<p><a href=\"\./\">.*?</footer>", lambda _m: extra + links + "</footer>", trace, count=1, flags=re.S)
+    if "Solo cifras de los archivos;" not in trace:
+        trace = trace.replace("</footer>", extra + links + "</footer>", 1)
     page = vr.PAGE.replace("</style>", CSS + "</style>")
-    return page.replace("{{TITLE}}", esc(f"Informe de la noche · {vr.ddmm(today)}")).replace("{{BODY}}", head + hero + tiles + body + trace)
+    return page.replace("{{TITLE}}", esc(f"{slot} · {vr.ddmm(today)}")).replace("{{BODY}}", head + hero + tiles + body + trace)
+
+
+REDIRECT = ('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=informe_visual.html">'
+            '<link rel="canonical" href="informe_visual.html"><title>Informe visual</title></head>'
+            '<body><p><a href="informe_visual.html">Informe visual</a></p></body></html>')
 
 
 CSS = """
