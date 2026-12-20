@@ -2,7 +2,7 @@
   "schema_version": 1,
   "app_version": "6.1.0",
   "model_version": "readiness-v3.2",
-  "generated_at": "2026-12-20T13:55:00.578747+01:00",
+  "generated_at": "2026-12-20T14:03:39.448125+01:00",
   "timezone": "Europe/Madrid",
   "date": "2026-12-20",
   "decision": {
@@ -278,7 +278,7 @@
     "notes": []
   },
   "certificate": {
-    "generated_at": "2026-12-20T13:55:00.578747+01:00",
+    "generated_at": "2026-12-20T14:03:39.448125+01:00",
     "cycle": {
       "cycle_id": "2026-12-20-0830",
       "slot_at": "2026-12-20T08:30:00+01:00",
@@ -286,7 +286,7 @@
       "verified_at": "2026-12-20T08:35:38.131436+01:00",
       "scheduled_cycle_today": true,
       "data_newer_than_certified_cycle": true,
-      "data_synced_at": "2026-12-20T13:54:07.310503+01:00",
+      "data_synced_at": "2026-12-20T14:02:53.104012+01:00",
       "note": "Datos de un Sync posterior al último ciclo programado (p. ej. manual): válidos, sin certificado de franja propio.",
       "chain": {
         "sync": {
@@ -314,51 +314,51 @@
     "data_age": {
       "confirmed_sleep": {
         "measured_at": "2026-12-20T07:31:22+01:00",
-        "age_minutes": 384.0,
+        "age_minutes": 392.0,
         "state": "reciente",
         "basis": "fuente"
       },
       "sleep_hrv": {
         "measured_at": "2026-12-20T07:26:32+01:00",
-        "age_minutes": 388.0,
+        "age_minutes": 397.0,
         "state": "reciente",
         "basis": "fuente"
       },
       "heart_rate_live": {
         "measured_at": "2026-12-20T11:40:00+01:00",
-        "age_minutes": 135.0,
+        "age_minutes": 144.0,
         "state": "reciente",
         "basis": "fuente"
       },
       "body_battery_live": {
         "measured_at": "2026-12-20T11:33:00+01:00",
-        "age_minutes": 142.0,
+        "age_minutes": 151.0,
         "state": "reciente",
         "basis": "fuente"
       }
     },
     "rpe_source": {
-      "fetched_at": "2026-12-20T12:54:29.503640+00:00",
+      "fetched_at": "2026-12-20T13:03:14.046566+00:00",
       "latest_date": "2026-12-19",
       "rows_sha256": "ff9d85f99662f643",
-      "advanced_run_id": "50627795043"
+      "advanced_run_id": "50628682318"
     },
     "source_sha256": {
       "wellness.json": "583d967f6042dbc0",
-      "garmin_hrv_timeline.json": "9944385cab307a4f",
-      "garmin_sleep_history.json": "dd0572c5f93e47ab",
-      "garmin_extended.json": "ab82d438acea4d67",
-      "garmin_heart_rate.json": "2302ef0b54ec14cc",
-      "garmin_stress.json": "88b97dbbb615aa3e",
-      "garmin_body_battery.json": "7b4e145dd44c4192",
+      "garmin_hrv_timeline.json": "84c45f7dd3952535",
+      "garmin_sleep_history.json": "22abf2346d51af11",
+      "garmin_extended.json": "89a0e01be431d500",
+      "garmin_heart_rate.json": "5ca8e18f507da86b",
+      "garmin_stress.json": "ae8f52f57ea1473d",
+      "garmin_body_battery.json": "eef21a4e12340492",
       "activities.json": "d94f35f510fbd3a6",
-      "training_feedback.json": "5c279343708d9492",
+      "training_feedback.json": "d823235248d6febb",
       "shift_calendar.json": "6b41614655c4830d",
-      "morning_sleep_status.json": "f3e9b498f1dc4d89",
-      "recovery_assessment.json": "32bd31ef5f0f79f5",
+      "morning_sleep_status.json": "89e0112de777074f",
+      "recovery_assessment.json": "9d5ee98877def104",
       "report_ready.json": "cace9b2846c44947",
-      "garmin_hr_timeline.json": "5f6b5f5ce8f099fe",
-      "daily_summary.json": "c5d79c92438812cb",
+      "garmin_hr_timeline.json": "3f402c0af610f5e9",
+      "daily_summary.json": "aff98cc725dea073",
       "workflow_health.json": "1c77056b7238f935",
       "recovery.csv": "32dd31527a2d5012"
     },
@@ -2694,6 +2694,158 @@
     },
     "survey_verdict": "Encuesta: ningún modelo anticipa todavía cómo te encuentras al día siguiente; al contrario, los días con mejor puntuación suelen ir seguidos de una encuesta peor (el más cercano, Híbrido: ρ +0.39, n 36). Probablemente esos días entrenas más fuerte. Es descriptivo. 27 de 37 encuestas son de después de entrenar, así que mezclan el entreno de ese día: para que esta comparación sirva, haz la encuesta por la mañana, antes de entrenar.",
     "morning_verdict": "Encuesta al despertar: acumulando datos (0/15 mañanas con puntuación y mini-encuesta).",
+    "physiology": {
+      "models": [
+        {
+          "id": "v2",
+          "label": "Oficial v2",
+          "h24": {
+            "rho": 0.1,
+            "ci90": [
+              -0.15,
+              0.34
+            ],
+            "n": 46
+          },
+          "h24_parcial": {
+            "rho": 0.02,
+            "ci90": [
+              -0.28,
+              0.32
+            ],
+            "n": 33
+          },
+          "h48": {
+            "rho": -0.13,
+            "ci90": [
+              -0.37,
+              0.12
+            ],
+            "n": 44
+          },
+          "h48_parcial": {
+            "rho": -0.46,
+            "ci90": [
+              -0.68,
+              -0.16
+            ],
+            "n": 33
+          }
+        },
+        {
+          "id": "hybrid",
+          "label": "Híbrido",
+          "h24": {
+            "rho": -0.12,
+            "ci90": [
+              -0.36,
+              0.13
+            ],
+            "n": 47
+          },
+          "h24_parcial": {
+            "rho": -0.3,
+            "ci90": [
+              -0.55,
+              0.01
+            ],
+            "n": 33
+          },
+          "h48": {
+            "rho": -0.19,
+            "ci90": [
+              -0.42,
+              0.06
+            ],
+            "n": 45
+          },
+          "h48_parcial": {
+            "rho": -0.37,
+            "ci90": [
+              -0.62,
+              -0.06
+            ],
+            "n": 33
+          }
+        },
+        {
+          "id": "v3",
+          "label": "v3 (en pruebas)",
+          "h24": {
+            "rho": 0.08,
+            "ci90": [
+              -0.17,
+              0.32
+            ],
+            "n": 47
+          },
+          "h24_parcial": {
+            "rho": -0.26,
+            "ci90": [
+              -0.52,
+              0.05
+            ],
+            "n": 33
+          },
+          "h48": {
+            "rho": 0.03,
+            "ci90": [
+              -0.22,
+              0.28
+            ],
+            "n": 45
+          },
+          "h48_parcial": {
+            "rho": -0.16,
+            "ci90": [
+              -0.45,
+              0.15
+            ],
+            "n": 33
+          }
+        },
+        {
+          "id": "decision",
+          "label": "Decisión operativa",
+          "h24": {
+            "rho": -0.16,
+            "ci90": [
+              -0.39,
+              0.09
+            ],
+            "n": 47
+          },
+          "h24_parcial": {
+            "rho": -0.24,
+            "ci90": [
+              -0.51,
+              0.07
+            ],
+            "n": 33
+          },
+          "h48": {
+            "rho": -0.27,
+            "ci90": [
+              -0.49,
+              -0.02
+            ],
+            "n": 45
+          },
+          "h48_parcial": {
+            "rho": -0.42,
+            "ci90": [
+              -0.66,
+              -0.12
+            ],
+            "n": 33
+          }
+        }
+      ],
+      "verdict": "Respuesta fisiológica: ningún modelo anticipa todavía la VFC y la FC de la mañana siguiente más allá de cómo amaneciste y de lo que entrenaste (el más cercano, Oficial v2: ρ parcial +0.02, IC90 -0.28 a +0.32, n 33). Ojo: con el Oficial v2 pasa lo contrario a 48 h (ρ parcial -0.46, IC90 -0.68 a -0.16): los días con mejor puntuación van seguidos de peor respuesta, incluso a igual carga. Es descriptivo, no causal.",
+      "outcome": "VFC (z) − FC en reposo (z) frente a los 28 días previos; sin mañanas tras sueño de día",
+      "expected_sign": "positivo",
+      "min_days": 20
+    },
     "paired": {
       "n": 37,
       "v2": {
