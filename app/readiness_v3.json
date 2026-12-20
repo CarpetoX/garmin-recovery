@@ -2,7 +2,7 @@
   "schema_version": 1,
   "app_version": "6.1.0",
   "model_version": "readiness-v3.2",
-  "generated_at": "2026-12-20T14:22:09.343118+01:00",
+  "generated_at": "2026-12-20T14:35:05.497582+01:00",
   "timezone": "Europe/Madrid",
   "date": "2026-12-20",
   "decision": {
@@ -278,7 +278,7 @@
     "notes": []
   },
   "certificate": {
-    "generated_at": "2026-12-20T14:22:09.343118+01:00",
+    "generated_at": "2026-12-20T14:35:05.497582+01:00",
     "cycle": {
       "cycle_id": "2026-12-20-0830",
       "slot_at": "2026-12-20T08:30:00+01:00",
@@ -286,7 +286,7 @@
       "verified_at": "2026-12-20T08:35:38.131436+01:00",
       "scheduled_cycle_today": true,
       "data_newer_than_certified_cycle": true,
-      "data_synced_at": "2026-12-20T14:21:25.969074+01:00",
+      "data_synced_at": "2026-12-20T14:34:14.053799+01:00",
       "note": "Datos de un Sync posterior al último ciclo programado (p. ej. manual): válidos, sin certificado de franja propio.",
       "chain": {
         "sync": {
@@ -314,51 +314,51 @@
     "data_age": {
       "confirmed_sleep": {
         "measured_at": "2026-12-20T07:31:22+01:00",
-        "age_minutes": 411.0,
+        "age_minutes": 424.0,
         "state": "reciente",
         "basis": "fuente"
       },
       "sleep_hrv": {
         "measured_at": "2026-12-20T07:26:32+01:00",
-        "age_minutes": 416.0,
+        "age_minutes": 429.0,
         "state": "reciente",
         "basis": "fuente"
       },
       "heart_rate_live": {
         "measured_at": "2026-12-20T11:40:00+01:00",
-        "age_minutes": 162.0,
+        "age_minutes": 175.0,
         "state": "reciente",
         "basis": "fuente"
       },
       "body_battery_live": {
         "measured_at": "2026-12-20T11:33:00+01:00",
-        "age_minutes": 169.0,
-        "state": "reciente",
+        "age_minutes": 182.0,
+        "state": "antigua",
         "basis": "fuente"
       }
     },
     "rpe_source": {
-      "fetched_at": "2026-12-20T13:21:48.774283+00:00",
+      "fetched_at": "2026-12-20T13:34:42.518008+00:00",
       "latest_date": "2026-12-19",
       "rows_sha256": "ff9d85f99662f643",
-      "advanced_run_id": "50630601918"
+      "advanced_run_id": "50631927704"
     },
     "source_sha256": {
       "wellness.json": "583d967f6042dbc0",
-      "garmin_hrv_timeline.json": "beb5c9d017eaec2f",
-      "garmin_sleep_history.json": "1ffbcdae876d7a0e",
-      "garmin_extended.json": "70ea3400eaf0eefc",
-      "garmin_heart_rate.json": "4923fa7167b631cf",
-      "garmin_stress.json": "bdb2338ee61390bf",
-      "garmin_body_battery.json": "1074bec2cb3e6b93",
+      "garmin_hrv_timeline.json": "4cbe1521048dec86",
+      "garmin_sleep_history.json": "7775dc95e3bd04f9",
+      "garmin_extended.json": "3c62ce8828d35de0",
+      "garmin_heart_rate.json": "70516e9d5ef29d85",
+      "garmin_stress.json": "a88a9766fc046d79",
+      "garmin_body_battery.json": "fc8a8307a1527c27",
       "activities.json": "d94f35f510fbd3a6",
-      "training_feedback.json": "ccfab801a27a48fa",
+      "training_feedback.json": "5d821123babb52cf",
       "shift_calendar.json": "6b41614655c4830d",
-      "morning_sleep_status.json": "fd157850e779eb02",
-      "recovery_assessment.json": "7933462f1c0e04a2",
+      "morning_sleep_status.json": "605f775ca9e41ef8",
+      "recovery_assessment.json": "b2f1903f00ef3f58",
       "report_ready.json": "cace9b2846c44947",
-      "garmin_hr_timeline.json": "20cfd44b3d9a92ed",
-      "daily_summary.json": "99548fb3c263c412",
+      "garmin_hr_timeline.json": "776e9dd367a06970",
+      "daily_summary.json": "b3a26fda940c2a30",
       "workflow_health.json": "1c77056b7238f935",
       "recovery.csv": "32dd31527a2d5012"
     },
@@ -412,8 +412,10 @@
       "status": "no_verificable_en_etapa_de_datos",
       "detail": "Este certificado acredita datos preparados, no la recepción del informe. ChatGPT no devuelve acuse; la rutina de Claude registra el ID de sesión en el paso V5.1."
     },
-    "status": "ok",
-    "issues": []
+    "status": "con_avisos",
+    "issues": [
+      "mediciones no recientes: body_battery_live"
+    ]
   },
   "training_integrity": {
     "window_days": 14,
@@ -2352,14 +2354,14 @@
         },
         "next_feel": null,
         "next_survey": {
-          "rho": 0.53,
+          "rho": 0.43,
           "ci90": [
-            0.27,
-            0.71
+            -0.19,
+            0.8
           ],
-          "n": 35
+          "n": 10
         },
-        "n_survey": 35,
+        "n_survey": 10,
         "morning_survey": null,
         "n_morning": 0,
         "n_effort": 37,
@@ -2392,14 +2394,14 @@
         },
         "next_feel": null,
         "next_survey": {
-          "rho": 0.39,
+          "rho": 0.14,
           "ci90": [
-            0.11,
-            0.61
+            -0.45,
+            0.64
           ],
-          "n": 36
+          "n": 10
         },
-        "n_survey": 36,
+        "n_survey": 10,
         "morning_survey": null,
         "n_morning": 0,
         "n_effort": 37,
@@ -2432,14 +2434,14 @@
         },
         "next_feel": null,
         "next_survey": {
-          "rho": 0.43,
+          "rho": 0.52,
           "ci90": [
-            0.16,
-            0.64
+            -0.08,
+            0.85
           ],
-          "n": 36
+          "n": 10
         },
-        "n_survey": 36,
+        "n_survey": 10,
         "morning_survey": null,
         "n_morning": 0,
         "n_effort": 37,
@@ -2468,14 +2470,14 @@
         },
         "next_feel": null,
         "next_survey": {
-          "rho": 0.39,
+          "rho": 0.1,
           "ci90": [
-            0.11,
-            0.61
+            -0.48,
+            0.62
           ],
-          "n": 36
+          "n": 10
         },
-        "n_survey": 36,
+        "n_survey": 10,
         "morning_survey": null,
         "n_morning": 0,
         "n_effort": 37,
@@ -2692,7 +2694,7 @@
       ],
       "note": "Días entrenados con RPE y decisión previa al entreno. Coincidencias descriptivas: no prueban causa."
     },
-    "survey_verdict": "Encuesta: ningún modelo anticipa todavía cómo te encuentras al día siguiente; al contrario, los días con mejor puntuación suelen ir seguidos de una encuesta peor (el más cercano, Híbrido: ρ +0.39, n 36). Probablemente esos días entrenas más fuerte. Es descriptivo. 27 de 37 encuestas son de después de entrenar, así que mezclan el entreno de ese día: para que esta comparación sirva, haz la encuesta por la mañana, antes de entrenar.",
+    "survey_verdict": "Encuesta: acumulando datos (10/15 días con predicción y encuesta al día siguiente). Solo cuentan las encuestas de antes de entrenar: 27 de 37 son de después y mezclan el entreno de ese día. Hazla por la mañana, antes de entrenar.",
     "morning_verdict": "Encuesta al despertar: acumulando datos (0/15 mañanas con puntuación y mini-encuesta).",
     "physiology": {
       "models": [
@@ -2841,7 +2843,7 @@
           }
         }
       ],
-      "verdict": "Respuesta fisiológica: ningún modelo anticipa todavía la VFC y la FC de la mañana siguiente más allá de cómo amaneciste y de lo que entrenaste (el más cercano, Oficial v2: ρ parcial +0.02, IC90 -0.28 a +0.32, n 33). Ojo: con el Oficial v2 pasa lo contrario a 48 h (ρ parcial -0.46, IC90 -0.68 a -0.16): los días con mejor puntuación van seguidos de peor respuesta, incluso a igual carga. Es descriptivo, no causal.",
+      "verdict": "Respuesta fisiológica: ningún modelo anticipa todavía la VFC y la FC de la mañana siguiente más allá de cómo amaneciste y de lo que entrenaste (el más cercano, Oficial v2: ρ parcial +0.02, IC90 -0.28 a +0.32, n 33). A 48 h, la parte de la puntuación del Oficial v2 que no viene de tu VFC y FC de esa mañana va en contra (ρ parcial -0.46), pero sin descontar no hay relación clara (ρ -0.13): no indica que tras un día bueno encadenes carga.",
       "outcome": "VFC (z) − FC en reposo (z) frente a los 28 días previos; sin mañanas tras sueño de día",
       "expected_sign": "positivo",
       "min_days": 20
