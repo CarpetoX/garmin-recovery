@@ -314,6 +314,10 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.54 — Pruebas de punta a punta de la lectura de Garmin
+- `test_lectura_garmin_v954.py` ejecuta `garmin_metrics.main` y `garmin_activity_metrics.main` como en el Sync (carpeta propia, token en el entorno) con una API simulada que devuelve respuestas con la forma de las reales: escribe todos los JSON, una llamada opcional que falla no tumba la descarga, la segunda pasada es incremental y no pisa el token renovado en el job, el token queda con permisos 600 y un fallo de inicio de sesión deja el estado «error» sin archivos a medias.
+- Cobertura: `garmin_metrics` 53 → 86 %, `garmin_activity_metrics` 52 → 85 %; total del paquete 84 → 86 %. El suelo de la CI sube al 84 %.
+
 ## V9.53 — Resto de la API de Garmin y récords personales (antes PR #202)
 - `garmin_full.py` (de la PR #202 de otra sesión, puesta al día sobre V9.52 y garminconnect 0.3.22): en Garmin FC, tras el resto de descargas, guarda `garmin_full.json` (por día: resumen, SpO2, respiración, FC en reposo, Training Readiness completo, VO2max, hidratación, pisos; rangos: composición, pesajes, tensión, VO2max de 365 días, tendencias semanales, tolerancia de carrera, progreso anual; perfil: zonas, dispositivo, insignias, objetivos) y `garmin_records.json` (récords personales de Garmin, mejor y último VO2max, FC máx y umbral, máximos diarios). Quita datos personales y series intradía largas. Nunca rompe la cadena.
 - Cambio respecto a la PR: rangos y perfil solo una vez al día (`ranges_date`); el resto de Syncs del día solo piden hoy y ayer (~18 llamadas en vez de ~35), para no acercarse al límite de peticiones de Garmin.
