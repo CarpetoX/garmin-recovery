@@ -182,9 +182,44 @@ TESTS = {  # clave: (nombre, unidad, mejor = "low" | "high", descripción)
     "jackie": ("Jackie", "s", "low", "1000 m remo, 50 thrusters 20 kg, 30 dominadas"),
     "karen": ("Karen", "s", "low", "150 wall balls 9 kg"),
     "remo_2000": ("Remo 2000 m", "s", "low", "2000 m a ritmo de prueba"),
+    # V9.42: la batería elegida por el atleta (20/12/2026)
+    "squat_clean_1rm": ("Squat clean 1RM", "kg", "high", "1 repetición máxima, recepción en sentadilla completa"),
+    "squat_snatch_1rm": ("Squat snatch 1RM", "kg", "high", "1 repetición máxima, recepción en sentadilla completa"),
+    "hspu_max": ("HSPU, máximo seguido", "reps", "high", "handstand push-ups seguidos sin bajar de la pared; anota si son estrictas o con kipping"),
 }
-AEROBIC = ("helen", "cindy", "jackie", "karen", "remo_2000")  # V9.13: los que mejor reflejan la forma aeróbica
+# V9.42: batería de tests elegida por el atleta, uno o dos por dominio, a repetir cada 6–8 semanas en las mismas condiciones
+BATTERY = (("Fuerza", ("sentadilla_3rm", "peso_muerto_3rm")), ("Halterofilia", ("squat_snatch_1rm", "squat_clean_1rm")),
+           ("Gimnasia", ("dominadas_max", "hspu_max")), ("Motor aeróbico", ("remo_2000",)), ("Metcon", ("fran",)))
+# Orden de la semana de tests: lo pesado separado al menos 48 h; nada tras un TN ni con la app en rojo
+BATTERY_PLAN = (("Día 1", ("sentadilla_3rm", "dominadas_max")),
+                ("Día 2 (48 h después)", ("squat_snatch_1rm", "squat_clean_1rm", "hspu_max")),
+                ("Día 3 (48 h después)", ("peso_muerto_3rm", "remo_2000")),
+                ("Día 4 (48 h después)", ("fran",)))
+BATTERY_RULES = ("Mismo calentamiento cada vez, descansado (no tras un TN ni con la app en rojo) y a la misma hora aproximada.",
+                 "3RM y 1RM: aproximaciones fijas; máximo 3 intentos a la carga final.",
+                 "Anota si algo cambia (escalado, kipping, otro remo): el test solo es comparable consigo mismo.")
+AEROBIC = ("remo_2000", "helen", "cindy", "jackie", "karen")  # V9.42: el remo 2000 m es el de la batería  # V9.13: los que mejor reflejan la forma aeróbica
 TESTS_FILE = "tests_registro.json"
+
+
+
+def battery_status(entries: list[dict], today: str) -> list[dict]:
+    """V9.42: estado de cada test de la batería: sin hacer, hecho (último valor y fecha) o «toca repetirlo» (≥ 8 semanas)."""
+    t = _date.fromisoformat(today)
+    last: dict[str, dict] = {}
+    for e in entries:
+        k = e.get("test")
+        if k in TESTS and str(e.get("date")) > str((last.get(k) or {}).get("date") or ""):
+            last[k] = e
+    out = []
+    for domain, keys in BATTERY:
+        for k in keys:
+            e = last.get(k)
+            days = (t - _date.fromisoformat(str(e["date"]))).days if e else None
+            out.append({"domain": domain, "test": k, "name": TESTS[k][0], "unit": TESTS[k][1], "desc": TESTS[k][3],
+                        "last": e.get("value") if e else None, "date": e.get("date") if e else None,
+                        "state": "pendiente" if not e else ("toca" if days >= TEST_EVERY_DAYS else "hecho"), "days": days})
+    return out
 
 
 def load_tests(root: str | Path) -> list[dict]:
