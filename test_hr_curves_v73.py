@@ -70,10 +70,9 @@ class Web(unittest.TestCase):
             e = hr_curves.entry(act(sid, "2026-10-18"), payload())
             Path(tmp, "activity_hr_curves.json").write_text(json.dumps({"step_s": 10, "activities": {sid: e}}), encoding="utf-8")
             info = site.build_site(tmp, Path(tmp, "_site"), history=False)
-            html = (Path(info["out"]) / "panel_completo.html").read_text(encoding="utf-8")
-            self.assertIn('id="hrdetail"', html)
-            self.assertIn('"hr_curves"', html)
-            self.assertIn("showHr", html)
+            html = (Path(info["out"]) / "index.html").read_text(encoding="utf-8")  # V9.39: curva al desplegar la sesión
+            self.assertIn('class="chart hrc"', html)
+            self.assertIn("bandas = tus zonas de FC", html)
 
 
 if __name__ == "__main__":

@@ -3,7 +3,8 @@
 Cuatro pestañas (Hoy · Recuperación · Entrenos · Progreso). Cada tarjeta responde a una pregunta y dice su conclusión.
 Las comparaciones se hacen contra la **misma serie** de la que sale el valor de hoy (tendencia de 28 días) y, por turno,
 solo con al menos 5 días comparables; semana contra semana solo con semanas completas. Sin fuentes mezcladas, sin
-porcentajes entre ventanas incompletas. El panel anterior sigue disponible como `panel_completo.html`.
+porcentajes entre ventanas incompletas. V9.39: lo que solo estaba en el panel anterior (respiración, carreras y la pestaña
+Sistema) está aquí; `panel_completo.html` redirige a «Sistema».
 """
 from __future__ import annotations
 
@@ -534,16 +535,18 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                         if not cal_txt.get("personal") else ""))
     else:
         sens_body = '<p class="hint">Sin encuesta hoy. Te la mando cuando me dictes el entreno.</p>'
-    sens_card = card("¿Cómo te sientes?", sens_body, "lo que tú dices · no cambia la puntuación de recuperación")
     if e_today:
         worst = sorted(((sn.level(e_today, k), n, labels) for k, n, labels in sn.ITEMS if (sn.level(e_today, k) or 0) >= 2),
                        key=lambda x: -x[0])[:3]
         summary = " · ".join(f"{n.lower()}: {lab[lv].lower()}" for lv, n, lab in worst) or "sin nada destacable"
         wbv = an.get("today") or 0
-        feel_short = (f'<section class="card feel"><div><h2>¿Cómo te sientes?</h2><p class="muted">{esc(summary)}</p></div>'
-                      f'<span class="wb-v {"ok" if wbv >= 70 else "warn" if wbv >= 50 else "bad"}">{num(an.get("today"))}</span></section>')
+        feel_head = (f'<div><h2>¿Cómo te sientes?</h2><p class="muted">{esc(summary)} · toca para ver la encuesta</p></div>'
+                     f'<span class="wb-v {"ok" if wbv >= 70 else "warn" if wbv >= 50 else "bad"}">{num(an.get("today"))}</span>')
     else:
-        feel_short = '<section class="card feel"><div><h2>¿Cómo te sientes?</h2><p class="muted">Sin encuesta hoy.</p></div></section>'
+        feel_head = '<div><h2>¿Cómo te sientes?</h2><p class="muted">Sin encuesta hoy.</p></div>'
+    # V9.39: una sola tarjeta de sensaciones (antes, un resumen arriba y la misma tarjeta otra vez en el detalle)
+    feel_short = (f'<details class="card feel-x"><summary class="feel">{feel_head}</summary>'
+                  f'<p class="sub">lo que tú dices · no cambia la puntuación de recuperación</p>{sens_body}</details>')
 
     # hoy y mañana
     lines = "".join(f'<li><span class="s-t">{hhmm(s.get("start_local"))}</span><span class="s-n">{esc(s.get("label") or s.get("name"))}'
@@ -567,9 +570,9 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                     + f'<div class="shifts"><div><span class="s-d">Hoy</span>{shift(t)}</div><div><span class="s-d">Mañana</span>{shift(t + timedelta(days=1))}</div>'
                       f'<div><span class="s-d">Pasado</span>{shift(t + timedelta(days=2))}</div></div>')
     # V9.18: lo esencial arriba; el resto sigue completo dentro de «Ver todo el detalle»
+    old_hoy = old_today_blocks(result, ex)  # V9.39: lo que solo estaba en «Hoy» del panel antiguo
     tab_hoy = (hero + alerts + week_card + '<div class="grid">' + normal_card + '<div class="col">' + feel_short + "</div></div>"
-               + '<details class="more"><summary>Ver todo el detalle</summary>' + glance + '<div class="grid">' + sens_card
-               + '<div class="col">' + load_card + "</div></div>" + day_card + "</details>")
+               + '<details class="more"><summary>Ver todo el detalle</summary>' + glance + load_card + day_card + old_hoy + "</details>")
 
     # =================== RECUPERACIÓN
     hyb, pri = aa.get("readiness_hybrid") or {}, aa.get("personal_recovery_index") or {}
@@ -655,7 +658,14 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                                "warn" if zhist[0]["days_7"] >= dsc.PERSISTENT_DAYS else "ok") + z_html
                       + '<p class="muted">Zonas que marcas en la encuesta cuando tienes molestias. Coincidir con una sesión no prueba que la cause.</p>')
                      if zhist else '<p class="muted">Sin molestias por zona en 28 días.</p>', "28 días · lo que dices en la encuesta")
-    tab_rec = ('<div class="grid">' + models + sleep + "</div>" + hrv + ptn_card + '<div class="grid">' + shift_card + energy + "</div>"
+    try:  # V9.39: respiración nocturna (antes solo en el panel antiguo)
+        from .dashboard import _respiration_html
+        resp_card = _respiration_html((ex.get("garmin_insights") or {}).get("respiration"))
+    except Exception as exc:  # noqa: BLE001 — opcional
+        from .optional_blocks import failed
+        failed("panel_v9:respiracion", exc)
+        resp_card = ""
+    tab_rec = (resp_card.replace('<section class="card', '<section class="card old', 1) if resp_card else "") + ('<div class="grid">' + models + sleep + "</div>" + hrv + ptn_card + '<div class="grid">' + shift_card + energy + "</div>"
                + zone_card)
 
     # =================== ENTRENOS
@@ -684,6 +694,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
     for a in cf.get("activities") or []:
         if isinstance(a, dict):
             notes[str(a.get("activity_id"))] = [b.get("notes") for b in a.get("manual_blocks") or [] if isinstance(b, dict) and b.get("notes")]
+    curves = (_load(root, "activity_hr_curves.json").get("activities") or {})  # V9.39: curva de FC (antes solo en el panel antiguo)
     days_html = ""
     for d in sorted(by_day, reverse=True):
         items = ""
@@ -696,7 +707,8 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                       f'{esc(s.get("label") or s.get("name"))}<small>'
                       + (f'{num(s.get("scored_min"))} min reales · reloj sin grabar el WOD' if s.get("not_fully_recorded") else
                          f'{num(s.get("duration_min"))} min · FC {num(s.get("avg_hr"))}/{num(s.get("max_hr"))}')
-                      + f' · sRPE {num(s.get("srpe"))}</small></span>{pill}</summary><div class="s-b">{nt or "<p class=muted>Sin detalle.</p>"}</div></details>')
+                      + f' · sRPE {num(s.get("srpe"))}</small></span>{pill}</summary><div class="s-b">{hr_curve(curves.get(str(s.get("id"))))}'
+                      f'{nt or "<p class=muted>Sin detalle.</p>"}</div></details>')
         days_html += f'<h3 class="day-h">{ddmm(d)}</h3>{items}'
     sessions = card("¿Qué he hecho esta semana?", days_html or '<p class="muted">Sin sesiones en 7 días.</p>', "toca una sesión para ver el detalle")
     mets = [m for m in ((ex.get("training_blocks") or {}).get("metcons") or []) if isinstance(m, dict)][:6]
@@ -753,7 +765,14 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                        + f'<ul class="obs">{hv_rows}</ul>') if hv else
                       takeaway("Ningún grupo muscular acumula sesiones pesadas seguidas en los últimos 4 días.", "ok"),
                       "sesiones de fuerza con RPE 7 o más, barra o mancuernas")
-    tab_ent = train_load + heavy_card + adh_card + '<div class="grid">' + sessions + metcons + "</div>"
+    try:  # V9.39: carreras (antes solo en el panel antiguo)
+        from .dashboard import _runs_html
+        runs = _runs_html(ex.get("running")).replace('<section class="card"', '<section class="card old"')
+    except Exception as exc:  # noqa: BLE001 — opcional
+        from .optional_blocks import failed
+        failed("panel_v9:carreras", exc)
+        runs = ""
+    tab_ent = train_load + heavy_card + adh_card + '<div class="grid">' + sessions + metcons + "</div>" + runs
 
     # =================== PROGRESO
     # V8.19: récords con cargas reales (no estimadas) por repeticiones
@@ -937,17 +956,116 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
     head = (f'<header class="top"><div><p class="eyebrow">Garmin Recovery</p><h1>{ddmm(today)}</h1></div>'
             f'<div class="chips"><span class="pill {"ok" if cert_ok else "warn"}">{"datos certificados" if cert_ok else "datos sin certificar"}</span>'
             f'<span class="chip">actualizado {hhmm(ready.get("verified_at") or result.get("generated_at"))}</span></div></header>')
+    tab_sis = system_tab(root, result, ex, ready)
     tabs = [("hoy", "Hoy", tab_hoy), ("recuperacion", "Recuperación", tab_rec), ("entrenos", "Entrenos", tab_ent), ("progreso", "Progreso", tab_pro),
-            ("rendimiento", "Rendimiento", tab_rend)]
+            ("rendimiento", "Rendim.", tab_rend), ("sistema", "Sistema", tab_sis)]
     nav = '<nav class="tabs" role="tablist">' + "".join(
         f'<a role="tab" href="#{k}" data-t="{k}">{esc(n)}</a>' for k, n, _ in tabs) + "</nav>"
     panes = "".join(f'<div class="pane" id="p-{k}" data-p="{k}">{body}</div>' for k, _, body in tabs)
-    foot = ('<footer class="trace"><p><a href="informe_noche.html">Informe de la noche</a> · <a href="informe_visual.html">Informe visual</a> · <a href="informe_completo.html">Informe completo</a> · '
-            '<a href="panel_completo.html">Panel completo y sistema</a></p>'
+    foot = ('<footer class="trace"><p><a href="informe_visual.html">Informe visual</a> · <a href="informe_completo.html">Informe completo</a> · '
+            '<a href="#sistema">Sistema</a></p>'
             f'<p>Ciclo {esc(ready.get("cycle_id") or "—")} · comparaciones con tu propia serie de 28 días · no es un diagnóstico médico.</p></footer>')
     body = head + nav + panes + foot
     css = re.search(r"<style>(.*?)</style>", _VR_PAGE, re.S).group(1) + CSS + CSS_THEME
     return PAGE.replace("{{CSS}}", css).replace("{{TITLE}}", esc(f"Garmin Recovery · {ddmm(today)}")).replace("{{BODY}}", body)
+
+
+
+
+def hr_curve(e: dict | None, w: int = 600, h: int = 130) -> str:
+    """Curva de FC de una sesión (``activity_hr_curves.json``) con las zonas de FC de fondo. Sin curva, nada."""
+    if not isinstance(e, dict) or not e.get("available"):
+        return ""
+    pts = [p for p in e.get("points") or [] if isinstance(p, list) and len(p) == 2 and _fnum(p[0]) is not None and _fnum(p[1]) is not None]
+    if len(pts) < 3:
+        return ""
+    t1 = max(p[0] for p in pts) or 1
+    lo = min(p[1] for p in pts) - 5
+    hi = max(p[1] for p in pts) + 5
+    L, R, T, B = 34, 8, 8, 20
+
+    def X(t):
+        return L + (w - L - R) * t / t1
+
+    def Y(v):
+        return T + (h - T - B) * (1 - (v - lo) / max(1, hi - lo))
+    g = ""
+    zb = [z for z in e.get("zone_bounds") or [] if _fnum(z) is not None]
+    for i, top in enumerate(zb[:5]):  # límites superiores de las zonas 1–5 (Intervals)
+        bottom = zb[i - 1] if i else 0
+        if bottom >= hi or top <= lo:
+            continue
+        y1, y2 = Y(min(top, hi)), Y(max(bottom, lo))
+        g += f'<rect class="hz hz{i + 1}" x="{L}" y="{y1:.1f}" width="{w - L - R}" height="{max(0, y2 - y1):.1f}"/>'
+    for v in (lo + 5, (lo + hi) / 2, hi - 5):
+        g += f'<text class="tick" x="{L - 4}" y="{Y(v) + 4:.1f}" text-anchor="end">{num(v)}</text>'
+    line = " ".join(f"{X(p[0]):.1f},{Y(p[1]):.1f}" for p in pts)
+    g += f'<polyline class="ln s4" points="{line}"/>'
+    for m in range(0, int(t1 // 60) + 1, max(10, int(t1 // 60 // 5) // 10 * 10 or 10)):
+        g += f'<text class="tick" x="{X(m * 60):.1f}" y="{h - 4}" text-anchor="middle">{m}′</text>'
+    return (f'<svg class="chart hrc" viewBox="0 0 {w} {h}" role="img" aria-label="Curva de frecuencia cardiaca">{g}</svg>'
+            f'<p class="muted">FC media {num(_fnum(e.get("avg_hr")))} · máxima {num(_fnum(e.get("max_hr")))} lpm · bandas = tus zonas de FC</p>')
+
+
+
+def old_today_blocks(result: dict, ex: dict) -> str:
+    """V9.39: señales a favor y en contra, cambios desde el día anterior, consejo para esta noche y plan de 7 días."""
+    from .dashboard import _changes_html, _plan_html, _signals_html, _tonight_html
+    from .optional_blocks import failed
+    out = []
+    try:
+        from .brief import official_change
+        ch = ex.get("changes") or {}
+        official = ((ch["official_from"], ch["official_to"]) if ch.get("official_from") is not None and ch.get("official_to") is not None
+                    else official_change(result.get("trend_28d") or [], result.get("date") or ""))
+        out.append(_changes_html(ex.get("changes"), official, result.get("trend_28d") or []))
+    except Exception as exc:  # noqa: BLE001 — opcional
+        failed("panel_v9:cambios", exc)
+    for name, fn, arg in (("senales", _signals_html, ex.get("signals")), ("esta_noche", _tonight_html, ex.get("tonight")),
+                          ("plan", _plan_html, ex.get("plan"))):
+        try:  # las puntuaciones de los modelos ya están en «¿Qué dicen los modelos?»: se quitan de las señales
+            out.append(re.sub(r'<div class="sg-models">.*?</div></div>', "", fn(arg), count=1, flags=re.S))
+        except Exception as exc:  # noqa: BLE001 — opcional
+            failed(f"panel_v9:{name}", exc)
+    return "".join(x.replace('<section class="card', '<section class="card old', 1) for x in out if x)
+
+
+def system_tab(root: Path, result: dict, ex: dict, ready: dict) -> str:
+    """V9.39: pestaña Sistema (antes en el panel antiguo): ciclo y aviso, puntualidad, modelos y regla, calidad, histórico."""
+    from .dashboard import _days_html, _delivery_html, _history_html, _punctuality_html
+    from .optional_blocks import failed
+    out = []
+    for name, fn, arg in (("ciclo", _delivery_html, ex.get("delivery")), ("puntualidad", _punctuality_html, ex.get("punctuality"))):
+        try:
+            out.append(fn(arg))
+        except Exception as exc:  # noqa: BLE001 — opcional
+            failed(f"panel_v9:sistema_{name}", exc)
+    dec = result.get("decision") or {}
+    deciders = [str(r.get("label") or r.get("id")) for r in dec.get("registry") or [] if isinstance(r, dict) and r.get("used_in_decision")]
+    models = card("Regla de decisión",
+                  (f'<p class="muted">{esc(dec.get("rule") or "")}</p>' if dec.get("rule") else "")
+                  + (f'<p class="kv"><span>Deciden hoy: <b>{esc(", ".join(deciders))}</b></span></p>' if deciders else "")
+                  + '<p class="muted">La puntuación de cada modelo está en <a href="#recuperacion">Recuperación</a>.</p>',
+                  "cómo se elige la zona del día")
+    dq = _load(root, "data_quality.json")
+    cov = dq.get("coverage_28d") if isinstance(dq.get("coverage_28d"), dict) else {}
+    cov_rows = "".join(f'<tr><th>{esc(k)}</th><td>{esc(v.get("days") if isinstance(v, dict) else v)}</td></tr>'
+                       for k, v in list(cov.items())[:12])
+    ch = ready.get("chain") or {}
+    chain = " · ".join(f'{esc(k)} {esc((ch.get(k) or {}).get("id"))}' for k in ("sync", "heart", "advanced", "crossfit") if ch.get(k))
+    quality = card("Calidad y trazabilidad",
+                   f'<p class="kv"><span>Calidad de datos <b>{num(dq.get("score"))}</b>/100</span><span>{esc(dq.get("status") or "")}</span>'
+                   f'<span>Ciclo <b>{esc(ready.get("cycle_id") or "—")}</b></span><span>{esc(ready.get("status") or "")}</span></p>'
+                   + (f'<p class="muted">Ejecuciones: {chain}</p>' if chain else "")
+                   + (f'<details class="det"><summary>Cobertura de 28 días</summary><table class="tbl">{cov_rows}</table></details>' if cov_rows else "")
+                   + '<p class="muted">La calidad describe los datos, no el software.</p>')
+    out += [models, quality]
+    for name, fn, arg in (("dias", _days_html, ex.get("days")), ("historico", _history_html, ex.get("history"))):
+        try:
+            out.append(fn(arg))
+        except Exception as exc:  # noqa: BLE001 — opcional
+            failed(f"panel_v9:sistema_{name}", exc)
+    return "".join(x.replace('<section class="card"', '<section class="card old"', 1) for x in out if x)
 
 
 CSS = """
@@ -1118,7 +1236,7 @@ h1{font-size:26px}
 .big3{gap:8px}.big3 div{padding:9px 10px}.big3 b{font-size:18px;overflow-wrap:anywhere;display:block}
 .tabs{position:fixed;top:auto;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;border-radius:22px;padding:6px;overflow:visible;
 box-shadow:0 10px 32px rgba(0,0,0,.22)}
-.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 6px;font-size:10.5px;font-weight:600;letter-spacing:-.01em;
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 1px 6px;font-size:10px;font-weight:600;letter-spacing:-.02em;
 border-radius:16px;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tabs a::before{content:"";width:22px;height:22px;background:currentColor;-webkit-mask:var(--ico) center/22px no-repeat;mask:var(--ico) center/22px no-repeat}
 .tabs a.on{background:color-mix(in srgb,var(--s1) 16%,transparent);color:var(--s1);box-shadow:none}
@@ -1127,6 +1245,7 @@ border-radius:16px;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tabs a[data-t=entrenos]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11'/%3E%3C/svg%3E")}
 .tabs a[data-t=progreso]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17l6-6 4 4 8-8'/%3E%3Cpath d='M15 7h6v6'/%3E%3C/svg%3E")}
 .tabs a[data-t=rendimiento]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20V10M10 20V4M16 20v-7M22 20H2'/%3E%3C/svg%3E")}
+.tabs a[data-t=recuperacion]{flex:1.35}.tabs a[data-t=sistema]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h10M18 7h2M4 17h2M10 17h10'/%3E%3Ccircle cx='16' cy='7' r='2'/%3E%3Ccircle cx='8' cy='17' r='2'/%3E%3C/svg%3E")}
 }
 @media print{.tabs{display:none}.card{box-shadow:none}}
 /* V9.18: Hoy compacta */
@@ -1144,7 +1263,8 @@ border-radius:16px;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tx-v{text-align:right;font-size:20px;font-weight:720;font-variant-numeric:tabular-nums}.tx-v small{font-size:12px;font-weight:400;color:var(--text-3)}
 .spk-b{fill:var(--s1);opacity:.14}.spk-l{fill:none;stroke:var(--s1);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .spk-d{fill:var(--s1);stroke:var(--surface);stroke-width:1.5}.spk.empty{display:block;width:110px;height:34px}
-.feel{display:flex;align-items:center;justify-content:space-between;gap:12px}.feel h2{margin:0 0 4px}.feel .muted{margin:0}
+.hrc{margin:4px 0 2px}.hz{opacity:.13}.hz1{fill:var(--s1)}.hz2{fill:var(--ok)}.hz3{fill:var(--warn)}.hz4{fill:var(--s4)}.hz5{fill:var(--bad)}.old .chg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.old .chg-card{background:var(--surface-2);border-radius:12px;padding:10px 12px;min-width:0}.old .chg-top{display:flex;justify-content:space-between;font-size:12px;color:var(--text-2)}.old .chg-ar{font-style:normal;font-weight:800}.old .chg-card.pos .chg-ar,.old .chg-card.pos .chg-chip{color:var(--ok)}.old .chg-card.neg .chg-ar,.old .chg-card.neg .chg-chip{color:var(--bad)}.old .chg-val b{font-size:22px;font-weight:750}.old .chg-val small{font-size:12px;color:var(--text-3);margin-left:3px}.old .chg-bot{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;font-weight:700}.old .chg-sp{width:64px;height:22px;flex:none}.old .chg-card.pos .chg-sp{stroke:var(--ok);fill:var(--ok)}.old .chg-card.neg .chg-sp{stroke:var(--bad);fill:var(--bad)}.old .chg-sp path{fill:none}.old .chg-note{font-size:12px;color:var(--text-2)}.old .sg-models{display:flex;gap:8px;margin:6px 0 10px}.old .sg-m{flex:1;background:var(--surface-2);border-radius:12px;padding:8px 10px}.old .sg-m b{display:block;font-size:22px}.old .sg-m span{font-size:12px;color:var(--text-2)}.old .sg-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.old .sg-col.fav h3{color:var(--ok)}.old .sg-col.res h3{color:var(--bad)}.old .sg-adv{font-size:14px;margin:10px 0 4px}.old .big{font-size:34px;font-weight:800;margin:4px 0}.old .big small{font-size:14px;color:var(--text-2)}.old ul.parts li{display:flex;justify-content:space-between}.old .tip-line{font-size:13px;background:var(--surface-2);border-radius:10px;padding:8px 10px}.old ol.plan{list-style:none;margin:0;padding:0}.old ol.plan li{display:grid;grid-template-columns:3em 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.old .pd{text-align:center;color:var(--text-3);font-size:11px;line-height:1.2}.old .pd b{font-size:17px;color:var(--text)}.old .why{color:var(--text-3);font-size:12px}.old .k-hard b:first-child{color:var(--bad)}.old .k-mod b:first-child{color:var(--warn)}.old .k-light b:first-child{color:var(--s1)}.old .k-rest b:first-child{color:var(--ok)}th small.role{display:block;font-size:11px;color:var(--text-3);font-weight:400}.old .h2sub{margin:0 0 10px;color:var(--text-2);font-size:13px}.old .scroll{overflow-x:auto}.old table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.old th,.old td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}.old .num{text-align:right}.old .tile{background:var(--surface-2);border-radius:12px;padding:10px 12px;margin:6px 0}.old .tile .value{font-size:26px;font-weight:800}.old .tile .value small{font-size:13px;font-weight:500;color:var(--text-2);margin-left:4px}.old .delta{font-size:12px;color:var(--text-2)}.old ul.clean{list-style:none;margin:0;padding:0}.old ul.clean li{padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}.old a{color:var(--s1)}.old .rs-chip{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--surface-2);font-size:12px;margin:2px 4px 2px 0}.old .rs-alert{color:var(--warn);font-size:13px}.old .steps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0}.old .steps li{background:var(--surface-2);border-radius:8px;padding:4px 8px;font-size:12px}.old .rn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}.old .lf{background:var(--surface-2);border-radius:12px;padding:10px 12px}.old .lf-title{font-weight:700}.old .pg-note{font-size:12px;color:var(--text-3)}
+.feel{display:flex;align-items:center;justify-content:space-between;gap:12px}summary.feel{cursor:pointer;list-style:none}summary.feel::-webkit-details-marker{display:none}.feel-x[open] summary.feel{margin-bottom:8px}.feel h2{margin:0 0 4px}.feel .muted{margin:0}
 .feel .wb-v{font-size:28px;font-weight:800}.det{margin-top:10px}.det summary,.more>summary{cursor:pointer;color:var(--s1);font-weight:600}
 .more{margin:4px 0 0}.more>summary{display:block;text-align:center;padding:12px;border-radius:14px;background:var(--surface);border:1px solid var(--line);margin-bottom:14px}
 """

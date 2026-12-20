@@ -45,7 +45,7 @@ def test_render_tabs_and_escaping(tmp_path: Path):
               "load": {"week_sessions": 3}}
     html = pv.render(tmp_path, result, {"ai_lead": ["<em>lead</em>"], "athlete_progress": {"maxes": ["x", {"name": "press <b>", "series": [], "sessions": 1}]}})
     for t in ('id="p-hoy"', 'id="p-recuperacion"', 'id="p-entrenos"', 'id="p-progreso"', "¿Cómo estás frente a tu normal?",
-              "Mañana", "MT 08:00–22:00", "1 sesión", "panel_completo.html"):
+              "Mañana", "MT 08:00–22:00", "1 sesión", 'id="p-sistema"'):
         assert t in html, t
     for bad in ("<b>Listo</b>", "<i>x</i>", "<script>s</script>", "<em>lead</em>", "press <b>"):
         assert bad not in html, bad
