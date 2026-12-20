@@ -49,10 +49,10 @@ def build(ledger: dict, now: datetime) -> tuple[dict, dict]:
     if bad:
         raise ValueError("huella de instantánea que no cuadra: " + ", ".join(bad[:5]))
     rows.sort(key=lambda r: str(r.get("slot_at") or ""))
-    source = {"file": "report_cycles.json", "count": len(rows), "cycles_digest_sha256": digest(rows),
+    source = {"file": "report_cycles.json + archive/report_cycles/", "count": len(rows), "cycles_digest_sha256": digest(rows),
               "first_cycle_id": rows[0]["cycle_id"] if rows else None, "last_cycle_id": rows[-1]["cycle_id"] if rows else None}
     meta = {"schema_version": 1, "generated_at": now.isoformat(), "source": source, "how_to_verify": HOW_TO_VERIFY,
-            "note": "Copia de solo lectura; el original completo y sin pérdidas es report_cycles.json."}
+            "note": "Copia de solo lectura; el original sin pérdidas es report_cycles.json (últimos 21 días) más archive/report_cycles/AAAA-MM.json (meses anteriores, V9.44)."}
     index = dict(meta, purpose="Índice de todos los ciclos certificados, sin las instantáneas",
                  cycles=[{k: r[k] for k in INDEX_KEYS if k in r} for r in rows])
     cut = now - timedelta(hours=RECENT_HOURS)
@@ -86,6 +86,8 @@ def main(root: str | Path = ".", now: datetime | None = None) -> int:
     now = now or datetime.now().astimezone()
     try:
         ledger = json.loads((root / "report_cycles.json").read_text(encoding="utf-8"))
+        from .ledger_archive import all_cycles  # V9.44: el índice incluye los ciclos archivados por meses
+        ledger = dict(ledger, cycles=all_cycles(root, ledger))
         recent, index = build(ledger, now)
         _write(root / "report_cycles_recent.json", recent)
         _write(root / "report_cycles_index.json", index)
