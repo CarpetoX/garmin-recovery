@@ -21,6 +21,7 @@ INCLUDE = (
     "activities.json", "wellness.json", "shift_calendar.json",
     "garmin_sleep_history.json", "garmin_heart_rate.json", "garmin_hr_timeline.json", "garmin_hrv_timeline.json",
     "garmin_extended.json", "garmin_stress.json", "garmin_body_battery.json",
+    "garmin_full.json", "garmin_records.json",
 )
 
 

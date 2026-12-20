@@ -2,7 +2,7 @@
 
 Generado por `python -m garmin_recovery.deps_map` (V9.48). No lo edites a mano: regenéralo al añadir o quitar módulos.
 
-135 módulos · 44 lanzados directamente por los workflows · 0 sin uso en la cadena.
+136 módulos · 45 lanzados directamente por los workflows · 0 sin uso en la cadena.
 
 ## Módulos de los que más dependen otros
 
@@ -35,6 +35,7 @@ Solo los usan las pruebas; candidatos a retirar con su prueba.
 |---|---|---|
 | `backup` | backup-monthly.yml | — |
 | `garmin_activity_metrics` | garmin-heart-rate.yml | — |
+| `garmin_full` | garmin-heart-rate.yml | garmin_metrics |
 | `garmin_hr_timeline` | garmin-heart-rate.yml | — |
 | `garmin_hrv_timeline` | garmin-heart-rate.yml | — |
 | `garmin_insights` | — | — |
