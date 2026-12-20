@@ -62,7 +62,8 @@ def notify_from_log(text: str | None) -> dict:
     if kind == "error":
         return {"state": "failed", "note": "falló el envío a ntfy"}
     return {"state": "skipped", "note": {"sin_tema": "sin tema ntfy configurado",
-                                         "sin_informe_nuevo": "no había informe nuevo y válido que avisar"}.get(kind, kind)}
+                                         "sin_informe_nuevo": "no había informe nuevo y válido que avisar",
+                                         "sin_aviso": "aviso omitido: no había novedades (V9.46)"}.get(kind, kind)}
 
 
 def overall(stages: dict) -> str:
@@ -76,6 +77,46 @@ def overall(stages: dict) -> str:
     if all(s in ("ok", "skipped") for s in states.values()):
         return "complete_without_notification"
     return "unconfirmed"
+
+
+def unified(ready: dict, status: dict, health: dict) -> dict:
+    """V9.47: un único estado del ciclo a partir del certificado, la entrega (web y aviso) y el monitor.
+
+    correcto = certificado listo, cadena y web bien y ciclo actual verificado; con avisos = funcionó pero hay algo que
+    mirar (aviso no enviado o sin confirmar, alertas del monitor); fallido = sin certificado o alguna etapa fallida."""
+    reasons, warn = [], []
+    if ready.get("status") != "ready":
+        reasons.append(f"certificado no listo ({ready.get('status') or 'sin certificado'})")
+    st = status.get("state")
+    stages = status.get("stages") or {}
+    for k, v in stages.items():
+        if v.get("state") == "failed":
+            reasons.append(f"{LABELS.get(k, k)}: falló")
+        elif v.get("state") in ("pending", "unknown") and k != "notification":
+            warn.append(f"{LABELS.get(k, k)}: sin confirmar")
+    note = (stages.get("notification") or {})
+    if note.get("state") == "unknown":
+        warn.append("aviso al móvil sin confirmar")
+    cur = ((health.get("monitor_v297") or {}).get("current_cycle") or {})
+    same_cycle = (health.get("monitor_v297") or {}).get("cycle_id") == ready.get("cycle_id")
+    if same_cycle and cur.get("state") and cur.get("state") != "verified_ready":
+        warn.append(f"monitor: ciclo actual {cur.get('state')}")
+    for a in health.get("alerts") or []:
+        if isinstance(a, dict) and a.get("severity") == "error":
+            reasons.append(f"monitor: {a.get('code')}")
+        elif isinstance(a, dict) and a.get("severity") == "warning":
+            warn.append(f"monitor: {a.get('code')}")
+    if st == "pending":
+        estado = "en curso"
+    elif reasons:
+        estado = "fallido"
+    elif warn:
+        estado = "con avisos"
+    else:
+        estado = "correcto"
+    return {"estado": estado, "motivos": reasons + warn,
+            "fuentes": "report_ready.json (certificado) + etapas de este archivo (web y aviso) + workflow_health.json (monitor)",
+            "nota": "Estado único del ciclo (V9.47): es el que deben leer el panel y el informe de Claude."}
 
 
 def assess(ready: dict, pages_run: dict | None, notify_log: str | None, now: datetime) -> dict:
@@ -169,8 +210,13 @@ def main(root: str = ".", fetch_json=api_json, fetch_text=api_text, sleep=time.s
                 break
             sleep(15)
         status = assess(ready, pages, notify_log, datetime.now(TZ))
+        try:  # V9.47: estado único
+            health = json.loads((root_p / "workflow_health.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            health = {}
+        status["ciclo"] = unified(ready, status, health if isinstance(health, dict) else {})
         (root_p / "delivery_status.json").write_text(json.dumps(status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print(json.dumps({"delivery": status["state"], "cycle_id": status["cycle_id"]}, ensure_ascii=False))
+        print(json.dumps({"delivery": status["state"], "cycle_id": status["cycle_id"], "ciclo": status["ciclo"]["estado"]}, ensure_ascii=False))
     except (OSError, ValueError, KeyError) as exc:  # nunca bloquea el monitor
         print(json.dumps({"delivery": "error", "detail": type(exc).__name__}))
     return 0

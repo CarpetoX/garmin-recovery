@@ -10,7 +10,7 @@ Estas son las instrucciones que sigue la tarea programada «Informe Garmin Recov
 - Si `readiness.state` es `pending` o el sueño no está confirmado (`morning_sleep_status.json`), dilo y no autorices intensidad alta.
 - La frescura se mide por las marcas de tiempo de las muestras, no por `generated_at`. Un día de FC parcial no es FC en reposo; un Body Battery con retraso no es una medición nueva.
 - No hay causalidad en las comparaciones; no presentes variaciones porcentuales entre semanas si la cobertura no está completa. Una sesión sin registro no demuestra un día de descanso; solo cuentan como descanso los días confirmados por el atleta (`app/readiness_v3.json → rest_days` y `trend_28d[].rest_confirmed`).
-- Si el informe tiene más de 90 minutos o la cadena falló (`report_ready.json`, `workflow_health.json`), empieza indicándolo.
+- Estado del ciclo: léelo en `delivery_status.json → ciclo` (V9.47: une certificado, cadena, web, aviso y monitor en «correcto», «con avisos», «fallido» o «en curso», con sus motivos). Si no es «correcto», o el informe tiene más de 90 minutos, empieza indicándolo con sus motivos. No presentes como incidencia lo que el monitor marca solo como información (por ejemplo, una franja que lanzó Apps Script en lugar del cron de GitHub).
 - No es un diagnóstico médico. La publicación del informe no prueba que se haya recibido una notificación.
 
 ## Fuentes (rama `main`)
@@ -19,7 +19,7 @@ Estas son las instrucciones que sigue la tarea programada «Informe Garmin Recov
 |---|---|
 | Decisión, modelos, carga, sesiones | `app/readiness_v3.json` (`decision`, `readiness`, `load`, `recent_sessions`, `sessions_28d`, `trend_28d`, `certificate`) |
 | Informe ya redactado y gráficas | `app/informe.md`, `app/informe_semanal.md`, `app/charts/` |
-| Certificado y cadena | `report_ready.json`, `report_cycles.json`, `workflow_health.json` |
+| Certificado y cadena | `delivery_status.json → ciclo` (estado único), `report_ready.json`, `report_cycles.json`, `workflow_health.json` |
 | Modelo v2, valores de hoy y referencias 28 d | `recovery_assessment.json` (`current`, `baseline_28d`, `score`, `confidence`) |
 | Híbrido, índice personal, carga semanal, recuperación de FC | `advanced_analytics.json` (`readiness_hybrid`, `personal_recovery_index`, `weekly_load`, `heart_rate_recovery`, `recovery_data_coverage`) |
 | Calidad y cobertura | `data_quality.json` (`score`, `status`, `coverage_28d`) |

@@ -314,6 +314,10 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.47 — Un único estado del ciclo
+- Antes, el certificado decía «ready», la entrega «complete» y el monitor «attention» a la vez (20/12): el monitor contaba como aviso una franja que el cron de GitHub no lanzó pero sí Apps Script o un lanzamiento sin firma, aunque la cadena terminase bien. Ahora una franja recuperada es siempre información (`monitor_v231`).
+- `cycle_delivery.unified` escribe `delivery_status.json → ciclo`: «correcto», «con avisos», «fallido» o «en curso», con sus motivos, a partir del certificado, las etapas (cadena, web, aviso) y el monitor (ciclo actual y alertas de aviso o error). Lo muestra la tarjeta del ciclo en Sistema y lo lee el informe de Claude. Un aviso omitido por no haber novedades (V9.46) no es un fallo.
+
 ## V9.46 — Índice del informe visual y menos avisos
 - Informe visual: tras la decisión, «En breve» (las líneas del resumen de Claude del ciclo vigente, `ai_analysis.lead`) y una fila fija de botones que salta a cada tarjeta presente (`NAV`) y al análisis de Claude (`#analisis`).
 - Avisos (`notify.quiet_reason`): no se avisa si `publish_gate.json` dice que no hay nada nuevo (un Sync repetido ya no avisa), y el aviso de la tarde (ciclo de las 16:45) solo sale si hay sesiones nuevas o cambia la decisión frente a lo ya publicado (`previous_published_fingerprint`, nuevo en el control de publicación). Mañana y noche avisan siempre con informe nuevo; un fallo de la cadena avisa siempre.
