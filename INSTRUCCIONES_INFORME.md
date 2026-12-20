@@ -92,6 +92,12 @@ Enlaza el panel https://carpetox.github.io/garmin-recovery/ y el informe base ht
 
 ## Análisis publicado en la app — apertura «En breve»
 
+Además del informe en la sesión, escribe en cada franja un análisis breve en `app/analisis_ia.md` (máx. 300 palabras: qué explica la puntuación, carga reciente, 3 prioridades de mejora física y de recuperación, plan de 7 días). La primera línea debe ser exactamente `<!-- cycle_id: <cycle_id del bloque routine-fire-payload> -->`, seguida del texto en Markdown, en español, solo con cifras presentes en `app/informe_completo.md` y los datos. Sin información personal más allá de la que ya publica el informe. Después publica (en el cierre nocturno, con el comando de la sección «Informe de la noche en el panel»):
+
+`git pull --rebase origin main && git add app/analisis_ia.md && git commit -m "analisis IA <cycle_id>" && git push origin HEAD:main`
+
+Si el push falla, no reintentes más de una vez y dilo en la sesión.
+
 El primer bloque de `app/analisis_ia.md` (justo debajo de la línea `<!-- cycle_id: … -->`, hasta la primera línea en blanco) es un **resumen breve del estado general**, al estilo del resumen ejecutivo del informe, y debe tener este formato (máx. 7 líneas):
 
 ```
@@ -118,3 +124,8 @@ En el cierre nocturno (23:10), además del informe en la sesión, guarda el **in
 - **Publicar:** en el mismo commit que el análisis:
   `git pull --rebase origin main && git add app/analisis_ia.md app/informe_noche.md && git commit -m "analisis IA <cycle_id>" && git push origin HEAD:main`
   Si el push falla, no reintentes más de una vez y dilo en la sesión. En la sesión, enlaza la página.
+
+
+## Registro de entrenamientos (en el chat)
+
+Cuando el usuario cuente un entrenamiento o un RPE, apúntalo en la hoja «RPE CrossFit - Registro», pestaña RPE (columnas Fecha, ID actividad, Actividad, RPE, Sensaciones, Notas, Registrado, Detalle JSON), siguiendo `REGISTRO_ENTRENAMIENTOS.md`. Primero empareja el dictado con la actividad por su ID exacto (pregunta si hay duda), añade una fila por actividad sin borrar nada, no inventes cargas ni RPE, marca lo no confirmado, relee la fila y confirma en una línea.
