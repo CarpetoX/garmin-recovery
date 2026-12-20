@@ -17,7 +17,7 @@ Los avisos llegan como issue en GitHub («⚠️ Garmin Recovery: atención nece
 
 ## 1. Renovar `GARMIN_TOKENS_B64`
 
-Usa siempre `garminconnect==0.3.17`, la misma versión que los workflows: el token se creó con ella.
+Usa `garminconnect==0.3.22`, la misma versión que los workflows (desde V9.51). Un token creado con la 0.3.17 también vale: las dos guardan el mismo `garmin_tokens.json` (`di_token`, `di_refresh_token`, `di_client_id`).
 
 **En el PC** (entorno `~/garmin-env`):
 
@@ -29,7 +29,7 @@ Usa siempre `garminconnect==0.3.17`, la misma versión que los workflows: el tok
 1. Ejecuta el mismo script en Termux.
 2. Copia el resultado con `termux-clipboard-set < ~/token.txt`.
 
-Si no tienes el script a mano: con `garminconnect==0.3.17`, `Garmin(email, contraseña, prompt_mfa=…)` y `login(<carpeta>)`, y luego el base64 de `<carpeta>/garmin_tokens.json`.
+Si no tienes el script a mano: con `garminconnect==0.3.22`, `Garmin(email, contraseña, prompt_mfa=…)` y `login(<carpeta>)`, y luego el base64 de `<carpeta>/garmin_tokens.json`.
 
 **Después:** pega el texto completo en GitHub → secreto `GARMIN_TOKENS_B64` → *Update secret*. Lanza un Sync (*Actions → Garmin Recovery Sync → Run workflow*) y comprueba que *Heart Rate Enrichment* termina en verde.
 
