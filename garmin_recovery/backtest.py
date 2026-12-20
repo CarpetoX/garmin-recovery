@@ -305,6 +305,63 @@ def spearman(pairs):
     return {"rho": round(rho, 2), "ci90": [round(lo, 2), round(hi, 2)], "n": n}
 
 
+# ------------------------------------------------------------------ V9.57: permutaciones por bloques y Holm
+PERM_SEED = 20261220   # semilla fija: el mismo histórico da siempre el mismo p
+PERM_N = 999
+PERM_BLOCK = 7         # días seguidos se parecen (autocorrelación): se barajan semanas, no días sueltos
+
+
+def _corr(a: list[float], b: list[float]) -> float | None:
+    n = len(a)
+    ma, mb = sum(a) / n, sum(b) / n
+    sab = sum((x - ma) * (y - mb) for x, y in zip(a, b, strict=True))
+    saa, sbb = sum((x - ma) ** 2 for x in a), sum((y - mb) ** 2 for y in b)
+    return sab / math.sqrt(saa * sbb) if saa and sbb else None
+
+
+def block_perm_p(rows: list[tuple], block: int = PERM_BLOCK, n_perm: int = PERM_N, seed: int = PERM_SEED) -> float | None:
+    """p bilateral de la ρ de Spearman (parcial si hay controles) barajando bloques de días seguidos.
+
+    ``rows`` en orden de fecha: (puntuación, resultado, *controles). Freedman–Lane: se baraja el residuo de la
+    puntuación (descontados los controles) por bloques y se recalcula la correlación con el residuo del resultado.
+    """
+    import random
+    n = len(rows)
+    if n < 10:
+        return None
+    block = min(block, max(2, n // 6))  # al menos ~6 bloques; con pocos, apenas hay ordenaciones distintas
+    ranks = [_ranks([r[i] for r in rows]) for i in range(len(rows[0]))]
+    ctrl = ranks[2:]
+    ex = _residuals(ranks[0], ctrl) if ctrl else ranks[0]
+    ey = _residuals(ranks[1], ctrl) if ctrl else ranks[1]
+    obs = _corr(ex, ey)
+    if obs is None:
+        return None
+    rnd = random.Random(seed)
+    hits = 0
+    for _ in range(n_perm):
+        off = rnd.randrange(n)  # bloques que empiezan en un punto al azar (circular): más ordenaciones posibles
+        rot = ex[off:] + ex[:off]
+        blocks = [rot[i:i + block] for i in range(0, n, block)]
+        rnd.shuffle(blocks)
+        px = [v for b in blocks for v in b]
+        px = px[n - off:] + px[:n - off] if off else px
+        c = _corr(px, ey)
+        if c is not None and abs(c) >= abs(obs) - 1e-12:
+            hits += 1
+    return round((hits + 1) / (n_perm + 1), 3)
+
+
+def holm(ps: dict) -> dict:
+    """Corrección de Holm–Bonferroni para varias comparaciones a la vez (clave → p)."""
+    items = sorted(((p, k) for k, p in ps.items() if p is not None))
+    m, out, run = len(items), {}, 0.0
+    for i, (p, k) in enumerate(items):
+        run = max(run, min(1.0, (m - i) * p))
+        out[k] = round(run, 3)
+    return out
+
+
 # ------------------------------------------------------------------ V9.50: respuesta fisiológica a 24–48 h
 PHYSIO_MIN_DAYS = 20
 PHYSIO_BASE_DAYS = 28
@@ -391,7 +448,7 @@ def physiology(usable: dict, daily: dict, today: str, scorer) -> dict:
         row = {"id": key, "label": label}
         for h in (1, 2):
             raw, part = [], []
-            for d, p in usable.items():
+            for d, p in sorted(usable.items()):
                 t = (date.fromisoformat(d) + timedelta(days=h)).isoformat()
                 sc = score(p)
                 if t > today or sc is None or t not in resp:
@@ -402,7 +459,13 @@ def physiology(usable: dict, daily: dict, today: str, scorer) -> dict:
                     part.append((sc, resp[t], resp[d], *loads))
             row[f"h{24 * h}"] = spearman(raw)
             row[f"h{24 * h}_parcial"] = partial_spearman(part)
+            if row[f"h{24 * h}_parcial"]:  # V9.57: p por bloques de una semana (Freedman–Lane)
+                row[f"h{24 * h}_parcial"]["p_bloques"] = block_perm_p(part)
         out.append(row)
+    fam = {(m["id"], h): m[h]["p_bloques"] for m in out for h in ("h24_parcial", "h48_parcial")
+           if m["id"] != "decision" and m.get(h) and m[h].get("p_bloques") is not None}
+    for (mid, h), ph in holm(fam).items():
+        next(m for m in out if m["id"] == mid)[h]["p_holm"] = ph
     return {"models": out, "verdict": physiology_verdict(out),
             "outcome": "VFC (z) − FC en reposo (z) frente a los 28 días previos; sin mañanas tras sueño de día",
             "expected_sign": "positivo", "min_days": PHYSIO_MIN_DAYS}
@@ -420,7 +483,7 @@ def physiology_verdict(models: list[dict]) -> str:
     if cand:
         m, h = min(cand, key=lambda x: x[0][x[1]]["rho"])
         r, raw, hh = m[h], m.get(h.replace("_parcial", "")), h[1:3]
-        if raw and raw["ci90"][1] < 0:  # V9.52: solo «al revés» si también lo dice la relación directa
+        if raw and raw["ci90"][1] < 0 and (r.get("p_holm") is None or r["p_holm"] < 0.10):  # V9.52/V9.57
             tail = (f". Ojo: con el {m['label']} pasa lo contrario a {hh} h (ρ {raw['rho']:+.2f}; parcial {r['rho']:+.2f}, IC90 "
                     f"{r['ci90'][0]:+.2f} a {r['ci90'][1]:+.2f}): los días con mejor puntuación van seguidos de peor respuesta. "
                     "Es descriptivo, no causal")
@@ -428,7 +491,7 @@ def physiology_verdict(models: list[dict]) -> str:
             tail = (f". A {hh} h, la parte de la puntuación del {m['label']} que no viene de tu VFC y FC de esa mañana va en "
                     f"contra (ρ parcial {r['rho']:+.2f}), pero sin descontar no hay relación clara (ρ "
                     f"{raw['rho'] if raw else 0:+.2f}): no indica que tras un día bueno encadenes carga")
-    if r24["ci90"][0] > 0:
+    if r24["ci90"][0] > 0 and (r24.get("p_holm") is None or r24["p_holm"] < 0.10):  # V9.57: también por bloques y Holm
         return (f"Respuesta fisiológica: el {best['label']} anticipa cómo responde tu cuerpo al día siguiente, más allá de cómo "
                 f"amaneciste y de lo que entrenaste (ρ parcial {r24['rho']:+.2f}, IC90 {r24['ci90'][0]:+.2f} a "
                 f"{r24['ci90'][1]:+.2f}, n {r24['n']}){tail}.")
@@ -479,15 +542,29 @@ def evaluate(predictions: dict, daily: dict, sessions: dict, today: str, cfg: di
                 if _f(usable[d].get("rpe_cap")) is not None and max_rpe[d] > _f(usable[d]["rpe_cap"])]
     # Comparación justa: v2 y v3 sobre los mismos días (ambos con puntuación y resultado)
     s2, s3 = scorer("v2"), scorer("v3")
-    common = [d for d, p in usable.items() if d in effort and s2(p) is not None and s3(p) is not None]
+    common = sorted(d for d, p in usable.items() if d in effort and s2(p) is not None and s3(p) is not None)
     e2 = spearman([(s2(usable[d]), effort[d]) for d in common])
     e3 = spearman([(s3(usable[d]), effort[d]) for d in common])
+    # V9.57: p por bloques de una semana para cada modelo y Holm sobre los cuatro (comparaciones múltiples)
+    fam = {}
+    for m in models:
+        sc = scorer(m["id"])
+        rows = [(sc(usable[d]), effort[d]) for d in sorted(usable) if d in effort and sc(usable[d]) is not None]
+        fam[m["id"]] = block_perm_p(rows)
+        if m.get("effort"):
+            m["effort"]["p_bloques"] = fam[m["id"]]
+    for mid, ph in holm(fam).items():
+        m = next(x for x in models if x["id"] == mid)
+        if m.get("effort"):
+            m["effort"]["p_holm"] = ph
+    p3 = next((m["effort"].get("p_holm") for m in models if m["id"] == "v3" and m.get("effort")), None)
     n_eff = len(common)
     if n_eff < need:
         status, verdict = "acumulando", (f"Acumulando datos: {n_eff}/{need} días con entrenamiento, RPE y "
                                           "predicción de la mañana del v2 y del v3. Aún no hay veredicto.")
     else:
-        useful3 = e3 is not None and e3["ci90"][1] < 0
+        # V9.57: además del intervalo, que resista días seguidos parecidos y las cuatro comparaciones (p Holm < 0,10)
+        useful3 = e3 is not None and e3["ci90"][1] < 0 and (p3 is None or p3 < 0.10)
         better = useful3 and e2 is not None and e3["rho"] <= e2["rho"] - 0.10
         if better:
             status, verdict = "v3_mejor", ("El v3 anticipa mejor que el v2 el esfuerzo relativo. Puede "
@@ -495,11 +572,16 @@ def evaluate(predictions: dict, daily: dict, sessions: dict, today: str, cfg: di
         elif useful3:
             status, verdict = "v3_util", ("El v3 es útil, pero no claramente mejor que el v2: el v2 sigue como oficial y el v3 como experimental. "
                                            "Los dos limitan la zona del día (manda el más prudente); el v3 no sustituye al v2.")
+        elif e3 is not None and e3["ci90"][1] < 0:
+            status, verdict = "v3_no_probado", (f"El v3 parece relacionarse con el esfuerzo (ρ {e3['rho']:+.2f}), pero no resiste la "
+                                                 f"prueba por bloques con corrección por comparaciones múltiples (p {p3:.2f}): los "
+                                                 "días seguidos se parecen y hay cuatro modelos comparados. El v2 sigue como oficial; "
+                                                 "el v3 solo puede hacer más prudente la zona del día.")
         else:
             status, verdict = "v3_no_probado", ("El v3 todavía no muestra relación clara con el esfuerzo: el v2 sigue como oficial. El v3 solo puede "
                                                  "hacer más prudente la zona del día, nunca subirla.")
     return {
-        "method": "spearman_ic90_fisher", "outcome": "esfuerzo_relativo_ln_srpe_por_carga_z_por_tipo",
+        "method": "spearman_ic90_fisher + permutación por bloques de 7 días (semilla fija) + Holm", "outcome": "esfuerzo_relativo_ln_srpe_por_carga_z_por_tipo",
         "expected_sign": "negativo", "min_days": need, "status": status, "verdict": verdict,
         "predictions": len(predictions), "first_prediction": min(predictions) if predictions else None,
         "training_days": len(trained_days), "days_over_cap": len(exceeded), "models": models,
