@@ -1,6 +1,6 @@
 # Informe matutino · 20/12/2026
 
-`GR-2026-12-20-1147-a6a864` · cita este identificador al reenviar el informe.
+`GR-2026-12-20-1208-73f890` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟢 verde — Listo para entrenar.** RPE ≤ 9 · volumen 100 %.
 >
@@ -54,7 +54,7 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-20-1130-df90af (20/12 11:30):
+Frente al informe GR-2026-12-20-1147-a6a864 (20/12 11:47):
 - Sin cambios en los datos.
 
 ## Qué ha cambiado respecto a tu línea base
@@ -123,16 +123,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-20-1147-a6a864`
+- **Identificador del informe:** `GR-2026-12-20-1208-73f890`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-20-0830 · datos sincronizados a las 11:46 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 4,3 h ✓ · última HRV hace 4,3 h ✓ · última FC hace 8 min ✓ · último Body Battery hace 15 min ✓
+- **Ciclo:** 2026-12-20-0830 · datos sincronizados a las 12:07 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 4,6 h ✓ · última HRV hace 4,7 h ✓ · última FC hace 28 min ✓ · último Body Battery hace 35 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 18/18 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-20 11:47 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-20 12:08 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
