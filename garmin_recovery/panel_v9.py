@@ -1101,6 +1101,23 @@ def tonight_html(t: dict | None) -> str:
             + '<p class="muted">Estimación heurística sin validar (base 7,5 h + carga de ayer + deuda reciente − siestas).</p>')
 
 
+def _validation_html(mv: dict) -> str:
+    """V9.50: ¿funcionan los modelos? Esfuerzo, encuesta, mañana y respuesta fisiológica a 24–48 h."""
+    ph = mv.get("physiology") or {}
+    items = [x for x in (mv.get("verdict"), mv.get("survey_verdict"), mv.get("morning_verdict"), ph.get("verdict")) if x]
+    if not items:
+        return ""
+    rows = "".join(
+        f'<tr><th>{esc(m["label"])}</th>' + "".join(
+            f'<td>{"—" if not m.get(k) else esc(f"{m[k]["rho"]:+.2f} ({m[k]["n"]})")}</td>' for k in ("h24_parcial", "h48_parcial"))
+        + "</tr>" for m in ph.get("models") or [] if m.get("h24_parcial") or m.get("h48_parcial"))
+    table = (f'<table class="tbl"><tr><th>Modelo</th><th>24 h</th><th>48 h</th></tr>{rows}</table>'
+             '<p class="muted">ρ parcial (días): puntuación de la mañana frente a VFC y FC en reposo de la mañana siguiente o la '
+             'otra, descontando cómo amaneciste y lo que entrenaste. Positiva = el modelo acierta.</p>') if rows else ""
+    return ('<details class="det"><summary>¿Funcionan los modelos?</summary><ul class="obs">'
+            + "".join(f"<li>{esc(x)}</li>" for x in items) + "</ul>" + table + "</details>")
+
+
 def system_tab(root: Path, result: dict, ex: dict, ready: dict) -> str:
     """V9.39: pestaña Sistema (antes en el panel antiguo): ciclo y aviso, puntualidad, modelos y regla, calidad, histórico."""
     from .legacy_cards import _days_html, _delivery_html, _history_html, _punctuality_html
@@ -1116,7 +1133,8 @@ def system_tab(root: Path, result: dict, ex: dict, ready: dict) -> str:
     models = card("Regla de decisión",
                   (f'<p class="muted">{esc(dec.get("rule") or "")}</p>' if dec.get("rule") else "")
                   + (f'<p class="kv"><span>Deciden hoy: <b>{esc(", ".join(deciders))}</b></span></p>' if deciders else "")
-                  + '<p class="muted">La puntuación de cada modelo está en <a href="#recuperacion">Recuperación</a>.</p>',
+                  + '<p class="muted">La puntuación de cada modelo está en <a href="#recuperacion">Recuperación</a>.</p>'
+                  + _validation_html(result.get("model_validation") or {}),
                   "cómo se elige la zona del día")
     dq = _load(root, "data_quality.json")
     cov = dq.get("coverage_28d") if isinstance(dq.get("coverage_28d"), dict) else {}

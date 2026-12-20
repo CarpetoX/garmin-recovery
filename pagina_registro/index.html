@@ -851,7 +851,7 @@ function renderWeek(){
   $('wkBalTxt').innerHTML=`<span class="muted">Repeticiones en 28 días (entre paréntesis, 7 días)${e.tiron_empuje_28d!=null?` · tirón/empuje ${esc(fmt(e.tiron_empuje_28d,2))}`:''}. Solo series de fuerza en 28 días: tirón ${esc(s28.tiron||0)}, empuje ${esc(s28.empuje||0)}. Aeróbicas de 20 min o más en 7 días: ${(e.aerobicas_7d||[]).length}.</span>`+[...(e.avisos||[]),...(e.observaciones||[])].map(a=>`<br>• ${esc(a)}`).join('')+`<br><span class="muted">${esc(e.nota||'')}</span>`;
   const g=w.agarre||{};
   $('wkGrip').innerHTML=`<b>Carga de agarre</b><p class="small" style="margin:6px 0 0">${esc(g.reps_7d??'—')} repeticiones en 7 días${g.media_3_semanas!=null?` · media de las 3 semanas anteriores ${esc(g.media_3_semanas)}`:''}.</p>${g.aviso?`<p class="small" style="margin:6px 0 0;color:var(--pink)">${esc(g.aviso)}</p>`:''}${(g.molestias||[]).length?`<p class="muted small" style="margin:6px 0 0">Molestias de antebrazo, codo o muñeca: ${esc(g.molestias.map(m=>m.zona+' ('+dm(m.fecha)+')').join(', '))}.</p>`:''}<p class="muted small" style="margin:6px 0 0">${esc(g.nota||'')}</p>`;
-  $('validS').textContent=P?.mejora?.validacion_encuesta||'';
+  $('validS').textContent=[P?.mejora?.validacion_encuesta,P?.mejora?.validacion_manana,P?.mejora?.validacion_fisiologica].filter(Boolean).join(' ');
 }
 
 // Arranque

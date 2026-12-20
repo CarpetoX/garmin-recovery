@@ -52,6 +52,8 @@ Título: **Garmin Recovery · <Cierre matinal | Informe de tarde | Cierre noctur
 
 **Mini-encuesta al despertar (V9.43).** En el cierre matinal, si hoy no hay encuesta con `moment: "al despertar"` en `sensaciones_registro.json`, recuérdala en una línea con el enlace https://claude.ai/artifact/AELhwPaRWSdethABamy9WJ#manana (3 preguntas: sueño percibido, cansancio y molestias). Si la hay, úsala junto a la puntuación: di si coinciden o no. La validación de los modelos con ella está en `model_validation.morning_verdict`.
 
+**Respuesta fisiológica (V9.50).** `model_validation.physiology` dice si la puntuación de la mañana anticipa la VFC y la FC en reposo de la mañana siguiente (24 h) y la otra (48 h), descontando cómo amaneciste y lo que entrenaste. Úsala en el balance del domingo y cuando hables de fiarse de un modelo: copia el veredicto tal cual, con ρ, IC90 y n. Si dice que un modelo va al revés, dilo sin dramatizar: es descriptivo y con pocos días.
+
 ## Criterio: explicar, medir la evolución y recomendar con razones
 
 El informe no es un volcado de cifras. Cada bloque responde a tres preguntas: qué dicen los datos, qué significa y qué hacer.
