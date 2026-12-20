@@ -1127,6 +1127,26 @@ def _validation_html(mv: dict) -> str:
             + "".join(f"<li>{esc(x)}</li>" for x in items) + "</ul>" + table + "</details>")
 
 
+def _fresh_html(dq: dict) -> str:
+    """V9.56: completitud y frescura por separado."""
+    c, f = dq.get("completeness") or {}, dq.get("freshness") or {}
+    if not c and not f:
+        return ""
+    cls = {"completo": "ok", "pendiente": "na", "incompleto": "warn", "al día": "ok", "con retraso": "warn",
+           "antigua": "bad", "sin datos": "bad"}
+    last = f.get("last_value_date") or {}
+    lab = {"hrv": "VFC", "resting_hr": "FC en reposo", "sleep_hours": "sueño"}
+    parts = ", ".join(f'{lab[k]} {ddmm(v)}' for k, v in last.items() if v and k in lab)
+    c_txt = (f'{num(c.get("pct_28d"), 1)} % de los últimos 28 días' + (f' · faltan: {esc(", ".join(c["gaps_28d"]))}' if c.get("gaps_28d") else "")
+             + (f' · hoy pendiente: {len(c["today_pending"])}' if c.get("today_pending") else ""))
+    f_txt = ((f'fuente más antigua hace {num(f.get("oldest_source_hours"), 1)} h' if f.get("oldest_source_hours") is not None else "sin fecha de fuentes")
+             + (f' · último dato: {parts}' if parts else "") + (f' · sin dato de hoy: {esc(", ".join(f["not_today"]))}' if f.get("not_today") else ""))
+    return ('<div class="cf">'
+            f'<p><span class="pill {cls.get(c.get("state"), "na")}">completitud: {esc(c.get("state") or "—")}</span> {c_txt}</p>'
+            f'<p><span class="pill {cls.get(f.get("state"), "na")}">frescura: {esc(f.get("state") or "—")}</span> {f_txt}</p>'
+            '<p class="muted">Completitud: si están todos los datos. Frescura: si son recientes. Puede haber una sin la otra.</p></div>')
+
+
 def system_tab(root: Path, result: dict, ex: dict, ready: dict) -> str:
     """V9.39: pestaña Sistema (antes en el panel antiguo): ciclo y aviso, puntualidad, modelos y regla, calidad, histórico."""
     from .legacy_cards import _days_html, _delivery_html, _history_html, _punctuality_html
@@ -1154,6 +1174,7 @@ def system_tab(root: Path, result: dict, ex: dict, ready: dict) -> str:
     quality = card("Calidad y trazabilidad",
                    f'<p class="kv"><span>Calidad de datos <b>{num(dq.get("score"))}</b>/100</span><span>{esc(dq.get("status") or "")}</span>'
                    f'<span>Ciclo <b>{esc(ready.get("cycle_id") or "—")}</b></span><span>{esc(ready.get("status") or "")}</span></p>'
+                   + _fresh_html(dq)
                    + (f'<p class="muted">Ejecuciones: {chain}</p>' if chain else "")
                    + (f'<details class="det"><summary>Cobertura de 28 días</summary><table class="tbl">{cov_rows}</table></details>' if cov_rows else "")
                    + '<p class="muted">La calidad describe los datos, no el software.</p>')

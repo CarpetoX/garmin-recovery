@@ -6,7 +6,7 @@ rol, regla) y deriva UNA decisión operativa con una regla conservadora:
 
 * Modelo oficial: ``recovery_assessment_v2`` (política del repositorio),
   hasta que el v3 se valide frente al rendimiento real.
-* Zona base = la MÁS CONSERVADORA entre el oficial (v2) y el v3 en sombra.
+* Zona base = la MÁS CONSERVADORA entre el oficial (v2) y el v3 experimental (V9.56: antes «en sombra», pero ya limitaba).
 * V8.19: el híbrido (que incorpora Garmin Training Readiness) es una
   salvaguarda que puede BAJAR la zona base un nivel (verde → ámbar,
   ámbar → rojo), pero ya no impone un rojo él solo. Motivo (backtest
@@ -74,7 +74,7 @@ def model_registry(readiness_v3: dict, legacy: dict, daily_summary: dict, garmin
          "state": None, "confidence": hybrid.get("local_confidence"),
          "rule": "55 % Garmin Training Readiness + 45 % local; Garmin < 35 fuerza rojo."},
         {"id": "readiness_v3", "label": "Modelo experimental",
-         "version": readiness_v3.get("model_version"), "role": "sombra", "used_in_decision": True,
+         "version": readiness_v3.get("model_version"), "role": "experimental (limita)", "used_in_decision": True,
          "score": readiness_v3.get("score"), "zone": readiness_v3.get("zone"),
          "state": readiness_v3.get("state"), "confidence": readiness_v3.get("confidence"),
          "rule": "Componentes continuos: HRV 7 días vs. rango normal, FC, sueño, estrés, carga y sensaciones."},

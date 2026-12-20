@@ -131,6 +131,31 @@ def punctuality(reports: list[dict], today: date, now: datetime | None = None, t
     return {"slots": out, "on_time": sum(1 for x in out if x["on_time"]), "total": len(out)}
 
 
+def annotate_origin(pun: dict, health: dict | None) -> dict:
+    """V9.56: quién lanzó cada franja según el monitor: cron de GitHub, Apps Script (firmado) o sin firma."""
+    sch = (health or {}).get("schedule_v231") if isinstance(health, dict) else None
+    if not isinstance(sch, dict):
+        return pun
+    key = lambda iso: (str(iso)[:10], str(iso)[11:16])  # noqa: E731
+    apps = {key(x) for x in sch.get("recovered_by_apps_script_verified") or []} | {key(x) for x in sch.get("recovered_by_apps_script") or []}
+    unsigned = {key(x) for x in (sch.get("recovered_by_unattributed") or []) + (sch.get("recovered_by_repository_dispatch_unverified") or [])}
+    recovered = {key(x) for x in sch.get("recovered") or []}
+    missed = {key(x) for x in (sch.get("missed") or []) + (sch.get("uncovered") or [])}
+    due = int(sch.get("due") or 0)
+    window = {(x["date"], x["slot"]) for x in (pun.get("slots") or [])[-due:]} if due else set()  # lo que el monitor vigila
+    for x in pun.get("slots") or []:
+        k = (x["date"], x["slot"])
+        if k not in window and k not in recovered | missed:
+            x["origin"] = None  # el monitor solo guarda las últimas franjas: sin dato, mejor no adivinar
+            continue
+        x["origin"] = ("Apps Script" if k in apps else "sin firma" if k in unsigned else "recuperada" if k in recovered
+                       else "perdida" if k in missed or not x.get("sync") else "cron")
+    sl = pun.get("slots") or []
+    pun["recovered"] = sum(1 for x in sl if x.get("origin") in ("Apps Script", "sin firma", "recuperada"))
+    pun["missed"] = sum(1 for x in sl if x.get("origin") == "perdida")
+    return pun
+
+
 def week_start(today: date) -> str:
     return (today - timedelta(days=6)).isoformat()
 

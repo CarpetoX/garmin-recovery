@@ -228,6 +228,17 @@ def _live_extras(root: Path, result: dict) -> dict:
     return out
 
 
+def _with_origin(pun: dict, root: Path) -> dict:
+    """V9.56: la puntualidad con quién lanzó cada franja (cron, Apps Script o sin firma)."""
+    try:
+        from .weekly import annotate_origin
+        health = json.loads((root / "workflow_health.json").read_text(encoding="utf-8"))
+        return annotate_origin(pun, health)
+    except (OSError, ValueError, TypeError) as exc:
+        optional_blocks.failed("web:origen_franjas", exc)
+        return pun
+
+
 PANEL_REDIRECT = ('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=./#sistema">'
                   '<title>Panel</title></head><body><p><a href="./#sistema">Panel</a></p></body></html>')
 
@@ -259,7 +270,7 @@ def build_site(root: str | Path = ".", out: str | Path = "_site", history: bool 
         extras["signals"] = signals.compute(result, ((ext or {}).get("days") or {}).get(result.get("date")))
     except Exception as exc:  # noqa: BLE001 — opcional
         optional_blocks.failed("web:garmin_insights", exc)
-    extras |= {"punctuality": punctuality(reports, date.fromisoformat(result["date"]), gen),
+    extras |= {"punctuality": _with_origin(punctuality(reports, date.fromisoformat(result["date"]), gen), root),
               "history": report_history(root) if history else []}
     snaps = day_snapshots(root, result["date"]) if history else []
     extras["days"] = [{"date": o["date"], "zone": (o.get("decision") or {}).get("zone"),

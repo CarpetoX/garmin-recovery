@@ -20,10 +20,10 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent
 FIXTURE = ROOT / "tests_fixtures" / "e2e_2026-10-17.tar.gz"
 GOLDEN = {
-    "advanced_analytics.json": "e27a3645376b8856",
-    "data_quality.json": "1a7e109f0e4f6952",
-    "daily_summary.json": "f28eb655c7b33f6a",
-    "weekly_summary.json": "5c7492f24f31511d",
+    "advanced_analytics.json": "9663a8bcb37861e9",
+    "data_quality.json": "e63caddb4644840c",
+    "daily_summary.json": "1823ca0e2ba100fc",
+    "weekly_summary.json": "9928990144d03e39",
     "stdout": "60ff0c50f8a69e88",
 }
 

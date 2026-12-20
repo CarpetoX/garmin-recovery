@@ -493,9 +493,11 @@ def evaluate(predictions: dict, daily: dict, sessions: dict, today: str, cfg: di
             status, verdict = "v3_mejor", ("El v3 anticipa mejor que el v2 el esfuerzo relativo. Puede "
                                            "valorarse promoverlo (model_validated: true).")
         elif useful3:
-            status, verdict = "v3_util", "El v3 es útil, pero no claramente mejor que el v2: se mantiene el v2."
+            status, verdict = "v3_util", ("El v3 es útil, pero no claramente mejor que el v2: el v2 sigue como oficial y el v3 como experimental. "
+                                           "Los dos limitan la zona del día (manda el más prudente); el v3 no sustituye al v2.")
         else:
-            status, verdict = "v3_no_probado", "El v3 todavía no muestra relación clara con el esfuerzo: se mantiene el v2."
+            status, verdict = "v3_no_probado", ("El v3 todavía no muestra relación clara con el esfuerzo: el v2 sigue como oficial. El v3 solo puede "
+                                                 "hacer más prudente la zona del día, nunca subirla.")
     return {
         "method": "spearman_ic90_fisher", "outcome": "esfuerzo_relativo_ln_srpe_por_carga_z_por_tipo",
         "expected_sign": "negativo", "min_days": need, "status": status, "verdict": verdict,
