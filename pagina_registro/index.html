@@ -69,6 +69,7 @@ textarea{min-height:120px;resize:vertical}
   <button role="tab" data-tab="recuperacion" aria-selected="false">Recuperación</button>
   <button role="tab" data-tab="progreso" aria-selected="false">Progreso</button>
   <button role="tab" data-tab="analisis" aria-selected="false">Análisis</button>
+  <button role="tab" data-tab="manana" aria-selected="false">Al despertar</button>
   <button role="tab" data-tab="encuesta" aria-selected="false">Encuesta</button>
   <button role="tab" data-tab="peso" aria-selected="false">Peso</button>
   <button role="tab" data-tab="sueno" aria-selected="false">Sueño</button>
@@ -230,6 +231,17 @@ textarea{min-height:120px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips .opt span{min-height:44px}
 </style>
+<section id="manana" role="tabpanel" hidden>
+  <h2>Al despertar · 3 preguntas</h2>
+  <p class="muted small">Nada más levantarte, antes de entrenar o de ir al turno. Es la que sirve para comprobar si la puntuación de la mañana acierta. La encuesta completa sigue en su pestaña.</p>
+  <p id="mHoy" class="small" style="color:var(--amber)"></p>
+  <div id="mCore"></div>
+  <div id="mZonesBox" class="q" hidden><p>¿Dónde?</p><div id="mZones" class="chips"></div>
+    <label for="mZonaOtra">Otra zona</label><input id="mZonaOtra" placeholder="Ej.: antebrazo izquierdo"></div>
+  <div class="btns"><button id="guardarM" class="btn main" type="button">Guardar</button></div>
+  <p id="mStatus" class="status small" aria-live="polite"></p>
+</section>
+
 <section id="encuesta" role="tabpanel" hidden>
   <h2>Encuesta de sensaciones</h2>
   <p class="muted small">Las mismas preguntas y en el mismo orden que en el chat. Contesta cómo estabas antes de entrenar hoy, o ahora si no entrenas; el sueño, la última noche.</p>
@@ -389,6 +401,11 @@ if(!$('pHora').value)$('pHora').value=localTime();
 // Encuesta
 function qHtml(list,group){return list.map(([k,q,labels,desc])=>`<div class="q" data-key="${k}"><p>${esc(q)}</p><div class="opts">${labels.map((l,i)=>`<label class="opt"><input type="radio" name="${group}-${k}" id="${group}-${k}-${i}" value="${esc(l)}"><span>${esc(l)}<small>${esc(desc[i])}</small></span></label>`).join('')}</div></div>`).join('')}
 $('encCore').innerHTML=qHtml(CORE,'c');
+// V9.43: mini-encuesta al despertar (sueño, cansancio y molestias), mismas preguntas y opciones que la completa
+const MORNING=['sueno','cansancio','molestias'];
+$('mCore').innerHTML=qHtml(CORE.filter(([k])=>MORNING.includes(k)).map(x=>x[0]==='cansancio'?[x[0],'¿Cuánta fatiga general notas al levantarte?',x[2],x[3]]:x),'m');
+$('mZones').innerHTML=ZONAS.map((z,i)=>`<label class="opt"><input type="checkbox" id="mz-${i}" value="${esc(z)}"><span>${esc(z)}</span></label>`).join('');
+document.addEventListener('change',e=>{if(e.target.name==='m-molestias'){const v=val('m','molestias');$('mZonesBox').hidden=!v||v==='Ninguna'}});
 $('encCtx').innerHTML='<h3 style="margin-top:26px;font-size:18px">Contexto (no entra en el índice)</h3>'+qHtml(CTX,'x');
 $('zones').innerHTML=ZONAS.map((z,i)=>`<label class="opt"><input type="checkbox" id="z-${i}" value="${esc(z)}"><span>${esc(z)}</span></label>`).join('');
 const val=(g,k)=>document.querySelector(`input[name="${g}-${k}"]:checked`)?.value;
@@ -432,7 +449,7 @@ async function loadData(){
   rpeRows=r.status==='fulfilled'?r.value:[];
   regRows=g.status==='fulfilled'?g.value.filter(x=>x[0]):[];
   if(a.status==='rejected')set('estStatus','No se pudo leer la pestaña Actividades: '+a.reason.message,'err');
-  renderActs();renderUltimos();encHoy();
+  renderActs();renderUltimos();encHoy();mHoy();
 }
 function renderActs(){
   const day=$('day').value, list=actsAll.filter(x=>x[1]===day);
@@ -587,6 +604,20 @@ async function saveReg(tipo,day,hora,datos){
   return res?.updates?.updatedRange||'Registros';
 }
 function encHoy(){const t=regRows.filter(x=>x[3]==='sensaciones'&&x[1]===localDay());$('encHoy').textContent=t.length?`Ya hay ${t.length} encuesta(s) de hoy en esta página (${t.map(x=>x[2]).join(', ')}). Si guardas otra a otra hora, se guarda aparte.`:''}
+$('guardarM').addEventListener('click',async()=>{
+  const answers={};const missing=MORNING.filter(k=>{const v=val('m',k);if(v)answers[k]=v;return !v});
+  if(missing.length){set('mStatus','Contesta las 3 preguntas (faltan '+missing.length+').','err');return}
+  const zones=[...document.querySelectorAll('#mZones input:checked')].map(x=>x.value);
+  if($('mZonaOtra').value.trim())zones.push($('mZonaOtra').value.trim());
+  const datos={answers,moment:'al despertar',zones:$('mZonesBox').hidden?[]:zones,note:''};
+  $('guardarM').disabled=true;set('mStatus','Guardando…');
+  try{const where=await saveReg('sensaciones',localDay(),localTime(),datos);set('mStatus',`Guardada (${where}). GitHub la importa en el siguiente ciclo.`,'ok');
+    document.querySelectorAll('#manana input[type=radio],#manana input[type=checkbox]').forEach(x=>x.checked=false);$('mZonaOtra').value='';$('mZonesBox').hidden=true;mHoy()}
+  catch(e){set('mStatus','No se pudo guardar: '+(e.message||e),'err')}
+  finally{$('guardarM').disabled=false}
+});
+function mHoy(){const t=regRows.filter(x=>x[3]==='sensaciones'&&x[1]===localDay()&&String(x[4]||'').includes('al despertar'));$('mHoy').textContent=t.length?'Ya está la de hoy ('+t.map(x=>x[2]).join(', ')+').':''}
+
 $('guardarEnc').addEventListener('click',async()=>{
   const answers={};const missing=[];
   CORE.forEach(([k])=>{const v=val('c',k);if(v)answers[k]=v;else missing.push(k)});

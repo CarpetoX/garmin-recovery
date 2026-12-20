@@ -314,6 +314,11 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.43 — Mini-encuesta al despertar
+- Tres preguntas al levantarse (sueño percibido, cansancio, molestias, con zona), guardadas con `moment="al despertar"` en `sensaciones_registro.json` (`sensations.MORNING`, `morning_by_date`, `morning_index`). No sustituye a la completa: `by_date` sigue quedándose con la última del día.
+- Validación: `backtest.morning_survey_index` y, por modelo, `morning_survey` (puntuación de la mañana frente a la mini-encuesta del mismo día, ρ esperada negativa); veredicto en `model_validation.morning_verdict`, en el informe y en `panel_claude.json` (`mejora.validacion_manana`). Veredicto a partir de 15 mañanas.
+- Página de registro: pestaña «Al despertar» (`#manana`). Aviso del móvil antes de las 12:00: botón «Al despertar» si aún no está la de hoy. El cierre matinal de Claude la recuerda si falta.
+
 ## V9.42 — Batería de tests del atleta
 - Elegida el 20/12/2026: Fuerza (sentadilla trasera y peso muerto 3RM), Halterofilia (squat snatch y squat clean 1RM), Gimnasia (dominadas estrictas y HSPU, máximo seguido), Motor aeróbico (remo 2000 m) y Metcon (Fran). En `coaching.BATTERY`, con el orden de la semana de tests (`BATTERY_PLAN`, lo pesado separado 48 h) y las reglas de comparabilidad (`BATTERY_RULES`). Tests nuevos en el catálogo: `squat_clean_1rm`, `squat_snatch_1rm`, `hspu_max`.
 - El panel (Progreso → «¿Mejoro en las pruebas de referencia?») muestra el estado de cada test (sin hacer, hecho, toca repetirlo a las 8 semanas). La página de registro de Claude pone la batería al principio de la lista de tests. La primera batería, tras la descarga de enero.

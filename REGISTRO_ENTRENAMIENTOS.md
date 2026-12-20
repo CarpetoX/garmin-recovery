@@ -142,3 +142,7 @@ Cada 6–8 semanas, el atleta repite pruebas fijas para medir progreso real. Cua
 
 Si se hace con otra carga o variante, guárdalo con `scaled` («thrusters 35 kg»): solo se compara con la misma versión. El panel (Progreso) muestra la última marca, el cambio frente a la anterior y avisa cuando toca repetir (≥ 56 días).
 
+
+## Mini-encuesta al despertar (V9.43)
+
+Si el usuario cuenta cómo se ha levantado (sueño, cansancio, molestias) antes de entrenar o de ir al turno, guárdalo como encuesta aparte con `moment="al despertar"`: `sensations.record(root, día, {"sueno": …, "cansancio": …, "molestias": …}, time=hora, zones=[…], moment="al despertar")`, con las mismas etiquetas que la encuesta completa. No sustituye a la completa del día. En la página de registro está en la pestaña «Al despertar» (enlace con `#manana`).

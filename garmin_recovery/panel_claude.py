@@ -154,7 +154,8 @@ def _mejora(root: Path, result: dict, crossfit: dict) -> dict:
             "adherencia": {k: adh.get(k) for k in ("window_days", "trained_days", "over", "over_pct", "over_red",
                                                     "next_v2_after_over", "next_v2_after_within",
                                                     "next_hrv_after_over", "next_hrv_after_within")},
-            "validacion": mv.get("verdict"), "validacion_encuesta": mv.get("survey_verdict")}
+            "validacion": mv.get("verdict"), "validacion_encuesta": mv.get("survey_verdict"),
+            "validacion_manana": mv.get("morning_verdict")}
 
 
 def _analisis(root: Path) -> dict:

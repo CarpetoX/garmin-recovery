@@ -116,6 +116,8 @@ def validation_block(mv: dict | None) -> list[str]:
         out.append("")
     if mv.get("survey_verdict"):  # V9.29
         out += [f"- {mv['survey_verdict']}", ""]
+    if mv.get("morning_verdict"):  # V9.43
+        out += [f"- {mv['morning_verdict']}", ""]
     over = mv.get("days_over_cap")
     if mv.get("training_days"):
         out += [f"- Días entrenados con predicción: {mv['training_days']}; por encima del RPE máximo del día: {over}.", ""]

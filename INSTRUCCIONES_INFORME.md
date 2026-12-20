@@ -50,6 +50,8 @@ Título: **Garmin Recovery · <Cierre matinal | Informe de tarde | Cierre noctur
 6. **Fuerza, halterofilia y metcons.** Por sesión de los últimos 7 días, con fecha, RPE y lo confirmado en `detail_json` (ejercicios, series, cargas); volumen de barra cuantificado; 1RM mínimo estimado solo si consta. Metcons: formato, RPE, resultado y tiempos tal cual constan; no atribuyas desgloses no confirmados y conserva la diferencia entre cronómetro oficial y reloj.
 7. **Balance y orientación.** Contexto laboral de hoy y de mañana, señales favorables y adversas, tres recomendaciones concretas según la hora y la decisión.
 
+**Mini-encuesta al despertar (V9.43).** En el cierre matinal, si hoy no hay encuesta con `moment: "al despertar"` en `sensaciones_registro.json`, recuérdala en una línea con el enlace https://claude.ai/artifact/AELhwPaRWSdethABamy9WJ#manana (3 preguntas: sueño percibido, cansancio y molestias). Si la hay, úsala junto a la puntuación: di si coinciden o no. La validación de los modelos con ella está en `model_validation.morning_verdict`.
+
 ## Criterio: explicar, medir la evolución y recomendar con razones
 
 El informe no es un volcado de cifras. Cada bloque responde a tres preguntas: qué dicen los datos, qué significa y qué hacer.
