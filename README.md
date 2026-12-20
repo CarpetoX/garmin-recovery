@@ -2,11 +2,11 @@
 
 Registro Garmin/Intervals + RPE de Google Sheets y resúmenes reproducibles. Zona horaria operativa: **Europe/Madrid**. Arquitectura conservadora: no añadir automatizaciones permanentes por cada actualización.
 
-**Estado (20/12/2026): V9.58.** Panel: https://carpetox.github.io/garmin-recovery/ · Informe visual: `informe_visual.html` en el panel. Los cambios recientes y su porqué están en `MAINTENIMIENTO.md` (de lo más antiguo a lo más nuevo); las reglas para Claude, en `CLAUDE.md`; cómo redacta Claude el informe, en `INSTRUCCIONES_INFORME.md`; renovar el acceso a Garmin, en `GUIA_TOKEN_GARMIN.md`; qué módulo depende de cuál, en `DEPENDENCIAS.md` (generado). Las secciones por versión de este README describen cuándo apareció cada función y pueden haber cambiado después.
+**Estado (20/12/2026): V9.59.** Panel: https://carpetox.github.io/garmin-recovery/ · Informe visual: `informe_visual.html` en el panel. Los cambios recientes y su porqué están en `MAINTENIMIENTO.md` (de lo más antiguo a lo más nuevo); las reglas para Claude, en `CLAUDE.md`; cómo redacta Claude el informe, en `INSTRUCCIONES_INFORME.md`; renovar el acceso a Garmin, en `GUIA_TOKEN_GARMIN.md`; qué módulo depende de cuál, en `DEPENDENCIAS.md` (generado). Las secciones por versión de este README describen cuándo apareció cada función y pueden haber cambiado después.
 
-**Decisión del día (V9.22, aclarada en V9.56):** la zona más conservadora entre el v2 (oficial) y el v3 (experimental: limita, pero no sustituye al oficial). El híbrido (Garmin Training Readiness + local) puede bajarla un nivel solo si lo confirma la HRV de 7 días (bajo tu rango) o la FC en reposo/nocturna (alta). Pautas: verde RPE ≤ 9, ámbar RPE ≤ 7, rojo RPE ≤ 6 (técnica, zona 2 o fuerza ligera, sin WOD ni cargas pesadas), pendiente RPE ≤ 6.
+**Decisión del día (V9.59):** la zona más conservadora entre el v2 (oficial) y el v3 (experimental: limita, pero no sustituye al oficial). El híbrido (Garmin Training Readiness + local) es solo informativo; si la HRV de 7 días está bajo tu rango o la FC en reposo alta, sale un aviso sin cambiar la zona. Pautas: verde RPE ≤ 9, ámbar RPE ≤ 7, rojo RPE ≤ 6 (técnica, zona 2 o fuerza ligera, sin WOD ni cargas pesadas), pendiente RPE ≤ 6.
 
-## Qué hay ahora (V9.58)
+## Qué hay ahora (V9.59)
 
 - **Panel** (`panel_v9.py`), 5 pestañas: Hoy (decisión, tu semana, frente a tu normal, sensaciones, plan, acceso a la mini-encuesta al despertar), Recuperación (modelos, sueño, VFC, turnos, energía), Entrenos (sesiones y curva de FC), Progreso (índice por dominio, récords, máximos, tests, halterofilia, peso) y Sistema (estado único del ciclo, puntualidad con quién lanzó cada franja, regla de decisión y «¿Funcionan los modelos?», completitud y frescura de los datos).
 - **Informe visual** (`informe_noche.py`): gráficas del ciclo y el análisis de Claude de la noche; los días anteriores en `dia/`.

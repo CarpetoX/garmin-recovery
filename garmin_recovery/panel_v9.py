@@ -434,7 +434,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
             f'<p class="hero-l">RPE máx. <b>{num(gd.get("rpe_max"))}</b> · volumen <b>{esc(gd.get("volume") or "—")}</b>'
             + (f' · {esc(agree)}' if agree else "") + '</p></div></div>'
             f'<p>{esc(gd.get("text") or "")}</p>'
-            + "".join(f'<p class="muted">{esc(x)}</p>' for x in dec.get("divergence") or [] if "híbrido" in str(x))
+            + "".join(f'<p class="muted">{esc(x)}</p>' for x in dec.get("divergence") or [] if "híbrido" in str(x) or str(x).startswith("Aviso"))
             + (('<details><summary>Pautas para el box</summary><ul>' + "".join(f"<li>{esc(x)}</li>" for x in dec.get("crossfit") or []) + "</ul></details>")
                if dec.get("crossfit") else "") + "</section>")
 
@@ -581,7 +581,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
     models = card("¿Qué dicen los modelos?", takeaway(f'Decisión: <b>{esc(zc[0])}</b>.')
                   + bars_h([("Oficial", v2, zcls(v2)), ("Híbrido", hyb.get("score"), zcls(hyb.get("score"))), ("Experimental", v3, zcls(v3)),
                             ("Índice personal", pri.get("score"), "s2"), ("Garmin Readiness", tr.get("score"), "s2")]),
-                  "0–100 · deciden oficial y experimental (el más prudente); el híbrido puede bajar un nivel; el resto es referencia")
+                  "0–100 · deciden oficial y experimental (el más prudente); el híbrido y el resto son referencia")
     sd = ext.get("sleep_detail") or {}
     st_flag = sstages.check(tday.get("sleep_hours"), sd.get("deep_minutes"), sd.get("rem_minutes"))  # V9.7
     sl_rng = normal_range(trend, "sleep_hours", today, cal)

@@ -6,7 +6,7 @@ Estas son las instrucciones que sigue la tarea programada «Informe Garmin Recov
 
 - Solo puedes crear o modificar `app/analisis_ia.md` y, en el cierre nocturno, `app/informe_noche.md`; no toques ningún otro archivo. Responde en español.
 - Usa únicamente cifras presentes en los archivos; nunca inventes ni extrapoles. Si falta un dato, dilo.
-- La decisión del día es `app/readiness_v3.json → decision` (`zone`, `guidance`, `registry`, `divergence`): la más conservadora entre v2 oficial y v3, que el híbrido puede bajar un nivel (nunca impone un rojo él solo, V8.19). Nunca uses `readiness.guidance` como decisión.
+- La decisión del día es `app/readiness_v3.json → decision` (`zone`, `guidance`, `registry`, `divergence`): la más conservadora entre v2 oficial y v3. El híbrido es solo informativo desde V9.59 (no cambia la zona). Nunca uses `readiness.guidance` como decisión.
 - Si `readiness.state` es `pending` o el sueño no está confirmado (`morning_sleep_status.json`), dilo y no autorices intensidad alta.
 - La frescura se mide por las marcas de tiempo de las muestras, no por `generated_at`. Un día de FC parcial no es FC en reposo; un Body Battery con retraso no es una medición nueva.
 - No hay causalidad en las comparaciones; no presentes variaciones porcentuales entre semanas si la cobertura no está completa. Una sesión sin registro no demuestra un día de descanso; solo cuentan como descanso los días confirmados por el atleta (`app/readiness_v3.json → rest_days` y `trend_28d[].rest_confirmed`).
@@ -59,7 +59,7 @@ Título: **Garmin Recovery · <Cierre matinal | Informe de tarde | Cierre noctur
 El informe no es un volcado de cifras. Cada bloque responde a tres preguntas: qué dicen los datos, qué significa y qué hacer.
 
 - **Lectura en cada sección.** Tras cada tabla, 2–3 líneas de «Lectura» que expliquen la lógica: qué señal pesa más, si las señales coinciden o se contradicen y por qué. Ejemplo: «duermes más que tu mediana, pero la VFC sigue un 17 % por debajo y la FC nocturna por encima: el descanso todavía no se ha traducido en recuperación».
-- **Decisión explicada.** Di la zona y el RPE máximo de `decision.guidance` y cómo se llegó a ella: qué decían el oficial y el experimental, si el híbrido bajó la zona y con qué señal propia la confirmó (`registry.corroborated`, `corroboration`). Si no la confirmó, di que su rojo es informativo. Nunca presentes el rojo del híbrido como decisión cuando `decision.zone` dice otra cosa.
+- **Decisión explicada.** Di la zona y el RPE máximo de `decision.guidance` y cómo se llegó a ella: qué decían el oficial y el experimental. El híbrido es solo informativo (V9.59): menciónalo si discrepa, sin presentarlo como decisión. Si `divergence` trae «Aviso, sin cambiar la zona» (VFC de 7 días bajo tu rango o FC en reposo alta), dilo como aviso.
 - **Evolución real, solo con comparaciones válidas.**
   - Recuperación: hoy frente a la ventana de 7 días y la referencia de 28; di si la tendencia mejora, se mantiene o empeora y desde cuándo (`trend_28d`).
   - Fuerza y halterofilia: compara con la mejor ejecución anterior del mismo ejercicio en `app/panel_claude.json → progreso` y di la fecha. Si las repeticiones o la estructura difieren, dilo y compara el 1RM estimado mínimo (Epley ≤ 10 repeticiones) solo como orientación. «Récord» solo si supera la mejor marca registrada del mismo ejercicio; un objetivo no es una marca.

@@ -296,33 +296,23 @@ class DecisionTests(unittest.TestCase):
         d = self.decide("red", "red", "yellow")
         self.assertEqual(d["zone"], "red")
         self.assertLessEqual(d["guidance"]["rpe_max"], 6)
-        self.assertEqual(d["decided_by"], ["recovery_assessment_v2", "readiness_hybrid"])
+        self.assertEqual(d["decided_by"], ["recovery_assessment_v2"])  # V9.59: el híbrido ya no decide
         self.assertTrue(d["divergence"])
 
-    def test_hybrid_red_alone_lowers_one_level_v819(self):
+    def test_hybrid_is_informative_v959(self):
+        for official, hybrid in (("green", "red"), ("yellow", "red"), ("green", "yellow")):
+            d = self.decide(official, hybrid, "green")
+            self.assertEqual(d["zone"], official)
+            self.assertNotIn("readiness_hybrid", d["decided_by"])
         d = self.decide("green", "red", "green")
-        self.assertEqual(d["zone"], "yellow")
-        self.assertEqual(d["base_zone"], "green")
-        self.assertIn("readiness_hybrid", d["decided_by"])
-
-    def test_hybrid_red_with_official_yellow_is_red_v819(self):
-        self.assertEqual(self.decide("yellow", "red", "green")["zone"], "red")
-
-    def test_hybrid_yellow_lowers_green_v819(self):
-        self.assertEqual(self.decide("green", "yellow", "green")["zone"], "yellow")
-
-    def test_hybrid_needs_own_signal_v922(self):
-        d = self.decide("yellow", "red", "green", hrv_band="normal", cardiac_z=-0.4)
-        self.assertEqual((d["zone"], d["base_zone"]), ("yellow", "yellow"))
-        self.assertNotIn("readiness_hybrid", d["decided_by"])
-        self.assertTrue(any("ni tu HRV ni tu FC en reposo lo confirman" in t for t in d["divergence"]))
+        self.assertTrue(any("solo informativo" in t for t in d["divergence"]))
         hyb = next(m for m in d["registry"] if m["id"] == "readiness_hybrid")
-        self.assertEqual((hyb["corroborated"], hyb["corroboration"]), (False, []))
+        self.assertEqual((hyb["role"], hyb["used_in_decision"]), ("informativo", False))
 
-    def test_high_resting_hr_confirms_hybrid_v922(self):
+    def test_own_signals_warn_without_changing_zone_v959(self):
         d = self.decide("green", "yellow", "green", hrv_band="normal", cardiac_z=-1.2)
-        self.assertEqual(d["zone"], "yellow")
-        self.assertTrue(any("FC en reposo" in t for t in d["divergence"]))
+        self.assertEqual(d["zone"], "green")
+        self.assertTrue(any(t.startswith("Aviso, sin cambiar la zona") and "FC en reposo" in t for t in d["divergence"]))
 
     def test_validator_rule_matches_decision_v922(self):
         from garmin_recovery.decision import decision_zone
@@ -340,9 +330,10 @@ class DecisionTests(unittest.TestCase):
         self.assertEqual(d["zone"], "unavailable")
 
     def test_missing_model_makes_decision_pending(self):
-        d = self.decide("green", None, "green")
+        d = self.decide("green", "green", None)
         self.assertEqual(d["zone"], "unavailable")
-        self.assertIn("readiness_hybrid", d["missing_models"])
+        self.assertIn("readiness_v3", d["missing_models"])
+        self.assertEqual(self.decide("green", None, "green")["zone"], "green")  # V9.59: sin híbrido no queda pendiente
 
     def test_registry_declares_roles(self):
         d = self.decide("green", "green", "green")

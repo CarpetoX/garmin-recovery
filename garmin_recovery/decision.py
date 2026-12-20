@@ -13,6 +13,7 @@ rol, regla) y deriva UNA decisión operativa con una regla conservadora:
   18/10–30/11, 24 mañanas): 6 de 7 rojos los forzó la regla «Garmin < 35»,
   con v2 en verde y sensaciones «algo cansado / como esperaba»; Garmin
   Training Readiness ya incluye la carga aguda, que la app cuenta aparte.
+* V9.59: el híbrido pasa a solo informativo (decisión del usuario, 20/12); lo de abajo es historia.
 * V9.22: el híbrido solo baja la zona si lo confirma una señal propia: la HRV
   (media de 7 días) por debajo de tu rango normal o la FC en reposo/nocturna
   claramente alta (z ≤ −1). Motivo (validación 17/10–19/12, 37 días): el
@@ -69,7 +70,7 @@ def model_registry(readiness_v3: dict, legacy: dict, daily_summary: dict, garmin
          "state": legacy.get("state"), "confidence": legacy.get("confidence"),
          "rule": "85 menos penalizaciones por HRV, FC reposo, sueño y FC nocturna; salvaguardas de frescura."},
         {"id": "readiness_hybrid", "label": "Híbrido Garmin + local",
-         "version": "V2.2", "role": "salvaguarda", "used_in_decision": True,
+         "version": "V2.2", "role": "informativo", "used_in_decision": False,  # V9.59: decisión del usuario
          "score": hybrid.get("score"), "zone": _zone(hybrid.get("status")),
          "state": None, "confidence": hybrid.get("local_confidence"),
          "rule": "55 % Garmin Training Readiness + 45 % local; Garmin < 35 fuerza rojo."},
@@ -160,23 +161,22 @@ def operative_decision(readiness_v3: dict, legacy: dict, daily_summary: dict,
     if v3_zone in ORDER and zone in ORDER and ORDER[v3_zone] > ORDER[zone]:
         divergence.append(f"El modelo experimental ({ZONE_ES[v3_zone]}) es más permisivo que la decisión ({ZONE_ES[zone]}); "
                           "se aplica la más conservadora.")
-    if zone != base:
-        divergence.append(f"El híbrido (Garmin Training Readiness + local) baja la zona un nivel: de {ZONE_ES[base]} a {ZONE_ES[zone]}"
-                          f" ({'; '.join(signals)}).")
-    hyb = next((m for m in voting if m["id"] == "readiness_hybrid"), {})
-    if (base in ORDER and base not in ("red", "unavailable") and hyb.get("zone") in ORDER
-            and hyb.get("zone") != "unavailable" and ORDER[hyb["zone"]] < ORDER[base] and not signals):
-        divergence.append(f"El híbrido marca {ZONE_ES[hyb['zone']]}, pero ni tu HRV ni tu FC en reposo lo confirman: "
-                          f"se mantiene {ZONE_ES[base]}.")
+    # V9.59: el híbrido ya no decide (no ha demostrado anticipar tu esfuerzo, ρ +0,02); se muestra como información
+    hyb = next((m for m in registry if m["id"] == "readiness_hybrid"), {})
+    if hyb.get("zone") in ORDER and hyb.get("zone") != "unavailable" and zone in ORDER and ORDER[hyb["zone"]] < ORDER[zone]:
+        divergence.append(f"El híbrido (Garmin + local) marca {ZONE_ES[hyb['zone']]}; es solo informativo y no cambia la zona.")
+    if signals and zone in ("green", "yellow"):
+        divergence.append(f"Aviso, sin cambiar la zona: {'; '.join(signals)}. Si además te notas cansado, ve a lo bajo de la pauta.")
     spread = [m["zone"] for m in voting if m["zone"] in ORDER]
     agreement = "total" if len(set(spread)) == 1 and not missing else "parcial"
     guidance = dict(guidance_table[zone])
     return {
         "zone": zone, "zone_es": ZONE_ES[zone], "guidance": guidance, "crossfit": CROSSFIT[zone],
         "official_model": "recovery_assessment_v2" if not model_validated else "readiness_v3",
-        "rule": ("Zona operativa = la más conservadora entre el modelo oficial y el experimental; el híbrido (Garmin + local) "
-                 "puede bajarla un nivel solo si lo confirma tu HRV (bajo tu rango) o tu FC en reposo (alta), y no impone un rojo él solo. Si algún modelo está pendiente, sin datos o es de otro "
-                 "día, queda pendiente. Un rojo de otro día sigue limitando hasta que llegue el dato de hoy."),
+        "rule": ("Zona operativa = la más conservadora entre el modelo oficial y el experimental. El híbrido (Garmin + local) "
+                 "es solo informativo desde V9.59. Si tu HRV de 7 días está bajo tu rango o tu FC en reposo alta, sale un aviso "
+                 "sin cambiar la zona. Si algún modelo está pendiente, sin datos o es de otro día, queda pendiente. Un rojo de "
+                 "otro día sigue limitando hasta que llegue el dato de hoy."),
         "base_zone": base,
         "decided_by": deciding, "missing_models": missing,
         "agreement": agreement, "divergence": divergence,
