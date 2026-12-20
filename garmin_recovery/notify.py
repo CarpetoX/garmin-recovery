@@ -277,6 +277,26 @@ def main_watchdog(slot: str) -> int:
     return 0
 
 
+def quiet_reason(root: Path, now: datetime) -> str | None:
+    """V9.46: por qué no hace falta avisar (o ``None`` si hay que hacerlo).
+
+    * Nada nuevo desde la última publicación (``publish_gate.json``): un Sync repetido no vuelve a avisar.
+    * Por la tarde (ciclo de las 16:45), solo si hay sesiones nuevas o cambia la decisión frente a lo ya publicado.
+    Mañana y noche avisan siempre que haya informe nuevo. Sin ``publish_gate.json`` se avisa como antes."""
+    gate = _read(Path(root) / "publish_gate.json")
+    if not gate:
+        return None
+    if gate.get("publish") is False:
+        return "sin cambios desde la última publicación"
+    cycle = str(_read(Path(root) / "report_ready.json").get("cycle_id") or "")
+    afternoon = cycle.endswith("-1645") or (not cycle and 12 <= now.hour < 22)
+    cur, prev = gate.get("fingerprint") or {}, gate.get("previous_published_fingerprint") or {}
+    if afternoon and prev and cur.get("date") == prev.get("date") and cur.get("zone") == prev.get("zone") \
+            and cur.get("sessions") == prev.get("sessions"):
+        return "tarde sin sesiones nuevas ni cambio de decisión"
+    return None
+
+
 def main(root: str = ".") -> int:
     topic = (os.environ.get("NTFY_TOPIC") or "").strip()
     if not topic:
@@ -287,6 +307,10 @@ def main(root: str = ".") -> int:
             status = send(failure_message(os.environ.get("RUN_URL")), topic,
                           os.environ.get("NTFY_SERVER") or "https://ntfy.sh")
             print(json.dumps({"notify": "fallo_enviado", "http": status}))
+            return 0
+        quiet = quiet_reason(Path(root), datetime.now(TZ))
+        if quiet:  # V9.46: menos avisos
+            print(json.dumps({"notify": "sin_aviso", "reason": quiet}, ensure_ascii=False))
             return 0
         msg = build_message(Path(root))
         if msg is None:

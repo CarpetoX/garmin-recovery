@@ -28,6 +28,10 @@ MARK = re.compile(r"^\s*<!--\s*grafica:\s*([a-z_]+)\s*-->\s*$")
 ORDER = ("modelos", "recuperacion", "vfc", "sueno", "fc", "energia", "carga", "calendario", "semanas", "hoy", "sensaciones",
          "progreso", "patrones", "turnos")
 FROM_VR = ("modelos", "sueno", "fc", "energia", "carga", "hoy", "sensaciones", "turnos")
+# V9.46: índice de saltos del informe (etiqueta corta de cada tarjeta)
+NAV = {"modelos": "Modelos", "recuperacion": "Recuperación", "vfc": "VFC", "sueno": "Sueño", "fc": "Corazón",
+       "energia": "Energía", "carga": "Carga", "calendario": "Calendario", "semanas": "Semanas", "hoy": "Hoy",
+       "sensaciones": "Sensaciones", "progreso": "Levantamientos", "patrones": "Patrones", "turnos": "Turnos"}
 GROUPS = (("tiron", "Tirón"), ("empuje", "Empuje"), ("rodilla", "Rodilla"), ("bisagra", "Bisagra"),
           ("olimpico", "Olímpico"), ("core", "Core"))
 
@@ -391,7 +395,7 @@ def build(root: str | Path = ".", rv3: dict | None = None) -> str:
     blocks = charts(root, rv3, panel, vparts)
     md, cid = (None, None) if snapshot else _narrative(root, today)
     if md is not None:
-        body = compose(md, blocks)
+        body = compose(md, blocks).replace('<section class="card prose">', '<section class="card prose" id="analisis">', 1)
     else:
         msg = ("Página del día tal como quedó su último informe: decisión, modelos y gráficas con los datos de entonces." if snapshot else
                "<b>El análisis de Claude de esta noche aún no está.</b> Llega con el cierre de las 23:10; mientras, aquí tienes las gráficas del día."
@@ -406,7 +410,34 @@ def build(root: str | Path = ".", rv3: dict | None = None) -> str:
     if "Solo cifras de los archivos;" not in trace:
         trace = trace.replace("</footer>", extra + links + "</footer>", 1)
     page = vr.PAGE.replace("</style>", CSS + "</style>")
-    return page.replace("{{TITLE}}", esc(f"{slot} · {vr.ddmm(today)}")).replace("{{BODY}}", head + hero + tiles + body + trace)
+    top = summary_and_nav(root, body, md is not None and not snapshot, snapshot)
+    return page.replace("{{TITLE}}", esc(f"{slot} · {vr.ddmm(today)}")).replace("{{BODY}}", head + hero + top + tiles + body + trace)
+
+
+def summary_and_nav(root: Path, body: str, with_text: bool, snapshot: bool) -> str:
+    """V9.46: resumen de 3 líneas (el «En breve» de Claude del ciclo vigente) y botones para saltar a cada tarjeta."""
+    lines = []
+    if not snapshot:
+        try:
+            from .ai_analysis import lead
+            lines = [x for x in (lead(root) or []) if x.strip()][:4]
+        except Exception as exc:  # noqa: BLE001 — opcional
+            from .optional_blocks import failed
+            failed("web:informe_visual_resumen", exc)
+    lines = [x for x in lines if not x.strip().lower().startswith("**en breve")][:3]
+    summ = ('<section class="card summ"><p class="eyebrow">En breve</p><ul>' + "".join(f"<li>{md_inline(x)}</li>" for x in lines)
+            + "</ul></section>") if lines else ""
+    chips = [f'<a href="#g-{k}">{esc(v)}</a>' for k, v in NAV.items() if f'id="g-{k}"' in body]
+    if with_text:
+        chips.insert(0, '<a href="#analisis">Análisis</a>')
+    nav = f'<nav class="jump" aria-label="Ir a">{"".join(chips)}</nav>' if chips else ""
+    return summ + nav
+
+
+def md_inline(text: str) -> str:
+    from .mdhtml import inline
+    t = text.lstrip("-• ").strip()
+    return inline(t[:1].upper() + t[1:])
 
 
 REDIRECT = ('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=informe_visual.html">'
@@ -443,5 +474,10 @@ CSS = """
 .te-t em{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--text)}
 .te-t i{position:absolute;top:-5px;width:6px;height:20px;margin-left:-3px;border-radius:3px;background:var(--text);border:2px solid var(--surface)}
 .te-l{display:flex;justify-content:space-between;color:var(--text-3)}
+.summ ul{margin:6px 0 0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45}
+.jump{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 2px;background:var(--bg);scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}.jump a{flex:none;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);
+color:var(--text-2);font-size:13px;font-weight:600;text-decoration:none}.jump a:active{background:var(--surface-2)}
+.card[id^="g-"],#analisis{scroll-margin-top:56px}
 @media (max-width:480px){.nh-g{grid-template-columns:96px 1fr}.ring{width:96px;height:96px}}
 """

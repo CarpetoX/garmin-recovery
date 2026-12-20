@@ -314,6 +314,10 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.46 — Índice del informe visual y menos avisos
+- Informe visual: tras la decisión, «En breve» (las líneas del resumen de Claude del ciclo vigente, `ai_analysis.lead`) y una fila fija de botones que salta a cada tarjeta presente (`NAV`) y al análisis de Claude (`#analisis`).
+- Avisos (`notify.quiet_reason`): no se avisa si `publish_gate.json` dice que no hay nada nuevo (un Sync repetido ya no avisa), y el aviso de la tarde (ciclo de las 16:45) solo sale si hay sesiones nuevas o cambia la decisión frente a lo ya publicado (`previous_published_fingerprint`, nuevo en el control de publicación). Mañana y noche avisan siempre con informe nuevo; un fallo de la cadena avisa siempre.
+
 ## V9.45 — Panel antiguo retirado
 - Fuera `dashboard.py`, `dashboard_v813.py`, `web/dashboard.css`, `web/dashboard.js` y `app/dashboard.html` (unas 2.300 líneas). Las 6 tarjetas que aún usa la portada (respiración, carreras, ciclo y aviso, puntualidad, días e informes anteriores) están, sin cambios, en `legacy_cards.py`.
 - Días anteriores (`dia/AAAA-MM-DD.html`): el informe visual de ese día (`informe_noche.build(root, rv3=instantánea)`, con `<base href="../">`). Si la portada fallara, se publica el informe visual.
