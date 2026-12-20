@@ -58,17 +58,3 @@ class AiLead(unittest.TestCase):
         self.assertIsNone(ai_analysis.lead(self._root(body, cycle="2026-10-17-2245")))  # desactualizado: no se muestra
         self.assertIsNone(ai_analysis.lead(self._root("sin párrafo")))
 
-    def test_card_in_dashboard(self):
-        import json
-        from pathlib import Path
-
-        from garmin_recovery import dashboard
-        res = json.loads((Path(__file__).resolve().parent / "app" / "readiness_v3.json").read_text(encoding="utf-8"))
-        html = dashboard.render(res, {"ai_lead": "Estás **listo** <b>x</b>"})
-        self.assertIn('aria-label="Análisis de Claude"', html)
-        self.assertNotIn('aria-label="Hoy en breve"', html)  # el de Claude sustituye al de reglas
-        self.assertIn('aria-label="Hoy en breve"', dashboard.render(res, {}))
-        self.assertIn("<strong>listo</strong>", html)
-        self.assertIn("&lt;b&gt;", html)  # el texto se escapa
-        self.assertNotIn('aria-label="Análisis de Claude"', dashboard.render(res, {}))
-        self.assertNotIn('aria-label="Resumen de hoy"', html)  # no repite «En tres líneas» si Claude ya resume

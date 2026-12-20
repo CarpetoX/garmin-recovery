@@ -1,5 +1,4 @@
 """V6.0: 1RM mínimo (Epley sin RIR) y panel con resumen, RPE y semana."""
-import json
 import unittest
 from pathlib import Path
 
@@ -31,17 +30,6 @@ class EpleyLowerBound(unittest.TestCase):
         self.assertIn("170 × 2", table)
         self.assertIn("181,3 kg", table)
         self.assertIn("sentadilla (1RM mín.)", chart_strength(rows))
-
-
-class Dashboard(unittest.TestCase):
-    def test_dashboard_has_summary_rpe_and_week(self):
-        if not (ROOT / "app" / "readiness_v3.json").exists():
-            self.skipTest("sin salida publicada")
-        from garmin_recovery.dashboard import render
-        html = render(json.loads((ROOT / "app" / "readiness_v3.json").read_text(encoding="utf-8")))
-        for txt in ("En tres líneas", "RPE frente al máximo del día", "Esta semana", "<svg"):
-            self.assertIn(txt, html)
-        self.assertNotIn("{{EXTRA}}", html)
 
 
 if __name__ == "__main__":

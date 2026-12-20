@@ -30,12 +30,7 @@ class NoSilentBroadExcept(unittest.TestCase):
 class WebFailuresAreVisible(unittest.TestCase):
     def test_site_writes_status_and_footer(self):
         from garmin_recovery import optional_blocks
-        from garmin_recovery.dashboard import render
         root = Path(__file__).resolve().parent
-        result = json.loads((root / "app" / "readiness_v3.json").read_text(encoding="utf-8"))
-        page = render(result, {"web_failures": [{"block": "web:prueba", "error": "ValueError"}]})
-        self.assertIn('"web_failures"', page)
-        self.assertIn("Bloques no disponibles en esta publicación", page)
         from garmin_recovery.site import build_site
         with tempfile.TemporaryDirectory() as d:
             build_site(root, d, history=False)

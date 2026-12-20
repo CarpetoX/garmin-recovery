@@ -130,8 +130,6 @@ def run(root: str | Path = ".", now: datetime | None = None, write: bool = True)
     if write:
         out = root / cfg["output_dir"]
         _write_json(out / "readiness_v3.json", result)
-        from .dashboard import render
-        (out / "dashboard.html").write_text(render(result), encoding="utf-8")
         from .report import write_report
         write_report(root, out, result)
     return result

@@ -13,7 +13,7 @@ from .pipeline import run
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="garmin_recovery")
     sub = parser.add_subparsers(dest="cmd", required=True)
-    p_run = sub.add_parser("run", help="Genera history/, app/readiness_v3.json y app/dashboard.html")
+    p_run = sub.add_parser("run", help="Genera history/, app/readiness_v3.json y los informes de app/")
     p_run.add_argument("--root", default=".")
     p_run.add_argument("--dry-run", action="store_true", help="Calcula e imprime sin escribir archivos")
     p_run.add_argument("--now", help="Instante ISO para reproducir un día concreto")

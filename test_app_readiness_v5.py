@@ -216,11 +216,9 @@ class PipelineOnRepoDataTests(unittest.TestCase):
             now = datetime.now(TZ)
             res = run(tmp, now=now, write=True)
             self.assertIn(res["readiness"]["state"], ("assessed", "provisional", "pending"))
-            self.assertTrue(Path(tmp, "app", "dashboard.html").exists())
+            self.assertFalse(Path(tmp, "app", "dashboard.html").exists())  # V9.45: el panel antiguo ya no se genera
             self.assertTrue(Path(tmp, "history", "daily.csv").exists())
             json.loads(Path(tmp, "app", "readiness_v3.json").read_text())
-            html = Path(tmp, "app", "dashboard.html").read_text()
-            self.assertIn("<title>", html)
             self.assertNotIn("NaN", Path(tmp, "app", "readiness_v3.json").read_text())
 
 

@@ -29,7 +29,7 @@ Paquete `garmin_recovery/` que se ejecuta dentro de *Advanced Analytics* (paso n
 | `history/daily.csv` | Registro diario canónico persistente (HRV, FC, sueño, estrés, carga, sensaciones, turno, fuente por métrica). Upsert por fecha; nunca borra datos. |
 | `history/sessions.csv` | Sesiones por ID de actividad con duración, carga, FC, RPE y sRPE (Foster). |
 | `app/readiness_v3.json` | Disponibilidad de hoy, componentes, factores, carga (ATL/CTL/TSB de Intervals; monotonía, strain y ACWR sobre sRPE) y tendencia de 28 días. |
-| `app/dashboard.html` | Panel autocontenido (claro/oscuro, móvil) para abrir en el navegador. |
+| Web (`site`) | Portada en 5 pestañas, informe visual y páginas de días anteriores, publicadas en GitHub Pages. |
 
 **Modelo readiness v3** (`garmin_recovery/readiness.py`):
 
@@ -71,7 +71,7 @@ Se genera con `python -m garmin_recovery site`.
 - **Aviso en GitHub** (issue «⚠️ Garmin Recovery: atención necesaria», con mención al propietario). Lo abre la cadena si CrossFit Insights falla antes de publicar o si el informe no pasa la validación. Lo abre la vigilancia programada, después de calcular `workflow_health.json`, si no hay informe en 11 h o se perdió una franja en las últimas 12 h. Cada uno solo cierra sus propios avisos: un fallo de la cadena solo lo cierra un ciclo que publique bien. Comenta solo cuando cambian los avisos, se cierra solo y nunca bloquea la cadena.
 - **Puntualidad en el resumen semanal:** hora del Sync y hora del informe de cada franja, frente a las 09:05, 17:10 y 23:10.
 - **Fuerza:** mejor serie y **1RM mínimo** (Epley con kg × repeticiones, hasta 10 repeticiones) en el informe, en el semanal y en la gráfica de progresión. Si la serie no fue al fallo, el 1RM real es igual o mayor. No usa el RPE de la sesión, y el 1RM con RIR explícito sigue siendo `estimated_1rm_kg`.
-- **Panel (`app/dashboard.html`):** el resumen de tres líneas, la gráfica de RPE frente al máximo y la semana frente a la anterior.
+- **Panel:** la portada de GitHub Pages (el antiguo `app/dashboard.html` se retiró en V9.45).
 - **CI:** revisión de estilo con `ruff` del paquete de la app y sus tests.
 
 **V5.9, informes más claros:**

@@ -69,26 +69,11 @@ class BuildSite(unittest.TestCase):
             for md in ("informe.md", "informe_semanal.md", "informe_completo.md"):
                 self.assertFalse((out / md).exists(), md)
             self.assertEqual(v9.count("<h2>¿Cómo te sientes?</h2>"), 1)
-            from garmin_recovery.dashboard import render as classic_render
-            html = classic_render(json.loads((ROOT / "app" / "readiness_v3.json").read_text(encoding="utf-8")), {"pwa": True})
-            for txt in ('id="cal"', 'id="c-rpe"', 'class="tabbar"', 'id="rings"', 'id="porque"', 'id="heroarc"', 'function smooth', 'id="weekload"', 'id="heat"', 'zdonut', 'id="c-stages"', 'id="r-hrv"'):
-                self.assertIn(txt, html)
-            self.assertNotIn("{{", html)
+            for day in (out / "dia").glob("*.html") if (out / "dia").exists() else []:  # V9.45: días anteriores con el informe visual
+                self.assertIn('<base href="../">', day.read_text(encoding="utf-8"))
             man = json.loads((out / "manifest.webmanifest").read_text(encoding="utf-8"))
             self.assertEqual(man["display"], "standalone")
-            # el panel del repositorio no lleva las etiquetas PWA (rutas relativas a la web)
-            from garmin_recovery.dashboard import render
-            plain = render(json.loads((ROOT / "app" / "readiness_v3.json").read_text(encoding="utf-8")))
-            self.assertNotIn('rel="manifest"', plain)
-            self.assertIn('id="cal"', plain)
-
-    def test_data_marker_in_content_is_not_reinterpreted(self):
-        if not (ROOT / "app" / "readiness_v3.json").exists():
-            self.skipTest("sin salida publicada")
-        from garmin_recovery.dashboard import render
-        result = json.loads((ROOT / "app" / "readiness_v3.json").read_text(encoding="utf-8"))
-        html = render(result, {"pwa": True, "history": [], "ai_lead": "{{DATA}}"})
-        self.assertEqual(html.count("{{DATA}}"), 1)  # solo el texto del extra, nunca el JSON
+            self.assertFalse((ROOT / "garmin_recovery" / "dashboard.py").exists())  # V9.45: panel antiguo retirado
 
     def test_service_worker_only_clears_own_caches(self):
         self.assertIn("k.startsWith('garmin-recovery-')", site.SERVICE_WORKER)

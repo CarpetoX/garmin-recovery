@@ -284,14 +284,15 @@ def _shift(cal: dict, d: str) -> str | None:
 
 # ---------------------------------------------------------------- página
 
-def build(root: str | Path = ".", parts: bool = False):
+def build(root: str | Path = ".", parts: bool = False, rv3: dict | None = None):
     """Página del ciclo; con ``parts=True`` devuelve sus tarjetas por nombre (V9.39: las usa el informe visual unificado)."""
     root = Path(root)
-    rv3 = _load(root, "app/readiness_v3.json")
+    snapshot = rv3 is not None  # V9.45: página de un día anterior (instantánea de readiness_v3)
+    rv3 = rv3 if snapshot else _load(root, "app/readiness_v3.json")
     today = str(rv3.get("date") or "")[:10]
     if not today:
         raise ValueError("readiness_v3.json sin fecha")
-    ready = _load(root, "report_ready.json")
+    ready = (((rv3.get("certificate") or {}).get("cycle") or {}) if snapshot else _load(root, "report_ready.json"))
     ra, aa = _load(root, "recovery_assessment.json"), _load(root, "advanced_analytics.json")
     ext = _day(_load(root, "garmin_extended.json").get("days"), today)
     bb = _day(_load(root, "garmin_body_battery.json").get("days"), today)

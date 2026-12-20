@@ -314,6 +314,11 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.45 — Panel antiguo retirado
+- Fuera `dashboard.py`, `dashboard_v813.py`, `web/dashboard.css`, `web/dashboard.js` y `app/dashboard.html` (unas 2.300 líneas). Las 6 tarjetas que aún usa la portada (respiración, carreras, ciclo y aviso, puntualidad, días e informes anteriores) están, sin cambios, en `legacy_cards.py`.
+- Días anteriores (`dia/AAAA-MM-DD.html`): el informe visual de ese día (`informe_noche.build(root, rv3=instantánea)`, con `<base href="../">`). Si la portada fallara, se publica el informe visual.
+- Pruebas del panel antiguo retiradas o adaptadas (la lógica que comprobaban sigue probada).
+
 ## V9.44 — Archivo mensual del registro de ciclos
 - `report_cycles.json` pesaba 7,8 MB (252 ciclos con su instantánea de ~30 KB) y se reescribía 3 veces al día. Ahora `garmin_recovery/ledger_archive.py` (paso no bloqueante de CrossFit Insights, antes de las copias ligeras) mueve los ciclos con más de 21 días a `archive/report_cycles/AAAA-MM.json`. Con los datos del 20/12: 177 ciclos archivados (octubre 2,4 MB, noviembre 3,1 MB) y 75 en el registro (2,3 MB).
 - Sin pérdidas: cada certificado se valida, el archivo mensual se escribe de forma atómica y se relee por huella SHA-256, y `ledger_safety.atomic_write_ledger(..., archived=…)` solo deja salir del registro los certificados que están idénticos en el archivo. Cualquier otro borrado o cambio sigue prohibido.

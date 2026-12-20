@@ -1,6 +1,6 @@
 import unittest
 
-from garmin_recovery import weight, dashboard
+from garmin_recovery import weight
 
 REG = {"entries": [
     {"date": "2026-09-28", "weight_kg": 91.5, "source": "derivado"},
@@ -26,12 +26,6 @@ class Weight(unittest.TestCase):
     def test_invalid_and_empty(self):
         self.assertIsNone(weight.build(None, "2026-10-19"))
         self.assertIsNone(weight.build({"entries": [{"date": "2026-10-19", "weight_kg": 5}, {"date": "2026-10-19", "weight_kg": True}]}, "2026-10-19"))
-
-    def test_html(self):
-        h = dashboard._weight_html(weight.build(REG, "2026-10-19"))
-        self.assertIn("88,3 kg", h)
-        self.assertIn("calculado", h)
-        self.assertEqual(dashboard._weight_html(None), "")
 
     def test_stale_flag(self):
         self.assertTrue(weight.build({"entries": [{"date": "2026-10-01", "weight_kg": 90}]}, "2026-10-19")["stale"])

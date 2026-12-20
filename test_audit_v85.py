@@ -1,9 +1,7 @@
 """V8.5: correcciones de la auditoría de la app (cifras y textos que confundían)."""
-import json
 import unittest
 from pathlib import Path
 
-from garmin_recovery.dashboard import _plan_html, render
 from garmin_recovery.glance import _n
 from garmin_recovery.records import build_sessions
 
@@ -21,21 +19,6 @@ class Audit(unittest.TestCase):
                             "feedback": fb})[0]
         self.assertEqual(s["label"], "Técnica - toes to bar")
         self.assertTrue(s["rpe_na"])
-
-    def test_plan_shift_in_spanish(self):
-        html = _plan_html([{"kind": "light", "dow": "lun", "date": "2026-10-26", "shift": "free", "why": "x"},
-                           {"kind": "rest", "dow": "vie", "date": "2026-10-30", "shift": "post-TN", "why": "y"}])
-        self.assertIn(">libre<", html)
-        self.assertIn(">tras TN<", html)
-        self.assertNotIn(">free<", html)
-
-    def test_page_keeps_chart_readings_visible_and_shows_today(self):
-        page = render(json.loads((ROOT / "app" / "readiness_v3.json").read_text(encoding="utf-8")), {})
-        fold = page[page.index("const CARD_FOLD"):page.index(";", page.index("const CARD_FOLD"))]
-        self.assertNotIn(".read", fold)
-        self.assertIn("rolling: 'hrv_rolling_ms'", page)
-        self.assertIn("Hoy llevas", page)
-        self.assertIn("Ya has hecho una sesión dura hoy", page)
 
 
 if __name__ == "__main__":

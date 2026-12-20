@@ -1,8 +1,6 @@
-import json
 import unittest
-from pathlib import Path
 
-from garmin_recovery import dashboard, progression as pg
+from garmin_recovery import progression as pg
 
 
 def act(date, aid, exercises, rpe=7):
@@ -70,24 +68,6 @@ class Compare(unittest.TestCase):
         b = pg.build(None, {"activities": [act("2026-10-09", "a1", [squat((2, 160))])]})
         self.assertFalse(b["summary"]["available"])
         self.assertIsNone(b["summary"]["text"])
-
-
-class Html(unittest.TestCase):
-    def test_card(self):
-        b = pg.build(None, CF)
-        html = dashboard._progression_html({"items": b["items"], "summary": b["summary"]})
-        self.assertIn('aria-label="Progresión por ejercicio"', html)
-        self.assertIn("Sentadilla trasera", html)
-        self.assertIn("sube +15 kg", html)
-        self.assertIn("Todavía sin repetir (1)", html)
-        self.assertEqual(dashboard._progression_html(None), "")
-
-    def test_in_dashboard(self):
-        res = json.loads((Path(__file__).resolve().parent / "app" / "readiness_v3.json").read_text(encoding="utf-8"))
-        b = pg.build(None, CF)
-        html = dashboard.render(res, {"progression": {"items": b["items"], "summary": b["summary"]}})
-        self.assertIn('id="progresion"', html)
-        self.assertNotIn('id="progresion"', dashboard.render(res, {}))
 
 
 if __name__ == "__main__":

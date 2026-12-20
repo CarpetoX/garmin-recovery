@@ -73,14 +73,6 @@ class WholeSessions(unittest.TestCase):
         self.assertEqual(hv[-1]["volume"], 789)
         self.assertEqual(fv[-1]["volume"], 170)
 
-    def test_card_shows_complexes(self):
-        from garmin_recovery.dashboard import _lifts_html
-        html = _lifts_html(tb.lift_sessions(self.entries, {}, True, complexes=self.cx), "Sesiones de halterofilia", "")
-        self.assertIn("lf-cx", html)
-        self.assertIn("60 · 65 · 68 · 70 kg", html)
-        self.assertIn("Por movimiento (3)", html)
-        self.assertIn("4 series de complex", html)
-
     def test_interval_text(self):
         self.assertEqual(tb._interval(90), "cada 1'30\"")
         self.assertEqual(tb._interval(150), "cada 2'30\"")

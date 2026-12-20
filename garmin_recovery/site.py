@@ -242,7 +242,7 @@ PANEL_REDIRECT = ('<!doctype html><html lang="es"><head><meta charset="utf-8"><m
 
 
 def build_site(root: str | Path = ".", out: str | Path = "_site", history: bool = True) -> dict:
-    from .dashboard import render
+    from .informe_noche import build as build_day
     from .weekly import punctuality
     root, out = Path(root), Path(out)
     optional_blocks.reset()
@@ -291,7 +291,9 @@ def build_site(root: str | Path = ".", out: str | Path = "_site", history: bool 
         (out / "dia").mkdir(exist_ok=True)
     for o in snaps:
         try:
-            (out / "dia" / f"{o['date']}.html").write_text(render(o, {"snapshot": o["date"]}), encoding="utf-8")
+            # V9.45: el día anterior con el informe visual de ese día (el panel antiguo se retiró)
+            page = build_day(root, rv3=o).replace("<head>", '<head><base href="../">', 1)
+            (out / "dia" / f"{o['date']}.html").write_text(page, encoding="utf-8")
         except Exception as exc:  # noqa: BLE001 — un día con datos raros no debe romper la web
             optional_blocks.failed(f"web:dia {o['date']}", exc)
             extras["days"] = [x for x in extras["days"] if x["date"] != o["date"]]
@@ -328,12 +330,10 @@ def build_site(root: str | Path = ".", out: str | Path = "_site", history: bool 
     except Exception as exc:  # noqa: BLE001 — opcional
         optional_blocks.failed("web:panel_v9", exc)
     extras["web_failures"] = optional_blocks.failures()  # incluye un posible fallo de la portada nueva
-    classic = render(result, extras)
-    if index_html:  # V9.39: lo único del panel anterior está en la portada; el enlace antiguo lleva a «Sistema»
-        (out / "panel_completo.html").write_text(PANEL_REDIRECT, encoding="utf-8")
-    else:
-        (out / "panel_completo.html").write_text(classic, encoding="utf-8")
-    index_html = index_html or classic
+    (out / "panel_completo.html").write_text(PANEL_REDIRECT, encoding="utf-8")  # V9.39: lo único del panel anterior está en la portada
+    if not index_html:  # V9.45: si la portada fallara, se publica el informe visual (el panel antiguo se retiró)
+        index_html = visual_html or ('<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Garmin Recovery</title></head>'
+                                     '<body><p>La portada no se pudo generar en este ciclo. <a href="informe_completo.html">Informe completo</a></p></body></html>')
     (out / "index.html").write_text(index_html, encoding="utf-8")
     (out / "estado_web.json").write_text(json.dumps({"optional_failures": optional_blocks.failures()}, ensure_ascii=False, indent=1),
                                          encoding="utf-8")
