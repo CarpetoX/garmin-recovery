@@ -1,17 +1,20 @@
 {
-  "generated_at": "2026-12-20T23:35:20.016370+01:00",
+  "generated_at": "2026-12-21T08:35:32.968577+01:00",
   "timezone": "Europe/Madrid",
   "methodology_version": "1.1",
   "data_quality": {
-    "generated_at": "2026-12-20T23:35:20.016370+01:00",
-    "score": 100,
-    "status": "good",
-    "confidence": "high",
+    "generated_at": "2026-12-21T08:35:32.968577+01:00",
+    "score": 74,
+    "status": "usable",
+    "confidence": "medium",
     "baseline_maturity": "mature",
     "key_history_days": 28,
     "issues": [],
-    "pending_today": [],
-    "today_availability_state": "evaluated",
+    "pending_today": [
+      "sleep_window_pending_day_start",
+      "night_hr_pending_day_start"
+    ],
+    "today_availability_state": "early_day_pending",
     "coverage_28d": {
       "hrv": {
         "days_present": 28,
@@ -61,22 +64,25 @@
     },
     "today": {
       "heart_rate_partial_day": true,
-      "day_hr_samples": 492,
-      "night_hr_samples": 209,
-      "sleep_window_available": true
+      "day_hr_samples": 42,
+      "night_hr_samples": 0,
+      "sleep_window_available": false
     },
     "source_generated_at": {
-      "heart_rate": "2026-12-20T23:34:51.331738+01:00",
-      "extended": "2026-12-20T23:34:54.711273+01:00",
-      "daily": "2026-12-20T23:34:29.680869+01:00",
-      "weekly": "2026-12-20T23:34:29.680869+01:00"
+      "heart_rate": "2026-12-21T08:34:53.333463+01:00",
+      "extended": "2026-12-21T08:34:57.165106+01:00",
+      "daily": "2026-12-21T08:34:24.581348+01:00",
+      "weekly": "2026-12-21T08:34:24.581348+01:00"
     },
     "completeness": {
       "pct_28d": 100.0,
       "gaps_28d": [],
       "today_missing": [],
-      "today_pending": [],
-      "state": "completo"
+      "today_pending": [
+        "sleep_window_pending_day_start",
+        "night_hr_pending_day_start"
+      ],
+      "state": "pendiente"
     },
     "freshness": {
       "source_age_hours": {
@@ -88,310 +94,308 @@
       "oldest_source_hours": 0.0,
       "last_value_date": {
         "hrv": "2026-12-20",
-        "resting_hr": "2026-12-20",
+        "resting_hr": "2026-12-21",
         "sleep_hours": "2026-12-20"
       },
-      "not_today": [],
-      "state": "al día"
+      "not_today": [
+        "VFC",
+        "sueño"
+      ],
+      "state": "con retraso"
     }
   },
   "day_context": {
-    "today": "MT",
+    "today": "TN",
     "explicit_context_days": 124,
     "calendar_source": "shift_calendar.json",
-    "work_shift": "MT",
+    "work_shift": "TN",
     "post_tn": false,
     "calendar_note": "MT/TN/free via shift_calendar.json; DAY_CONTEXT_B64 continua como respaldo para fechas sin calendario."
   },
   "readiness_hybrid": {
-    "score": 49,
-    "raw_score_before_guardrails": 63,
-    "status": "red",
-    "recommended_volume": "priorizar recuperación y reevaluar sensaciones",
-    "recommendation": "recovery",
-    "garmin_score": 17,
-    "garmin_level": "POOR",
-    "local_score": 93,
-    "local_confidence": "high",
-    "weights": {
-      "garmin": 0.4,
-      "local": 0.6
-    },
-    "source_mode": "hybrid",
-    "recovery_time_hours": 57.4,
+    "score": 74,
+    "raw_score_before_guardrails": 87,
+    "status": "yellow",
+    "recommended_volume": "sin recomendación hasta completar datos",
+    "recommendation": "pending",
+    "garmin_score": null,
+    "garmin_level": null,
+    "local_score": 87,
+    "local_confidence": "low",
+    "weights": null,
+    "source_mode": "local_only",
+    "recovery_time_hours": null,
     "guardrails_applied": [
-      "garmin_score_below_35_forces_red",
-      "recovery_time_24h_or_more_prevents_green",
       "recovery_reliability_gate"
     ],
     "note": "V2.2: score compatible, no indicador fisiológico independiente. Para decidir usar recovery_assessment_v2.state, status y confidence.",
-    "score_before_recovery_guardrail": 49,
-    "intensity_guidance": "Señales de recuperación desfavorables: evita intensidad máxima y evalúa síntomas.",
-    "confidence": "high",
-    "recovery_assessment_state": "assessed"
+    "score_before_recovery_guardrail": 87,
+    "intensity_guidance": "Reevaluar tras el siguiente sueño confirmado; no autorizar intensidad máxima con información incompleta.",
+    "confidence": "low",
+    "recovery_assessment_state": "pending"
   },
   "robust_trends": {
     "3d": {
-      "from": "2026-12-18",
-      "to": "2026-12-20",
+      "from": "2026-12-19",
+      "to": "2026-12-21",
       "metrics": {
         "hrv": {
-          "n": 3,
-          "median": 46.28,
-          "mean": 49.92,
-          "p10": 36.87,
-          "p90": 64.42,
-          "mad": 11.76,
-          "slope_per_day": 17.213
+          "n": 2,
+          "median": 57.62,
+          "mean": 57.62,
+          "p10": 48.55,
+          "p90": 66.68,
+          "mad": 11.33,
+          "slope_per_day": null
         },
         "resting_hr": {
           "n": 3,
           "median": 57.0,
-          "mean": 56.67,
+          "mean": 57.0,
           "p10": 55.4,
-          "p90": 57.8,
-          "mad": 1.0,
-          "slope_per_day": -1.5
+          "p90": 58.6,
+          "mad": 2.0,
+          "slope_per_day": 1.0
         },
         "sleep_hours": {
-          "n": 3,
-          "median": 6.87,
-          "mean": 7.04,
-          "p10": 4.77,
-          "p90": 9.37,
-          "mad": 2.62,
-          "slope_per_day": 1.31
+          "n": 2,
+          "median": 8.44,
+          "mean": 8.44,
+          "p10": 7.18,
+          "p90": 9.69,
+          "mad": 1.56,
+          "slope_per_day": null
         },
         "sleep_score": {
-          "n": 3,
-          "median": 79.0,
-          "mean": 72.33,
-          "p10": 58.2,
-          "p90": 83.8,
-          "mad": 6.0,
-          "slope_per_day": 13.0
+          "n": 2,
+          "median": 82.0,
+          "mean": 82.0,
+          "p10": 79.6,
+          "p90": 84.4,
+          "mad": 3.0,
+          "slope_per_day": null
         },
         "respiration": {
           "n": 3,
-          "median": 14.96,
-          "mean": 14.69,
-          "p10": 13.27,
-          "p90": 16.01,
-          "mad": 1.32,
-          "slope_per_day": -1.715
+          "median": 15.11,
+          "mean": 15.28,
+          "p10": 14.99,
+          "p90": 15.65,
+          "mad": 0.15,
+          "slope_per_day": 0.418
         },
         "daytime_hr": {
           "n": 2,
-          "median": 75.6,
-          "mean": 75.6,
-          "p10": 74.4,
-          "p90": 76.8,
-          "mad": 1.5,
+          "median": 71.85,
+          "mean": 71.85,
+          "p10": 70.05,
+          "p90": 73.65,
+          "mad": 2.25,
           "slope_per_day": null,
           "partial_days_excluded": 1
         },
         "nighttime_hr": {
-          "n": 3,
-          "median": 63.8,
-          "mean": 63.73,
-          "p10": 60.68,
-          "p90": 66.76,
-          "mad": 3.7,
-          "slope_per_day": -3.8
+          "n": 2,
+          "median": 61.85,
+          "mean": 61.85,
+          "p10": 60.29,
+          "p90": 63.41,
+          "mad": 1.95,
+          "slope_per_day": null
         },
         "stress_avg": {
           "n": 3,
-          "median": 32.0,
-          "mean": 34.33,
-          "p10": 29.6,
-          "p90": 40.0,
-          "mad": 3.0,
-          "slope_per_day": -6.5
+          "median": 29.0,
+          "mean": 29.67,
+          "p10": 28.2,
+          "p90": 31.4,
+          "mad": 1.0,
+          "slope_per_day": -2.0
         },
         "body_battery_latest": {
           "n": 3,
-          "median": 28.0,
-          "mean": 21.0,
-          "p10": 9.6,
-          "p90": 29.6,
-          "mad": 2.0,
-          "slope_per_day": 12.5
+          "median": 29.0,
+          "mean": 29.67,
+          "p10": 28.2,
+          "p90": 31.4,
+          "mad": 1.0,
+          "slope_per_day": 2.0
         }
       }
     },
     "7d": {
-      "from": "2026-12-14",
-      "to": "2026-12-20",
+      "from": "2026-12-15",
+      "to": "2026-12-21",
       "metrics": {
         "hrv": {
-          "n": 7,
-          "median": 55.05,
-          "mean": 55.85,
-          "p10": 41.58,
-          "p90": 69.86,
-          "mad": 8.76,
-          "slope_per_day": -2.072
+          "n": 6,
+          "median": 53.28,
+          "mean": 53.28,
+          "p10": 40.4,
+          "p90": 66.16,
+          "mad": 8.55,
+          "slope_per_day": -0.239
         },
         "resting_hr": {
           "n": 7,
-          "median": 56.0,
-          "mean": 56.0,
-          "p10": 54.0,
-          "p90": 58.0,
-          "mad": 2.0,
-          "slope_per_day": 0.321
+          "median": 57.0,
+          "mean": 56.71,
+          "p10": 54.6,
+          "p90": 58.4,
+          "mad": 1.0,
+          "slope_per_day": 0.357
         },
         "sleep_hours": {
-          "n": 7,
-          "median": 6.87,
-          "mean": 7.07,
-          "p10": 5.73,
-          "p90": 8.74,
-          "mad": 0.16,
-          "slope_per_day": 0.045
+          "n": 6,
+          "median": 6.8,
+          "mean": 7.08,
+          "p10": 5.48,
+          "p90": 8.95,
+          "mad": 0.59,
+          "slope_per_day": 0.063
         },
         "sleep_score": {
-          "n": 7,
-          "median": 81.0,
-          "mean": 78.0,
-          "p10": 66.2,
-          "p90": 86.6,
-          "mad": 4.0,
-          "slope_per_day": -1.786
+          "n": 6,
+          "median": 80.0,
+          "mean": 76.17,
+          "p10": 64.0,
+          "p90": 84.5,
+          "mad": 4.5,
+          "slope_per_day": -0.657
         },
         "respiration": {
           "n": 7,
-          "median": 13.43,
-          "mean": 13.33,
-          "p10": 10.74,
-          "p90": 15.48,
-          "mad": 1.52,
-          "slope_per_day": 0.631
+          "median": 14.96,
+          "mean": 14.38,
+          "p10": 12.37,
+          "p90": 15.98,
+          "mad": 0.84,
+          "slope_per_day": 0.681
         },
         "daytime_hr": {
           "n": 6,
-          "median": 75.2,
-          "mean": 75.8,
-          "p10": 72.25,
+          "median": 74.2,
+          "mean": 74.72,
+          "p10": 70.0,
           "p90": 79.95,
-          "mad": 1.5,
-          "slope_per_day": 0.309,
+          "mad": 3.35,
+          "slope_per_day": -0.517,
           "partial_days_excluded": 1
         },
         "nighttime_hr": {
-          "n": 7,
-          "median": 61.0,
-          "mean": 62.03,
-          "p10": 58.78,
-          "p90": 65.82,
-          "mad": 2.8,
-          "slope_per_day": 0.657
+          "n": 6,
+          "median": 62.4,
+          "mean": 62.85,
+          "p10": 60.05,
+          "p90": 66.1,
+          "mad": 2.25,
+          "slope_per_day": 0.066
         },
         "stress_avg": {
           "n": 7,
           "median": 32.0,
-          "mean": 32.43,
-          "p10": 25.4,
+          "mean": 32.57,
+          "p10": 26.0,
           "p90": 41.4,
-          "mad": 5.0,
-          "slope_per_day": 1.179
+          "mad": 4.0,
+          "slope_per_day": -0.071
         },
         "body_battery_latest": {
           "n": 7,
           "median": 28.0,
-          "mean": 24.43,
+          "mean": 24.57,
           "p10": 6.8,
-          "p90": 38.0,
+          "p90": 39.2,
           "mad": 8.0,
-          "slope_per_day": -2.107
+          "slope_per_day": -0.571
         }
       }
     },
     "28d": {
-      "from": "2026-11-23",
-      "to": "2026-12-20",
+      "from": "2026-11-24",
+      "to": "2026-12-21",
       "metrics": {
         "hrv": {
-          "n": 28,
-          "median": 55.02,
+          "n": 27,
+          "median": 55.05,
           "mean": 55.23,
-          "p10": 34.62,
-          "p90": 69.43,
-          "mad": 8.71,
-          "slope_per_day": -0.464
+          "p10": 34.61,
+          "p90": 69.59,
+          "mad": 8.76,
+          "slope_per_day": -0.519
         },
         "resting_hr": {
           "n": 28,
           "median": 55.0,
-          "mean": 54.43,
+          "mean": 54.57,
           "p10": 51.4,
-          "p90": 57.0,
+          "p90": 57.3,
           "mad": 1.0,
-          "slope_per_day": 0.176
+          "slope_per_day": 0.215
         },
         "sleep_hours": {
-          "n": 28,
-          "median": 7.2,
-          "mean": 7.25,
-          "p10": 4.56,
-          "p90": 9.1,
-          "mad": 0.78,
-          "slope_per_day": 0.015
+          "n": 27,
+          "median": 7.21,
+          "mean": 7.3,
+          "p10": 4.51,
+          "p90": 9.23,
+          "mad": 0.76,
+          "slope_per_day": 0.006
         },
         "sleep_score": {
-          "n": 28,
-          "median": 79.5,
-          "mean": 75.68,
-          "p10": 55.1,
+          "n": 27,
+          "median": 80.0,
+          "mean": 75.63,
+          "p10": 54.8,
           "p90": 89.0,
-          "mad": 4.5,
-          "slope_per_day": 0.09
+          "mad": 4.0,
+          "slope_per_day": 0.112
         },
         "respiration": {
           "n": 28,
-          "median": 13.85,
-          "mean": 13.77,
+          "median": 14.29,
+          "mean": 13.93,
           "p10": 10.75,
           "p90": 16.1,
-          "mad": 1.48,
-          "slope_per_day": 0.024
+          "mad": 1.57,
+          "slope_per_day": 0.052
         },
         "daytime_hr": {
           "n": 27,
           "median": 75.4,
           "mean": 76.45,
-          "p10": 70.04,
+          "p10": 70.08,
           "p90": 84.54,
           "mad": 4.7,
-          "slope_per_day": 0.022,
+          "slope_per_day": -0.092,
           "partial_days_excluded": 1
         },
         "nighttime_hr": {
-          "n": 28,
-          "median": 61.4,
-          "mean": 61.31,
-          "p10": 56.98,
-          "p90": 64.91,
-          "mad": 1.9,
-          "slope_per_day": 0.179
+          "n": 27,
+          "median": 61.8,
+          "mean": 61.37,
+          "p10": 56.94,
+          "p90": 64.98,
+          "mad": 2.1,
+          "slope_per_day": 0.186
         },
         "stress_avg": {
           "n": 28,
           "median": 31.5,
-          "mean": 30.93,
-          "p10": 22.4,
+          "mean": 31.25,
+          "p10": 23.7,
           "p90": 38.6,
-          "mad": 4.5,
-          "slope_per_day": 0.3
+          "mad": 4.0,
+          "slope_per_day": 0.184
         },
         "body_battery_latest": {
           "n": 28,
           "median": 22.5,
-          "mean": 27.21,
+          "mean": 26.71,
           "p10": 12.0,
           "p90": 49.3,
           "mad": 8.5,
-          "slope_per_day": -0.297
+          "slope_per_day": -0.127
         }
       }
     }
@@ -403,151 +407,74 @@
         "hrv": {
           "n": 28,
           "median": 55.02,
-          "mean": 55.17,
+          "mean": 55.23,
           "p10": 34.62,
-          "p90": 69.22,
+          "p90": 69.43,
           "mad": 8.71
         },
         "resting_hr": {
           "n": 28,
           "median": 55.0,
-          "mean": 54.25,
-          "p10": 50.0,
+          "mean": 54.43,
+          "p10": 51.4,
           "p90": 57.0,
           "mad": 1.0
         },
         "sleep_hours": {
           "n": 28,
-          "median": 7.26,
-          "mean": 7.31,
+          "median": 7.2,
+          "mean": 7.25,
           "p10": 4.56,
           "p90": 9.1,
-          "mad": 0.81
+          "mad": 0.78
         },
         "sleep_score": {
           "n": 28,
           "median": 79.5,
-          "mean": 75.43,
+          "mean": 75.68,
           "p10": 55.1,
           "p90": 89.0,
           "mad": 4.5
         },
         "respiration": {
           "n": 28,
-          "median": 13.85,
-          "mean": 13.79,
+          "median": 14.09,
+          "mean": 13.85,
           "p10": 10.75,
           "p90": 16.1,
-          "mad": 1.48
+          "mad": 1.44
         },
         "daytime_hr": {
           "n": 28,
           "median": 75.3,
-          "mean": 76.05,
-          "p10": 68.69,
+          "mean": 76.2,
+          "p10": 69.57,
           "p90": 84.33,
           "mad": 4.75
         },
         "nighttime_hr": {
           "n": 28,
           "median": 61.4,
-          "mean": 61.21,
+          "mean": 61.31,
           "p10": 56.98,
           "p90": 64.91,
-          "mad": 2.2
+          "mad": 1.9
         },
         "stress_avg": {
           "n": 28,
           "median": 31.5,
-          "mean": 30.43,
-          "p10": 20.4,
+          "mean": 30.93,
+          "p10": 22.4,
           "p90": 38.6,
           "mad": 4.5
         },
         "body_battery_latest": {
           "n": 28,
           "median": 22.5,
-          "mean": 27.64,
+          "mean": 27.18,
           "p10": 12.0,
           "p90": 49.3,
-          "mad": 9.5
-        }
-      }
-    },
-    "TN": {
-      "days": 5,
-      "metrics": {
-        "hrv": {
-          "n": 5,
-          "median": 61.85,
-          "mean": 62.55,
-          "p10": 56.16,
-          "p90": 69.32,
-          "mad": 5.64
-        },
-        "resting_hr": {
-          "n": 5,
-          "median": 54.0,
-          "mean": 53.6,
-          "p10": 50.8,
-          "p90": 56.0,
-          "mad": 2.0
-        },
-        "sleep_hours": {
-          "n": 5,
-          "median": 7.97,
-          "mean": 7.77,
-          "p10": 7.02,
-          "p90": 8.41,
-          "mad": 0.52
-        },
-        "sleep_score": {
-          "n": 5,
-          "median": 81.0,
-          "mean": 79.8,
-          "p10": 73.6,
-          "p90": 85.8,
-          "mad": 5.0
-        },
-        "respiration": {
-          "n": 5,
-          "median": 13.92,
-          "mean": 13.47,
-          "p10": 11.15,
-          "p90": 15.35,
-          "mad": 0.4
-        },
-        "daytime_hr": {
-          "n": 5,
-          "median": 82.9,
-          "mean": 80.1,
-          "p10": 72.3,
-          "p90": 84.96,
-          "mad": 0.8
-        },
-        "nighttime_hr": {
-          "n": 5,
-          "median": 59.7,
-          "mean": 58.98,
-          "p10": 56.86,
-          "p90": 60.76,
-          "mad": 1.3
-        },
-        "stress_avg": {
-          "n": 5,
-          "median": 35.0,
-          "mean": 32.4,
-          "p10": 22.2,
-          "p90": 39.8,
-          "mad": 3.0
-        },
-        "body_battery_latest": {
-          "n": 5,
-          "median": 14.0,
-          "mean": 18.6,
-          "p10": 9.6,
-          "p90": 32.0,
-          "mad": 3.0
+          "mad": 8.5
         }
       }
     },
@@ -706,79 +633,156 @@
       }
     },
     "MT": {
+      "days": 5,
+      "metrics": {
+        "hrv": {
+          "n": 5,
+          "median": 51.61,
+          "mean": 57.86,
+          "p10": 50.24,
+          "p90": 68.51,
+          "mad": 2.22
+        },
+        "resting_hr": {
+          "n": 5,
+          "median": 55.0,
+          "mean": 54.4,
+          "p10": 51.0,
+          "p90": 57.2,
+          "mad": 1.0
+        },
+        "sleep_hours": {
+          "n": 5,
+          "median": 6.85,
+          "mean": 6.83,
+          "p10": 6.52,
+          "p90": 7.13,
+          "mad": 0.13
+        },
+        "sleep_score": {
+          "n": 5,
+          "median": 76.0,
+          "mean": 75.6,
+          "p10": 72.0,
+          "p90": 78.6,
+          "mad": 2.0
+        },
+        "respiration": {
+          "n": 5,
+          "median": 13.43,
+          "mean": 13.67,
+          "p10": 12.47,
+          "p90": 14.99,
+          "mad": 1.06
+        },
+        "daytime_hr": {
+          "n": 5,
+          "median": 70.7,
+          "mean": 72.26,
+          "p10": 69.92,
+          "p90": 75.32,
+          "mad": 1.1
+        },
+        "nighttime_hr": {
+          "n": 5,
+          "median": 62.2,
+          "mean": 62.18,
+          "p10": 59.98,
+          "p90": 64.42,
+          "mad": 2.1
+        },
+        "stress_avg": {
+          "n": 5,
+          "median": 33.0,
+          "mean": 33.8,
+          "p10": 29.8,
+          "p90": 38.4,
+          "mad": 3.0
+        },
+        "body_battery_latest": {
+          "n": 5,
+          "median": 20.0,
+          "mean": 20.2,
+          "p10": 13.2,
+          "p90": 27.4,
+          "mad": 5.0
+        }
+      }
+    },
+    "TN": {
       "days": 4,
       "metrics": {
         "hrv": {
           "n": 4,
-          "median": 51.57,
-          "mean": 55.09,
-          "p10": 50.03,
-          "p90": 62.97,
-          "mad": 1.11
+          "median": 59.84,
+          "mean": 61.32,
+          "p10": 55.88,
+          "p90": 67.93,
+          "mad": 3.4
         },
         "resting_hr": {
           "n": 4,
           "median": 55.0,
-          "mean": 54.25,
-          "p10": 50.5,
-          "p90": 57.4,
-          "mad": 2.0
+          "mean": 54.5,
+          "p10": 52.6,
+          "p90": 56.0,
+          "mad": 1.0
         },
         "sleep_hours": {
           "n": 4,
-          "median": 6.79,
-          "mean": 6.81,
-          "p10": 6.48,
-          "p90": 7.17,
-          "mad": 0.24
+          "median": 7.71,
+          "mean": 7.54,
+          "p10": 6.95,
+          "p90": 7.99,
+          "mad": 0.27
         },
         "sleep_score": {
           "n": 4,
-          "median": 75.5,
-          "mean": 74.75,
-          "p10": 71.5,
-          "p90": 77.4,
-          "mad": 1.5
+          "median": 81.0,
+          "mean": 81.75,
+          "p10": 77.5,
+          "p90": 86.6,
+          "mad": 2.5
         },
         "respiration": {
           "n": 4,
-          "median": 13.03,
-          "mean": 13.31,
-          "p10": 12.45,
-          "p90": 14.4,
-          "mad": 0.53
+          "median": 14.12,
+          "mean": 13.45,
+          "p10": 10.86,
+          "p90": 15.52,
+          "mad": 1.06
         },
         "daytime_hr": {
           "n": 4,
-          "median": 72.95,
-          "mean": 72.93,
-          "p10": 70.49,
-          "p90": 75.34,
-          "mad": 2.35
+          "median": 83.3,
+          "mean": 83.8,
+          "p10": 82.83,
+          "p90": 85.17,
+          "mad": 0.45
         },
         "nighttime_hr": {
           "n": 4,
-          "median": 63.1,
-          "mean": 62.75,
-          "p10": 60.73,
-          "p90": 64.49,
-          "mad": 1.25
+          "median": 60.05,
+          "mean": 59.45,
+          "p10": 57.6,
+          "p90": 60.82,
+          "mad": 0.65
         },
         "stress_avg": {
           "n": 4,
-          "median": 34.5,
-          "mean": 35.0,
-          "p10": 31.6,
-          "p90": 38.8,
+          "median": 36.5,
+          "mean": 36.75,
+          "p10": 33.6,
+          "p90": 40.1,
           "mad": 2.5
         },
         "body_battery_latest": {
           "n": 4,
-          "median": 17.5,
-          "mean": 18.0,
-          "p10": 12.9,
-          "p90": 23.5,
-          "mad": 4.0
+          "median": 13.0,
+          "mean": 12.75,
+          "p10": 9.2,
+          "p90": 16.1,
+          "mad": 2.5
         }
       }
     },
@@ -861,82 +865,48 @@
     }
   },
   "personal_recovery_index": {
-    "score": 47,
-    "context": "MT",
+    "score": 48,
+    "context": "TN",
     "baseline_used": "overall",
     "effective_baseline_days": 28,
     "components": [
       {
-        "metric": "hrv",
-        "value": 68.948715,
-        "robust_z": 1.08,
-        "baseline_n": 28,
-        "points": 7.2
-      },
-      {
-        "metric": "nighttime_hr",
-        "value": 59.9,
-        "robust_z": -0.46,
-        "baseline_n": 28,
-        "points": 3.1
-      },
-      {
         "metric": "resting_hr",
-        "value": 55.0,
-        "robust_z": 0.0,
+        "value": 59.0,
+        "robust_z": 2.7,
         "baseline_n": 28,
-        "points": -0.0
-      },
-      {
-        "metric": "sleep_hours",
-        "value": 6.87,
-        "robust_z": -0.32,
-        "baseline_n": 28,
-        "points": -1.5
-      },
-      {
-        "metric": "sleep_score",
-        "value": 79.0,
-        "robust_z": -0.07,
-        "baseline_n": 28,
-        "points": -0.3
+        "points": -7.0
       },
       {
         "metric": "stress_avg",
-        "value": 29.0,
-        "robust_z": -0.37,
+        "value": 28.0,
+        "robust_z": -0.52,
         "baseline_n": 28,
-        "points": 1.5
+        "points": 2.1
       },
       {
         "metric": "body_battery_latest",
-        "value": 30.0,
-        "robust_z": 0.53,
+        "value": 32.0,
+        "robust_z": 0.75,
         "baseline_n": 28,
-        "points": 1.8
-      },
-      {
-        "metric": "recovery_time_hours",
-        "value": 57.4,
-        "points": -8
-      },
-      {
-        "metric": "garmin_training_readiness",
-        "value": 17.0,
-        "points": -6.6
+        "points": 2.5
       }
     ],
-    "confidence": "high",
-    "provisional": false
+    "confidence": "low",
+    "provisional": true
   },
   "convergence_alert": {
     "severity": "none",
     "signal_count": 1,
     "signals": [
       {
-        "signal": "recovery_time_high",
-        "value_hours": 57.4,
-        "domain": "load"
+        "signal": "resting_hr_high",
+        "value": 59.0,
+        "robust_z": 2.7,
+        "baseline_n": 28,
+        "baseline_source": "fused_recovery_history",
+        "baseline_scope": "overall",
+        "domain": "cardiovascular"
       }
     ],
     "skipped_for_short_baseline": [],
@@ -952,7 +922,7 @@
       "night_hr": {
         "n": 28,
         "median": 61.4,
-        "mad": 2.2,
+        "mad": 1.9,
         "scope": "overall"
       },
       "resting_hr": {
@@ -963,8 +933,8 @@
       },
       "sleep_hours": {
         "n": 28,
-        "median": 7.26,
-        "mad": 0.81,
+        "median": 7.2,
+        "mad": 0.78,
         "scope": "overall"
       },
       "sleep_score": {
@@ -978,16 +948,16 @@
     "raw_metric_signal_count": 1,
     "domain_count": 1,
     "active_domains": [
-      "load"
+      "cardiovascular"
     ],
     "domain_summary": {
-      "load": {
+      "cardiovascular": {
         "signal_count": 1,
         "signals": [
-          "recovery_time_high"
+          "resting_hr_high"
         ],
         "strong": true,
-        "strongest_abs_robust_z": null
+        "strongest_abs_robust_z": 2.7
       }
     },
     "aggregation_version": "domain_convergence_v2.4.2",
@@ -995,24 +965,24 @@
   },
   "weekly_load": {
     "period": {
-      "from": "2026-12-14",
-      "to": "2026-12-20"
+      "from": "2026-12-15",
+      "to": "2026-12-21"
     },
     "source": "session_rpe_load",
     "daily_load": {
-      "2026-12-14": 865.8,
       "2026-12-15": 619.2,
       "2026-12-16": 0.0,
       "2026-12-17": 162.9,
       "2026-12-18": 376.8,
       "2026-12-19": 352.5,
-      "2026-12-20": 0.0
+      "2026-12-20": 0.0,
+      "2026-12-21": 0.0
     },
-    "active_days": 5,
-    "sessions_with_rpe": 10,
-    "total_load": 2377.2,
-    "monotony": 1.14,
-    "strain": 2710.0,
+    "active_days": 4,
+    "sessions_with_rpe": 7,
+    "total_load": 1511.4,
+    "monotony": 0.97,
+    "strain": 1466.1,
     "valid_for_interpretation": true,
     "note": "Monotony/strain are contextual training-load descriptors, not medical thresholds."
   },
@@ -2407,7 +2377,7 @@
         "48h": {
           "hrv_pct": null,
           "nighttime_hr_delta": null,
-          "resting_hr_delta": null,
+          "resting_hr_delta": 1.0,
           "sleep_hours_delta": null,
           "sleep_score_delta": null,
           "adverse_signals": [],
@@ -2462,7 +2432,7 @@
         "activity_id": "i209046349",
         "date": "2026-11-12",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.31,
@@ -2524,7 +2494,7 @@
         "activity_id": "i209040432",
         "date": "2026-11-12",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": null,
@@ -2578,7 +2548,7 @@
         "activity_id": "i208336297",
         "date": "2026-11-10",
         "activity_name": "Fuerza",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.181,
@@ -2640,7 +2610,7 @@
         "activity_id": "i208232166",
         "date": "2026-11-10",
         "activity_name": "Fuerza",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.141,
@@ -2702,7 +2672,7 @@
         "activity_id": "i208205608",
         "date": "2026-11-10",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.151,
@@ -2764,7 +2734,7 @@
         "activity_id": "i208188125",
         "date": "2026-11-10",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": null,
@@ -2818,7 +2788,7 @@
         "activity_id": "i207722998",
         "date": "2026-11-09",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": null,
@@ -2872,7 +2842,7 @@
         "activity_id": "i207699384",
         "date": "2026-11-09",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.495,
@@ -2934,7 +2904,7 @@
         "activity_id": "i207696610",
         "date": "2026-11-09",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.191,
@@ -2996,7 +2966,7 @@
         "activity_id": "i206907688",
         "date": "2026-11-07",
         "activity_name": "Fuerza",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.19,
@@ -3058,7 +3028,7 @@
         "activity_id": "i205729094",
         "date": "2026-11-04",
         "activity_name": "Fuerza",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.144,
@@ -3120,7 +3090,7 @@
         "activity_id": "i205607106",
         "date": "2026-11-04",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": null,
@@ -3174,7 +3144,7 @@
         "activity_id": "i205581683",
         "date": "2026-11-04",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.14,
@@ -3236,7 +3206,7 @@
         "activity_id": "i205565640",
         "date": "2026-11-04",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": null,
@@ -3290,7 +3260,7 @@
         "activity_id": "i205321919",
         "date": "2026-11-03",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.306,
@@ -3352,7 +3322,7 @@
         "activity_id": "i205312875",
         "date": "2026-11-03",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": null,
@@ -3406,7 +3376,7 @@
         "activity_id": "i204708747",
         "date": "2026-11-02",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": null,
@@ -3460,7 +3430,7 @@
         "activity_id": "i204694109",
         "date": "2026-11-02",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.176,
@@ -3522,7 +3492,7 @@
         "activity_id": "i203859247",
         "date": "2026-10-31",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.317,
@@ -3584,7 +3554,7 @@
         "activity_id": "i203850547",
         "date": "2026-10-31",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.315,
@@ -3646,7 +3616,7 @@
         "activity_id": "i203847707",
         "date": "2026-10-31",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": null,
@@ -3700,7 +3670,7 @@
         "activity_id": "i203623693",
         "date": "2026-10-30",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.377,
@@ -3762,7 +3732,7 @@
         "activity_id": "i203615275",
         "date": "2026-10-30",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": null,
@@ -3816,7 +3786,7 @@
         "activity_id": "i203065304",
         "date": "2026-10-29",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.319,
@@ -3878,7 +3848,7 @@
         "activity_id": "i202804127",
         "date": "2026-10-28",
         "activity_name": "Orense Carrera",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.091,
@@ -3940,7 +3910,7 @@
         "activity_id": "i202685333",
         "date": "2026-10-28",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.181,
@@ -4002,7 +3972,7 @@
         "activity_id": "i202655592",
         "date": "2026-10-28",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.196,
@@ -4064,7 +4034,7 @@
         "activity_id": "i202655556",
         "date": "2026-10-28",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": null,
@@ -4118,7 +4088,7 @@
         "activity_id": "i202211970",
         "date": "2026-10-27",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.272,
@@ -4180,7 +4150,7 @@
         "activity_id": "i202206047",
         "date": "2026-10-27",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": null,
@@ -4234,7 +4204,7 @@
         "activity_id": "i201931324",
         "date": "2026-10-26",
         "activity_name": "Fuerza",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.177,
@@ -4296,7 +4266,7 @@
         "activity_id": "i201815507",
         "date": "2026-10-26",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": null,
@@ -4350,7 +4320,7 @@
         "activity_id": "i201803181",
         "date": "2026-10-26",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.284,
@@ -4412,7 +4382,7 @@
         "activity_id": "i201797135",
         "date": "2026-10-26",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.319,
@@ -4474,7 +4444,7 @@
         "activity_id": "i200663683",
         "date": "2026-10-23",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.488,
@@ -4536,7 +4506,7 @@
         "activity_id": "i200657489",
         "date": "2026-10-23",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": null,
@@ -4590,7 +4560,7 @@
         "activity_id": "i199422349",
         "date": "2026-10-20",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.308,
@@ -4652,7 +4622,7 @@
         "activity_id": "i199422320",
         "date": "2026-10-20",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": null,
@@ -4706,7 +4676,7 @@
         "activity_id": "i199136845",
         "date": "2026-10-19",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": null,
@@ -4760,7 +4730,7 @@
         "activity_id": "i199113233",
         "date": "2026-10-19",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.41,
@@ -4822,7 +4792,7 @@
         "activity_id": "i199099543",
         "date": "2026-10-19",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.524,
@@ -4884,7 +4854,7 @@
         "activity_id": "i199091404",
         "date": "2026-10-19",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": null,
@@ -4938,7 +4908,7 @@
         "activity_id": "i198584544",
         "date": "2026-10-18",
         "activity_name": "Fuerza",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.196,
@@ -5000,7 +4970,7 @@
         "activity_id": "i197499385",
         "date": "2026-10-15",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.452,
@@ -5062,7 +5032,7 @@
         "activity_id": "i197493173",
         "date": "2026-10-15",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.299,
@@ -5124,7 +5094,7 @@
         "activity_id": "i197359590",
         "date": "2026-10-14",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.403,
@@ -5186,7 +5156,7 @@
         "activity_id": "i197353076",
         "date": "2026-10-14",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.384,
@@ -5248,7 +5218,7 @@
         "activity_id": "i197343192",
         "date": "2026-10-14",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.459,
@@ -5310,7 +5280,7 @@
         "activity_id": "i197336949",
         "date": "2026-10-14",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.147,
@@ -5372,7 +5342,7 @@
         "activity_id": "i196728818",
         "date": "2026-10-13",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.4,
@@ -5434,7 +5404,7 @@
         "activity_id": "i196719392",
         "date": "2026-10-13",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.243,
@@ -5496,7 +5466,7 @@
         "activity_id": "i196047961",
         "date": "2026-10-11",
         "activity_name": "Fuerza",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.224,
@@ -5558,7 +5528,7 @@
         "activity_id": "i195697438",
         "date": "2026-10-10",
         "activity_name": "Fuerza",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.191,
@@ -5620,7 +5590,7 @@
         "activity_id": "i195490222",
         "date": "2026-10-09",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.64,
@@ -5682,7 +5652,7 @@
         "activity_id": "i195481427",
         "date": "2026-10-09",
         "activity_name": "Fuerza",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 1.384,
@@ -5744,7 +5714,7 @@
         "activity_id": "i194982429",
         "date": "2026-10-08",
         "activity_name": "Fuerza",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.406,
@@ -5806,7 +5776,7 @@
         "activity_id": "i194967768",
         "date": "2026-10-08",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.29,
@@ -5868,7 +5838,7 @@
         "activity_id": "i194958710",
         "date": "2026-10-08",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": null,
@@ -5922,7 +5892,7 @@
         "activity_id": "i194179774",
         "date": "2026-10-06",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.265,
@@ -5984,7 +5954,7 @@
         "activity_id": "i194171569",
         "date": "2026-10-06",
         "activity_name": "HIIT",
-        "generated_at": "2026-12-20T23:35:20.016370+01:00"
+        "generated_at": "2026-12-21T08:35:32.968577+01:00"
       },
       "ratios": {
         "rpe_per_trimp": 0.175,
@@ -6153,96 +6123,81 @@
     "remote_rows_loaded": 124,
     "remote_latest_date": "2026-12-19",
     "remote_fetch_policy": "cache_bust_query + no_cache_headers",
-    "advanced_run_id": "50689346169",
+    "advanced_run_id": "50752502963",
     "source_rows_sha256": "ff9d85f99662f643b48e7f1d58ecae2851d7e5bb45490e2f05733db51e0c9e05",
     "remote_fetch_error": null,
     "discrepancies": [],
     "policy": "Intervals RPE has priority when present; external feedback fills missing RPE. Differences >=0.5 are reported."
   },
   "recovery_assessment_v2": {
-    "generated_at": "2026-12-20T23:35:21.086774+01:00",
+    "generated_at": "2026-12-21T08:35:34.888762+01:00",
     "methodology_version": "recovery-reliability-v2.3.1",
-    "state": "assessed",
-    "status": "green",
-    "score": 81,
-    "confidence": "high",
-    "reason": null,
-    "missing_essential": [],
+    "state": "pending",
+    "status": "unavailable",
+    "score": null,
+    "confidence": "low",
+    "reason": "faltan_sueno_vfc_o_fc_reposo",
+    "missing_essential": [
+      "hrv_ms",
+      "sleep_hours"
+    ],
     "fresh_sources": true,
-    "context": "night_sleep",
-    "work_shift_context": "MT",
-    "sleep_context": "night_sleep",
+    "context": "TN",
+    "work_shift_context": "TN",
+    "sleep_context": null,
     "current": {
-      "date": "2026-12-20",
-      "hrv_ms": 69.0,
-      "sleep_hours": 6.87,
-      "sleep_score": 79.0,
-      "resting_hr": 55.0,
-      "night_hr": 59.9,
-      "sleep_context": "night_sleep",
-      "sleep_start_local": "2026-12-20T00:33:22+01:00",
-      "sleep_end_local": "2026-12-20T07:31:22+01:00",
+      "date": "2026-12-21",
+      "hrv_ms": null,
+      "sleep_hours": null,
+      "sleep_score": null,
+      "resting_hr": 59.0,
+      "night_hr": null,
+      "sleep_context": null,
+      "sleep_start_local": null,
+      "sleep_end_local": null,
       "sources": {
-        "hrv_ms": "garmin_hrv_timeline",
-        "sleep_hours": "garmin_sleep_history",
-        "sleep_score": "garmin_sleep_history",
+        "hrv_ms": null,
+        "sleep_hours": null,
+        "sleep_score": null,
         "resting_hr": "garmin_heart_rate",
-        "night_hr": "garmin_heart_rate"
+        "night_hr": null
       }
     },
     "baseline_28d": {
       "hrv_ms": {
         "n": 28,
         "median": 55.0,
-        "last7_mean": 53.86,
+        "last7_mean": 56.14,
         "scope": "overall"
       },
       "sleep_hours": {
         "n": 28,
-        "median": 7.26,
-        "last7_mean": 7.67,
+        "median": 7.2,
+        "last7_mean": 7.0,
         "scope": "overall"
       },
       "sleep_score": {
         "n": 28,
         "median": 79.5,
-        "last7_mean": 77.29,
+        "last7_mean": 76.57,
         "scope": "overall"
       },
       "resting_hr": {
         "n": 28,
         "median": 55.0,
-        "last7_mean": 55.86,
+        "last7_mean": 56.0,
         "scope": "overall"
       },
       "night_hr": {
         "n": 28,
         "median": 61.4,
-        "last7_mean": 62.34,
+        "last7_mean": 62.03,
         "scope": "overall"
       }
     },
-    "metrics_used": [
-      {
-        "metric": "hrv_ms",
-        "value": 69.0,
-        "reference": 55.0,
-        "change_pct": 25.5
-      },
-      {
-        "metric": "resting_hr",
-        "value": 55.0,
-        "reference": 55.0,
-        "delta_bpm": 0.0
-      },
-      {
-        "metric": "sleep_hours",
-        "value": 6.87,
-        "reference": 7.26
-      }
-    ],
+    "metrics_used": [],
     "warnings": [],
-    "recommendation": "Interpretar junto con dolor, sensaciones, RPE y rendimiento; no es un diagnóstico.",
+    "recommendation": "Reevaluar tras el siguiente sueño confirmado; no autorizar intensidad máxima con información incompleta.",
     "limitations": [
       "No mide fatiga neuromuscular directamente.",
       "Puntuación heurística no validada clínicamente.",
@@ -6250,53 +6205,55 @@
     ],
     "v23": {
       "version": "2.3.1",
-      "shift_context": "MT",
+      "shift_context": "TN",
       "sleep_integrity": {
-        "main_sleep_confirmed": true,
-        "main_sleep_minutes": 412,
+        "main_sleep_confirmed": false,
+        "main_sleep_minutes": null,
         "unconfirmed_separate_events": 0,
         "unconfirmed_separate_minutes": 0,
-        "overlapping_body_battery_events": 1,
+        "overlapping_body_battery_events": 0,
         "minutes_added_to_sleep": 0,
         "policy": "Body Battery sleep events are candidates only; never add to confirmed Garmin sleep."
       },
       "sleep_score_provenance": {
-        "confirmed_sleep_score": 79.0,
-        "readiness_sleep_field": 79.0,
-        "status": "close_values",
+        "confirmed_sleep_score": null,
+        "readiness_sleep_field": null,
+        "status": "missing_comparison",
         "policy": "Use the confirmed sleep-detail score for the recovery model, not the training-readiness component."
       },
       "subjective_checkin": "not_provided",
       "subjective_values_exported": false,
       "intensity_guardrail": "use_v22_guidance",
-      "reason_codes": [],
+      "reason_codes": [
+        "live_measurement_uncertain"
+      ],
       "baseline_caution": "standard",
       "note": "V2.3.1 reliability overlay; the V2.2 baseline score is retained unless invalid measurements or a restrictive private guardrail block clearance.",
       "measurement_provenance": {
         "sources": {
           "confirmed_sleep": {
-            "state": "recent",
-            "measured_at": "2026-12-20T07:31:22+01:00",
-            "age_minutes": 964.0,
+            "state": "unverified_timestamp",
+            "measured_at": null,
+            "age_minutes": null,
             "basis": "confirmed_sleep_end",
-            "garmin_episode_confirmed": true
+            "garmin_episode_confirmed": false
           },
           "sleep_hrv": {
-            "state": "recent",
-            "measured_at": "2026-12-20T07:26:32+01:00",
-            "age_minutes": 968.8,
+            "state": "unverified_timestamp",
+            "measured_at": null,
+            "age_minutes": null,
             "basis": "actual_sleep_hrv_sample"
           },
           "heart_rate_live": {
-            "state": "recent",
-            "measured_at": "2026-12-20T23:28:00+01:00",
-            "age_minutes": 7.4,
+            "state": "old_measurement",
+            "measured_at": "2026-12-21T01:22:00+01:00",
+            "age_minutes": 433.6,
             "basis": "actual_hr_sample"
           },
           "body_battery_live": {
-            "state": "recent",
-            "measured_at": "2026-12-20T22:51:00+01:00",
-            "age_minutes": 44.4,
+            "state": "old_measurement",
+            "measured_at": "2026-12-21T01:21:00+01:00",
+            "age_minutes": 434.6,
             "basis": "actual_body_battery_sample"
           },
           "resting_hr_summary": {
@@ -6307,8 +6264,11 @@
           }
         },
         "invalid_core_episode": false,
-        "live_data_limited": false,
-        "limited_live_metrics": [],
+        "live_data_limited": true,
+        "limited_live_metrics": [
+          "heart_rate_live",
+          "body_battery_live"
+        ],
         "note": "Measurement timestamps are independent from file generation times. Nightly HRV is expected during sleep, not continuously."
       },
       "sleep_fragmentation": {
@@ -6320,15 +6280,15 @@
         "note": "User-confirmed extra naps may inform discussion but are not merged with Garmin HRV, stages or sleep-score baselines."
       },
       "training_guidance": {
-        "guidance_level": "individualize",
+        "guidance_level": "restrict",
         "session_types": {
-          "heavy_strength": "consider_planned_work_after_symptom_and_warmup_check",
-          "olympic_lifting": "consider_planned_technique_after_warmup",
-          "high_intensity_metcon": "consider_planned_session_after_warmup",
-          "easy_aerobic": "usual_program_if_well",
-          "mobility": "usual_program_if_well"
+          "heavy_strength": "postpone_heavy_sets",
+          "olympic_lifting": "avoid_heavy_or_complex_skill",
+          "high_intensity_metcon": "postpone_intense_metcon",
+          "easy_aerobic": "optional_easy_only_if_alert_and_symptoms_allow",
+          "mobility": "optional_light_mobility"
         },
-        "recent_sessions_with_declared_rpe": 3,
+        "recent_sessions_with_declared_rpe": 1,
         "recent_high_rpe_sessions": 0,
         "note": "Guidance only; no direct measure of neuromuscular readiness, and sleepiness can affect coordination independently of muscle fatigue."
       }
@@ -6365,31 +6325,31 @@
     "hrv_ms": {
       "n": 28,
       "median": 55.0,
-      "last7_mean": 53.86,
+      "last7_mean": 56.14,
       "scope": "overall"
     },
     "sleep_hours": {
       "n": 28,
-      "median": 7.26,
-      "last7_mean": 7.67,
+      "median": 7.2,
+      "last7_mean": 7.0,
       "scope": "overall"
     },
     "sleep_score": {
       "n": 28,
       "median": 79.5,
-      "last7_mean": 77.29,
+      "last7_mean": 76.57,
       "scope": "overall"
     },
     "resting_hr": {
       "n": 28,
       "median": 55.0,
-      "last7_mean": 55.86,
+      "last7_mean": 56.0,
       "scope": "overall"
     },
     "night_hr": {
       "n": 28,
       "median": 61.4,
-      "last7_mean": 62.34,
+      "last7_mean": 62.03,
       "scope": "overall"
     }
   },
