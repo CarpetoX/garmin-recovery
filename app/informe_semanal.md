@@ -1,10 +1,10 @@
 # Resumen semanal · 15/12–21/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-21-1207-aff3f0`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-21-1650-0c6afb`)._
 
 ## En una frase
 
-- 13 sesiones (+3); HRV de 7 días dentro de tu rango normal; 4 de 7 noches con datos por debajo de 7,5 h de sueño; 1 de 4 días comprobados por encima del RPE máximo.
+- 13 sesiones (+3); HRV de 7 días dentro de tu rango normal; 4 de 7 noches con datos por debajo de 7,5 h de sueño; 1 de 5 días comprobados por encima del RPE máximo.
 - Decisión registrada en 7/7 días: verde 4 · ámbar 2 · rojo 1.
 
 ## Gráficas de la semana
@@ -28,9 +28,9 @@ _Barras: RPE de la sesión más dura de cada día; raya gris: máximo que permit
 | Sesiones | 13 | 10 |
 | Minutos | 361 | 364 |
 | Carga (Intervals) | 181 | 167 |
-| sRPE (RPE × min) | 1511 | 2647 |
+| sRPE (RPE × min) | 1874 | 2647 |
 
-Monotonía — · strain — · ACWR 0,66 · RPE registrado en 7/13 sesiones.
+Monotonía 1,19 · strain 2221 · ACWR 0,79 · RPE registrado en 10/13 sesiones.
 
 **Días por encima del RPE máximo de la decisión:** 18/12 (RPE 7,5 > 6).
 
@@ -57,12 +57,13 @@ HRV de 7 días hoy: 55,1 ms (rango normal 47,8–58,8 ms). Turnos: MT, TN, MT, T
 | 19/12 | jalón al pecho en polea, agarre ancho | 75,0 kg | — | — | 3/3 |
 | 19/12 | extensión de cuádriceps sentado unilateral | 45,0 kg | — | — | 4/4 |
 | 19/12 | curl femoral tumbado | 67,0 kg | — | — | 4/4 |
+| 21/12 | power snatch | 73,0 kg | 73 × 1 | 73,0 kg | 6/6 |
 
 _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es igual o mayor. Solo es comparable con el mismo ejercicio e implemento._
 
 ## Puntualidad de los informes
 
-**17 de 19** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
+**18 de 20** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
 
 | Fecha | Franja | Sync | Informe listo | Margen |
 |---|---|--:|--:|--:|
@@ -85,14 +86,15 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 | 20/12 | 16:45 | 16:49 | 16:50 | 19 min ✓ |
 | 20/12 | 22:45 | 23:34 | 23:35 | -26 min ⚠️ tarde |
 | 21/12 | 08:30 | 08:34 | 08:35 | 29 min ✓ |
+| 21/12 | 16:45 | 16:49 | 16:50 | 19 min ✓ |
 
 ## Calidad de los datos
 
 - Noches con HRV: 7/7 · con sueño: 7/7.
-- Sesiones con RPE: 7/13.
+- Sesiones con RPE: 10/13.
 
 ## Validación de modelos
 
-El v3 parece relacionarse con el esfuerzo (ρ -0.30), pero no resiste la prueba por bloques con corrección por comparaciones múltiples (p 0.44): los días seguidos se parecen y hay cuatro modelos comparados. El v2 sigue como oficial; el v3 solo puede hacer más prudente la zona del día.
+El v3 parece relacionarse con el esfuerzo (ρ -0.31), pero no resiste la prueba por bloques con corrección por comparaciones múltiples (p 0.24): los días seguidos se parecen y hay cuatro modelos comparados. El v2 sigue como oficial; el v3 solo puede hacer más prudente la zona del día.
 
 _No es un diagnóstico médico._
