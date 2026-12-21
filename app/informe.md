@@ -1,10 +1,10 @@
 # Informe matutino · 21/12/2026
 
-`GR-2026-12-21-0908-da8a01` · cita este identificador al reenviar el informe.
+`GR-2026-12-21-1207-aff3f0` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟢 verde — Listo para entrenar.** RPE ≤ 9 · volumen 100 %.
 >
-> **Por qué:** lo marcan Recuperación oficial (88) y Modelo experimental (81); señales: Forma -22 % (optimo).
+> **Por qué:** lo marcan Recuperación oficial (88) y Modelo experimental (79); señales: Forma -60 % (riesgo_alto).
 >
 > **Qué hacer:** Entrena según lo planificado. Intensidad alta permitida si el calentamiento responde bien.
 
@@ -20,8 +20,8 @@
 |---|--:|---|---|
 | Recuperación oficial | 88 | verde | oficial |
 | Híbrido Garmin + local | 74 | ámbar | informativo |
-| Modelo experimental | 81 | verde | experimental (limita) |
-| Modelo de compatibilidad | 100 | verde | compatibilidad |
+| Modelo experimental | 79 | verde | experimental (limita) |
+| Modelo de compatibilidad | 96 | verde | compatibilidad |
 | Garmin Training Readiness | 71 | — | contexto |
 
 _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conservadora entre el modelo oficial y el experimental. El híbrido (Garmin + local) es solo informativo desde V9.59. Si tu HRV de 7 días está bajo tu rango o tu FC en reposo alta, sale un aviso sin cambiar la zona. Si algún modelo está pendiente, sin datos o es de otro día, queda pendiente. Un rojo de otro día sigue limitando hasta que llegue el dato de hoy._
@@ -54,9 +54,9 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-21-0835-4f8505 (21/12 08:35):
-- **Decisión:** pendiente → **verde**.
-- Nueva noche registrada: HRV — → 74 ms, sueño — → 7,83 h, FC reposo 59 → 53 lpm.
+Frente al informe GR-2026-12-21-0908-da8a01 (21/12 09:08):
+- v3: 81 → 79 (-2).
+- Sesiones nuevas desde entonces: **4** (carga +63).
 
 ## Qué ha cambiado respecto a tu línea base
 
@@ -96,6 +96,10 @@ Frente al informe GR-2026-12-21-0835-4f8505 (21/12 08:35):
 
 ## Acciones pendientes
 
+- Añade el RPE de la actividad **i225724133** (21/12 09:22, Sin detalle, 29 min, carga 17) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
+- Añade el RPE de la actividad **i225731646** (21/12 09:51, Sin detalle, 10 min, carga 13) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
+- Añade el RPE de la actividad **i225764955** (21/12 10:16, Sin detalle, 60 min, carga 25) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
+- Añade el RPE de la actividad **i225776858** (21/12 11:19, Sin detalle, 20 min, carga 8) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
 - Registra en Intervals.icu fatiga, agujetas, estrés, ánimo y motivación (1 = mejor, 4 = peor).
 
 ## Fuerza (últimos 28 días)
@@ -124,16 +128,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-21-0908-da8a01`
+- **Identificador del informe:** `GR-2026-12-21-1207-aff3f0`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-21-0830-post-sleep · datos sincronizados a las 09:07
-- **Antigüedad:** fin del sueño hace 32 min ✓ · última HRV hace 32 min ✓ · última FC hace 24 min ✓ · último Body Battery hace 41 min ✓
-- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 16/16 (+3 sin RPE por diseño: calentamiento/técnica)
+- **Ciclo:** 2026-12-21-0830-post-sleep · datos sincronizados a las 12:06 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 3,5 h ✓ · última HRV hace 3,5 h ✓ · última FC hace 52 min ✓ · último Body Battery hace 62 min ✓
+- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 16/20 (+3 sin RPE por diseño: calentamiento/técnica) (sin RPE: 21/12 09:22, 21/12 09:51, 21/12 10:16, 21/12 11:19)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-21 09:08 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-21 12:07 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
