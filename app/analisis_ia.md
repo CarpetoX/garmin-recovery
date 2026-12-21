@@ -1,27 +1,27 @@
-<!-- cycle_id: 2026-12-21-0830-post-sleep -->
-**En breve:** recuperación buena y datos completos; hoy ya has entrenado y entras de noche, así que conviene solo algo suave y dormir.
+<!-- cycle_id: 2026-12-21-1645 -->
+**En breve:** recuperación buena y datos completos; hoy ya has entrenado por la mañana y tienes turno de noche, así que conviene descansar y dormir bien.
 🟢 Recuperación oficial: 88/100, confianza alta.
 🌙 Sueño: 7,83 h, puntuación 94.
 🏋️ Carga 7 días: 181 en 13 sesiones (+8,4 % vs. semana previa).
-❤️ HRV 74 ms esta noche; FC en reposo 53 lpm, 2,5 por debajo de tu base.
-Orientación: luz verde (RPE ≤ 9), pero con turno de noche (15–08) solo movilidad o algo corto y sin máximos.
+❤️ HRV 74 ms hoy; media de 7 días 55,1 ms, dentro de tu rango normal (47,8–58,8).
+Orientación: luz verde (RPE máx. 9), pero hoy ya hiciste 4 sesiones y toca turno de noche: nada más intenso; prioriza el sueño.
 
-**Qué explica la puntuación.** HRV media de 7 días 55,1 ms, dentro de tu rango normal (47,8–58,8). FC nocturna 57,9 lpm (-4,1) y estrés de Garmin ayer 29 (mediana 33) a favor. En contra, la carga (forma -59,7 %, ACWR 0,66). El modelo experimental (79) acompaña al oficial; el híbrido (74, ámbar) es solo informativo. Faltan sensaciones en Intervals.
+**Qué explica la puntuación.** La HRV (media 7 días +4 % vs. tu base), la FC en reposo (53 lpm, 2,5 por debajo de tu mediana) y el sueño (7,8 h, deuda 0,6 h en 3 noches) suman a favor; el estrés de Garmin de ayer fue 29 (mediana 33). Lo que resta es la carga: forma −60 % (riesgo alto). El modelo experimental marca 79 (verde) y el híbrido 74 (ámbar, solo informativo).
 
-**Carga reciente.** sRPE semanal 1511, monotonía 0,97. Hoy hay 4 sesiones sin RPE (i225724133, i225731646, i225764955, i225776858). Última con RPE: fuerza del 19/12 (RPE 5); 18/12 front squat 135 kg (RPE 7,5).
+**Carga reciente.** 181 en 13 sesiones, sRPE 1.874, monotonía 1,19. Hoy: halterofilia RPE 7, WOD RPE 8,5, bici suave RPE 3,5 y técnica de bar muscle-up.
 
-**3 prioridades**
-1. **Sueño:** media 7 noches 7,6 h, pero deuda acumulada 5,9 h; acuéstate 30–45 min antes, con siesta corta antes de un turno de noche.
-2. **Intensidad:** 12 de 37 sesiones con RPE ≥ 8 (32 %) y 4 veces dos días duros seguidos; intercala RPE 5–6 y deja ≥ 48 h entre esfuerzos máximos.
-3. **Registro:** añade el RPE de las sesiones pendientes y las sensaciones en Intervals.
+**Prioridades**
+1. **Sueño:** media de 7 noches 7,6 h y deuda acumulada 5,9 h; adelanta 30–45 min la hora de acostarte, sobre todo antes de un turno.
+2. **Intensidad:** 32 % de las sesiones con RPE ≥ 8; intercala RPE 5–6 y deja ≥ 48 h entre esfuerzos máximos.
+3. **Agarre:** 544 repeticiones en 7 días frente a 344 de media; sustituye parte del tirón gimnástico por remo con apoyo o jalón neutro y usa straps.
 
-**Plan 7 días (sujeto a la decisión diaria)**
-- Lun 21 (TN): suave/movilidad; ya has entrenado.
-- Mar 22 (tras TN): descanso, sueño prioritario.
-- Mié 23 (libre): sesión exigente, si la HRV acompaña.
-- Jue 24 (libre): moderada, RPE 5–6.
-- Vie 25 (M): moderada por la tarde.
-- Sáb 26 (MT): descanso.
-- Dom 27 (TN): moderada por la mañana; siesta antes del turno.
+**Plan 7 días** (respetando la decisión verde, RPE ≤ 9)
+- Hoy: descanso activo y sueño; sin más intensidad.
+- Mañana: suave (aeróbico o movilidad, RPE 4–5), según el turno.
+- Día 3: fuerza o halterofilia, RPE 7–8.
+- Día 4: aeróbico suave o técnica, RPE ≤ 6.
+- Día 5: WOD intenso solo si HRV y sueño siguen bien, RPE 8–9, con menos tirón gimnástico.
+- Día 6: sesión suave de pierna o movilidad, RPE 5–6.
+- Día 7: descanso; revisa HRV y deuda de sueño.
 
-*Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico.*
+Registra tus sensaciones en Intervals.icu. No es un diagnóstico médico.
