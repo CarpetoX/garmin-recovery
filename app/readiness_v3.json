@@ -2,7 +2,7 @@
   "schema_version": 1,
   "app_version": "6.1.0",
   "model_version": "readiness-v3.2",
-  "generated_at": "2026-12-22T22:07:51.855967+01:00",
+  "generated_at": "2026-12-22T22:50:39.375469+01:00",
   "timezone": "Europe/Madrid",
   "date": "2026-12-22",
   "decision": {
@@ -280,34 +280,34 @@
     "notes": []
   },
   "certificate": {
-    "generated_at": "2026-12-22T22:07:51.855967+01:00",
+    "generated_at": "2026-12-22T22:50:39.375469+01:00",
     "cycle": {
-      "cycle_id": "2026-12-22-1645",
-      "slot_at": "2026-12-22T16:45:00+01:00",
+      "cycle_id": "2026-12-22-2245",
+      "slot_at": "2026-12-22T22:45:00+01:00",
       "status": "ready",
-      "verified_at": "2026-12-22T16:50:49.488580+01:00",
+      "verified_at": "2026-12-22T22:50:38.514577+01:00",
       "scheduled_cycle_today": true,
-      "data_newer_than_certified_cycle": true,
-      "data_synced_at": "2026-12-22T22:06:47.083539+01:00",
-      "note": "Datos de un Sync posterior al último ciclo programado (p. ej. manual): válidos, sin certificado de franja propio.",
+      "data_newer_than_certified_cycle": false,
+      "data_synced_at": "2026-12-22T22:49:45.684149+01:00",
+      "note": null,
       "chain": {
         "sync": {
-          "run_id": 51100772131,
+          "run_id": 51178689822,
           "event": "workflow_dispatch",
           "conclusion": "success"
         },
         "heart": {
-          "run_id": 51100848138,
+          "run_id": 51178749246,
           "event": "workflow_run",
           "conclusion": "success"
         },
         "advanced": {
-          "run_id": 51100986657,
+          "run_id": 51178866699,
           "event": "workflow_run",
           "conclusion": "success"
         },
         "crossfit": {
-          "run_id": 51101075776,
+          "run_id": 51178930961,
           "event": "workflow_run",
           "conclusion": "publishing_in_same_job"
         }
@@ -316,51 +316,51 @@
     "data_age": {
       "confirmed_sleep": {
         "measured_at": "2026-12-22T13:21:56+01:00",
-        "age_minutes": 526.0,
+        "age_minutes": 569.0,
         "state": "reciente",
         "basis": "fuente"
       },
       "sleep_hrv": {
         "measured_at": "2026-12-22T13:21:33+01:00",
-        "age_minutes": 526.0,
+        "age_minutes": 569.0,
         "state": "reciente",
         "basis": "fuente"
       },
       "heart_rate_live": {
         "measured_at": "2026-12-22T20:50:00+01:00",
-        "age_minutes": 78.0,
+        "age_minutes": 121.0,
         "state": "reciente",
         "basis": "fuente"
       },
       "body_battery_live": {
         "measured_at": "2026-12-22T19:18:00+01:00",
-        "age_minutes": 170.0,
-        "state": "reciente",
+        "age_minutes": 213.0,
+        "state": "antigua",
         "basis": "fuente"
       }
     },
     "rpe_source": {
-      "fetched_at": "2026-12-22T21:07:26.377931+00:00",
+      "fetched_at": "2026-12-22T21:50:16.320521+00:00",
       "latest_date": "2026-12-22",
       "rows_sha256": "be95874048f5a6fa",
-      "advanced_run_id": "51170048072"
+      "advanced_run_id": "51178866699"
     },
     "source_sha256": {
       "wellness.json": "2f42013a5abe0443",
-      "garmin_hrv_timeline.json": "3aa0c8ccc0851295",
-      "garmin_sleep_history.json": "7ce6233c5964e59c",
-      "garmin_extended.json": "be27159ca00e5bfa",
-      "garmin_heart_rate.json": "5c1f28d79d03411d",
-      "garmin_stress.json": "50ea5d64abf7d5f7",
-      "garmin_body_battery.json": "acbfd89430a3e676",
+      "garmin_hrv_timeline.json": "39b96c572d7dacbc",
+      "garmin_sleep_history.json": "b9ed55f2869b8015",
+      "garmin_extended.json": "d3ebcc004551e02f",
+      "garmin_heart_rate.json": "89395b2b061bef8a",
+      "garmin_stress.json": "b31adaece60d2bae",
+      "garmin_body_battery.json": "908c1e7a1aab4baa",
       "activities.json": "db56fed1bc8e08d8",
-      "training_feedback.json": "c694bdea58eefd18",
+      "training_feedback.json": "2134ef4be5f18135",
       "shift_calendar.json": "6b41614655c4830d",
-      "morning_sleep_status.json": "06d161646811457d",
-      "recovery_assessment.json": "e1ee4d12402ca0d7",
-      "report_ready.json": "57f5c73c82810491",
-      "garmin_hr_timeline.json": "14297ddec710f24e",
-      "daily_summary.json": "b3a00aa419cd3db1",
+      "morning_sleep_status.json": "06fdf841e4b96d3c",
+      "recovery_assessment.json": "85165f197d035133",
+      "report_ready.json": "d25da2c0a7c04bc8",
+      "garmin_hr_timeline.json": "dfbaf7a498e41092",
+      "daily_summary.json": "3cf0f213ed5db37c",
       "workflow_health.json": "8b24421449dccacf",
       "recovery.csv": "bbea0bab66cf874e"
     },
@@ -416,8 +416,10 @@
       "status": "no_verificable_en_etapa_de_datos",
       "detail": "Este certificado acredita datos preparados, no la recepción del informe. ChatGPT no devuelve acuse; la rutina de Claude registra el ID de sesión en el paso V5.1."
     },
-    "status": "ok",
-    "issues": []
+    "status": "con_avisos",
+    "issues": [
+      "mediciones no recientes: body_battery_live"
+    ]
   },
   "training_integrity": {
     "window_days": 14,

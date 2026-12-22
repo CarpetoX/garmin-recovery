@@ -1,6 +1,6 @@
-# Garmin Recovery · Informe de tarde
+# Garmin Recovery · Cierre nocturno
 
-Martes, 22 de diciembre de 2026 · 22:07 · `GR-2026-12-22-2207-594814`
+Martes, 22 de diciembre de 2026 · 22:50 · `GR-2026-12-22-2250-07e541`
 
 ```cards
 Decisión|Entrenar con control|RPE máx. 7|yellow
@@ -13,7 +13,7 @@ Carga 7 días|12 sesiones|sRPE 1572|unavailable
 
 ## Resumen ejecutivo
 
-- 🟢 **Certificación:** ciclo 2026-12-22-1645 validado; 4 de 4 procesos finalizados correctamente.
+- 🟢 **Certificación:** ciclo 2026-12-22-2245 validado; 4 de 4 procesos finalizados correctamente.
 - 🟡 **Recuperación:** 60/100 (oficial, confianza high). Híbrido: 42/100. **Decisión: Entrenar con control**, RPE máx. 7.
 - 🌙 **Sueño:** 3 h 44 min, puntuación 58/100.
 - ❤️ **Principal alerta:** HRV 55 ms, 0,9 % por debajo de tu mediana de 28 días.
@@ -23,18 +23,18 @@ Carga 7 días|12 sesiones|sRPE 1572|unavailable
 
 | Comprobación | Resultado |
 |---|---|
-| Ciclo | 2026-12-22-1645 |
+| Ciclo | 2026-12-22-2245 |
 | Estado del certificado | READY |
 | Sync | Correcto |
 | Heart Rate | Correcto |
 | Advanced Analytics | Correcto |
 | CrossFit Insights | Correcto (publicando en este mismo ciclo) |
-| Certificado generado | 16:50:49 |
+| Certificado generado | 22:50:38 |
 | Instantánea inmutable (SHA-256) | Disponible |
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (22:06), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
+La calidad describe los datos disponibles, no el software. No se han incorporado mediciones posteriores al ciclo.
 
 ### Fuentes de datos
 
@@ -154,7 +154,7 @@ Cobertura histórica fusionada (días con dato de 28):
 ### Estrés y Body Battery
 
 - Estrés medio: 32, máximo 96.
-- Body Battery: último valor 23/100, medido a las 19:18 (hace 2 h 50 min: no es una medición nueva).
+- Body Battery: último valor 23/100, medido a las 19:18 (hace 3 h 33 min: no es una medición nueva).
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 29,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -432,4 +432,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟡 E
 
 ---
 
-Traza: informe de tarde · ciclo 2026-12-22-1645 · generado 22/12/2026 22:07 Europe/Madrid · certificado READY · sync_run_id 51100772131.
+Traza: cierre nocturno · ciclo 2026-12-22-2245 · generado 22/12/2026 22:50 Europe/Madrid · certificado READY · sync_run_id 51178689822.
