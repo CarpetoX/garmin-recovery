@@ -653,7 +653,7 @@ def strength_table(rows) -> str:
     return "\n".join(out) + "\n"
 
 
-def pending_actions(result, strength=None) -> list[str]:
+def pending_actions(result, strength=None, survey_done=False) -> list[str]:
     ti = result.get("training_integrity") or {}
     out = []
     unclear = sorted({r.get("exercise") for r in strength or []
@@ -668,8 +668,8 @@ def pending_actions(result, strength=None) -> list[str]:
                    "registrado aparte, anótalo así. No se estima.")
     for k in ti.get("rpe_without_activity") or []:
         out.append(f"La fila de RPE con ID **{k}** no coincide con ninguna actividad: revisa el ID.")
-    if not (_component(result, "subjective").get("values")):
-        out.append("Registra en Intervals.icu fatiga, agujetas, estrés, ánimo y motivación (1 = mejor, 4 = peor).")
+    if not survey_done and not (_component(result, "subjective").get("values")):
+        out.append("Falta la encuesta de sensaciones de hoy: respóndela en el chat.")
     return out
 
 
@@ -921,7 +921,7 @@ def build_report(result: dict, crossfit: dict | None = None, previous: dict | No
 
     md += ["## Recuperación: tendencias de 28 días", ""] + _open(slot == "mañana", "HRV, FC y sueño") + [
            "![HRV](charts/hrv.svg)", "", "![FC](charts/rhr.svg)", "", "![Sueño](charts/sleep.svg)", "", "</details>", ""]
-    actions = pending_actions(result, strength)
+    actions = pending_actions(result, strength, survey_done=bool((crossfit or {}).get("_survey_done")))
     if actions:
         md += ["## Acciones pendientes", ""] + [f"- {x}" for x in actions] + [""]
     md += ["## Fuerza (últimos 28 días)", ""] + _open(False, "Tabla y progresión") + [strength_table(strength)]
@@ -942,7 +942,8 @@ def write_report(root: Path, out_dir: Path, result: dict) -> None:
         shifts = json.loads((Path(root) / "shift_calendar.json").read_text(encoding="utf-8")).get("days") or {}
     except (OSError, ValueError):
         shifts = {}
-    crossfit = dict(crossfit, _shifts=shifts)
+    from . import sensations
+    crossfit = dict(crossfit, _shifts=shifts, _survey_done=sensations.answered(root, str(result.get("date"))))
     try:
         from . import session_effort
         crossfit["_effort"] = session_effort.load(root)

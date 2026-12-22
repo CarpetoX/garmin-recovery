@@ -250,7 +250,8 @@ def _drivers(components: dict) -> list[dict]:
 
 
 def assess(daily: dict, today_str: str, cfg: dict, load: dict | None = None,
-           morning: dict | None = None, apply_morning_gate: bool = True) -> dict:
+           morning: dict | None = None, apply_morning_gate: bool = True, survey_done: bool = False) -> dict:
+    """``survey_done`` (V9.68) solo quita el aviso de la encuesta; no entra en la puntuación ni en la zona."""
     today = date.fromisoformat(today_str)
     row = daily.get(today_str) or {}
     components = {
@@ -306,8 +307,8 @@ def assess(daily: dict, today_str: str, cfg: dict, load: dict | None = None,
         notes.append("Hoy turno de noche: si entrenas, que sea antes del turno, corto y sin máximos.")
     if prev_shift == "TN":
         notes.append("Post-turno de noche: prioriza dormir; cualquier sesión, suave.")
-    if not components["subjective"]["values"]:
-        notes.append("Sin sensaciones registradas hoy: anota fatiga, agujetas, estrés, ánimo y motivación en Intervals.icu para afinar el modelo.")
+    if not survey_done and not components["subjective"]["values"]:
+        notes.append("Falta la encuesta de sensaciones de hoy: respóndela en el chat.")
 
     return {
         "model_version": MODEL_VERSION, "date": today_str,
