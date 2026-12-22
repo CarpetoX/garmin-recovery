@@ -16,12 +16,12 @@ Un cambio en estos afecta a más partes: pruébalos con más cuidado.
 | `advanced_core` | 8: advanced, advanced_baselines, advanced_context, advanced_hrr, advanced_load, advanced_models, advanced_quality, advanced_recovery |
 | `config` | 7: fullreport, improvement, notify, pipeline, site, webreport, weekly_compare |
 | `sleep_stages` | 6: fullreport, garmin_sleep_history, panel_v9, pipeline, report, visual_report |
+| `progression` | 5: muscle_recovery, panel_claude, session_kind, site, training_blocks |
 | `records` | 5: history, pipeline, rendimiento, rpe_enrichment, session_effort |
 | `segments` | 5: crossfit, data_quality, records, rpe_enrichment, training_blocks |
 | `stats` | 5: backtest, load, quality, readiness, records |
+| `weekly_checks` | 5: improvement, muscle_recovery, notify, panel_claude, registros_hoja |
 | `coaching` | 4: longitudinal, panel_claude, panel_v9, registros_hoja |
-| `exercise_catalog` | 4: heavy_streak, muscle_load, progression, weekly_checks |
-| `improvement` | 4: fullreport, notify, panel_claude, site |
 
 ## No alcanzables desde la cadena
 
@@ -71,7 +71,7 @@ Solo los usan las pruebas; candidatos a retirar con su prueba.
 | `load` | — | stats |
 | `longterm_history` | longterm-history.yml | garmin_sleep_history |
 | `morning_sleep_gate` | advanced-analytics-rpe.yml | — |
-| `muscle_recovery` | — | — |
+| `muscle_recovery` | — | muscle_load, progression, weekly_checks |
 | `quality` | — | sources, stats |
 | `readiness` | — | stats |
 | `recovery_context` | — | shift_calendar |

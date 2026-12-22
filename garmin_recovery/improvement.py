@@ -312,7 +312,7 @@ def _plan(root, result, today, sessions):
         try:
             from . import muscle_recovery
             cf = json.loads((Path(root) / "crossfit_insights.json").read_text(encoding="utf-8"))
-            legs = muscle_recovery.compute(cf, today).get("legs")
+            legs = muscle_recovery.compute(cf, today, root=root).get("legs")
         except (OSError, ValueError, KeyError, TypeError):
             legs = None  # sin detalle de ejercicios: el plan sigue siendo válido sin este margen
         profile, raw = None, {}

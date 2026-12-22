@@ -314,6 +314,11 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.60 — La regla de piernas vuelve a saltar
+- Fallo: `muscle_recovery` (24–48 h sin piernas pesadas tras un ejercicio a RPE ≥ 8) no había saltado ni una vez desde el 28/10. Leía `rpe` en el ejercicio y la hoja guarda `top_set_rpe`; además esperaba los patrones `olympic` y `lunge`, que la app llama `olympic_lift` y `single_leg`. Sus pruebas usaban los nombres antiguos y no lo detectaban.
+- Ahora el esfuerzo sale de `rpe`, `top_set_rpe`, el RPE de cualquier serie o, si solo consta la reserva, 10 − RIR; nunca del RPE de la sesión. El tren inferior lo decide el catálogo de ejercicios (`weekly_checks.group`: rodilla, bisagra y olímpicos con barra). Con el registro real habría saltado el 14/12 (complex con 105 kg, RPE 9) y el 19/12 (peso muerto 190 kg, RPE 8,5).
+- `test_regla_piernas_v960.py` comprueba la regla contra `crossfit_insights.json`: todo ejercicio con un campo de esfuerzo tiene que leerse. Si la hoja cambia de nombres, la prueba falla.
+
 ## V9.59 — El híbrido pasa a solo informativo
 - Decisión del usuario (20/12). Motivo: frente al esfuerzo relativo es el peor de los cuatro (ρ +0,02, p Holm 1,0); con la regla anterior bajó la zona 24 de 64 días; desde V9.22 solo podía bajarla con la VFC de 7 días bajo el rango o la FC en reposo alta, señales que ya entran en el v2 y el v3.
 - Ahora: zona = la más prudente entre el v2 (oficial) y el v3 (experimental). El híbrido sale en el registro con rol «informativo» y `used_in_decision: false`; si marca una zona peor, aparece como información. Si la VFC de 7 días está bajo el rango o la FC en reposo alta, sale «Aviso, sin cambiar la zona». Sin datos del híbrido la decisión ya no queda pendiente.

@@ -2,45 +2,84 @@
 
 El RPE global de una sesión puede ser moderado (7,5) aunque una serie de sentadilla haya sido casi máxima (9,5): la
 recuperación general del día no mide esa fatiga muscular. Regla: un ejercicio de tren inferior con RPE >= 9 bloquea otra
-sesión pesada de piernas 48 h; con RPE 8–8,9, 24 h. Solo usa el RPE de ejercicio declarado por el atleta.
+sesión pesada de piernas 48 h; con RPE 8–8,9, 24 h. Solo usa el esfuerzo declarado por el atleta.
+
+V9.60: la regla no saltaba. Buscaba ``rpe`` en el ejercicio, pero la hoja guarda ``top_set_rpe`` (la serie más dura), y
+esperaba patrones (``olympic``, ``lunge``) que la app llama de otra forma. Ahora lee todos los nombres con los que se
+apunta el esfuerzo y decide si es tren inferior con el catálogo de ejercicios, como el equilibrio semanal.
 """
 from __future__ import annotations
 
 from datetime import date, timedelta
+from pathlib import Path
 
-LOWER = {"squat", "hinge", "lunge", "knee_flexion", "knee_extension", "olympic"}
+from . import muscle_load, weekly_checks
+from .progression import _rir
+
+LOWER_GROUPS = {"rodilla", "bisagra", "olimpico"}  # grupos del catálogo (weekly_checks.group)
+LOWER_PATTERNS = {"squat", "hinge", "knee_flexion", "single_leg", "olympic_lift"}  # sin catalogar: muscle_load.classify
 HARD, VERY_HARD = 8.0, 9.0
 
 
 def _num(v):
-    return v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+    if isinstance(v, bool):
+        return None
+    try:
+        return float(str(v).strip().replace(",", ".")) if v is not None else None
+    except ValueError:
+        return None
 
 
-def compute(crossfit: dict | None, today: str, lookback_days: int = 3) -> dict:
+def is_lower(name, root: str | Path = ".") -> bool:
+    """¿Carga el tren inferior? Manda el catálogo; si el ejercicio no está, la clasificación por nombre."""
+    group = weekly_checks.group(name, root)
+    return group in LOWER_GROUPS if group != "otro" else muscle_load.classify(name) in LOWER_PATTERNS
+
+
+def effort(exercise: dict) -> float | None:
+    """RPE más alto declarado para un ejercicio: el suyo, el de su serie más dura o el de cualquier serie.
+
+    Si solo consta la reserva (RIR), RPE = 10 − RIR. Sin esfuerzo declarado, None: no se deduce del RPE de la sesión.
+    """
+    sets = [s for s in exercise.get("sets") or [] if isinstance(s, dict)]
+    rpes = [_num(exercise.get(k)) for k in ("rpe", "top_set_rpe")] + [_num(s.get(k)) for s in sets for k in ("rpe", "set_rpe")]
+    rpes = [r for r in rpes if r is not None and 0 <= r <= 10]
+    if rpes:
+        return max(rpes)
+    rirs = [r for r in [_rir({"rir": exercise.get("top_set_rir")}), *map(_rir, sets)] if r is not None]
+    return 10 - min(rirs) if rirs else None
+
+
+def _exercises(detail):
+    """Ejercicios de fuerza del Detalle JSON, también dentro de bloques; ni calentamientos ni técnica."""
+    if not isinstance(detail, dict) or detail.get("type") in ("warmup", "skill"):
+        return
+    groups = [detail.get("exercises")]
+    blocks = detail.get("blocks")
+    groups += [b.get("exercises") for b in blocks if isinstance(b, dict)] if isinstance(blocks, list) else []
+    for g in groups:
+        for e in g if isinstance(g, list) else []:
+            if isinstance(e, dict):
+                yield e
+
+
+def compute(crossfit: dict | None, today: str, lookback_days: int = 3, root: str | Path = ".") -> dict:
     cf = crossfit if isinstance(crossfit, dict) else {}
-    patterns = {}
-    for r in (cf.get("muscle_load") or {}).get("strength_exercises") or []:
-        if isinstance(r, dict) and r.get("exercise") and r.get("movement_pattern"):
-            patterns[str(r["exercise"]).strip().lower()] = r["movement_pattern"]
     t = date.fromisoformat(today)
     best = None
     for a in cf.get("activities") or []:
         if not isinstance(a, dict) or not a.get("date"):
             continue
         try:
-            d = date.fromisoformat(a["date"])
+            d = date.fromisoformat(str(a["date"])[:10])
         except ValueError:
             continue
         if d > t or (t - d).days > lookback_days:
             continue
         for b in a.get("manual_blocks") or []:
-            detail = b.get("detail_json") if isinstance(b, dict) else None
-            for e in (detail.get("exercises") if isinstance(detail, dict) else None) or []:
-                if not isinstance(e, dict):
-                    continue
-                rpe = _num(e.get("rpe"))
-                name = str(e.get("name") or "").strip()
-                if rpe is None or rpe < HARD or patterns.get(name.lower()) not in LOWER:
+            for e in _exercises(b.get("detail_json") if isinstance(b, dict) else None):
+                rpe, name = effort(e), str(e.get("name") or "").strip()
+                if rpe is None or rpe < HARD or not name or not is_lower(name, root):
                     continue
                 until = d + timedelta(days=2 if rpe >= VERY_HARD else 1)
                 cand = {"until": until.isoformat(), "date": d.isoformat(), "exercise": name, "rpe": rpe,
