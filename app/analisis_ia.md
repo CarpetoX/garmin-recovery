@@ -1,19 +1,19 @@
 <!-- cycle_id: 2026-12-22-1645 -->
-**En breve:** hoy toca priorizar la recuperación; no añadas más entrenamiento.
-🟢 Recuperación oficial: 48/100, confianza alta; 40 puntos menos que ayer.
+**En breve:** día para entrenar con control; hoy ya has entrenado.
+🟡 Recuperación oficial: 60/100, confianza alta; 28 puntos menos que ayer.
 🌙 Sueño: 3 h 44 min, puntuación 58.
 🏋️ Carga 7 días: 176 en 12 sesiones (−13 % vs. semana previa).
-❤️ Alerta: sueño corto; el WOD de hoy (RPE 8) superó el máximo de 6.
-Orientación: libre tras la TN; descansa o haz movilidad suave y acuéstate pronto.
+❤️ Alerta: sueño corto, con 4,4 h de deuda en 3 noches.
+Orientación: libre tras la TN; no añadas otra sesión y acuéstate pronto.
 
-**Qué explica la puntuación.** En contra: sueño (deuda de 4,4 h en 3 noches), forma (−59 %, riesgo alto) y Garmin Readiness bajo (23). A favor: FC en reposo 53 lpm (mediana 55). HRV media de 7 días 54 ms, dentro del rango normal (47,7–58,8). El modelo experimental (64, ámbar) es más permisivo: manda el rojo.
+**Qué explica la puntuación.** En contra: sueño corto, forma (−59 %, riesgo alto) y Garmin Readiness bajo (23). A favor: FC en reposo 53 lpm (mediana 55). La HRV media de 7 días, 54 ms, está dentro del rango normal (47,7–58,8). Oficial (60) y experimental (64) coinciden en ámbar; el híbrido (42, rojo) solo informa.
 
-**Carga reciente.** sRPE 1.572, monotonía 1,33. Hoy: fuerza RPE 6 (36 min, carga 17) y WOD RPE 8 (13 min, carga 14). La fuerza respetó el máximo; el WOD no.
+**Carga reciente.** sRPE 1.572, monotonía 1,33. Hoy: fuerza RPE 6 (36 min, carga 17) y WOD RPE 8 (13 min, carga 14). El WOD supera el máximo de 7.
 
 **Prioridades**
 1. **Sueño:** necesidad estimada esta noche 8,7 h; deuda de 7 noches 9,7 h. Suma 30–45 min cada noche.
 2. **Intensidad:** 32 % de sesiones con RPE ≥ 8; intercala RPE 5–6 y deja ≥ 48 h entre máximos.
-3. **Sensaciones:** anota en Intervals fatiga, agujetas, estrés, ánimo y motivación.
+3. **Sensaciones:** completa en Intervals fatiga, agujetas, estrés, ánimo y motivación.
 
 **Plan 7 días** (manda la decisión de cada mañana)
 - Mar 22: nada más, o movilidad suave.
