@@ -1,6 +1,6 @@
 # Informe de seguimiento · 22/12/2026
 
-`GR-2026-12-22-1745-929e6d` · cita este identificador al reenviar el informe.
+`GR-2026-12-22-1751-3b2ae2` · cita este identificador al reenviar el informe.
 
 > ⚠️ Certificado con avisos: mediciones no recientes: body_battery_live.
 
@@ -57,19 +57,19 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-22-1650-ecfe3a (22/12 16:50):
-- Sesiones nuevas desde entonces: **1** (carga +14).
+Frente al informe GR-2026-12-22-1745-929e6d (22/12 17:45):
+- Sesiones con RPE: 19 → 21.
 
 ## Actividad de hoy
 
 | Fecha | Tipo | Sesión | Min | Carga | FC media / máx. | RPE | sRPE |
 |---|---|---|--:|--:|--:|--:|--:|
-| 22/12 16:42 | Sin detalle | HIIT | 13 | 14 | 155 / 179 | — | — |
-| 22/12 16:04 | Sin detalle | HIIT | 36 | 17 | 118 / 154 | — | — |
+| 22/12 16:42 | WOD | WOD AMRAP 12' - handstand push-ups / box jump / swing americano | 13 | 14 | 155 / 179 | 8,0 | 102 |
+| 22/12 16:04 | Fuerza | Fuerza - calentamiento + goblet reverse lunge / remo con mancuerna | 36 | 17 | 118 / 154 | 6,0 | 215 |
 
-**¿Encaja con la decisión?** La actividad de hoy (carga 31, RPE máx. 0,0) encaja con la decisión.
+**¿Encaja con la decisión?** ⚠️ RPE 8,0 supera el máximo recomendado (6): reduce o cambia la sesión restante.
 
-**Carga 7 días:** 176 en 12 sesiones (-13 % vs. semana previa) · sRPE 1.254 · monotonía 0,98.
+**Carga 7 días:** 176 en 12 sesiones (-13 % vs. semana previa) · sRPE 1.572 · monotonía 1,33.
 
 ## Gráficas
 
@@ -95,8 +95,6 @@ _Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo 
 
 ## Acciones pendientes
 
-- Añade el RPE de la actividad **i226421499** (22/12 16:04, Sin detalle, 36 min, carga 17) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
-- Añade el RPE de la actividad **i226433025** (22/12 16:42, Sin detalle, 13 min, carga 14) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
 - Registra en Intervals.icu fatiga, agujetas, estrés, ánimo y motivación (1 = mejor, 4 = peor).
 
 ## Fuerza (últimos 28 días)
@@ -105,6 +103,8 @@ _Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo 
 
 | Fecha | Ejercicio | Implemento | Carga máx. | Mejor serie | 1RM mín. | Volumen verificado | Series | RPE sesión |
 |---|---|---|---|--:|--:|--:|--:|--:|
+| 22/12 | goblet reverse lunge | sin especificar | 32,5 kg (unidad sin especificar) | — | — | 1.950 kg | 3/3 | 6,0 |
+| 22/12 | remo con mancuerna | sin especificar | 32,5 kg (unidad sin especificar) | — | — | 975 kg | 3/3 | 6,0 |
 | 21/12 | power snatch | barra | 73,0 kg con barra | 73 × 1 | 73,0 kg | 763 kg | 6/6 | 7,0 |
 | 19/12 | peso muerto | barra | 190,0 kg con barra | 170 × 4 | 192,7 kg | 6.470 kg | 9/9 | 5,0 |
 | 19/12 | jalón al pecho en polea, agarre ancho | máquina de placas | 75,0 kg indicados en máquina | — | — | 2.000 kg | 3/3 | 5,0 |
@@ -115,8 +115,6 @@ _Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo 
 | 15/12 | 3 position squat snatch | barra | 58,0 kg con barra | 58 × 3 | 63,8 kg | 786 kg | 5/5 | 7,0 |
 | 15/12 | squat snatch | barra | 66,0 kg con barra | 66 × 3 | 72,6 kg | 567 kg | 3/3 | 7,0 |
 | 15/12 | shoulder press con mancuernas | mancuernas (par) | 45,0 kg total (2 × 22,5 kg) | 45 × 5 | 52,5 kg | 900 kg | 4/4 | 7,5 |
-| 15/12 | push press con mancuernas | mancuernas (par) | 45,0 kg total (2 × 22,5 kg) | 45 × 5 | 52,5 kg | 900 kg | 4/4 | 7,5 |
-| 15/12 | toes to bar | peso corporal | peso corporal | — | — | — | —/4 | 7,5 |
 
 _1RM mín. = Epley con tu mejor serie (kg × repeticiones, hasta 10). Si la serie no fue al fallo, tu 1RM real es igual o mayor: es un mínimo, no un máximo. No usa el RPE de la sesión._
 _Volumen = kg × repeticiones de las series con carga conocida. No se comparan implementos distintos (barra, mancuernas, máquinas); las máquinas no son comparables con peso libre; el RPE es de la sesión, no de cada serie._
@@ -125,16 +123,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-22-1745-929e6d`
+- **Identificador del informe:** `GR-2026-12-22-1751-3b2ae2`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-22-1645 · datos sincronizados a las 17:44 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 4,4 h ✓ · última HRV hace 4,4 h ✓ · última FC hace 34 min ✓ · último Body Battery hace 4,5 h !
-- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 19/21 (+4 sin RPE por diseño: calentamiento/técnica) (sin RPE: 22/12 16:04, 22/12 16:42)
+- **Ciclo:** 2026-12-22-1645 · datos sincronizados a las 17:50 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 4,5 h ✓ · última HRV hace 4,5 h ✓ · última FC hace 40 min ✓ · último Body Battery hace 4,6 h !
+- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 21/21 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-22 17:45 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-22 17:51 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
