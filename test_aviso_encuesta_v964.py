@@ -26,8 +26,9 @@ class AvisoEncuesta(unittest.TestCase):
         (self.root / "shift_calendar.json").write_text(json.dumps({"confirmed_months": ["2026-12"], "days": {
             "2026-12-25": "M", "2026-12-27": "TN"}}), encoding="utf-8")
 
-    def msg(self, day, hhmm, sessions=()):
+    def msg(self, day, hhmm, sessions=(), awake=None):
         now = datetime.fromisoformat(f"{day}T{hhmm}").replace(tzinfo=TZ)
+        (self.root / "morning_sleep_status.json").write_text(json.dumps({"date": day, "wake_confirmed": awake}), encoding="utf-8")
         (self.root / "app" / "readiness_v3.json").write_text(json.dumps({
             "date": day, "generated_at": now.isoformat(), "sessions_28d": list(sessions),
             "decision": {"zone": "red", "zone_es": "rojo", "guidance": {"label": "Prioriza recuperar", "rpe_max": 6}}}), encoding="utf-8")
@@ -41,17 +42,30 @@ class AvisoEncuesta(unittest.TestCase):
         self.assertTrue(self.asks(m))
         self.assertEqual((m["click"], [a["label"] for a in m["actions"]]), (CHAT, ["Contestar", "Panel", "Informe"]))
         self.assertEqual(m["actions"][0]["url"], CHAT)
+        self.no_leak(m)
+
+    def no_leak(self, m):
         text = json.dumps(m, ensure_ascii=False).lower()
-        for leak in ("prioriza", "rpe máx", "red_circle", "rojo"):
+        for leak in ("prioriza", "rpe máx", "red_circle", "rojo", "descarga"):
             self.assertNotIn(leak, text)
         self.assertEqual(m["priority"], 3)  # la de siempre en verde y ámbar: tampoco la prioridad delata un rojo
 
     def test_time_follows_the_shift(self):
         for day, hhmm, want in (("2026-12-25", "08:35", True), ("2026-12-27", "08:35", True), ("2026-12-27", "09:08", True),
-                                ("2026-12-28", "08:35", False),  # sale de la noche: aún no ha dormido
-                                ("2026-12-28", "13:56", True), ("2026-12-28", "22:50", False), ("2026-12-29", "16:50", False)):
+                                ("2026-12-28", "22:50", False), ("2026-12-29", "16:50", False)):
             with self.subTest(day=day, hhmm=hhmm):
                 self.assertEqual(self.asks(self.msg(day, hhmm)), want)
+
+    def test_after_a_night_shift_it_waits_until_he_wakes_up(self):
+        for hhmm in ("08:35", "11:48"):  # 6 de las 12 TN hasta el 22/12 ya salían en rojo a las 08:35, sin haber dormido
+            m = self.msg("2026-12-28", hhmm, awake=False)
+            self.assertFalse(self.asks(m))
+            self.assertIn("primero duerme", m["message"])
+            self.assertEqual([a["label"] for a in m["actions"]], ["Panel", "Informe"])
+            self.no_leak(m)
+        self.assertTrue(self.asks(self.msg("2026-12-28", "11:42", awake=True)))
+        self.assertTrue(self.asks(self.msg("2026-12-28", "14:20", awake=False)))  # el reloj no detectó el sueño
+        self.assertIn("Prioriza", self.msg("2026-12-28", "18:10", awake=True)["message"])
 
     def test_once_answered_the_decision_is_back(self):
         sn.record(self.root, "2026-12-29", {k: v for k, v in ANSWER.items() if k != "recuperacion"}, time="08:40", moment=sn.MORNING)

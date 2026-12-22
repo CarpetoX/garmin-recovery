@@ -317,7 +317,9 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 ## V9.64 — El aviso de la mañana pregunta cómo te has levantado
 - Mientras no haya encuesta «al despertar» con la recuperación de 0 a 10, el aviso de la app (ntfy) pasa a ser «¿Cómo te has levantado?», con el botón **Contestar**, que abre el chat de Claude donde espera el formulario (`notify.SURVEY_CHAT_URL`; tocar el aviso también lo abre).
 - **No enseña la decisión** (ni etiqueta, ni RPE máximo, ni el color o la prioridad que la delatan, ni el aviso de descarga). Verla antes influye en la respuesta, y con esa respuesta se comprueba si la app acierta. El chat se la dice al contestar, desde `app/readiness_v3.json`.
-- Cuándo (`survey_due`): antes de las 12:00 con M, MT, TN o libre; tras una TN, entre las 11:00 y las 18:00, cuando el aviso sale porque el reloj ya confirmó el sueño. Nunca si ya ha entrenado hoy. Si sale otro aviso antes de contestar, vuelve a preguntar; una vez contestada (la importa el Sync desde la pestaña `Registros`), el aviso es el de siempre.
+- Cuándo (`survey_state`): antes de las 12:00 con M, MT, TN o libre. Tras una TN, cuando el reloj confirma que ha acabado el sueño principal (`wake_confirmed` de `morning_sleep_status.json`) o, si no lo detecta, desde las 14:00. Comprobado con las 12 TN del 24/10 al 22/12: habría preguntado siempre después de despertarse. Nunca si ya ha entrenado hoy.
+- Tras una TN, el aviso de las 08:35 tampoco enseña la decisión: en 6 de esas 12 ya salía en rojo antes de dormir. Dice «primero duerme».
+- Si sale otro aviso antes de contestar, vuelve a preguntar. Una vez contestada (la importa el Sync desde la pestaña `Registros`), el aviso es el de siempre.
 - El chat: uno solo del proyecto, con un formulario siempre al final (`claude/encuesta-despertar.md` del proyecto). Si algún día se cambia de chat, basta con cambiar `SURVEY_CHAT_URL`. Vacío, el aviso es el de siempre.
 
 ## V9.63 — Se retira la página de registro; todo por el chat y la web

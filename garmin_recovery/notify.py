@@ -92,14 +92,17 @@ def build_message(root: Path, now: datetime | None = None, max_age_min: float = 
     body = label + (f" · RPE máx. {rpe}" if rpe is not None else "")
     title = "Informe nuevo · " + now.strftime("%H:%M")
     try:  # V9.64
-        survey = survey_due(root, result, now)
+        survey = survey_state(root, result, now)
     except Exception as exc:  # noqa: BLE001 — sin saberlo, el aviso de siempre
         from .optional_blocks import failed
         failed("aviso:encuesta_despertar", exc)
-        survey = False
-    if survey:  # ni la etiqueta ni el color ni la prioridad dejan ver la decisión
+        survey = None
+    if survey == "preguntar":  # ni la etiqueta ni el color ni la prioridad dejan ver la decisión
         title, priority, tag = "¿Cómo te has levantado?", 3, "sunrise"
         body = "5 preguntas, antes de entrenar y de mirar la app. Al contestar te digo la decisión de hoy."
+    elif survey == "dormir":
+        priority, tag = 3, "zzz"
+        body = "Sales de una TN: primero duerme. Al despertar te pregunto cómo estás y te digo la decisión de hoy."
     try:
         tip = night_shift_tip(root, result, now)
     except Exception as exc:  # noqa: BLE001 — el consejo es opcional
@@ -144,30 +147,33 @@ def build_message(root: Path, now: datetime | None = None, max_age_min: float = 
     if unclassified:
         body += "\n❓ ¿Cómo cuento " + ", ".join(x["movimiento"] for x in unclassified[:3]) + "? Dímelo en el chat."
     acts = actions(root, now)
-    if survey:
+    if survey == "preguntar":
         acts = [{"action": "view", "label": "Contestar", "url": SURVEY_CHAT_URL, "clear": True}, *acts]
     return {"title": title, "message": body, "priority": priority, "tags": [tag],
-            "click": SURVEY_CHAT_URL if survey else SITE_URL + "informe_completo.html", "actions": acts}
+            "click": SURVEY_CHAT_URL if survey == "preguntar" else SITE_URL + "informe_completo.html", "actions": acts}
 
 
-def survey_due(root: Path, result: dict, now: datetime) -> bool:
-    """V9.64: ¿toca preguntar cómo se ha levantado? Hasta que conteste, por la mañana y si aún no ha entrenado hoy.
+def survey_state(root: Path, result: dict, now: datetime) -> str | None:
+    """V9.64: «preguntar» cómo se ha levantado, «dormir» (sale de una TN y aún no ha dormido) o None: el aviso de siempre.
 
-    Tras una TN duerme por la mañana: se pregunta desde las 11:00, cuando el aviso sale porque el reloj ya confirmó el sueño
-    (desde octubre se ha despertado entre las 11:35 y las 13:47 y no ha entrenado antes de las 16:00)."""
-    if not SURVEY_CHAT_URL:
-        return False
+    Las dos primeras no enseñan la decisión. Cada mañana hasta las 12:00; tras una TN, cuando el reloj confirma que ha
+    acabado el sueño principal (``wake_confirmed``: acertó en las 12 TN del 24/10 al 22/12) o, si no lo detecta, desde las
+    14:00. En cuanto contesta o entrena, el aviso vuelve a ser el de siempre."""
     today = now.date().isoformat()
-    if result.get("date") != today:
-        return False
+    if not SURVEY_CHAT_URL or result.get("date") != today:
+        return None
     from . import sensations, shift_calendar
     if sensations.recovery(sensations.morning_by_date(sensations.load(root)).get(today)) is not None:
-        return False
+        return None
     if any(isinstance(s, dict) and s.get("date") == today and not s.get("removed") for s in result.get("sessions_28d") or []):
-        return False
-    post_tn = shift_calendar.resolve_day(today, shift_calendar.load_calendar(root / "shift_calendar.json"))["post_tn"]
-    return 11 <= now.hour < 18 if post_tn else 5 <= now.hour < 12
-
+        return None
+    if not shift_calendar.resolve_day(today, shift_calendar.load_calendar(root / "shift_calendar.json"))["post_tn"]:
+        return "preguntar" if 5 <= now.hour < 12 else None
+    if not 5 <= now.hour < 18:
+        return None
+    sleep = _read(root / "morning_sleep_status.json")
+    awake = sleep.get("date") == today and sleep.get("wake_confirmed") is True
+    return "preguntar" if awake or now.hour >= 14 else "dormir"
 
 def deload_tip(root: Path, result: dict) -> str | None:
     """V9.29: aviso si se cumplen los criterios de descarga; solo el tipo de señal, nunca cifras fisiológicas."""
