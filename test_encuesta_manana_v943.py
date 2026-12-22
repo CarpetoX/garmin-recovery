@@ -14,16 +14,16 @@ TZ = ZoneInfo("Europe/Madrid")
 class EncuestaManana(unittest.TestCase):
     def test_guardar_e_indice(self):
         with tempfile.TemporaryDirectory() as t:
-            sn.record(t, "2026-12-21", {"sueno": "Bien", "cansancio": "Cansado", "molestias": "Leves"}, time="07:10",
-                      moment=sn.MORNING, zones=["antebrazo izquierdo"])
+            sn.record(t, "2026-12-21", {"sueno": "Bien", "cansancio": "Cansado", "agujetas": "Nada", "molestias": "Leves",
+                                        "recuperacion": "7"}, time="07:10", moment=sn.MORNING, zones=["antebrazo izquierdo"])
             sn.record(t, "2026-12-21", {k: labels[0] for k, _, labels in sn.ITEMS}, time="19:00", moment="después del entreno")
             entries = sn.load(t)
             m = sn.morning_by_date(entries)
             self.assertEqual(list(m), ["2026-12-21"])
-            self.assertAlmostEqual(sn.morning_index(m["2026-12-21"]), (1 + 2 + 1) / 3)
+            self.assertEqual(sn.morning_index(m["2026-12-21"]), 3)  # V9.62: 10 − recuperación percibida
             self.assertEqual(sn.by_date(entries, "2026-12-21")["2026-12-21"]["moment"], "después del entreno")  # la completa manda en el día
-            self.assertEqual(backtest.morning_survey_index(Path(t)), {"2026-12-21": (1 + 2 + 1) / 3})
-        self.assertIsNone(sn.morning_index({"sueno": {"level": 0}}))  # exige las tres
+            self.assertEqual(backtest.morning_survey_index(Path(t)), {"2026-12-21": 3})
+        self.assertIsNone(sn.morning_index({"sueno": {"level": 0}}))  # sin la recuperación de 0 a 10 no cuenta
 
     def test_validacion_misma_manana(self):
         preds, morning = {}, {}

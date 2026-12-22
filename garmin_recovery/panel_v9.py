@@ -405,6 +405,8 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
     sess = _sessions_today(cf, result, today)
     survey = sn.load(root)
     s_by = sn.by_date(survey, today)
+    m_by = sn.morning_by_date(survey)  # V9.62: cómo dices que te levantas (0–10)
+    m_rec = sn.recovery(m_by.get(today))
     an = sn.analysis(survey, today, trend, zone)
     zhist = dsc.zone_history(survey, today)  # V9.7: molestias por zona
     an["observations"] = (an.get("observations") or []) + dsc.observation(zhist)
@@ -531,6 +533,9 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                      f'<span class="wb-v {"ok" if wbv >= 70 else "warn" if wbv >= 50 else "bad"}">{num(an.get("today"))}</span>')
     else:
         feel_head = '<div><h2>¿Cómo te sientes?</h2><p class="muted">Sin encuesta hoy.</p></div>'
+    if m_rec is not None:  # V9.62
+        sens_body = (f'<p class="tk">Al despertar te sentías recuperado a un <b>{m_rec} de 10</b>; la app te daba <b>{num(ra.get("score"))}</b> de 100.</p>'
+                     + sens_body)
     # V9.39: una sola tarjeta de sensaciones (antes, un resumen arriba y la misma tarjeta otra vez en el detalle)
     feel_short = (f'<details class="card feel-x"><summary class="feel">{feel_head}</summary>'
                   f'<p class="sub">lo que tú dices · no cambia la puntuación de recuperación</p>{sens_body}</details>')
@@ -560,7 +565,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                      "hoy y los próximos días según tus turnos · orientativo, por reglas")
     # V9.40: Hoy corto. Lo que antes iba en «Ver todo el detalle» está en su sitio: carga en «Tu semana», molestias en
     # Recuperación, récords en Progreso, próxima sesión exigente en «Tu plan», «Esta noche» en el sueño y las señales en los modelos.
-    try:  # V9.52: sin mini-encuesta al despertar hoy → acceso directo (3 preguntas) para validar los modelos
+    try:  # V9.52: sin mini-encuesta al despertar hoy → acceso directo (5 preguntas) para validar los modelos
         m_done = today in sn.morning_by_date(survey)
     except Exception as exc:  # noqa: BLE001 — opcional
         from .optional_blocks import failed
@@ -568,7 +573,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
         m_done = True
     wake = ('' if m_done else
             '<a class="card wake" href="https://claude.ai/artifact/AELhwPaRWSdethABamy9WJ#manana"><b>¿Cómo te has levantado?</b>'
-            '<span class="muted">3 preguntas · sirven para saber qué modelo acierta contigo</span></a>')
+            '<span class="muted">5 preguntas, antes de entrenar · sirven para saber qué modelo acierta contigo</span></a>')
     tab_hoy = (hero + alerts + wake + week_card + '<div class="grid">' + normal_card + '<div class="col">' + feel_short + "</div></div>" + plan_card)
 
     # =================== RECUPERACIÓN
@@ -714,11 +719,18 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
     mets = [m for m in ((ex.get("training_blocks") or {}).get("metcons") or []) if isinstance(m, dict)][:6]
     met_html = "".join(f'<div class="met"><div class="met-h"><b>{esc(m.get("format") or "Metcon")}</b><span>{ddmm(m.get("date"))}</span>'
                        + (f'<span class="pill {"bad" if m["rpe"] >= 9 else "warn" if m["rpe"] >= 7.5 else "ok"}">RPE {num(m["rpe"], 1)}</span>' if _fnum(m.get("rpe")) is not None else "")
+                       + ({True: '<span class="pill na">Rx</span>', False: '<span class="pill na">Escalado</span>'}.get(m.get("rx"), ""))
                        + f'</div><p class="met-r">{esc(str(m.get("result") or "—"))}</p>'
+                       + (f'<p class="muted">Te frenó: {esc(" y ".join(m["limiters"]))}.</p>' if m.get("limiters") else "")
                        + (f'<p class="muted">{esc(m.get("note") or "")}'
                           + (f' FC media {num(m["hr"]["average"])} · máx. {num(m["hr"]["max"])}.' if isinstance(m.get("hr"), dict) else "") + '</p>'
                           if m.get("not_fully_recorded") else "")
                        + f'{_metcon_compare(m)}</div>' for m in mets)
+    from .training_blocks import limiter_summary  # V9.62: qué frena más, con al menos 5 WOD con el dato
+    lim = limiter_summary(cf)
+    if lim and met_html:
+        met_html = takeaway(f'En {lim["wods"]} WOD con el dato, lo que más te frena: '
+                            + ", ".join(f'<b>{esc(k)}</b> ({v})' for k, v in lim["items"][:3]) + ".") + met_html
     metcons = card("¿Cómo me fueron los WODs?", met_html or '<p class="muted">Sin metcons registrados.</p>',
                    "cada WOD con el más parecido que hayas hecho · orientativo")
     # V9.7: ¿respeto la decisión del día? y qué marca el día siguiente
@@ -860,9 +872,11 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                   (takeaway(f'{num(wt.get("current"), 1)} kg el {ddmm(wt.get("current_date"))}'
                             + (f' · {"+" if (wt.get("delta_first") or 0) > 0 else ""}{num(wt.get("delta_first"), 1)} kg desde el {ddmm(wt.get("first_date"))}' if _fnum(wt.get("delta_first")) is not None else "") + ".")
                    + line_chart(wpts, [("w", "Peso (kg)", "s4")], h=150, w=420)) if len(wpts) >= 2 else '<p class="muted">Sin registros de peso suficientes.</p>')
-    wb28 = [{"date": r["date"], "wb": sn.wellbeing(s_by.get(r["date"])), "rec": r.get("v2_score")} for r in trend]
+    wb28 = [{"date": r["date"], "wb": sn.wellbeing(s_by.get(r["date"])), "rec": r.get("v2_score"),
+             "prs": None if (p0 := sn.recovery(m_by.get(r["date"]))) is None else 10 * p0} for r in trend]
+    prs_line = [("prs", "Al despertar (0–10, ×10)", "s2")] if sum(r["prs"] is not None for r in wb28) >= 2 else []  # V9.62
     wbc = card("¿Coincide lo que siento con lo que mide el reloj?",
-               line_chart(wb28, [("wb", "Bienestar (encuesta)", "s4"), ("rec", "Recuperación oficial", "s1")], h=170, w=420)
+               line_chart(wb28, [("wb", "Bienestar (encuesta)", "s4"), ("rec", "Recuperación oficial", "s1"), *prs_line], h=170, w=420)
                if sum(1 for r in wb28 if r["wb"] is not None) >= 2 else
                '<p class="muted">Aparecerá cuando haya al menos dos días con encuesta completa.</p>', "28 días")
     t_entries = co.load_tests(root)

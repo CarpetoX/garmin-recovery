@@ -123,6 +123,46 @@ def _totals(perf: dict) -> list[str]:
     return out if len(out) >= 2 else []
 
 
+LIMITERS = {"respiracion": "respiración", "agarre": "agarre", "fuerza": "fuerza", "tecnica": "técnica"}
+MIN_LIMITERS = 5  # WOD con el dato antes de decir qué frena más
+
+
+def limiters(d: dict) -> list[str]:
+    """V9.62: qué frenó el WOD (``limiting_factor``: un texto o una lista), con el nombre canónico si es de los habituales."""
+    import unicodedata
+    v = d.get("limiting_factor")
+    out = []
+    for x in v if isinstance(v, list) else [v]:
+        if isinstance(x, str) and x.strip():
+            key = unicodedata.normalize("NFKD", x).encode("ascii", "ignore").decode().lower().strip()
+            out.append(LIMITERS.get(key, x.strip()[:30]))
+    return list(dict.fromkeys(out))
+
+
+def rx_state(d: dict) -> bool | None:
+    """V9.62: True si el WOD fue Rx, False si se escaló, None si no consta."""
+    for src in (d.get("performed"), d.get("scaling"), d):
+        if isinstance(src, dict) and isinstance(src.get("rx"), bool):
+            return src["rx"]
+    return None
+
+
+def limiter_summary(crossfit: dict | None) -> dict | None:
+    """V9.62: qué te frena más en los WOD, cuando hay al menos ``MIN_LIMITERS`` con el dato."""
+    count: dict[str, int] = {}
+    n = 0
+    for a in (crossfit or {}).get("activities") or []:
+        for b in (a.get("manual_blocks") or []) if isinstance(a, dict) else []:
+            d = b.get("detail_json") if isinstance(b, dict) else None
+            got = limiters(d) if isinstance(d, dict) and d.get("type") == "metcon" else []
+            n += bool(got)
+            for x in got:
+                count[x] = count.get(x, 0) + 1
+    if n < MIN_LIMITERS:
+        return None
+    return {"wods": n, "items": sorted(count.items(), key=lambda kv: (-kv[1], kv[0]))}
+
+
 def metcon_card(act: dict, block: dict, curves: dict | None = None, timeline: dict | None = None) -> dict:
     from .segments import declared_seconds, hr_from_timeline, hr_in, mmss, segment, unrecorded_window
     d = block.get("detail_json") or {}
@@ -207,7 +247,7 @@ def metcon_card(act: dict, block: dict, curves: dict | None = None, timeline: di
         "prescription": presc, "result": " · ".join(result) or None, "totals": _totals(perf), "timing": timing,
         "rpe": d.get("rpe") if isinstance(d.get("rpe"), (int, float)) else act.get("rpe_used"),
         "minutes": round(float(minutes), 1) if isinstance(minutes, (int, float)) else None,
-        "rounds": _round_series(d), "note": note, "segment": bool(seg),
+        "rounds": _round_series(d), "note": note, "segment": bool(seg), "rx": rx_state(d), "limiters": limiters(d),
         "hr": hr,
     } | ({"not_fully_recorded": True} if real else {})
 

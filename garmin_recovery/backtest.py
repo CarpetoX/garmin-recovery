@@ -177,13 +177,18 @@ def survey_index(root: Path) -> dict:
     return out
 
 
-def morning_survey_index(root: Path) -> dict:
-    """V9.43: índice de la mini-encuesta al despertar por día (sueño, cansancio y molestias; 0 = lo mejor)."""
+def morning_survey_index(root: Path, sessions: dict | None = None) -> dict:
+    """Cómo dices que te levantas, por día (0 = lo mejor, 10 = lo peor; V9.62: recuperación percibida de 0 a 10).
+
+    V9.62: si ese día ya habías empezado a entrenar cuando contestaste, no cuenta: mezcla la sesión con cómo amaneciste.
+    Con varias en el mismo día vale la última de antes de entrenar."""
     from . import sensations
+    first = first_session_start(sessions) if sessions else {}
     out = {}
-    for d, e in sensations.morning_by_date(sensations.load(root)).items():
-        v = sensations.morning_index(e)
-        if v is not None:
+    for e in sorted(sensations.load(root), key=lambda x: (str(x.get("date")), str(x.get("time") or ""))):
+        d, v = str(e.get("date") or "")[:10], sensations.morning_index(e)
+        if e.get("moment") == sensations.MORNING and d and v is not None \
+                and not (e.get("time") and _after(f"{d}T{e['time']}:00", first.get(d))):
             out[d] = v
     return out
 
@@ -200,7 +205,7 @@ def morning_verdict(models: list[dict]) -> str:
     usable = [m for m in models if m.get("morning_survey") and m["id"] != "decision"]
     n = max((m["morning_survey"]["n"] for m in usable), default=0)
     if n < SURVEY_MIN_DAYS:
-        return f"Encuesta al despertar: acumulando datos ({n}/{SURVEY_MIN_DAYS} mañanas con puntuación y mini-encuesta)."
+        return f"Encuesta al despertar: acumulando datos ({n}/{SURVEY_MIN_DAYS} mañanas con puntuación y tu recuperación de 0 a 10, antes de entrenar)."
     best = min(usable, key=lambda m: m["morning_survey"]["rho"])
     rho, ci = best["morning_survey"]["rho"], best["morning_survey"]["ci90"]
     if ci[1] < 0:
@@ -600,4 +605,4 @@ def update(root: Path, result: dict, slot: str, daily: dict, sessions: dict, cfg
     if write:
         write_predictions(path, rows)
     return evaluate(rows, daily, sessions, result["date"], cfg, categorize, survey_index(Path(root)),
-                    survey_after_share(Path(root)), morning_survey_index(Path(root)))
+                    survey_after_share(Path(root)), morning_survey_index(Path(root), sessions))

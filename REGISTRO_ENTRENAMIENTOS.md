@@ -37,6 +37,8 @@ Hoja de Google «RPE CrossFit - Registro», pestaña **`RPE`**, columnas A–H (
    **Kg de los WOD** (V9.14): la pestaña Rendimiento suma los kg de un WOD solo si el Detalle JSON los declara en una clave que acabe en `volume_kg` (p. ej. `performed.totals.power_clean_volume_kg`, `performed.db_volume_kg`); si hay `"wod_volume_kg"` en la raíz del Detalle JSON, ese es el total del WOD y no se suman los parciales (V9.14.2; 0 = WOD solo con peso corporal o máquinas): repeticiones hechas × carga del implemento (una mancuerna o kettlebell cuenta su peso; dos, las dos; balón de wall ball, su peso). Sin peso corporal ni máquinas.
   **Tests de referencia** (V9.13): si el WOD es uno de los tests (`fran`, `grace`, `helen`, `remo_500`, `cindy`, `jackie`, `karen`, `remo_2000`, `dominadas_max`, `sentadilla_3rm`, `peso_muerto_3rm`, `banca_3rm`), se añade `"benchmark":"<clave>"` al Detalle JSON, con `finish_time_seconds` (por tiempo), `performed.total_reps` (Cindy: rondas × 30 + extra) o `benchmark_load_kg` (por carga), y `"scaled":"<qué cambió>"` si no fue Rx. La app lo compara con la vez anterior y avisa de la prueba aeróbica que toca.
   **Repeticiones en reserva** (V9.12): si el atleta dice cuántas le quedaban en una serie, va en esa serie como `"rir": 3` (o `"rir": "3-4"`, o `"set_rpe": 9`); si solo lo dice de la serie más pesada, vale `"top_set_rir"` en el ejercicio. La app calcula entonces el 1RM con reps + RIR (aproximado si el RIR es mayor de 2; se ignora por encima de 4) y las cargas orientativas. Nunca se deduce del RPE de la sesión.
+  **RPE de la serie más dura** (V9.62): en cada sesión de fuerza u olímpicos, el ejercicio principal lleva `"top_set_rpe"`. Si el atleta no lo dice, pregúntalo una vez («¿RPE de la serie más dura de peso muerto?»); si no contesta, se omite y nunca se copia del RPE de la sesión. Con RPE ≥ 8 en un ejercicio de piernas, bisagra u olímpico con barra, la app avisa de 24–48 h sin piernas pesadas (V9.60).
+  **Rx o escalado y qué frenó** (V9.62): en cada WOD, `"performed":{"rx":true|false}` (si se escaló, qué cambió en `"scaling":{"note":"…"}`) y `"limiting_factor"`: `"respiración"`, `"agarre"`, `"fuerza"` o `"técnica"`, o una lista si fueron dos. Pregúntalo con opciones cuando no lo diga; si no contesta, se omite. La app lo enseña en cada WOD y, con 5 o más, qué frena más; también sirve para estimar WOD parecidos.
   **Sesión sin grabar entera** (V9.9): si el reloj no grabó la sesión completa (p. ej. se le dio a iniciar al acabar el WOD), la fila va con el ID de lo que sí se grabó y en el Detalle JSON `"recording":{"complete":false,"actual_seconds":<duración real en s>}`. El sRPE usa entonces RPE × la duración real y la tarjeta del WOD muestra esos minutos sin FC (la grabada no es la del WOD). Solo para una actividad con una sola fila; una FC estimada va en `hr_estimate` con `"estimated":true`, nunca como medida. Si se sabe qué parte grabó el reloj, añade `"recorded_part":"after"` (se puso en marcha al acabar) o `"before"` (se paró antes de acabar): la app busca la FC del WOD en la FC de todo el día de Garmin (V9.11).
   **Tramos sugeridos** (V8.13): si «Entrenos» muestra «¿Dos partes en una actividad?», es una propuesta por la FC; solo se parte la actividad (filas con `segment`) cuando el atleta lo confirma.
    **Foto de la pizarra**: el atleta la manda en el chat; Claude lee movimientos, formato, time cap y cargas prescritas y solo pregunta lo que no está en la foto (cargas reales, resultado, RPE).
@@ -59,8 +61,8 @@ Hoja de Google «RPE CrossFit - Registro», pestaña **`RPE`**, columnas A–H (
 
 Siempre `"schema_version":1`, `"source":"user_in_chat"`, `"type"` (`strength`, `metcon`, `mixed_strength`, `warmup`, `skill`, `aerobic`), `"garmin_activity_id"`, `"rpe"` y `"recorded_garmin_minutes"` cuando se conozcan.
 
-- **strength:** `exercises:[{name, load_unit, sets:[{reps, load_kg, interval_seconds?}]}]`; series repetidas con `count`. Opcional: `total_sets`, `total_reps`, `bodyweight_kg_morning`, `notes`.
-- **metcon:** `format` (AMRAP, EMOM, For Time, 21-15-9…), `duration_minutes` o `time_cap_*`, `prescribed_round:[{name, reps, load_kg}]`, `performed:{rounds_complete, extra_reps, totals}`; en For Time, `finish_time_seconds`.
+- **strength:** `exercises:[{name, load_unit, sets:[{reps, load_kg, interval_seconds?}]}]`; series repetidas con `count`; `top_set_rpe` en el ejercicio principal (V9.62). Opcional: `total_sets`, `total_reps`, `bodyweight_kg_morning`, `notes`.
+- **metcon:** `format` (AMRAP, EMOM, For Time, 21-15-9…), `duration_minutes` o `time_cap_*`, `prescribed_round:[{name, reps, load_kg}]`, `performed:{rounds_complete, extra_reps, totals, rx}`; en For Time, `finish_time_seconds`. `limiting_factor`: qué frenó (V9.62).
 - **mixed_strength:** `blocks:[{name, rpe, exercises|working_sets}]`.
 - **warmup / skill:** `exercise`, `rpe`, `notes`.
 - **aerobic** (carrera, V8.8): `exercise` («carrera»), `rpe`, `distance_km` dictada y, si se quiere, `recorded_distance_km` y `recorded_garmin_minutes`. Nombre en la columna C: `Carrera - 8 km`. El ritmo, la cadencia, la zancada, el desnivel y los parciales los pone Garmin solo; no se dictan. Si la carrera solo está en Garmin (anterior al 6/10/2026, sin ID de Intervals), su RPE no va en la hoja —una fila sin actividad de Intervals detiene la cadena—: se guarda en `manual_run_overrides.json` por ID de Garmin.
@@ -68,7 +70,7 @@ Siempre `"schema_version":1`, `"source":"user_in_chat"`, `"type"` (`strength`, `
 Ejemplo mínimo (metcon):
 
 ```json
-{"schema_version":1,"source":"user_in_chat","type":"metcon","format":"AMRAP","garmin_activity_id":"i197353076","duration_minutes":12,"rpe":9,"prescribed_round":[{"name":"carrera","distance_m":200},{"name":"kettlebell swing americano","reps":20,"load_kg":24},{"name":"sit-ups","reps":20}],"performed":{"rounds_complete":4,"extra_distance_m":200}}
+{"schema_version":1,"source":"user_in_chat","type":"metcon","format":"AMRAP","garmin_activity_id":"i197353076","duration_minutes":12,"rpe":9,"prescribed_round":[{"name":"carrera","distance_m":200},{"name":"kettlebell swing americano","reps":20,"load_kg":24},{"name":"sit-ups","reps":20}],"performed":{"rounds_complete":4,"extra_distance_m":200,"rx":true},"limiting_factor":"agarre"}
 ```
 
 ## Texto para las instrucciones del Proyecto
@@ -143,6 +145,11 @@ Cada 6–8 semanas, el atleta repite pruebas fijas para medir progreso real. Cua
 Si se hace con otra carga o variante, guárdalo con `scaled` («thrusters 35 kg»): solo se compara con la misma versión. El panel (Progreso) muestra la última marca, el cambio frente a la anterior y avisa cuando toca repetir (≥ 56 días).
 
 
-## Mini-encuesta al despertar (V9.43)
+## Mini-encuesta al despertar (V9.43, cinco preguntas desde V9.62)
 
-Si el usuario cuenta cómo se ha levantado (sueño, cansancio, molestias) antes de entrenar o de ir al turno, guárdalo como encuesta aparte con `moment="al despertar"`: `sensations.record(root, día, {"sueno": …, "cansancio": …, "molestias": …}, time=hora, zones=[…], moment="al despertar")`, con las mismas etiquetas que la encuesta completa. No sustituye a la completa del día. En la página de registro está en la pestaña «Al despertar» (enlace con `#manana`).
+Si el usuario cuenta cómo se ha levantado antes de entrenar o de ir al turno, guárdalo como encuesta aparte con `moment="al despertar"`: `sensations.record(root, día, {"recuperacion": 7, "sueno": …, "cansancio": …, "agujetas": …, "molestias": …}, time=hora, zones=[…], moment="al despertar")`. Cuatro llevan las mismas etiquetas que la encuesta completa; la nueva es **«¿Cómo de recuperado te sientes ahora, de 0 a 10?»** (0 = agotado, sin recuperar; 10 = recuperado del todo, con energía), un número entero.
+
+- Es la respuesta con la que se comprueba si la puntuación de la mañana acierta (15 mañanas para el primer veredicto). Si contesta después de empezar a entrenar ese día, se guarda pero no cuenta para eso.
+- No la deduzcas de otras respuestas ni la preguntes por la tarde como si fuera de la mañana.
+- No sustituye a la encuesta completa: si ese día hay una completa, es la que representa el día, aunque la mini-encuesta se guarde más tarde.
+- En la página de registro está en la pestaña «Al despertar» (enlace con `#manana`).
