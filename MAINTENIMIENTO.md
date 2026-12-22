@@ -318,6 +318,7 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - Fallo: `muscle_recovery` (24–48 h sin piernas pesadas tras un ejercicio a RPE ≥ 8) no había saltado ni una vez desde el 28/10. Leía `rpe` en el ejercicio y la hoja guarda `top_set_rpe`; además esperaba los patrones `olympic` y `lunge`, que la app llama `olympic_lift` y `single_leg`. Sus pruebas usaban los nombres antiguos y no lo detectaban.
 - Ahora el esfuerzo sale de `rpe`, `top_set_rpe`, el RPE de cualquier serie o, si solo consta la reserva, 10 − RIR; nunca del RPE de la sesión. El tren inferior lo decide el catálogo de ejercicios (`weekly_checks.group`: rodilla, bisagra y olímpicos con barra). Con el registro real habría saltado el 14/12 (complex con 105 kg, RPE 9) y el 19/12 (peso muerto 190 kg, RPE 8,5).
 - `test_regla_piernas_v960.py` comprueba la regla contra `crossfit_insights.json`: todo ejercicio con un campo de esfuerzo tiene que leerse. Si la hoja cambia de nombres, la prueba falla.
+- `exercise_catalog` guarda en caché por ruta absoluta: con la relativa, un proceso que cambia de carpeta (las pruebas) podía leer un catálogo vacío.
 
 ## V9.59 — El híbrido pasa a solo informativo
 - Decisión del usuario (20/12). Motivo: frente al esfuerzo relativo es el peor de los cuatro (ρ +0,02, p Holm 1,0); con la regla anterior bajó la zona 24 de 64 días; desde V9.22 solo podía bajarla con la VFC de 7 días bajo el rango o la FC en reposo alta, señales que ya entran en el v2 y el v3.
