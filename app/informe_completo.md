@@ -1,6 +1,6 @@
 # Garmin Recovery · Informe de tarde
 
-Martes, 22 de diciembre de 2026 · 18:45 · `GR-2026-12-22-1845-4893dd`
+Martes, 22 de diciembre de 2026 · 18:50 · `GR-2026-12-22-1850-bd47c8`
 
 ```cards
 Decisión|Prioriza recuperar|RPE máx. 6|red
@@ -34,7 +34,7 @@ Carga 7 días|12 sesiones|sRPE 1572|unavailable
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (18:44), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (18:49), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
@@ -402,17 +402,19 @@ _Barras: ▁ valor más bajo, █ más alto de las últimas 4 semanas; «·» si
 
 ### Plan orientativo de 7 días
 
-| Día | Turno | Sesión sugerida | Motivo |
-|---|---|---|---|
-| mar 22/12 | tras TN | 🟢 Suave / movilidad | ya has entrenado hoy |
-| mié 23/12 | libre | 🟡 Moderada | día libre; sesión moderada para respetar el espaciado |
-| jue 24/12 | libre | 🔥 Exigente | día libre con margen para una sesión exigente |
-| vie 25/12 | M | 🟡 Moderada | turno de mañana (08–15): si entrenas, por la tarde y moderado |
-| sáb 26/12 | MT | 🛌 Descanso | turno MT: día de descanso |
-| dom 27/12 | TN | 🟡 Moderada | TN por la tarde: si entrenas, por la mañana y moderado |
-| lun 28/12 | tras TN | 🛌 Descanso | día posterior a una TN: prioriza dormir |
+| Día | Turno | Recuperación prevista | Sesión sugerida | Motivo |
+|---|---|---|---|---|
+| mar 22/12 | tras TN | — | 🟢 Suave / movilidad | ya has entrenado hoy |
+| mié 23/12 | libre | 74 (44–91) | 🟡 Moderada | día libre; sesión moderada para respetar el espaciado |
+| jue 24/12 | libre | 65 (35–81), irregular | 🔥 Exigente | día libre con margen para una sesión exigente · ese día tu recuperación suele ser irregular: decide por la mañana |
+| vie 25/12 | M | 74 (43–90) | 🟡 Moderada | turno de mañana (08–15): si entrenas, por la tarde y moderado |
+| sáb 26/12 | MT | 74 (43–90) | 🛌 Descanso | turno MT: día de descanso |
+| dom 27/12 | TN | 78 (48–94) | 🟡 Moderada | TN por la tarde: si entrenas, por la mañana y moderado |
+| lun 28/12 | tras TN | 47 (16–63), flojo probable | 🛌 Descanso | día posterior a una TN: prioriza dormir |
 
 Plan orientativo por reglas (máx. 3 sesiones con RPE ≥ 8 por semana, separadas ≥ 48 h, solo en días libres). Los días libres en los que tu recuperación media tras la TN es baja quedan en moderado. Se recalcula en cada informe y la decisión del día manda sobre él.
+
+La previsión falla 12,9 puntos de media; tu media fallaría 17,8 y «mañana como hoy», 19,9 (45 días comprobados). El rango acertó el 84 % de las veces. La víspera avisó de 6 días flojos y acertó 4; se le escaparon 4. Orientativa: sale de tus turnos y de cómo has recuperado antes; no cambia la decisión de cada día.
 
 ### Reglas para los próximos 7 días
 
@@ -430,4 +432,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🔴 P
 
 ---
 
-Traza: informe de tarde · ciclo 2026-12-22-1645 · generado 22/12/2026 18:45 Europe/Madrid · certificado READY · sync_run_id 51100772131.
+Traza: informe de tarde · ciclo 2026-12-22-1645 · generado 22/12/2026 18:50 Europe/Madrid · certificado READY · sync_run_id 51100772131.
