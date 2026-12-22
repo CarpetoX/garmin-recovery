@@ -240,6 +240,11 @@ def _live_extras(root: Path, result: dict) -> dict:
         out["wod_estimate"] = wod_estimate.scoreboard(root)
     except Exception as exc:  # noqa: BLE001 — opcional
         optional_blocks.failed("web:estimacion_wod", exc)
+    try:  # V9.67: cada bloque de halterofilia frente a lo que se habría estimado con las sesiones anteriores
+        from . import lift_estimate
+        out["lift_estimate"] = lift_estimate.scoreboard(root)
+    except Exception as exc:  # noqa: BLE001 — opcional
+        optional_blocks.failed("web:estimacion_halterofilia", exc)
     return out
 
 
