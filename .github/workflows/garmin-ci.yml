@@ -48,6 +48,23 @@ jobs:
           python -m pip install --disable-pip-version-check 'ruff==0.16.8'
           ruff check .
 
+      - name: Ensayo del aviso (rama temporal)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from datetime import datetime
+          from garmin_recovery import notify as n
+          u = n.SURVEY_CHAT_URL
+          m = {"title": "¿Cómo te has levantado?", "message": "Ensayo. 5 preguntas, antes de entrenar y de mirar la app. Al contestar te digo la decisión de hoy.",
+               "priority": 3, "tags": ["sunrise"], "click": u,
+               "actions": [{"action": "view", "label": "Contestar", "url": u, "clear": True}, *n.actions(Path("."), datetime(2026, 12, 23, 8, 35))]}
+          print("http", n.send(m, os.environ["NTFY_TOPIC"].strip()))
+          PY
+
       - name: Validate workflow YAML, triggers and pipeline topology
         run: |
           python - <<'PY'
