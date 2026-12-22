@@ -1,6 +1,6 @@
-# Informe matutino · 22/12/2026
+# Informe de seguimiento · 22/12/2026
 
-`GR-2026-12-22-1148-a7f05d` · cita este identificador al reenviar el informe.
+`GR-2026-12-22-1253-1e7fbe` · cita este identificador al reenviar el informe.
 
 > ⚠️ Certificado con avisos: mediciones no recientes: heart_rate_live, body_battery_live.
 
@@ -36,7 +36,7 @@ _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conser
 
 ## Cómo ajustar tu sesión de hoy
 
-<details open><summary>Reglas por tipo de sesión</summary>
+<details><summary>Reglas por tipo de sesión</summary>
 
 Aplica la regla del tipo de sesión que decidas hacer (sobre tu prescripción habitual):
 
@@ -55,36 +55,30 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-22-1043-0ace16 (22/12 10:43):
+Frente al informe GR-2026-12-22-1148-a7f05d (22/12 11:48):
 - Sin cambios en los datos.
 
-## Qué ha cambiado respecto a tu línea base
+## Actividad de hoy
 
-- **HRV:** 79 ms esta noche (+49 % vs. base 53 ms); media de 7 días 56,8 ms, dentro de tu rango normal (48–59 ms).
-- **FC:** reposo 53 lpm (-2 vs. mediana 55); nocturna 55,2 lpm (-6,6).
-- **Sueño:** 1,20 h, puntuación 30; deuda 6,9 h en 3 noches frente a 7,5 h de necesidad.
-- **Estrés Garmin ayer:** 35 de media (tu mediana 33).
+_Sin sesiones registradas._
 
-**Señales coincidentes:** 2 de 5 señales en contra (Sueño, Carga de entrenamiento); a favor: Variabilidad cardiaca (HRV), FC en reposo y nocturna. Sin datos: Sensaciones (Intervals).
+**¿Encaja con la decisión?** Sin sesiones registradas todavía hoy.
 
-## Incertidumbre
+**Carga 7 días:** 145 en 10 sesiones (-29 % vs. semana previa) · sRPE 1.254 · monotonía 0,98.
 
-- Confianza de los datos: **baja** (sueño de hoy sin confirmar)
-- Confianza de la recomendación: **baja** (sin evaluación completa hoy)
-- El híbrido (Garmin + local) marca rojo; es solo informativo y no cambia la zona.
+## Gráficas
 
-## Plan del día
+![RPE frente al máximo del día](charts/rpe.svg)
 
-- Faltan datos de hoy: no se autoriza intensidad alta. Reevaluar tras sincronizar el sueño. RPE ≤ 6, volumen según sensaciones.
-- Post-turno de noche: prioriza dormir; cualquier sesión, suave.
+![Carga](charts/load.svg)
 
-## Tendencias
+![Sesiones](charts/sessions.svg)
 
-![Disponibilidad](charts/readiness.svg)
+_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 4, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
 
 ## Recuperación: tendencias de 28 días
 
-<details open><summary>HRV, FC y sueño</summary>
+<details><summary>HRV, FC y sueño</summary>
 
 ![HRV](charts/hrv.svg)
 
@@ -124,16 +118,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-22-1148-a7f05d`
+- **Identificador del informe:** `GR-2026-12-22-1253-1e7fbe`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-22-0830 · datos sincronizados a las 11:47 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 4,2 h ✓ · última HRV hace 4,3 h ✓ · última FC hace 3,6 h ! · último Body Battery hace 4,3 h !
+- **Ciclo:** 2026-12-22-0830 · datos sincronizados a las 12:52 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 5,3 h ✓ · última HRV hace 5,4 h ✓ · última FC hace 4,7 h ! · último Body Battery hace 5,4 h !
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 19/19 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-22 11:48 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-22 12:53 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
