@@ -314,13 +314,21 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.64 — El aviso de la mañana pregunta cómo te has levantado
+- Mientras no haya encuesta «al despertar» con la recuperación de 0 a 10, el aviso de la app (ntfy) pasa a ser «¿Cómo te has levantado?», con el botón **Contestar**, que abre el chat de Claude donde espera el formulario (`notify.SURVEY_CHAT_URL`; tocar el aviso también lo abre).
+- **No enseña la decisión** (ni etiqueta, ni RPE máximo, ni el color o la prioridad que la delatan, ni el aviso de descarga). Verla antes influye en la respuesta, y con esa respuesta se comprueba si la app acierta. El chat se la dice al contestar, desde `app/readiness_v3.json`.
+- Cuándo (`survey_state`): antes de las 12:00 con M, MT, TN o libre. Tras una TN, cuando el reloj confirma que ha acabado el sueño principal (`wake_confirmed` de `morning_sleep_status.json`) o, si no lo detecta, desde las 14:00. Comprobado con las 12 TN del 24/10 al 22/12: habría preguntado siempre después de despertarse. Nunca si ya ha entrenado hoy.
+- Tras una TN, el aviso de las 08:35 tampoco enseña la decisión: en 6 de esas 12 ya salía en rojo antes de dormir. Dice «primero duerme».
+- Si sale otro aviso antes de contestar, vuelve a preguntar. Una vez contestada (la importa el Sync desde la pestaña `Registros`), el aviso es el de siempre.
+- El chat: uno solo del proyecto, con un formulario siempre al final (`claude/encuesta-despertar.md` del proyecto). Si algún día se cambia de chat, basta con cambiar `SURVEY_CHAT_URL`. Vacío, el aviso es el de siempre.
+
 ## V9.63 — Se retira la página de registro; todo por el chat y la web
 - Decisión del atleta (22/12): la página de Claude repetía la web y el chat. En tres días la usó para 6 encuestas y 1 descanso; los entrenos, el peso, el sueño y los tests siempre por el chat. Se retira entera: `pagina_registro/`, `apps_script/HojaApp.gs`, su revisión en la CI y todos los enlaces (web, avisos del móvil e instrucciones del informe). Lo registrado se conserva.
-- **Encuesta al despertar por el chat:** tres tareas programadas de Claude («Encuesta al despertar»), con notificación y una sola al día, a la hora del turno: M o MT, 07:38; TN o libre, 08:38; tras una TN, 13:38 (según las horas reales de despertar desde octubre). Al añadir un mes a `shift_calendar.json` hay que ajustar sus días desde un chat. Instrucciones: `claude/encuesta-despertar.md`, en el proyecto de Claude; no van en el mensaje de la tarea porque se ve entero al abrir el chat.
+- **Encuesta al despertar:** pasa al chat (ver V9.64). El primer intento, con tareas programadas de Claude, se descartó el mismo día: sus chats solo admiten texto y su notificación no llegaba al móvil.
 - Se conserva `registros_hoja.py` (pestaña `Registros` → JSON, secreto `REGISTROS_CSV_URL`): es por donde entra lo que registra un chat que no tiene el repositorio, como el de la encuesta. Las entradas nuevas llevan `source: "chat (pestaña Registros)"`. El formato de cada tipo está en `REGISTRO_ENTRENAMIENTOS.md` y una prueba importa esos ejemplos.
 - Se conserva `app/panel_claude.json`: lo lee Claude para redactar el informe.
 - La web gana en Entrenos la tarjeta **«¿Equilibro tirón y empuje?»** (repeticiones por patrón a 7 y 28 días, fuerza y WOD) con la carga de agarre de las últimas semanas; hasta ahora solo estaban en la página y en el informe.
-- Aviso del móvil: dos botones, Panel e Informe. La línea de la mañana que recordaba la encuesta desaparece, porque ya llega con su propia notificación.
+- Aviso del móvil: dos botones, Panel e Informe.
 - Paso manual opcional: en Apps Script, borrar el activador `actualizarHojaApp` y el archivo `HojaApp.gs`; después sobran las pestañas `Actividades`, `Hoy` y `Panel` de la hoja (nunca `Registros` ni `RPE`).
 
 ## V9.62 — Cinco preguntas al despertar y mejor registro
