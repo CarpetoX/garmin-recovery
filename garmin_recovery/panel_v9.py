@@ -256,6 +256,38 @@ def wod_estimate_details(s: dict | None) -> str:
             'Para estimar uno nuevo, manda la foto de la pizarra al chat.</p></details>')
 
 
+def lift_estimate_card(s: dict | None) -> str:
+    """V9.67: marcador de aciertos de la estimación de cargas de halterofilia."""
+    from .lift_estimate import label, n_blocks
+    s = s if isinstance(s, dict) else {}
+    if not s.get("text"):
+        return ""
+    title, sub = "¿Acierta la estimación de halterofilia?", "carga de la última serie de cada bloque, a tu esfuerzo habitual"
+    if not s.get("n"):
+        return card(title, f'<p class="muted">{esc(s["text"])}</p>', sub)
+
+    def pct(v):
+        return "=" if not v else f'{"+" if v > 0 else "−"}{abs(v)}&nbsp;%'
+    rows = "".join(
+        f'<tr><th>{esc(label(r["key"]))} <span style="white-space:nowrap">{esc(r["scheme"])}</span>'
+        f'<br><small>{r["date"][8:]}/{r["date"][5:7]}{"" if r["seen"] else " · primera vez"}</small></th>'
+        f'<td>{num(r["estimate"], 1)}<br><small>{r["low"]}–{r["high"]}</small></td><td>{esc(r["result"])}</td>'
+        f'<td{"" if r["hit"] else " class=bad"}>{pct(r["diff_pct"])}</td></tr>' for r in s["rows"][:8])
+    c, again, new = s["clean"], s["repeat"], s["new"]
+    clean = f'{n_blocks(c["n"])}, {c["mae_pct"]} % de error y {c["inside"]} dentro del rango' if c["n"] else "aún sin sesiones"
+    return card(title, takeaway(f'Falla un <b>{num(s["mae_pct"])} %</b> de media (unos {num(s["mae_kg"])} kg) en {n_blocks(s["n"])}; '
+                                f'<b>{s["inside"]}</b> quedaron dentro del rango.', "ok")
+                + '<details class="det"><summary>Ver los últimos bloques</summary>'
+                f'<table class="tbl"><tr><th>Bloque</th><th>Estimado</th><th>Hiciste</th><th>Dif.</th></tr>{rows}</table>'
+                '<p class="muted">Kilos de la última serie, con su rango. Dif.: cuánto más (+) o menos (−) de lo estimado; en rojo, fuera del rango. '
+                f'Cada bloque se estima solo con las sesiones anteriores. Sabiendo el RPE fallaría un {num(s["known_mae_pct"])} %'
+                + (f'; repitiendo la carga de la última vez, un {num(again["last_mae_pct"])} %' if again["n"] else "")
+                + (f'. La primera vez que haces un movimiento o un complex falla más: un {num(new["mae_pct"])} %, y no cuenta en la media' if new["n"] else "")
+                + '. No predice tu máximo.</p>'
+                f'<p class="muted">El método se fijó el 22/12 conociendo ya esas sesiones. Prueba limpia, desde el {ddmm(s["clean_from"])}: {clean}. '
+                'Para estimar una nueva, manda la foto de la pizarra al chat.</p></details>', sub)
+
+
 def _spark(points: list[tuple[str, float]], w: int = 160, h: int = 40) -> str:
     pts = [(d, v) for d, v in points if _iso(d) and _fnum(v) is not None]
     if len(pts) < 2:
@@ -820,7 +852,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
     if "Carreras</h2>" in runs:  # V9.40: el detalle de cada carrera, plegado dentro de la tarjeta de carrera
         runs = runs.replace('</section><section class="card old"><h2>Carreras</h2>', '<details class="det"><summary>Detalle de cada carrera</summary>', 1)
         runs = runs[:-len("</section>")] + "</details></section>"
-    tab_ent = train_load + (heavy_card if hv else "") + adh_card + '<div class="grid">' + sessions + metcons + "</div>" + balance_card(ex.get("weekly_checks")) + runs
+    tab_ent = train_load + (heavy_card if hv else "") + adh_card + '<div class="grid">' + sessions + metcons + "</div>" + lift_estimate_card(ex.get("lift_estimate")) + balance_card(ex.get("weekly_checks")) + runs
 
     # =================== PROGRESO
     # V8.19: récords con cargas reales (no estimadas) por repeticiones
