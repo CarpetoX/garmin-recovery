@@ -1,6 +1,6 @@
 # Garmin Recovery · Cierre nocturno
 
-Martes, 22 de diciembre de 2026 · 22:50 · `GR-2026-12-22-2250-07e541`
+Martes, 22 de diciembre de 2026 · 23:13 · `GR-2026-12-22-2313-ef82f7`
 
 ```cards
 Decisión|Entrenar con control|RPE máx. 7|yellow
@@ -34,7 +34,7 @@ Carga 7 días|12 sesiones|sRPE 1572|unavailable
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-La calidad describe los datos disponibles, no el software. No se han incorporado mediciones posteriores al ciclo.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (23:12), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
@@ -154,7 +154,7 @@ Cobertura histórica fusionada (días con dato de 28):
 ### Estrés y Body Battery
 
 - Estrés medio: 32, máximo 96.
-- Body Battery: último valor 23/100, medido a las 19:18 (hace 3 h 33 min: no es una medición nueva).
+- Body Battery: último valor 23/100, medido a las 19:18 (hace 3 h 55 min: no es una medición nueva).
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 29,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -347,7 +347,6 @@ Turno: hoy libre tras la noche, mañana libre.
 
 1. **Entrenar con control** — Mantén técnica y fuerza submáxima; reduce volumen un 20–30 % y evita series al fallo y WOD máximos.
 2. Prioriza el próximo sueño y comprueba al despertar si HRV, FC en reposo y puntuación de sueño se acercan a tus referencias.
-3. Registra sensaciones y fatiga percibida en Intervals: ayudan a contextualizar la recuperación tras varios entrenamientos exigentes.
 
 ## 8. Análisis de mejora física y recuperación
 
@@ -432,4 +431,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟡 E
 
 ---
 
-Traza: cierre nocturno · ciclo 2026-12-22-2245 · generado 22/12/2026 22:50 Europe/Madrid · certificado READY · sync_run_id 51178689822.
+Traza: cierre nocturno · ciclo 2026-12-22-2245 · generado 22/12/2026 23:13 Europe/Madrid · certificado READY · sync_run_id 51178689822.
