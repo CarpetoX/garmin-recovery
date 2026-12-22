@@ -314,6 +314,12 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.65 — Dormir poco resta una sola vez
+- Decisión del atleta (22/12): adelantar esta corrección, sin esperar a la revisión del rojo de final de enero.
+- En la puntuación oficial (`reliability.recovery_assessment`), dormir menos de 6 h restaba por las horas (−25 con < 5 h, −15 con < 6 h) y otra vez por la puntuación de sueño de Garmin (−12 con < 60, −6 con < 75), que ya cuenta la duración. Ahora, con menos de 6 h restan solo las horas. Con 6 h o más no cambia nada: una puntuación baja indica mala calidad, no pocas horas.
+- Efecto en los 63 días con puntuación (20/10 a 22/12): 13 días suben 6 o 12 puntos y 2 de 12 rojos pasan a ámbar, el 13/11 y el 22/12, los dos tras una TN y con la VFC normal. Los otros 10 rojos siguen: tenían la VFC al menos un 20 % por debajo. Ningún día pasa a verde.
+- Lo ya guardado no se rehace: `history/model_predictions.csv` conserva lo que dijo la app cada mañana.
+
 ## V9.64 — El aviso de la mañana pregunta cómo te has levantado
 - Mientras no haya encuesta «al despertar» con la recuperación de 0 a 10, el aviso de la app (ntfy) pasa a ser «¿Cómo te has levantado?», con el botón **Contestar**, que abre el chat de Claude donde espera el formulario (`notify.SURVEY_CHAT_URL`; tocar el aviso también lo abre).
 - **No enseña la decisión** (ni etiqueta, ni RPE máximo, ni el color o la prioridad que la delatan, ni el aviso de descarga). Verla antes influye en la respuesta, y con esa respuesta se comprueba si la app acierta. El chat se la dice al contestar, desde `app/readiness_v3.json`.

@@ -68,7 +68,7 @@ def model_registry(readiness_v3: dict, legacy: dict, daily_summary: dict, garmin
          "version": legacy.get("methodology_version"), "role": "oficial", "used_in_decision": True,
          "score": legacy.get("score"), "zone": _zone(legacy.get("status"), legacy.get("state")),
          "state": legacy.get("state"), "confidence": legacy.get("confidence"),
-         "rule": "85 menos penalizaciones por HRV, FC reposo, sueño y FC nocturna; salvaguardas de frescura."},
+         "rule": "85 menos penalizaciones por HRV, FC reposo, sueño (con < 6 h, solo las horas) y FC nocturna; salvaguardas de frescura."},
         {"id": "readiness_hybrid", "label": "Híbrido Garmin + local",
          "version": "V2.2", "role": "informativo", "used_in_decision": False,  # V9.59: decisión del usuario
          "score": hybrid.get("score"), "zone": _zone(hybrid.get("status")),
