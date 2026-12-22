@@ -112,10 +112,23 @@ def plan(today: str, shifts: dict, sessions: list, zone: str | None, rpe_max, le
 KIND_ES = {"hard": "🔥 Exigente", "moderate": "🟡 Moderada", "light": "🟢 Suave / movilidad", "rest": "🛌 Descanso"}
 
 
+FORECAST_ES = {"flojo": "flojo probable", "irregular": "irregular", "normal": ""}
+
+
+def forecast_text(f: dict | None) -> str:
+    """V9.61: «47 (16–63), flojo probable»; vacío sin previsión."""
+    if not f:
+        return "—"
+    return f"{f['score']} ({f['low']}–{f['high']})" + (f", {FORECAST_ES[f['label']]}" if FORECAST_ES.get(f["label"]) else "")
+
+
 def to_markdown(rows: list[dict]) -> str:
-    lines = ["| Día | Turno | Sesión sugerida | Motivo |", "|---|---|---|---|"]
+    fc = any(r.get("forecast") for r in rows)  # V9.61: columna solo si hay previsión
+    lines = ["| Día | Turno |" + (" Recuperación prevista |" if fc else "") + " Sesión sugerida | Motivo |",
+             "|---|---|" + ("---|" if fc else "") + "---|---|"]
     for r in rows:
-        lines.append(f"| {r['dow']} {r['date'][8:]}/{r['date'][5:7]} | {SHIFT_ES.get(r['shift'], r['shift'])} | {KIND_ES[r['kind']]} | {r['why']} |")
+        lines.append(f"| {r['dow']} {r['date'][8:]}/{r['date'][5:7]} | {SHIFT_ES.get(r['shift'], r['shift'])} |"
+                     + (f" {forecast_text(r.get('forecast'))} |" if fc else "") + f" {KIND_ES[r['kind']]} | {r['why']} |")
     return "\n".join(lines) + ("\n\nPlan orientativo por reglas (máx. 3 sesiones con RPE ≥ 8 por semana, separadas ≥ 48 h, solo en días libres). "
                               "Los días libres en los que tu recuperación media tras la TN es baja quedan en moderado. "
                               "Se recalcula en cada informe y la decisión del día manda sobre él.")

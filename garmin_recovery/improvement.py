@@ -323,10 +323,43 @@ def _plan(root, result, today, sessions):
                 profile = week_plan.cycle_profile(list(csv.DictReader(fh)), raw)
         except (OSError, ValueError, KeyError, TypeError):
             profile = None
-        return week_plan.plan(today, shifts, sessions, dec.get("zone"), (dec.get("guidance") or {}).get("rpe_max"), legs,
-                              profile, raw)
+        return _with_forecast(week_plan.plan(today, shifts, sessions, dec.get("zone"), (dec.get("guidance") or {}).get("rpe_max"),
+                                             legs, profile, raw), root, today)
     except (OSError, ValueError, KeyError):
         return []
+
+
+def _with_forecast(plan: list[dict], root, today: str) -> list[dict]:
+    """V9.61: añade a cada día su recuperación prevista. Se añade después de decidir el plan: no cambia el tipo de sesión.
+
+    Si el plan propone una sesión exigente en un día que suele salir flojo o irregular, solo lo recuerda en el motivo."""
+    try:
+        from . import recovery_forecast
+        days = {d["date"]: d for d in recovery_forecast.build(root, today)["days"]}
+    except Exception as exc:  # noqa: BLE001 — opcional: sin previsión, el plan es el mismo
+        from .optional_blocks import failed
+        failed("mejora:prevision", exc)
+        return plan
+    out = []
+    for r in plan:
+        f = days.get(r.get("date"))
+        if f:
+            r = dict(r, forecast=f)
+            if r.get("kind") == "hard" and f["label"] != "normal":
+                r["why"] = f"{r['why']} · ese día tu recuperación suele ser irregular: decide por la mañana"
+        out.append(r)
+    return out
+
+
+def _forecast_text(root, today: str) -> str | None:
+    """V9.61: cuánto acierta la previsión, en una o dos frases."""
+    try:
+        from . import recovery_forecast
+        return recovery_forecast.build(root, today)["text"]
+    except Exception as exc:  # noqa: BLE001 — opcional
+        from .optional_blocks import failed
+        failed("mejora:prevision_texto", exc)
+        return None
 
 
 def analyze(root, result: dict, crossfit: dict | None = None) -> dict:
@@ -350,7 +383,7 @@ def analyze(root, result: dict, crossfit: dict | None = None) -> dict:
     guidance = ((result.get("decision") or {}).get("guidance") or {})
     return {"findings": findings, "priorities": priorities, "good": good, "weekly": _weekly(sessions, today),
             "compare": weekly_compare.compare(trend, sessions, today, coverage),
-            "plan": _plan(root, result, today, sessions),
+            "plan": _plan(root, result, today, sessions), "forecast_text": _forecast_text(root, today),
             "rpe_max": guidance.get("rpe_max"), "label": guidance.get("label"),
             "coverage_pct": coverage}
 
@@ -390,6 +423,8 @@ def to_markdown(a: dict) -> str:
     if a.get("plan"):
         L.append("\n### Plan orientativo de 7 días\n")
         L.append(week_plan.to_markdown(a["plan"]))
+        if a.get("forecast_text"):
+            L.append(f"\n{a['forecast_text']} Orientativa: sale de tus turnos y de cómo has recuperado antes; no cambia la decisión de cada día.")
     rpe = a.get("rpe_max")
     L.append("\n### Reglas para los próximos 7 días\n")
     L.append(f"1. **Hoy:** respeta la decisión del día ({a.get('label') or '—'}, RPE máx. {_f(rpe)}).")

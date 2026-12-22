@@ -225,6 +225,11 @@ def _live_extras(root: Path, result: dict) -> dict:
         out["plan"] = improvement._plan(root, result, today, sessions)
     except Exception as exc:  # noqa: BLE001
         optional_blocks.failed("web:week_plan", exc)
+    try:  # V9.61: previsión de recuperación a 7 días y cuánto acierta
+        from . import recovery_forecast
+        out["forecast"] = recovery_forecast.build(root, today)
+    except Exception as exc:  # noqa: BLE001 — opcional
+        optional_blocks.failed("web:prevision", exc)
     return out
 
 

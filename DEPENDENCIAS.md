@@ -2,7 +2,7 @@
 
 Generado por `python -m garmin_recovery.deps_map` (V9.48). No lo edites a mano: regenéralo al añadir o quitar módulos.
 
-136 módulos · 45 lanzados directamente por los workflows · 0 sin uso en la cadena.
+137 módulos · 45 lanzados directamente por los workflows · 0 sin uso en la cadena.
 
 ## Módulos de los que más dependen otros
 
@@ -11,8 +11,8 @@ Un cambio en estos afecta a más partes: pruébalos con más cuidado.
 | Módulo | Lo usan |
 |---|---|
 | `optional_blocks` | 10: advanced_context, fullreport, improvement, informe_noche, ledger_archive, longitudinal, notify, panel_v9, report, site |
+| `shift_calendar` | 10: advanced, advanced_context, advanced_quality, crossfit, fullreport, improvement, longitudinal, panel_v9, recovery_context, recovery_forecast |
 | `sensations` | 9: backtest, discomfort, improvement, notify, panel_claude, panel_v9, registros_hoja, visual_report, weekly_checks |
-| `shift_calendar` | 9: advanced, advanced_context, advanced_quality, crossfit, fullreport, improvement, longitudinal, panel_v9, recovery_context |
 | `advanced_core` | 8: advanced, advanced_baselines, advanced_context, advanced_hrr, advanced_load, advanced_models, advanced_quality, advanced_recovery |
 | `config` | 7: fullreport, improvement, notify, pipeline, site, webreport, weekly_compare |
 | `sleep_stages` | 6: fullreport, garmin_sleep_history, panel_v9, pipeline, report, visual_report |
@@ -75,6 +75,7 @@ Solo los usan las pruebas; candidatos a retirar con su prueba.
 | `quality` | — | sources, stats |
 | `readiness` | — | stats |
 | `recovery_context` | — | shift_calendar |
+| `recovery_forecast` | — | shift_calendar |
 | `recovery_v23` | — | — |
 | `recovery_v231` | — | recovery_v23 |
 | `signals` | — | — |
@@ -96,7 +97,7 @@ Solo los usan las pruebas; candidatos a retirar con su prueba.
 | `exercise_catalog` | — | — |
 | `heavy_streak` | — | exercise_catalog, muscle_load |
 | `hr_curves` | — | — |
-| `improvement` | — | config, muscle_recovery, optional_blocks, sensations, shift_calendar, sleep_need, week_plan, weekly_checks, weekly_compare |
+| `improvement` | — | config, muscle_recovery, optional_blocks, recovery_forecast, sensations, shift_calendar, sleep_need, week_plan, weekly_checks, weekly_compare |
 | `longitudinal` | — | athlete_progress, coaching, optional_blocks, shift_calendar |
 | `muscle_load` | — | exercise_catalog |
 | `performance_enhancements` | crossfit-insights.yml | — |
@@ -181,8 +182,8 @@ Solo los usan las pruebas; candidatos a retirar con su prueba.
 | `panel_claude` | crossfit-insights.yml | coaching, improvement, longitudinal, pr_records, progression, sensations, weekly_checks |
 | `panel_v9` | — | brief, coaching, discomfort, heavy_streak, legacy_cards, longitudinal, longterm_history, optional_blocks, pr_records, sensations, shift_calendar, sleep_stages, visual_report |
 | `performance_report` | — | — |
-| `report` | — | fullreport, optional_blocks, planned, readiness, session_effort, session_kind, sleep_stages, weekly |
-| `site` | — | ai_analysis, athlete_progress, config, garmin_insights, improvement, informe_noche, mdhtml, notify, optional_blocks, panel_v9, progression, recovery_context, rendimiento, running, signals, sleep_need, split_detect, training_blocks, visual_report, webreport, weekly, weight, why_changed |
+| `report` | — | fullreport, optional_blocks, planned, readiness, recovery_forecast, session_effort, session_kind, sleep_stages, week_plan, weekly |
+| `site` | — | ai_analysis, athlete_progress, config, garmin_insights, improvement, informe_noche, mdhtml, notify, optional_blocks, panel_v9, progression, recovery_context, recovery_forecast, rendimiento, running, signals, sleep_need, split_detect, training_blocks, visual_report, webreport, weekly, weight, why_changed |
 | `visual_report` | — | sensations, sleep_stages |
 | `webreport` | — | config, mdhtml |
 | `weekly` | — | readiness |

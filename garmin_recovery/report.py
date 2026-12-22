@@ -900,7 +900,11 @@ def build_report(result: dict, crossfit: dict | None = None, previous: dict | No
             md += [f"- Mañana turno **{shift_tomorrow}**" + (": si entrenas, antes del turno, corto y sin máximos." if shift_tomorrow == "TN" else ".")]
         for t in (result.get("planned") or {}).get("tomorrow") or []:
             md += [f"- Planificado para mañana {t.get('time') or ''}: **{t['planned']}** ({t['type']}). Se ajustará con el sueño y la HRV de esta noche."]
-        md += ["- La decisión de mañana dependerá del sueño y la HRV de esta noche; no se anticipa.", ""]
+        fc = ((crossfit or {}).get("_forecast") or {}).get(tomorrow)  # V9.61
+        if fc:
+            from .week_plan import forecast_text
+            md += [f"- Recuperación prevista mañana ({fc['position_label']}): **{forecast_text(fc)}**. Sale de tus turnos; es orientativa."]
+        md += ["- La decisión de mañana la marcarán el sueño y la HRV de esta noche.", ""]
         md += ["## Gráficas", "", "![RPE frente al máximo del día](charts/rpe.svg)", "", RPE_NOTE, "",
                "![Carga](charts/load.svg)", "", "![Disponibilidad](charts/readiness.svg)", ""]
         md += validation_block(result.get("model_validation"))
@@ -935,6 +939,12 @@ def write_report(root: Path, out_dir: Path, result: dict) -> None:
     except Exception as exc:  # noqa: BLE001 — opcional: sin esfuerzo relativo, la tabla sale igual
         from .optional_blocks import failed
         failed("informe:rpe_frente_fc", exc)
+    try:  # V9.61: recuperación prevista de los próximos días (orientativa)
+        from . import recovery_forecast
+        crossfit["_forecast"] = {d["date"]: d for d in recovery_forecast.build(root, result.get("date"))["days"]}
+    except Exception as exc:  # noqa: BLE001 — opcional
+        from .optional_blocks import failed
+        failed("informe:prevision", exc)
     import csv
     reports_csv = Path(root) / "history" / "reports.csv"
     previous = None

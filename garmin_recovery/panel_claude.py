@@ -141,6 +141,11 @@ def _progreso(root: Path) -> dict:
     return {"ejercicios": ejercicios, "records": recs}
 
 
+def _prevision(f: dict | None) -> dict:
+    """V9.61: recuperación oficial prevista para un día del plan (orientativa, por turnos)."""
+    return {"prevista": f["score"], "rango": [f["low"], f["high"]], "aviso": f["label"]} if f else {}
+
+
 def _mejora(root: Path, result: dict, crossfit: dict) -> dict:
     a = improvement.analyze(root, result, crossfit)
     f = lambda x: {"area": x.get("area"), "observado": x.get("observed"), "accion": x.get("action"),  # noqa: E731
@@ -150,7 +155,8 @@ def _mejora(root: Path, result: dict, crossfit: dict) -> dict:
     return {"prioridades": [f(x) for x in a.get("priorities") or []],
             "bien": [f(x) for x in a.get("good") or []],
             "plan": [{"fecha": p.get("date"), "dia": p.get("dow"), "turno": p.get("shift"), "tipo": p.get("kind"),
-                      "motivo": p.get("why")} for p in a.get("plan") or []],
+                      "motivo": p.get("why")} | _prevision(p.get("forecast")) for p in a.get("plan") or []],
+            "prevision": a.get("forecast_text"),
             "adherencia": {k: adh.get(k) for k in ("window_days", "trained_days", "over", "over_pct", "over_red",
                                                     "next_v2_after_over", "next_v2_after_within",
                                                     "next_hrv_after_over", "next_hrv_after_within")},
