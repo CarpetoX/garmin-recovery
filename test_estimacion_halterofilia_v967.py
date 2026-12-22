@@ -63,7 +63,8 @@ class Movimientos(unittest.TestCase):
         self.assertEqual((a["key"], a["size"], a["base"], a["complex"]), (CLEAN, 3, "power clean", True))
         b = le.lift_of(le.parts("2 squat cleans + split jerk"))
         self.assertEqual((b["key"], b["size"], b["base"]), ("2 squat clean + split jerk", 3, "squat clean"))
-        self.assertEqual(le.lift_of(le.parts("clean & jerk"))["key"], "squat clean + split jerk")
+        for name in ("clean & jerk", "clean and jerk", "squat clean / split jerk"):
+            self.assertEqual(le.lift_of(le.parts(name))["key"], "squat clean + split jerk", name)
         self.assertEqual(le.lift_of(le.parts("power snatch + overhead squat"))["base"], "power snatch")   # limita lo que menos carga admite
 
     def test_every_barbell_olympic_of_the_catalogue_is_known(self):
@@ -107,6 +108,11 @@ class Lectura(unittest.TestCase):
         self.assertEqual((b["scheme"], b["reps"], b["top"], b["result"], len(b["loads"])), ("5x3", 3, 74, "2×73 + 1×76", 5))
         b = le.blocks(d, "Halterofilia - squat snatch 3-3-3-3-2-1")[0]    # si el plan era bajar repeticiones, cuenta el single
         self.assertEqual((b["reps"], b["top"], b["result"]), (1, 76, "76"))
+
+    def test_a_missed_lift_is_not_a_load(self):
+        d = strength(ex("squat clean", (1, 100), (0, 110)))
+        d["exercises"][0]["sets"].append({"reps": 1, "load_kg": 108, "failed": True})
+        self.assertEqual([x["top"] for x in le.blocks(d)], [100])
 
     def test_what_teaches_nothing(self):
         ok = strength(ex("squat snatch", (1, 70)))

@@ -89,7 +89,7 @@ def movement(name) -> str | None:
 def parts(name) -> list[tuple[int, str]]:
     """Movimientos de un bloque con sus repeticiones: «2 squat cleans + split jerk» → [(2, squat clean), (1, split jerk)]; [] si no es de barra."""
     p = HOW.sub(" ", _plain(re.sub(r"\([^)]*\)", " ", str(name or ""))))
-    p = re.sub(r"\b(complex|complejo)\b:?|\s(&|and|y)\s", lambda m: " + " if m.group(2) else " ", p)
+    p = re.sub(r"\b(complex|complejo)\b:?|(\s(?:&|and|y)\s|/)", lambda m: " + " if m.group(2) else " ", p)
     m = re.search(r"\b(\d) ?-? ?posi(?:tions?|cion(?:es)?)\b(.*)", p)
     if m:
         lift = movement(m.group(2))
@@ -140,7 +140,8 @@ def _raw(d: dict):
             yield c.get("name"), parts(name), [{"load_kg": w} for w in c.get("loads_kg") or []], rpe(c)
     items = ([d] if d.get("exercise") else []) + [e | {"rpe": e.get("rpe") or b.get("rpe")} for b in dicts(d.get("blocks")) for e in dicts(b.get("exercises"))]
     for e in items + dicts(d.get("exercises")):
-        sets = [s for s in dicts(e.get("sets")) if not s.get("approach") and not (complexes and s.get("complex"))]
+        sets = [s for s in dicts(e.get("sets")) if not s.get("approach") and not (complexes and s.get("complex"))
+                and not s.get("failed") and s.get("reps") != 0]   # un fallo no es una carga levantada
         if sets and e.get("load_unit") in (None, "kg_total_barra"):
             name = e.get("exercise") or e.get("name")
             yield name, parts(name), sets, rpe(e)
@@ -171,22 +172,24 @@ def blocks(detail: dict | None, title: str = "", notes: str = "") -> list[dict]:
         if not sets or SKIP.search(_plain(name)):
             continue
         # subió de peso dentro de la última serie (2×73 + 1×76 en un 5×3): es una serie de 3 con la carga media
-        n, r0, result = len(sets) - 1, sets[0][0], None
+        n, r0, split = len(sets) - 1, sets[0][0], {}
         if n > 1 and r0 > 1 and all(r == r0 for r, _ in sets[:-2]) and sets[-2][0] + sets[-1][0] == r0 \
                 and re.search(rf"\b{n} ?x ?{r0}\b", f"{title} {notes}".lower().replace("×", "x")):
-            result = " + ".join(f"{r}×{_kg(w)}" for r, w in sets[-2:])
-            sets = sets[:-2] + [(r0, sum(r * w for r, w in sets[-2:]) / r0)]
+            load = sum(r * w for r, w in sets[-2:]) / r0
+            split = {load: " + ".join(f"{r}×{_kg(w)}" for r, w in sets[-2:])}
+            sets = sets[:-2] + [(r0, load)]
         if found and (found[-1]["key"], found[-1]["sets"][-1][0]) == (lift["key"], sets[-1][0]):  # el mismo bloque en dos tramos
             found[-1]["sets"] += sets
+            found[-1]["split"] |= split
         else:
-            found.append(lift | {"sets": sets, "rpe": rpe, "result": result})
+            found.append(lift | {"sets": sets, "rpe": rpe, "split": split})
     out = []
     for b in found:
         reps, top = max(b["sets"], key=lambda s: (s[1], s[0]))
         loads = [w for _, w in b["sets"]]
         out.append({k: b[k] for k in ("key", "size", "base", "complex", "rpe")}
                    | {"top": top, "reps": reps, "scheme": scheme_text([r for r, _ in b["sets"]]), "loads": loads[:loads.index(top) + 1],
-                      "result": b["result"] or _kg(top)})
+                      "result": b["split"].get(top) or _kg(top)})
     return _mark_prep(out)
 
 
