@@ -32,6 +32,7 @@ Estas son las instrucciones que sigue la tarea programada «Informe Garmin Recov
 | Turno de hoy y de mañana | `shift_calendar.json` (MT 08–22, TN 15–08; desde el 19/12/2026 los días de MT son de descanso) |
 | Progreso por ejercicio, récords, equilibrio de patrones, descarga, agarre, aeróbico | `app/panel_claude.json` (`progreso`, `mejora`, `semana`, `tests`) |
 | Molestias y sensaciones del atleta | `sensaciones_registro.json` (encuesta: molestias con zona, cansancio, sueño percibido) |
+| Recuperación prevista a 7 días (V9.61) | `app/panel_claude.json → mejora.plan[]` (`prevista`, `rango`, `aviso`) y `mejora.prevision` (cuánto acierta) |
 | Tests de referencia repetidos | `tests_registro.json` y `benchmark` en `detail_json`; índice por dominio en `app/panel_claude.json → indice` (V9.49) |
 
 Opcional: `python -m garmin_recovery run --dry-run` recalcula sin escribir.
@@ -93,6 +94,8 @@ Enlaza el panel https://carpetox.github.io/garmin-recovery/ y el informe base ht
 ## Sección 8 — Análisis de mejora
 
 `app/informe_completo.md` incluye al final de las siete secciones un «Análisis de mejora física y recuperación» calculado por reglas (`garmin_recovery/improvement.py`): prioridades, detalle por área, constancia semanal y reglas para 7 días. Al redactar tu análisis, parte de esa sección, no la contradigas y no añadas cifras que no estén en los datos. Aporta lo que las reglas no hacen: interpretar el conjunto, priorizar según el turno y el momento, y proponer un plan concreto de 7 días (sesiones suaves y duras, sueño) respetando `decision.guidance`.
+
+Recuperación prevista (V9.61): úsala para colocar las sesiones del plan de 7 días. Cítala siempre como orientativa y con su rango («lunes, tras TN: 47, entre 16 y 63»), nunca como decisión ni para cambiar la de hoy. Nombra los días con `aviso` «flojo» o «irregular». Si `mejora.prevision` dice «en pausa», «en pruebas» o «faltan datos», no la cites. No la presentes como efecto del entreno: sale de los turnos.
 
 
 ## Análisis publicado en la app — apertura «En breve»
