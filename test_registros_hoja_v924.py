@@ -1,4 +1,4 @@
-"""V9.24: importación de la pestaña «Registros» (página de Claude) a los JSON del repositorio."""
+"""V9.24: importación de la pestaña «Registros» (lo que guarda un chat de Claude) a los JSON del repositorio."""
 import io
 import json
 import tempfile
@@ -48,12 +48,12 @@ class Importar(unittest.TestCase):
         self.assertEqual((again["sensaciones"], again["peso"], again["descanso"], again["ya_importados"]), (0, 0, 0, 3))
         s = [e for e in sensations.load(r) if e.get("registro_id") == "s1"][0]
         self.assertEqual((s["source"], s["cansancio"]["level"], s["zonas"], s["moment"]),
-                         ("página de registro", 1, ["Codo izquierdo"], "antes del entreno"))
+                         (rh.SOURCE, 1, ["Codo izquierdo"], "antes del entreno"))
         self.assertEqual(len(sensations.load(r)), 2)  # la encuesta del chat sigue ahí
         p = json.loads((r / "peso_registro.json").read_text(encoding="utf-8"))
         self.assertEqual(p["_comentario"], "x")
         self.assertEqual(p["entries"][-1], {"date": TODAY, "time": "08:00", "weight_kg": 88.4, "fat_pct": 26.9,
-                                            "source": "página de registro", "registro_id": "p1",
+                                            "source": rh.SOURCE, "registro_id": "p1",
                                             "registered": "2026-12-19T20:00"})
         d = json.loads((r / "descansos_registro.json").read_text(encoding="utf-8"))
         self.assertEqual([e["date"] for e in d["entries"]], ["2026-12-16", "2026-12-17"])
@@ -89,13 +89,13 @@ class Importar(unittest.TestCase):
         z = d["days"][TODAY]
         self.assertEqual((z["sleep_start_local"], z["sleep_end_local"]), ("2026-12-19T09:05:00+01:00", "2026-12-19T13:40:00+01:00"))
         self.assertEqual((z["sleep_hours"], z["sleep_score"], z["hrv_ms"], z["sleep_context"]), (4.25, 61.0, 36.0, "day_sleep"))
-        self.assertTrue(z["reason"].startswith("Desde la página de registro"))
+        self.assertTrue(z["reason"].startswith("Desde la pestaña Registros"))
         tests = json.loads((r / "tests_registro.json").read_text(encoding="utf-8"))["entries"]
         self.assertEqual((tests[0]["test"], tests[0]["value"], tests[0]["registro_id"]), ("remo_500", 98.0, "t1"))
         again = self.run_rows(r, text)
         self.assertEqual((again["sueno"], again["test"]), (0, 0))
         fix = self.run_rows(r, text + csv_row("z9", TODAY, "", "sueno", dict(sleep, puntuacion=64)))
-        self.assertEqual(fix["sueno"], 1)  # una corrección de la página sí se puede corregir
+        self.assertEqual(fix["sueno"], 1)  # una corrección de esta pestaña sí se puede corregir
         self.assertEqual(json.loads((r / "manual_sleep_overrides.json").read_text(encoding="utf-8"))["days"][TODAY]["sleep_score"], 64.0)
 
     def test_night_window_crosses_midnight(self):
@@ -137,21 +137,13 @@ class Importar(unittest.TestCase):
 
     def test_workflow_imports_without_blocking(self):
         sync = Path(".github/workflows/sync.yml").read_text(encoding="utf-8")
-        self.assertLess(sync.index("Importar registros de la página"), sync.index("Obtener wellness de Intervals.icu"))
+        self.assertLess(sync.index("Importar los registros del chat"), sync.index("Obtener wellness de Intervals.icu"))
         wf = Path(".github/workflows/advanced-analytics-rpe.yml").read_text(encoding="utf-8")
-        i = wf.index("V9.24 - Importar registros")
+        i = wf.index("V9.24 - Importar los registros del chat")
         self.assertLess(i, wf.index("Calcular analítica avanzada + RPE"))
         block = wf[i:wf.index("Calcular analítica avanzada + RPE")]
         self.assertIn("continue-on-error: true", block)
         self.assertIn("secrets.REGISTROS_CSV_URL", block)
-
-    def test_apps_script_bridge_never_touches_user_tabs(self):
-        gs = Path("apps_script/HojaApp.gs").read_text(encoding="utf-8")
-        for tab in ("'RPE'", "'Planificados'", "'Pendientes'", "'Peso'"):
-            self.assertNotIn(tab, gs)
-        self.assertNotIn("GITHUB_TOKEN')", gs)
-        self.assertIn("https://www.googleapis.com/auth/spreadsheets",
-                      Path("apps_script/appsscript.json").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

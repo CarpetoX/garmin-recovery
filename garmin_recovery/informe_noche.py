@@ -445,7 +445,17 @@ REDIRECT = ('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta ht
             '<body><p><a href="informe_visual.html">Informe visual</a></p></body></html>')
 
 
-CSS = """
+PATTERNS_CSS = """.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}.ptb h3{margin-top:4px}
+.pt{display:grid;grid-template-columns:5.5em 1fr 3em;gap:8px;align-items:center;font-size:13px;margin:6px 0}.pt b{text-align:right;font-variant-numeric:tabular-nums}
+.pt-t{display:flex;height:14px;border-radius:7px;background:var(--surface-2);overflow:hidden}.pt-t i{display:block;height:100%}
+.te{margin-top:12px;font-size:13px}.te b.ok{color:var(--ok)}.te b.warn{color:var(--warn)}
+.te-t{position:relative;display:block;height:10px;border-radius:5px;margin:8px 0 2px;background:linear-gradient(90deg,var(--warn) 0 40%,var(--ok) 40% 62.5%,var(--warn) 62.5%);opacity:.9}
+.te-t em{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--text)}
+.te-t i{position:absolute;top:-5px;width:6px;height:20px;margin-left:-3px;border-radius:3px;background:var(--text);border:2px solid var(--surface)}
+.te-l{display:flex;justify-content:space-between;color:var(--text-3)}
+"""
+
+CSS = PATTERNS_CSS + """
 .nh-g{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}
 .ring{width:120px;height:120px}.rg-bg{fill:none;stroke:var(--surface-2);stroke-width:12}
 .rg{fill:none;stroke-width:12;stroke-linecap:round}.rg.ok{stroke:var(--ok)}.rg.warn{stroke:var(--warn)}.rg.bad{stroke:var(--bad)}.rg.na{stroke:var(--text-3)}
@@ -466,14 +476,6 @@ CSS = """
 .pms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}.pm{background:var(--surface-2);border-radius:12px;padding:10px 12px}
 .pm-h{display:flex;justify-content:space-between;gap:8px;align-items:center}.pm-s{margin:2px 0 4px;font-size:12px;color:var(--text-2)}
 .chart .area.s3{fill:var(--s3);opacity:.16}.dot.best{fill:var(--warn);stroke:var(--surface);stroke-width:2}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}.ptb h3{margin-top:4px}
-.pt{display:grid;grid-template-columns:5.5em 1fr 3em;gap:8px;align-items:center;font-size:13px;margin:6px 0}.pt b{text-align:right;font-variant-numeric:tabular-nums}
-.pt-t{display:flex;height:14px;border-radius:7px;background:var(--surface-2);overflow:hidden}.pt-t i{display:block;height:100%}
-.te{margin-top:12px;font-size:13px}.te b.ok{color:var(--ok)}.te b.warn{color:var(--warn)}
-.te-t{position:relative;display:block;height:10px;border-radius:5px;margin:8px 0 2px;background:linear-gradient(90deg,var(--warn) 0 40%,var(--ok) 40% 62.5%,var(--warn) 62.5%);opacity:.9}
-.te-t em{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--text)}
-.te-t i{position:absolute;top:-5px;width:6px;height:20px;margin-left:-3px;border-radius:3px;background:var(--text);border:2px solid var(--surface)}
-.te-l{display:flex;justify-content:space-between;color:var(--text-3)}
 .summ ul{margin:6px 0 0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45}
 .jump{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 2px;background:var(--bg);scrollbar-width:none}
 .jump::-webkit-scrollbar{display:none}.jump a{flex:none;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);

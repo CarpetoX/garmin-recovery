@@ -5,8 +5,8 @@ es de este ciclo (generado hace menos de ``max_age_min`` minutos): una ejecució
 nuevo no repite el aviso del informe anterior. El mensaje lleva solo la decisión y el enlace al panel,
 nunca datos fisiológicos. Nunca bloquea la cadena.
 
-V9.27: hasta tres botones (acciones «view» de ntfy): registrar en la página de Claude (o apuntar el RPE si hay
-sesiones sin él), hacer la encuesta si hoy aún no hay, y ver el informe o el panel.
+V9.63: dos botones (acciones «view» de ntfy), el panel y el informe. Registrar se hace en el chat; la encuesta al
+despertar también llega por el chat, con su propia notificación, así que este aviso no la repite.
 """
 from __future__ import annotations
 
@@ -19,7 +19,6 @@ from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("Europe/Madrid")
 SITE_URL = "https://carpetox.github.io/garmin-recovery/"
-REGISTRO_URL = "https://claude.ai/artifact/AELhwPaRWSdethABamy9WJ"  # página privada de registro (V9.24)
 LOOK = {"red": (4, "red_circle"), "yellow": (3, "yellow_circle"), "green": (3, "green_circle")}
 
 
@@ -128,18 +127,10 @@ def build_message(root: Path, now: datetime | None = None, max_age_min: float = 
         failed("aviso:sin_clasificar", exc)
         unclassified = []
     if unclassified:
-        body += "\n❓ ¿Cómo cuento " + ", ".join(x["movimiento"] for x in unclassified[:3]) + "? Clasifícalo en la página (Análisis)."
-    try:  # V9.55: por la mañana, recordar la mini-encuesta con cuántas mañanas faltan para validar los modelos
-        line = morning_line(root, result, now)
-    except Exception as exc:  # noqa: BLE001 — opcional
-        from .optional_blocks import failed
-        failed("aviso:linea_manana", exc)
-        line = None
-    if line:
-        body += "\n" + line
+        body += "\n❓ ¿Cómo cuento " + ", ".join(x["movimiento"] for x in unclassified[:3]) + "? Dímelo en el chat."
     return {"title": "Informe nuevo · " + now.strftime("%H:%M"), "message": body,
             "priority": priority, "tags": [tag], "click": SITE_URL + "informe_completo.html",
-            "actions": actions(root, result, now, bool(pend))}
+            "actions": actions(root, now)}
 
 
 def deload_tip(root: Path, result: dict) -> str | None:
@@ -156,49 +147,13 @@ def deload_tip(root: Path, result: dict) -> str | None:
     return "⚠️ Se cumplen tus criterios para valorar adelantar la descarga: " + "; ".join(kinds) + "."
 
 
-def morning_line(root: Path, result: dict, now: datetime) -> str | None:
-    """V9.55: antes de las 12, si no hay mini-encuesta al despertar, una línea con el progreso de la validación."""
-    if now.hour >= 12:
-        return None
-    from . import sensations
-    today = result.get("date") or now.date().isoformat()
-    if today in sensations.morning_by_date(sensations.load(root)):
-        return None
-    mv = result.get("model_validation") or {}
-    n = max((((m.get("morning_survey") or {}).get("n") or m.get("n_morning") or 0)
-             for m in mv.get("models") or [] if m.get("id") != "decision"), default=0)
-    need = 15
-    tail = f" ({n} de {need} mañanas para saber qué modelo acierta contigo)" if n < need else ""
-    return "☀️ ¿Cómo te has levantado? 5 preguntas en «Al despertar», antes de entrenar" + tail + "."
-
-
-def actions(root: Path, result: dict, now: datetime, rpe_pending: bool = False) -> list[dict]:
-    """V9.27: botones del aviso (máx. 3, el límite de ntfy). Solo enlaces; nunca datos."""
+def actions(root: Path, now: datetime) -> list[dict]:
+    """Botones del aviso: el panel y el informe del ciclo. Solo enlaces; nunca datos."""
     view = lambda label, url: {"action": "view", "label": label, "url": url, "clear": True}  # noqa: E731
-    out = [view("Apuntar RPE" if rpe_pending else "Registrar", REGISTRO_URL + "#entreno")]
-    try:
-        from . import sensations
-        today = result.get("date") or now.date().isoformat()
-        survey_today = today in sensations.by_date(sensations.load(root), today)
-    except Exception as exc:  # noqa: BLE001 — sin datos de encuesta, se ofrece igual
-        from .optional_blocks import failed
-        failed("aviso:botones_encuesta", exc)
-        survey_today = False
-    morning_done = False
-    try:  # V9.43: por la mañana, la mini-encuesta al despertar (5 preguntas) si aún no está
-        from . import sensations as _sn
-        morning_done = (result.get("date") or now.date().isoformat()) in _sn.morning_by_date(_sn.load(root))
-    except Exception as exc:  # noqa: BLE001 — sin datos, se ofrece igual
-        from .optional_blocks import failed
-        failed("aviso:encuesta_manana", exc)
-    if now.hour < 12 and not morning_done:
-        out.append(view("Al despertar", REGISTRO_URL + "#manana"))
-    else:
-        out.append(view("Panel", SITE_URL) if survey_today else view("Encuesta", REGISTRO_URL + "#encuesta"))
     night = now.hour >= 22 or str(_read(root / "report_ready.json").get("cycle_id") or "").endswith("-2245")
-    out.append(view("Informe noche", SITE_URL + "informe_visual.html") if night
-               else view("Informe", SITE_URL + "informe_completo.html"))  # V9.38
-    return out
+    return [view("Panel", SITE_URL),
+            view("Informe noche", SITE_URL + "informe_visual.html") if night  # V9.38
+            else view("Informe", SITE_URL + "informe_completo.html")]
 
 
 def send(msg: dict, topic: str, server: str = "https://ntfy.sh", opener=urllib.request.urlopen) -> int:
@@ -282,10 +237,10 @@ def weekly_message(root: Path, now: datetime | None = None) -> dict | None:
             f"{d.get('dow') or DOW[datetime.fromisoformat(d['date']).weekday()]} {sh.get(d.get('shift'), d.get('shift'))} → "
             f"{KIND.get(d.get('kind'), d.get('kind'))}" for d in plan) + ".")
     return {"title": "Resumen de la semana", "message": "\n".join(lines)[:1500], "priority": 3, "tags": ["calendar"],
-            "click": REGISTRO_URL + "#analisis",
-            "actions": [{"action": "view", "label": "Análisis", "url": REGISTRO_URL + "#analisis", "clear": True},
-                        {"action": "view", "label": "Progreso", "url": REGISTRO_URL + "#progreso", "clear": True},
-                        {"action": "view", "label": "Panel", "url": SITE_URL, "clear": True}]}
+            "click": SITE_URL + "#entrenos",
+            "actions": [{"action": "view", "label": "Entrenos", "url": SITE_URL + "#entrenos", "clear": True},
+                        {"action": "view", "label": "Progreso", "url": SITE_URL + "#progreso", "clear": True},
+                        {"action": "view", "label": "Informe", "url": SITE_URL + "informe_completo.html", "clear": True}]}
 
 
 def main_watchdog(slot: str) -> int:

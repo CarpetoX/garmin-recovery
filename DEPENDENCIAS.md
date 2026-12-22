@@ -16,11 +16,11 @@ Un cambio en estos afecta a más partes: pruébalos con más cuidado.
 | `advanced_core` | 8: advanced, advanced_baselines, advanced_context, advanced_hrr, advanced_load, advanced_models, advanced_quality, advanced_recovery |
 | `config` | 7: fullreport, improvement, notify, pipeline, site, webreport, weekly_compare |
 | `sleep_stages` | 6: fullreport, garmin_sleep_history, panel_v9, pipeline, report, visual_report |
+| `weekly_checks` | 6: improvement, muscle_recovery, notify, panel_claude, registros_hoja, site |
 | `progression` | 5: muscle_recovery, panel_claude, session_kind, site, training_blocks |
 | `records` | 5: history, pipeline, rendimiento, rpe_enrichment, session_effort |
 | `segments` | 5: crossfit, data_quality, records, rpe_enrichment, training_blocks |
 | `stats` | 5: backtest, load, quality, readiness, records |
-| `weekly_checks` | 5: improvement, muscle_recovery, notify, panel_claude, registros_hoja |
 | `coaching` | 4: longitudinal, panel_claude, panel_v9, registros_hoja |
 
 ## No alcanzables desde la cadena
@@ -180,10 +180,10 @@ Solo los usan las pruebas; candidatos a retirar con su prueba.
 | `notify` | — | config, improvement, optional_blocks, panel_claude, pr_records, sensations, sleep_need, weekly_checks |
 | `notify_claude_routine` | crossfit-insights.yml, garmin-ci.yml | — |
 | `panel_claude` | crossfit-insights.yml | coaching, improvement, longitudinal, pr_records, progression, sensations, weekly_checks |
-| `panel_v9` | — | brief, coaching, discomfort, heavy_streak, legacy_cards, longitudinal, longterm_history, optional_blocks, pr_records, sensations, shift_calendar, sleep_stages, training_blocks, visual_report |
+| `panel_v9` | — | brief, coaching, discomfort, heavy_streak, informe_noche, legacy_cards, longitudinal, longterm_history, optional_blocks, pr_records, sensations, shift_calendar, sleep_stages, training_blocks, visual_report |
 | `performance_report` | — | — |
 | `report` | — | fullreport, optional_blocks, planned, readiness, recovery_forecast, session_effort, session_kind, sleep_stages, week_plan, weekly |
-| `site` | — | ai_analysis, athlete_progress, config, garmin_insights, improvement, informe_noche, mdhtml, notify, optional_blocks, panel_v9, progression, recovery_context, recovery_forecast, rendimiento, running, signals, sleep_need, split_detect, training_blocks, visual_report, webreport, weekly, weight, why_changed |
+| `site` | — | ai_analysis, athlete_progress, config, garmin_insights, improvement, informe_noche, mdhtml, notify, optional_blocks, panel_v9, progression, recovery_context, recovery_forecast, rendimiento, running, signals, sleep_need, split_detect, training_blocks, visual_report, webreport, weekly, weekly_checks, weight, why_changed |
 | `visual_report` | — | sensations, sleep_stages |
 | `webreport` | — | config, mdhtml |
 | `weekly` | — | readiness |

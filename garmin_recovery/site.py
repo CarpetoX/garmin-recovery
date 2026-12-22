@@ -230,6 +230,11 @@ def _live_extras(root: Path, result: dict) -> dict:
         out["forecast"] = recovery_forecast.build(root, today)
     except Exception as exc:  # noqa: BLE001 — opcional
         optional_blocks.failed("web:prevision", exc)
+    try:  # V9.63: equilibrio tirón/empuje y carga de agarre (antes en la página de registro)
+        from . import weekly_checks
+        out["weekly_checks"] = weekly_checks.analyze(root, result)
+    except Exception as exc:  # noqa: BLE001 — opcional
+        optional_blocks.failed("web:vigilancia_semanal", exc)
     return out
 
 

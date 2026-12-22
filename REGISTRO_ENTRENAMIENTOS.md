@@ -4,13 +4,26 @@ Cómo se apuntan los entrenamientos que el atleta cuenta hablando o por escrito,
 Los datos objetivos (tiempo, FC, carga) llegan solos desde Garmin e Intervals.icu; lo que se registra aquí es lo que el reloj no sabe:
 **qué se hizo, con qué cargas, qué resultado y qué RPE**.
 
-## Página de registro (V9.24)
+## Dónde se registra (V9.63)
 
-Además del chat, el atleta puede registrar desde la página de Claude «Registro Garmin Recovery». Escribe en los mismos sitios y con las mismas reglas: entrenos en `RPE` (o `Pendientes`), y encuesta, peso y descansos en la pestaña `Registros`, que GitHub importa a los JSON en cada ciclo. Las filas de la página llevan `"source":"user_in_chat"` en el Detalle JSON, como las del chat. Desde la página también se registran el sueño leído de fotos del reloj (→ `manual_sleep_overrides.json`, sin sustituir correcciones del chat) y los tests de referencia (→ `tests_registro.json`), y se puede corregir una fila de RPE. Si una encuesta o un peso ya entró por la página (`source: "página de registro"`), no lo repitas por chat.
+Todo se registra por el chat. La página de Claude «Registro Garmin Recovery» se retiró el 22/12/2026 por decisión del atleta; lo que se guardó desde ella se conserva (`source: "página de registro"`).
+
+**Desde un chat sin el repositorio a mano** (por ejemplo, el de la encuesta al despertar), los registros que no son entrenos van a la pestaña **`Registros`** de la hoja, con el conector de Google Sheets, y GitHub los pasa a los JSON en el siguiente ciclo (`registros_hoja.py`; una fila ya importada no se repite). Seis columnas: `ID registro | Fecha | Hora | Tipo | Datos JSON | Registrado`. Fechas y horas, con un apóstrofo delante (`'2026-12-23`, `'08:50`), para que la hoja no las convierta en números. El ID, único: `sen-chat-20261223-0850`.
+
+| Tipo | Datos JSON |
+|---|---|
+| `sensaciones` | `{"answers":{"recuperacion":"7","sueno":"Bien","cansancio":"Fresco","agujetas":"Leves","molestias":"Ninguna"},"moment":"al despertar","zones":["Piernas"],"note":""}` (respuestas siempre entre comillas) |
+| `peso` | `{"weight_kg":88.6,"fat_pct":18.2,"note":"en ayunas"}` |
+| `descanso` | `{"note":"Descanso"}` |
+| `sueno` | `{"horas":4.2,"puntuacion":62,"inicio":"09:06","fin":"13:38","contexto":"day_sleep","note":""}` |
+| `test` | `{"test":"fran","value":252,"scaled":"","note":""}` |
+| `clasificacion` | `{"movimiento":"remo renegado","grupos":["tiron"]}` |
+
+Con el repositorio a mano se guarda directamente en los JSON, como se explica más abajo. Los entrenos van siempre a la pestaña `RPE`.
 
 ## Movimientos nuevos: preguntar cómo se clasifican (V9.35)
 
-Si el atleta cuenta un movimiento que no está en `catalogo_ejercicios.json` ni lo reconoce `weekly_checks.wod_groups` (devuelve `("?",)`), **pregúntale cómo contarlo** en el equilibrio: tirón, empuje, pierna (rodilla), bisagra, olímpico (solo con barra), core, brazos, varios a la vez o que no cuente. Nunca lo cuentes como «otro». Guarda su respuesta en `clasificacion_movimientos.json` (`{"movimientos": {"<nombre normalizado>": {"nombre": ..., "grupos": [...], "registrado": "AAAA-MM-DD"}}}`; lista vacía = no cuenta), directo a `main`. Desde la página se hace en Análisis → Movimientos por clasificar. Reglas ya decididas: mancuernas y kettlebell nunca son olímpicos (snatch y clean con mancuerna = tirón); burpees = empuje; wall ball y thruster = pierna + empuje; devil press = tirón + empuje; SDHP = tirón; toes to bar = core + tirón.
+Si el atleta cuenta un movimiento que no está en `catalogo_ejercicios.json` ni lo reconoce `weekly_checks.wod_groups` (devuelve `("?",)`), **pregúntale cómo contarlo** en el equilibrio: tirón, empuje, pierna (rodilla), bisagra, olímpico (solo con barra), core, brazos, varios a la vez o que no cuente. Nunca lo cuentes como «otro». Guarda su respuesta en `clasificacion_movimientos.json` (`{"movimientos": {"<nombre normalizado>": {"nombre": ..., "grupos": [...], "registrado": "AAAA-MM-DD"}}}`; lista vacía = no cuenta), directo a `main`. Reglas ya decididas: mancuernas y kettlebell nunca son olímpicos (snatch y clean con mancuerna = tirón); burpees = empuje; wall ball y thruster = pierna + empuje; devil press = tirón + empuje; SDHP = tirón; toes to bar = core + tirón.
 
 ## Dónde
 
@@ -152,4 +165,4 @@ Si el usuario cuenta cómo se ha levantado antes de entrenar o de ir al turno, g
 - Es la respuesta con la que se comprueba si la puntuación de la mañana acierta (15 mañanas para el primer veredicto). Si contesta después de empezar a entrenar ese día, se guarda pero no cuenta para eso.
 - No la deduzcas de otras respuestas ni la preguntes por la tarde como si fuera de la mañana.
 - No sustituye a la encuesta completa: si ese día hay una completa, es la que representa el día, aunque la mini-encuesta se guarde más tarde.
-- En la página de registro está en la pestaña «Al despertar» (enlace con `#manana`).
+- La pregunta le llega cada día por el chat, con notificación, a la hora de su turno: M o MT, 07:38; TN o libre, 08:38; el día después de una TN, 13:38 (V9.63). La lanzan tres tareas programadas de Claude; sus instrucciones están en `claude/encuesta-despertar.md`, en el proyecto de Claude. **Al añadir un mes a `shift_calendar.json`, ajusta los días de esas tareas** (sección «Cada mes» de ese documento).

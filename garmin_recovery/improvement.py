@@ -288,7 +288,7 @@ def _weekly_findings(root, result, crossfit) -> list[dict]:
                             f"No sé cómo contar en el equilibrio: {names}. Hasta que me lo digas, no entran.",
                             "Cada movimiento se clasifica una vez (tirón, empuje, pierna, bisagra, olímpico con barra, core, "
                             "brazos o que no cuente) y la app lo recuerda.",
-                            "Clasifícalos en la página de registro (Análisis → Movimientos por clasificar) o dímelo en el chat.",
+                            "Dímelo en el chat y lo apunto.",
                             names))
     g = w["agarre"]
     if g["aviso"]:

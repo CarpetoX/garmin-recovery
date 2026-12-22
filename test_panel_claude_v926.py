@@ -1,4 +1,4 @@
-"""V9.26: resumen para la página de Claude (app/panel_claude.json)."""
+"""V9.26: resumen que lee Claude para el informe (app/panel_claude.json)."""
 import json
 import tempfile
 import unittest
@@ -38,11 +38,10 @@ class Panel(unittest.TestCase):
         self.assertEqual(pc.main(str(root)), 0)
         self.assertTrue((root / "app" / "panel_claude.json").exists())
 
-    def test_wired_into_chain_and_bridge(self):
+    def test_wired_into_chain(self):
         wf = Path(".github/workflows/crossfit-insights.yml").read_text(encoding="utf-8")
         self.assertIn("python -m garmin_recovery.panel_claude", wf)
         self.assertIn("app/panel_claude.json", wf)
-        self.assertIn("app/panel_claude.json", Path("apps_script/HojaApp.gs").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

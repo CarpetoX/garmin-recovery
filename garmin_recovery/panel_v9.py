@@ -565,16 +565,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                      "hoy y los próximos días según tus turnos · orientativo, por reglas")
     # V9.40: Hoy corto. Lo que antes iba en «Ver todo el detalle» está en su sitio: carga en «Tu semana», molestias en
     # Recuperación, récords en Progreso, próxima sesión exigente en «Tu plan», «Esta noche» en el sueño y las señales en los modelos.
-    try:  # V9.52: sin mini-encuesta al despertar hoy → acceso directo (5 preguntas) para validar los modelos
-        m_done = today in sn.morning_by_date(survey)
-    except Exception as exc:  # noqa: BLE001 — opcional
-        from .optional_blocks import failed
-        failed("panel_v9:encuesta_manana", exc)
-        m_done = True
-    wake = ('' if m_done else
-            '<a class="card wake" href="https://claude.ai/artifact/AELhwPaRWSdethABamy9WJ#manana"><b>¿Cómo te has levantado?</b>'
-            '<span class="muted">5 preguntas, antes de entrenar · sirven para saber qué modelo acierta contigo</span></a>')
-    tab_hoy = (hero + alerts + wake + week_card + '<div class="grid">' + normal_card + '<div class="col">' + feel_short + "</div></div>" + plan_card)
+    tab_hoy = (hero + alerts + week_card + '<div class="grid">' + normal_card + '<div class="col">' + feel_short + "</div></div>" + plan_card)
 
     # =================== RECUPERACIÓN
     hyb, pri = aa.get("readiness_hybrid") or {}, aa.get("personal_recovery_index") or {}
@@ -787,7 +778,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
     if "Carreras</h2>" in runs:  # V9.40: el detalle de cada carrera, plegado dentro de la tarjeta de carrera
         runs = runs.replace('</section><section class="card old"><h2>Carreras</h2>', '<details class="det"><summary>Detalle de cada carrera</summary>', 1)
         runs = runs[:-len("</section>")] + "</details></section>"
-    tab_ent = train_load + (heavy_card if hv else "") + adh_card + '<div class="grid">' + sessions + metcons + "</div>" + runs
+    tab_ent = train_load + (heavy_card if hv else "") + adh_card + '<div class="grid">' + sessions + metcons + "</div>" + balance_card(ex.get("weekly_checks")) + runs
 
     # =================== PROGRESO
     # V8.19: récords con cargas reales (no estimadas) por repeticiones
@@ -1003,7 +994,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
             '<a href="#sistema">Sistema</a></p>'
             f'<p>Ciclo {esc(ready.get("cycle_id") or "—")} · comparaciones con tu propia serie de 28 días · no es un diagnóstico médico.</p></footer>')
     body = head + nav + panes + foot
-    css = re.search(r"<style>(.*?)</style>", _VR_PAGE, re.S).group(1) + CSS + CSS_THEME + _lx_css()
+    css = re.search(r"<style>(.*?)</style>", _VR_PAGE, re.S).group(1) + CSS + CSS_THEME + _lx_css() + _patterns_css()
     return PAGE.replace("{{CSS}}", css).replace("{{TITLE}}", esc(f"Garmin Recovery · {ddmm(today)}")).replace("{{BODY}}", body)
 
 
@@ -1241,13 +1232,56 @@ def system_tab(root: Path, result: dict, ex: dict, ready: dict) -> str:
     return "".join(x.replace('<section class="card"', '<section class="card old"', 1) for x in out if x)
 
 
+def balance_card(w: dict | None) -> str:
+    """V9.63: tirón frente a empuje y carga de agarre (hasta el 22/12/2026 solo se veían en la página de registro)."""
+    w = w if isinstance(w, dict) else {}
+    eq, g = w.get("equilibrio") or {}, w.get("agarre") or {}
+    tot = (eq.get("reps_28d") or {}).get("total") or {}
+    if not tot and not g.get("reps_7d"):
+        return ""
+    from .informe_noche import patterns
+    r = _fnum(eq.get("tiron_empuje_28d"))
+    lead = takeaway(f'En 28 días, <b>{num(tot.get("tiron") or 0)}</b> repeticiones de tirón y <b>{num(tot.get("empuje") or 0)}</b> de empuje'
+                    + (f': <b>{num(r, 2)}</b> de tirón por cada una de empuje.' if r is not None else "."),
+                    "" if r is None else "ok" if 0.8 <= r <= 1.25 else "warn")
+    unknown = ", ".join(esc(x.get("movimiento")) for x in eq.get("sin_clasificar") or [] if isinstance(x, dict))
+    if unknown:
+        lead += f'<p class="alert info">No sé cómo contar: <b>{unknown}</b>. Dímelo en el chat y lo apunto.</p>'
+    obs = "".join(f"<li>{esc(x)}</li>" for x in [*(eq.get("avisos") or []), *(eq.get("observaciones") or [])])
+    body = lead + (f'<ul class="obs">{obs}</ul>' if obs else "") + patterns(eq)
+    prev, last = [v for v in g.get("semanas_previas") or [] if _fnum(v) is not None], _fnum(g.get("reps_7d"))
+    if last is not None:
+        names = ["Anterior", "Hace 2 sem.", "Hace 3 sem."]
+        items = [(names[i], v, "s2") for i, v in reversed(list(enumerate(prev[:3])))] + [("Últimos 7 d", last, "warn" if g.get("aviso") else "s1")]
+        mean = _fnum(g.get("media_3_semanas"))
+        body += ("<h3>Carga de agarre</h3>"
+                 + (takeaway(esc(g["aviso"]), "warn") if g.get("aviso") else
+                    f'<p class="muted">{num(last)} repeticiones con agarre en 7 días'
+                    + (f'; tu media de las 3 semanas anteriores, {num(mean)}.' if mean is not None else ".") + "</p>")
+                 + bars_h(items, max([v for _, v, _ in items] + [1])))
+        sore: dict[str, list[str]] = {}
+        for m in g.get("molestias") or []:
+            if isinstance(m, dict) and m.get("zona"):
+                sore.setdefault(str(m["zona"]), []).append(ddmm(m.get("fecha")))
+        if sore:
+            body += ('<p class="muted">Molestias de antebrazo, codo o muñeca en 2 semanas: '
+                     + "; ".join(f'{esc(z)} ({", ".join(d)})' for z, d in sore.items()) + ".</p>")
+    how = " ".join(esc(x) for x in (eq.get("nota"), g.get("nota")) if x)
+    return card("¿Equilibro tirón y empuje?", body + (f'<details class="det"><summary>Cómo se cuenta</summary><p class="muted">{how}</p></details>' if how else ""),
+                "repeticiones de fuerza y de WOD · orientativo", ident="equilibrio")
+
+
+def _patterns_css() -> str:
+    from .informe_noche import PATTERNS_CSS
+    return PATTERNS_CSS
+
+
 def _lx_css() -> str:
     from .longitudinal import CSS as lx
     return lx
 
 
-CSS = """.wake{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:inherit;border-left:4px solid var(--accent,#2b6cb0)}
-
+CSS = """
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
 .tabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow-x:auto}
 .tabs a{flex:1;text-align:center;padding:8px 10px;border-radius:10px;color:var(--text-2);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
