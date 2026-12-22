@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "cycle_id": "2026-12-22-0830",
-  "evaluated_at": "2026-12-22T08:37:09.973685+01:00",
+  "cycle_id": "2026-12-22-0830-post-sleep",
+  "evaluated_at": "2026-12-22T13:57:34.128616+01:00",
   "state": "complete",
   "stages": {
     "sync": {
@@ -23,8 +23,8 @@
     "web": {
       "state": "ok",
       "conclusion": "success",
-      "run_id": 51001827529,
-      "at": "2026-12-22T07:37:00Z"
+      "run_id": 51063111633,
+      "at": "2026-12-22T12:57:21Z"
     },
     "notification": {
       "state": "ok",
@@ -34,8 +34,10 @@
   },
   "scope": "Notificación enviada = aceptada por ntfy; no prueba que se haya leído.",
   "ciclo": {
-    "estado": "correcto",
-    "motivos": [],
+    "estado": "con avisos",
+    "motivos": [
+      "el monitor no pudo enlazar los datos publicados con el certificado (p. ej., un Sync manual fuera de franja)"
+    ],
     "fuentes": "report_ready.json (certificado) + etapas de este archivo (web y aviso) + workflow_health.json (monitor)",
     "nota": "Estado único del ciclo (V9.47): es el que deben leer el panel y el informe de Claude."
   }
