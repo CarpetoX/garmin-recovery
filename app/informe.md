@@ -1,10 +1,12 @@
 # Informe de seguimiento · 22/12/2026
 
-`GR-2026-12-22-1356-fe2661` · cita este identificador al reenviar el informe.
+`GR-2026-12-22-1650-ecfe3a` · cita este identificador al reenviar el informe.
+
+> ⚠️ Certificado con avisos: mediciones no recientes: heart_rate_live, body_battery_live.
 
 > **Hoy: 🔴 rojo — Prioriza recuperar.** RPE ≤ 6 · volumen 40–60 %.
 >
-> **Por qué:** lo marca Recuperación oficial (48); señales: Forma -42 % (riesgo_alto) · Sueño 3,7 h, puntuación 58, deuda 4,4 h en 3 noches.
+> **Por qué:** lo marca Recuperación oficial (48); señales: Forma -52 % (riesgo_alto) · Sueño 3,7 h, puntuación 58, deuda 4,4 h en 3 noches.
 >
 > **Qué hacer:** Técnica con barra ligera, zona 2 (30–40 min) o fuerza ligera a RPE ≤ 6. Sin WOD, cargas pesadas ni series al fallo.
 
@@ -19,7 +21,7 @@
 | Modelo | Puntuación | Zona | Papel |
 |---|--:|---|---|
 | Recuperación oficial | 48 | rojo | oficial |
-| Híbrido Garmin + local | 45 | rojo | informativo |
+| Híbrido Garmin + local | 42 | rojo | informativo |
 | Modelo experimental | 64 | ámbar | experimental (limita) |
 | Modelo de compatibilidad | 49 | rojo | compatibilidad |
 | Garmin Training Readiness | 23 | — | contexto |
@@ -55,19 +57,19 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-22-1253-1e7fbe (22/12 12:53):
-- **Decisión:** pendiente → **rojo**.
-- Oficial v2: 51 → 48 (-3).
-- Híbrido: 38 → 45 (+7).
-- Nueva noche registrada: HRV 79 → 55 ms, sueño 1,20 → 3,73 h, FC reposo 53 → 53 lpm.
+Frente al informe GR-2026-12-22-1356-fe2661 (22/12 13:56):
+- Híbrido: 45 → 42 (-3).
+- Sesiones nuevas desde entonces: **1** (carga +17).
 
 ## Actividad de hoy
 
-_Sin sesiones registradas._
+| Fecha | Tipo | Sesión | Min | Carga | FC media / máx. | RPE | sRPE |
+|---|---|---|--:|--:|--:|--:|--:|
+| 22/12 16:04 | Sin detalle | HIIT | 36 | 17 | 118 / 154 | — | — |
 
-**¿Encaja con la decisión?** Sin sesiones registradas todavía hoy.
+**¿Encaja con la decisión?** La actividad de hoy (carga 17, RPE máx. 0,0) encaja con la decisión.
 
-**Carga 7 días:** 145 en 10 sesiones (-29 % vs. semana previa) · sRPE 1.254 · monotonía 0,98.
+**Carga 7 días:** 162 en 11 sesiones (-20 % vs. semana previa) · sRPE 1.254 · monotonía 0,98.
 
 ## Gráficas
 
@@ -93,6 +95,7 @@ _Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo 
 
 ## Acciones pendientes
 
+- Añade el RPE de la actividad **i226421499** (22/12 16:04, Sin detalle, 36 min, carga 17) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
 - Registra en Intervals.icu fatiga, agujetas, estrés, ánimo y motivación (1 = mejor, 4 = peor).
 
 ## Fuerza (últimos 28 días)
@@ -121,16 +124,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-22-1356-fe2661`
+- **Identificador del informe:** `GR-2026-12-22-1650-ecfe3a`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-22-0830-post-sleep · datos sincronizados a las 13:55
-- **Antigüedad:** fin del sueño hace 34 min ✓ · última HRV hace 35 min ✓ · última FC hace 16 min ✓ · último Body Battery hace 38 min ✓
-- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 19/19 (+4 sin RPE por diseño: calentamiento/técnica)
+- **Ciclo:** 2026-12-22-1645 · datos sincronizados a las 16:49
+- **Antigüedad:** fin del sueño hace 3,5 h ✓ · última HRV hace 3,5 h ✓ · última FC hace 3,2 h ! · último Body Battery hace 3,5 h !
+- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 19/20 (+4 sin RPE por diseño: calentamiento/técnica) (sin RPE: 22/12 16:04)
 - **Ejecución:** 0 franja(s) de Sync perdidas
-- **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
+- **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-22 13:56 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-22 16:50 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._

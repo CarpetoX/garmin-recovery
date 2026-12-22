@@ -2,50 +2,50 @@
   "schema_version": 1,
   "gate_version": "2.4.8",
   "status": "ready",
-  "cycle_id": "2026-12-22-0830-post-sleep",
-  "slot_at": "2026-12-22T08:30:00+01:00",
-  "target_report_at": "after_confirmed_sleep",
+  "cycle_id": "2026-12-22-1645",
+  "slot_at": "2026-12-22T16:45:00+01:00",
+  "target_report_at": "17:10",
   "timezone": "Europe/Madrid",
-  "verified_at": "2026-12-22T13:56:14.316336+01:00",
+  "verified_at": "2026-12-22T16:50:49.488580+01:00",
   "chain": {
     "sync": {
-      "id": 51062703867,
+      "id": 51100772131,
       "event": "workflow_dispatch",
-      "started_at": "2026-12-22T13:54:49+01:00",
-      "finished_at": "2026-12-22T13:55:05+01:00",
+      "started_at": "2026-12-22T16:49:17+01:00",
+      "finished_at": "2026-12-22T16:49:33+01:00",
       "conclusion": "success"
     },
     "heart": {
-      "id": 51062771501,
+      "id": 51100848138,
       "event": "workflow_run",
-      "started_at": "2026-12-22T13:55:09+01:00",
-      "finished_at": "2026-12-22T13:55:35+01:00",
+      "started_at": "2026-12-22T16:49:37+01:00",
+      "finished_at": "2026-12-22T16:50:09+01:00",
       "conclusion": "success"
     },
     "advanced": {
-      "id": 51062868983,
+      "id": 51100986657,
       "event": "workflow_run",
-      "started_at": "2026-12-22T13:55:38+01:00",
-      "finished_at": "2026-12-22T13:55:58+01:00",
+      "started_at": "2026-12-22T16:50:13+01:00",
+      "finished_at": "2026-12-22T16:50:31+01:00",
       "conclusion": "success"
     },
     "crossfit": {
-      "id": 51062942584,
+      "id": 51101075776,
       "event": "workflow_run",
-      "started_at": "2026-12-22T13:56:01+01:00",
-      "finished_at": "2026-12-22T13:56:04+01:00",
+      "started_at": "2026-12-22T16:50:36+01:00",
+      "finished_at": "2026-12-22T16:50:39+01:00",
       "conclusion": "publishing_in_same_job"
     }
   },
   "source_generated_at": {
-    "daily_summary.json": "2026-12-22T13:54:59.002400+01:00",
-    "weekly_summary.json": "2026-12-22T13:54:59.002400+01:00",
-    "garmin_status.json": "2026-12-22T13:55:18.958601+01:00",
-    "garmin_heart_rate.json": "2026-12-22T13:55:18.958601+01:00",
-    "recovery_assessment.json": "2026-12-22T13:55:50.447031+01:00",
-    "advanced_analytics.json": "2026-12-22T13:55:49.236834+01:00",
-    "data_quality.json": "2026-12-22T13:55:49.236834+01:00",
-    "crossfit_insights.json": "2026-12-22T13:56:10.435082+01:00"
+    "daily_summary.json": "2026-12-22T16:49:27.555435+01:00",
+    "weekly_summary.json": "2026-12-22T16:49:27.555435+01:00",
+    "garmin_status.json": "2026-12-22T16:49:51.967763+01:00",
+    "garmin_heart_rate.json": "2026-12-22T16:49:51.967763+01:00",
+    "recovery_assessment.json": "2026-12-22T16:50:24.588415+01:00",
+    "advanced_analytics.json": "2026-12-22T16:50:23.228221+01:00",
+    "data_quality.json": "2026-12-22T16:50:23.228221+01:00",
+    "crossfit_insights.json": "2026-12-22T16:50:45.821564+01:00"
   },
   "measurement_provenance": {
     "confirmed_sleep": {
@@ -57,11 +57,11 @@
       "measured_at": "2026-12-22T13:21:33+01:00"
     },
     "heart_rate_live": {
-      "state": "recent",
+      "state": "old_measurement",
       "measured_at": "2026-12-22T13:40:00+01:00"
     },
     "body_battery_live": {
-      "state": "recent",
+      "state": "old_measurement",
       "measured_at": "2026-12-22T13:18:00+01:00"
     },
     "resting_hr_summary": {
@@ -84,20 +84,23 @@
   "live_sensor_quality": {
     "live_measurements": {
       "heart_rate_live": {
-        "state": "recent",
+        "state": "delayed",
         "measured_at": "2026-12-22T13:40:00+01:00",
-        "age_minutes_at_report": 16.2,
-        "source_state": "recent"
+        "age_minutes_at_report": 190.8,
+        "source_state": "old_measurement"
       },
       "body_battery_live": {
-        "state": "recent",
+        "state": "delayed",
         "measured_at": "2026-12-22T13:18:00+01:00",
-        "age_minutes_at_report": 38.2,
-        "source_state": "recent"
+        "age_minutes_at_report": 212.8,
+        "source_state": "old_measurement"
       }
     },
-    "not_confirmed_recent": [],
-    "interpretation": "available_recent",
+    "not_confirmed_recent": [
+      "heart_rate_live",
+      "body_battery_live"
+    ],
+    "interpretation": "caution",
     "note": "Data generation time never proves a new sensor reading. Sleep HRV is measured during sleep, not continuously."
   },
   "morning_sleep": {
@@ -105,12 +108,10 @@
     "is_definitive_source": true,
     "evidence_valid": true,
     "evidence_issues": [],
-    "generated_at": "2026-12-22T13:55:50.542678+01:00",
+    "generated_at": "2026-12-22T16:50:24.686342+01:00",
     "date": "2026-12-22",
     "sleep_end_local": "2026-12-22T13:21:56+01:00",
     "earliest_definitive_at": "2026-12-22T13:51:56+01:00"
   },
-  "physiological_report_status": "definitive",
-  "parent_cycle_id": "2026-12-22-0830",
-  "certificate_kind": "post_sleep_supplement"
+  "physiological_report_status": "not_evaluated_for_this_slot"
 }
