@@ -327,7 +327,9 @@ def recovery_assessment(records, now, advanced, inputs_fresh=True):
         elif current['sleep_hours'] < 7: score -= 7
         metrics_used.append({'metric': 'sleep_hours', 'value': current['sleep_hours'], 'reference': baseline['sleep_hours']['median']})
         sc = current.get('sleep_score')
-        if sc is not None:
+        # V9.65 (decisión del atleta, 22/12/2026): con menos de 6 h ya restan las horas. La puntuación de sueño de Garmin
+        # vuelve a contar la duración, así que no resta también: dormir poco se castigaba dos veces.
+        if sc is not None and current['sleep_hours'] >= 6:
             if sc < 60: score -= 12; flags.append('sueno_baja_calidad')
             elif sc < 75: score -= 6
         nh = current.get('night_hr')
