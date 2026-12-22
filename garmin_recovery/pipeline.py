@@ -74,7 +74,9 @@ def run(root: str | Path = ".", now: datetime | None = None, write: bool = True)
     daily = recompute_daily_load(daily, sessions)
 
     load = compute_load(daily, sessions, today, cfg)
-    readiness = assess(daily, today, cfg, load=load, morning=inputs.get("morning"))
+    from . import sensations
+    readiness = assess(daily, today, cfg, load=load, morning=inputs.get("morning"),
+                       survey_done=sensations.answered(root, today))
     series = trend(daily, sessions, today, cfg)
     legacy = inputs.get("legacy_recovery") or {}
     recent_sessions = sorted(sessions.values(), key=lambda s: (s["date"], s.get("start_local") or ""), reverse=True)[:12]

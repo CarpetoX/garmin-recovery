@@ -500,7 +500,9 @@ def build_full_report(root, result: dict, report_id: str = "", charts_dir=None) 
             recs.insert(1, "**Piernas.** " + legs_note)
     except Exception as exc:  # noqa: BLE001 — bloque opcional
         optional_blocks.failed("muscle_recovery", exc)
-    recs.append("Registra sensaciones y fatiga percibida en Intervals: ayudan a contextualizar la recuperación tras varios entrenamientos exigentes.")
+    from . import sensations
+    if not sensations.answered(root, today):  # V9.68: mira la encuesta del chat, no Intervals
+        recs.append("Falta la encuesta de sensaciones de hoy: respóndela en el chat.")
     for i, r in enumerate(recs, 1):
         add(f"{i}. {r}")
     from . import improvement

@@ -314,6 +314,11 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.68 — El aviso de sensaciones mira la encuesta del chat
+- **Fallo corregido** (visto por el atleta el 22/12): tres textos pedían apuntar las sensaciones en Intervals aunque la encuesta del día estuviera hecha: «Acciones pendientes» de `informe.md`, las recomendaciones de `informe_completo.md` y las notas del v3 (`readiness.notes`, que también salen en el resumen). Solo miraban los campos de Intervals, siempre vacíos.
+- **Ahora** usan `sensations.answered` (`sensaciones_registro.json`, vale la completa o la de al despertar). Si está hecha, no sale nada; si no, «Falta la encuesta de sensaciones de hoy: respóndela en el chat».
+- **No cambia** la puntuación, la zona ni el RPE máximo. La encuesta no se copia a Intervals ni entra en el v3 a propósito: se usa para validar los modelos, y meterla en la nota haría que se examinaran con sus propias respuestas.
+
 ## V9.67 — Estimar las cargas de halterofilia
 - Decisión del atleta (22/12): lo mismo que con los WOD, para sus sesiones de halterofilia. No cambia la decisión del día ni las cargas orientativas de Progreso.
 - **Qué hace** (`lift_estimate.py`): de cada bloque con barra (un movimiento o un complex) predice la carga de la última serie a su esfuerzo habitual (la mediana de sus últimos RPE, hoy 7), con un rango en el que caben 8 de cada 10 errores ya vistos, y cómo subir hasta ahí. Una sola regresión sobre el logaritmo de la carga aprende su nivel, cada levantamiento, cada complex, las repeticiones, si después viene otro bloque de lo mismo, el RPE y la mejora por semana, frenada hacia los valores de partida (`BASES`, `LIFTS`, `PRIORS`) cuando hay pocos datos. Una sesión pesa la mitad a los 60 días.

@@ -140,6 +140,11 @@ def complete(entry: dict | None) -> bool:
     return bool(entry) and sum(level(entry, k) is not None for k, _, _ in ITEMS) >= MIN_ITEMS_FOR_INDEX
 
 
+def answered(root: str | Path, day: str) -> bool:
+    """V9.68: ¿hay alguna encuesta de ese día (completa o al despertar)? Solo para los avisos: no toca ningún modelo."""
+    return any(str(e.get("date") or "")[:10] == day for e in load(root))
+
+
 def by_date(entries: list[dict], today: str) -> dict[str, dict]:
     """La encuesta que representa cada día: la última completa o, si no hay ninguna, la última (se ignoran fechas futuras).
 
