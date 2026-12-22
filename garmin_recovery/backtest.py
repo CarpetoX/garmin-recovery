@@ -13,6 +13,7 @@ Pregunta: ¿la puntuación de la mañana anticipa cómo te sienta el entrenamien
 * **Resultado secundario:** sensaciones de la mañana siguiente en Intervals (1 = mejor,
   4 = peor), solo si las registras.
 * **Adherencia:** días entrenados por encima del RPE máximo de la decisión.
+* **Rival (V9.66):** el Training Readiness de Garmin de esa misma mañana, comparado con el v2 en los mismos días.
 
 La correlación es la de Spearman con intervalo al 90 % (aproximación de Fisher). No se
 emite veredicto hasta tener ``min_validation_days`` días con entrenamiento y RPE, y la
@@ -505,9 +506,118 @@ def physiology_verdict(models: list[dict]) -> str:
             f"{r24['ci90'][0]:+.2f} a {r24['ci90'][1]:+.2f}, n {r24['n']}){tail}.")
 
 
+# ------------------------------------------------------------------ V9.66: tu app (v2) frente a Garmin
+RIVAL_BOOT = 600
+# el juez es «manana»: lo que contestas al despertar, antes de entrenar; lo demás solo describe
+RIVAL = [("manana", "Cómo te levantas, de 0 a 10", "cómo dices que te levantas"),
+         ("sueno", "Cómo sientes que has dormido", "cómo sientes que has dormido"),
+         ("cansancio", "Cansancio", "tu cansancio"),
+         ("esfuerzo", "Lo que te cuesta la sesión", "lo que te cuesta la sesión"),
+         ("wod", "Rendir en el WOD frente a lo estimado", "cómo rindes en el WOD")]
+
+
+def garmin_morning(root: Path, daily: dict, sessions: dict) -> dict:
+    """Training Readiness de la mañana, por día. No cuenta si Garmin lo calculó con el entreno de ese día ya empezado."""
+    import json
+    try:
+        ext = json.loads((Path(root) / "garmin_extended.json").read_text(encoding="utf-8")).get("days") or {}
+    except (OSError, ValueError, AttributeError):
+        ext = {}
+    first, out = first_session_start(sessions), {}
+    for d, r in daily.items():
+        v = _f((r or {}).get("garmin_readiness"))
+        t = ((ext.get(d) or {}).get("training_readiness") or {}).get("timestamp_local")
+        if v is not None and not _after(t, first.get(d)):
+            out[d] = v
+    return out
+
+
+def survey_items(root: Path, sessions: dict) -> tuple[dict, set]:
+    """Sueño sentido y cansancio de cada día (más alto = mejor) y los días contestados después de entrenar.
+
+    Manda la encuesta al despertar; si no hay, la del día."""
+    from . import sensations
+    entries, first = sensations.load(root), first_session_start(sessions)
+    full, morning = sensations.by_date(entries, "9999-12-31"), sensations.morning_by_date(entries)
+    out: dict = {"sueno": {}, "cansancio": {}}
+    after = set()
+    for d in sorted(set(full) | set(morning)):
+        m = morning.get(d) or {}
+        early = not (m.get("time") and _after(f"{d}T{m['time']}:00", first.get(d)))
+        for k, vals in out.items():
+            v = sensations.level(m, k) if early else None
+            if v is None:
+                v = sensations.level(full.get(d) or {}, k)
+                if v is not None and (full[d].get("moment") == "después del entreno" or not early):
+                    after.add(d)
+            if v is not None:
+                vals[d] = -v
+    return out, after
+
+
+def _diff_ci(rows: list[tuple], n_boot: int = RIVAL_BOOT, seed: int = PERM_SEED) -> list[float] | None:
+    """IC 90 % de ρ(app) − ρ(Garmin) con los mismos días, remuestreando bloques de días seguidos (semilla fija)."""
+    import random
+    n, rnd, out = len(rows), random.Random(seed), []
+    block = min(PERM_BLOCK, max(2, n // 6))
+    for _ in range(n_boot):
+        s: list[tuple] = []
+        while len(s) < n:
+            k = rnd.randrange(n)
+            s += [rows[(k + j) % n] for j in range(block)]
+        a, b, y = (_ranks([r[i] for r in s[:n]]) for i in range(3))
+        ca, cb = _corr(a, y), _corr(b, y)
+        if ca is not None and cb is not None:
+            out.append(ca - cb)
+    if len(out) < n_boot * 0.8:
+        return None  # casi todos los días iguales: no hay nada que comparar
+    out.sort()
+    return [round(out[int(len(out) * 0.05)], 2), round(out[int(len(out) * 0.95) - 1], 2)]
+
+
+def rival(usable: dict, garmin: dict, outcomes: dict, after: set | None = None) -> dict:
+    """¿Qué puntuación acierta más, la tuya (v2) o la de Garmin? Mismos días para las dos; ρ positiva = acierta.
+
+    Gana una solo si acierta algo (ρ > 0) y el intervalo de la diferencia no incluye el 0. Nunca cambia la decisión."""
+    items = []
+    for key, label, short in RIVAL:
+        y = outcomes.get(key) or {}
+        rows = [(d, _f(usable[d].get("v2_score")), garmin.get(d), y[d]) for d in sorted(usable) if d in y]
+        rows = [r for r in rows if r[1] is not None and r[2] is not None]
+        a, b = spearman([(r[1], r[3]) for r in rows]), spearman([(r[2], r[3]) for r in rows])
+        it = {"id": key, "label": label, "short": short, "n": len(rows), "app": a["rho"] if a else None,
+              "garmin": b["rho"] if b else None, "diff_ci90": None, "winner": None}
+        if after and key in ("sueno", "cansancio"):
+            it["n_after"] = sum(r[0] in after for r in rows)
+        if a and b and len(rows) >= SURVEY_MIN_DAYS:
+            ci = it["diff_ci90"] = _diff_ci([r[1:] for r in rows])
+            it["winner"] = ("app" if ci and ci[0] > 0 and a["rho"] > 0 else
+                            "garmin" if ci and ci[1] < 0 and b["rho"] > 0 else "empate")
+        items.append(it)
+    return {"items": items, "judge": RIVAL[0][0], "min_days": SURVEY_MIN_DAYS, "verdict": rival_verdict(items)}
+
+
+def rival_verdict(items: list[dict]) -> str:
+    f = lambda x: f"{x:.2f}".replace(".", ",").replace("-", "−")  # noqa: E731
+    who = {"app": "tu app", "garmin": "Garmin"}
+    judge = items[0]
+    clear = [x for x in items[1:] if x["winner"] in who]
+    rest = "; ".join(f"{who[x['winner']]} refleja mejor {x['short']} ({f(x['app'])} frente a {f(x['garmin'])}, {x['n']} días)" for x in clear)
+    seen = [x for x in items[1:] if x["winner"]]
+    if judge["winner"] is None:
+        tail = (f" De momento, {rest}" + ("; en lo demás no hay diferencia clara." if len(clear) < len(seen) else ".") if rest else
+                " De momento no hay diferencia clara en lo demás." if seen else "")
+        return (f"Tu app frente a Garmin: acumulando datos ({judge['n']}/{SURVEY_MIN_DAYS} mañanas con tu recuperación de 0 a 10, "
+                f"antes de entrenar).{tail}")
+    head = {"app": "gana tu app", "garmin": "gana Garmin", "empate": "empate"}[judge["winner"]]
+    return (f"Tu app frente a Garmin: {head} al reflejar {judge['short']} ({f(judge['app'])} frente a {f(judge['garmin'])}, "
+            f"{judge['n']} mañanas)." + (f" Además, {rest}." if rest else ""))
+
+
 # ------------------------------------------------------------------ evaluación
 def evaluate(predictions: dict, daily: dict, sessions: dict, today: str, cfg: dict, categorize,
-             survey: dict | None = None, survey_after: tuple[int, int] | None = None, morning: dict | None = None) -> dict:
+             survey: dict | None = None, survey_after: tuple[int, int] | None = None, morning: dict | None = None,
+             garmin: dict | None = None, outcomes: dict | None = None, after: set | None = None) -> dict:
     need = cfg.get("min_validation_days", 20)
     effort = effort_by_day(sessions, categorize)
     max_rpe = max_rpe_by_day(sessions)
@@ -595,6 +705,8 @@ def evaluate(predictions: dict, daily: dict, sessions: dict, today: str, cfg: di
         "morning_verdict": morning_verdict(models),
         "physiology": physiology(usable, daily, today, scorer),
         "paired": {"n": n_eff, "v2": e2, "v3": e3},
+        "rival": rival(usable, garmin, {**(outcomes or {}), "manana": {d: -v for d, v in (morning or {}).items()},
+                                        "esfuerzo": {d: -z for d, z in effort.items()}}, after) if garmin else None,
     }
 
 
@@ -604,5 +716,14 @@ def update(root: Path, result: dict, slot: str, daily: dict, sessions: dict, cfg
     rows = record_prediction(read_predictions(path), result, slot)
     if write:
         write_predictions(path, rows)
+    garmin, items, after = {}, {}, set()
+    try:  # V9.66: la comparación con Garmin es un extra; un dato raro no deja al día sin decisión
+        from .wod_estimate import load_history, performance_by_day
+        items, after = survey_items(Path(root), sessions)
+        items["wod"] = performance_by_day(load_history(root))
+        garmin = garmin_morning(Path(root), daily, sessions)
+    except Exception as exc:  # noqa: BLE001 — opcional
+        from .optional_blocks import failed
+        failed("validacion:garmin", exc)
     return evaluate(rows, daily, sessions, result["date"], cfg, categorize, survey_index(Path(root)),
-                    survey_after_share(Path(root)), morning_survey_index(Path(root), sessions))
+                    survey_after_share(Path(root)), morning_survey_index(Path(root), sessions), garmin, items, after)

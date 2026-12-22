@@ -314,6 +314,18 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.66 — Estimar un WOD y comparar tu puntuación con la de Garmin
+- Decisión del atleta (22/12), tras el estudio de otras apps. Ninguna de las dos cosas cambia la decisión del día.
+- **Estimación de WOD** (`wod_estimate.py`): cada WOD se pasa a segundos (cantidad × segundos de partida de cada movimiento, `MOVES` y `CARDIO`, ajustados a la carga). De sus WOD anteriores se aprenden un factor personal y un ajuste por movimiento, frenados hacia el valor de partida cuando hay pocos datos. Sale un valor central y un rango en el que caben 8 de cada 10 errores ya vistos.
+  - Entran los WOD individuales por tiempo, por rondas y AMRAP con resultado claro (28 hasta el 22/12). No entran EMOM, intervalos, parejas, un For Time sin tiempo ni un AMRAP sin saber dónde acabó la última ronda.
+  - Prueba hacia delante, cada WOD solo con los anteriores (20 WOD, 29/10 a 22/12): error medio del 16 %, mediana del 13 % y 17 dentro del rango. Sumando tiempos teóricos, 37 %; con un único factor personal, 20 %; con el ritmo de los WOD más parecidos, 18 %.
+  - Límite: los tiempos de partida se fijaron el 22/12 conociendo ya esos WOD. Cambiándolos al azar (±25 %), el error queda entre el 15 y el 23 %. La prueba limpia son los WOD desde el 23/12 (`CLEAN_FROM`); no retocar los tiempos de partida sin volver a empezarla.
+  - Desde el chat, con la foto de la pizarra: `python -m garmin_recovery.wod_estimate '{"format":"AMRAP","duration_minutes":12,"prescribed_round":[{"name":"wall ball","reps":20,"load_kg":9}]}'`. Sin argumentos, enseña el marcador.
+  - En la web, Entrenos: lo estimado bajo cada WOD y «¿Acierta la estimación de los WOD?». Si un WOD queda fuera por un movimiento que no reconoce, la web lo dice; se añade en `MOVES`.
+- **Tu app frente a Garmin** (`backtest.rival`): la puntuación oficial (v2) y el Training Readiness de la misma mañana, sobre los mismos días. El juez es la recuperación de 0 a 10 al despertar, con veredicto desde 15 mañanas; sueño sentido, cansancio, esfuerzo relativo y rendimiento en el WOD frente a lo estimado solo describen. Gana una si acierta algo (ρ > 0) y el IC 90 % de la diferencia (remuestreo por bloques, semilla fija) no incluye el 0.
+  - A 22/12: sueño sentido 0,64 frente a 0,23 (36 días, gana la app); cansancio 0,28 y 0,26, esfuerzo 0,21 y −0,09, rendimiento en el WOD 0,06 y 0,33 (20 días), sin diferencia clara. No cuentan los días en que Garmin calculó su puntuación con el entreno ya empezado.
+  - Está en Sistema → «¿Funcionan los modelos?», en el informe del ciclo y en `panel_claude.json → mejora.validacion_garmin`.
+
 ## V9.65 — Dormir poco resta una sola vez
 - Decisión del atleta (22/12): adelantar esta corrección, sin esperar a la revisión del rojo de final de enero.
 - En la puntuación oficial (`reliability.recovery_assessment`), dormir menos de 6 h restaba por las horas (−25 con < 5 h, −15 con < 6 h) y otra vez por la puntuación de sueño de Garmin (−12 con < 60, −6 con < 75), que ya cuenta la duración. Ahora, con menos de 6 h restan solo las horas. Con 6 h o más no cambia nada: una puntuación baja indica mala calidad, no pocas horas.

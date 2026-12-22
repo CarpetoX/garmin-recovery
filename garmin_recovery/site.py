@@ -235,6 +235,11 @@ def _live_extras(root: Path, result: dict) -> dict:
         out["weekly_checks"] = weekly_checks.analyze(root, result)
     except Exception as exc:  # noqa: BLE001 — opcional
         optional_blocks.failed("web:vigilancia_semanal", exc)
+    try:  # V9.66: cada WOD frente a lo que se habría estimado con los anteriores
+        from . import wod_estimate
+        out["wod_estimate"] = wod_estimate.scoreboard(root)
+    except Exception as exc:  # noqa: BLE001 — opcional
+        optional_blocks.failed("web:estimacion_wod", exc)
     return out
 
 

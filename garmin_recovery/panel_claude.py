@@ -11,6 +11,7 @@ Reúne en un solo archivo lo que muestra la web, ya calculado por la cadena, par
 * ``analisis_ia``: el texto del análisis de Claude publicado en la app.
 * ``sensaciones`` y ``peso``: encuesta de 14 días y peso de 90 días.
 * ``semana`` (V9.29): equilibrio de patrones, criterios de descarga y carga de agarre (``weekly_checks``).
+* ``estimacion_wod`` (V9.66): cuánto acierta la estimación de WOD y los tres últimos (``wod_estimate``).
 
 Solo copia o resume cifras que ya existen; nunca falla la cadena (si algo falta, esa parte queda vacía).
 """
@@ -162,7 +163,17 @@ def _mejora(root: Path, result: dict, crossfit: dict) -> dict:
                                                     "next_hrv_after_over", "next_hrv_after_within")},
             "validacion": mv.get("verdict"), "validacion_encuesta": mv.get("survey_verdict"),
             "validacion_manana": mv.get("morning_verdict"),
-            "validacion_fisiologica": (mv.get("physiology") or {}).get("verdict")}
+            "validacion_fisiologica": (mv.get("physiology") or {}).get("verdict"),
+            "validacion_garmin": (mv.get("rival") or {}).get("verdict")}
+
+
+def _estimacion_wod(root: Path) -> dict:
+    """V9.66: cuánto acierta la estimación de WOD y los tres últimos."""
+    from . import wod_estimate
+    s = wod_estimate.scoreboard(root)
+    return {"resumen": s.get("text"), "ultimos": [
+        {"fecha": r["date"], "wod": r["title"][:90], "estimado": r["estimate"], "rango": r["range"], "resultado": r["result"],
+         "ritmo_pct": r["faster_pct"], "dentro_del_rango": r["hit"]} for r in s["rows"][:3]]}
 
 
 def _analisis(root: Path) -> dict:
@@ -207,7 +218,7 @@ def build(root: str | Path = ".", result: dict | None = None) -> dict:
              ("sensaciones", lambda: _sensaciones(root, today)), ("peso", lambda: _peso(root, today)),
              ("semana", lambda: weekly_checks.analyze(root, result, crossfit)),
              ("tests", lambda: coaching.tests_summary(coaching.load_tests(root), today)),
-             ("indice", lambda: _indice(root, today)))
+             ("indice", lambda: _indice(root, today)), ("estimacion_wod", lambda: _estimacion_wod(root)))
     for key, fn in parts:
         try:
             out[key] = fn()

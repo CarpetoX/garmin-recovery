@@ -2,7 +2,7 @@
 
 Generado por `python -m garmin_recovery.deps_map` (V9.48). No lo edites a mano: regenéralo al añadir o quitar módulos.
 
-137 módulos · 45 lanzados directamente por los workflows · 0 sin uso en la cadena.
+138 módulos · 45 lanzados directamente por los workflows · 0 sin uso en la cadena.
 
 ## Módulos de los que más dependen otros
 
@@ -10,8 +10,8 @@ Un cambio en estos afecta a más partes: pruébalos con más cuidado.
 
 | Módulo | Lo usan |
 |---|---|
+| `optional_blocks` | 11: advanced_context, backtest, fullreport, improvement, informe_noche, ledger_archive, longitudinal, notify, panel_v9, report, site |
 | `shift_calendar` | 11: advanced, advanced_context, advanced_quality, crossfit, fullreport, improvement, longitudinal, notify, panel_v9, recovery_context, recovery_forecast |
-| `optional_blocks` | 10: advanced_context, fullreport, improvement, informe_noche, ledger_archive, longitudinal, notify, panel_v9, report, site |
 | `sensations` | 9: backtest, discomfort, improvement, notify, panel_claude, panel_v9, registros_hoja, visual_report, weekly_checks |
 | `advanced_core` | 8: advanced, advanced_baselines, advanced_context, advanced_hrr, advanced_load, advanced_models, advanced_quality, advanced_recovery |
 | `config` | 7: fullreport, improvement, notify, pipeline, site, webreport, weekly_compare |
@@ -63,7 +63,7 @@ Solo los usan las pruebas; candidatos a retirar con su prueba.
 | `advanced_models` | — | advanced_core |
 | `advanced_quality` | — | advanced_core, shift_calendar |
 | `advanced_recovery` | — | advanced_core, advanced_models |
-| `backtest` | — | report, sensations, stats |
+| `backtest` | — | optional_blocks, report, sensations, stats, wod_estimate |
 | `convergence_domains` | — | — |
 | `correlations` | — | — |
 | `decision` | — | — |
@@ -125,6 +125,7 @@ Solo los usan las pruebas; candidatos a retirar con su prueba.
 | `week_plan` | — | — |
 | `weight` | — | — |
 | `wod_compare` | — | — |
+| `wod_estimate` | — | wod_compare |
 
 ## Certificado, cadena y monitor
 
@@ -179,11 +180,11 @@ Solo los usan las pruebas; candidatos a retirar con su prueba.
 | `mdhtml` | — | — |
 | `notify` | — | config, improvement, optional_blocks, panel_claude, pr_records, sensations, shift_calendar, sleep_need, weekly_checks |
 | `notify_claude_routine` | crossfit-insights.yml, garmin-ci.yml | — |
-| `panel_claude` | crossfit-insights.yml | coaching, improvement, longitudinal, pr_records, progression, sensations, weekly_checks |
+| `panel_claude` | crossfit-insights.yml | coaching, improvement, longitudinal, pr_records, progression, sensations, weekly_checks, wod_estimate |
 | `panel_v9` | — | brief, coaching, discomfort, heavy_streak, informe_noche, legacy_cards, longitudinal, longterm_history, optional_blocks, pr_records, sensations, shift_calendar, sleep_stages, training_blocks, visual_report |
 | `performance_report` | — | — |
 | `report` | — | fullreport, optional_blocks, planned, readiness, recovery_forecast, session_effort, session_kind, sleep_stages, week_plan, weekly |
-| `site` | — | ai_analysis, athlete_progress, config, garmin_insights, improvement, informe_noche, mdhtml, notify, optional_blocks, panel_v9, progression, recovery_context, recovery_forecast, rendimiento, running, signals, sleep_need, split_detect, training_blocks, visual_report, webreport, weekly, weekly_checks, weight, why_changed |
+| `site` | — | ai_analysis, athlete_progress, config, garmin_insights, improvement, informe_noche, mdhtml, notify, optional_blocks, panel_v9, progression, recovery_context, recovery_forecast, rendimiento, running, signals, sleep_need, split_detect, training_blocks, visual_report, webreport, weekly, weekly_checks, weight, why_changed, wod_estimate |
 | `visual_report` | — | sensations, sleep_stages |
 | `webreport` | — | config, mdhtml |
 | `weekly` | — | readiness |
