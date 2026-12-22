@@ -1,6 +1,6 @@
-# Informe de seguimiento · 22/12/2026
+# Cierre diario · 22/12/2026
 
-`GR-2026-12-22-1938-9e143b` · cita este identificador al reenviar el informe.
+`GR-2026-12-22-2003-027a15` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🔴 rojo — Prioriza recuperar.** RPE ≤ 6 · volumen 40–60 %.
 >
@@ -55,29 +55,67 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-22-1857-5c7530 (22/12 18:57):
+Frente al informe GR-2026-12-22-1938-9e143b (22/12 19:38):
 - Sin cambios en los datos.
 
-## Actividad de hoy
+## Balance del día
 
 | Fecha | Tipo | Sesión | Min | Carga | FC media / máx. | RPE | sRPE |
 |---|---|---|--:|--:|--:|--:|--:|
 | 22/12 16:42 | WOD | WOD AMRAP 12' - handstand push-ups / box jump / swing americano | 13 | 14 | 155 / 179 | 8,0 | 102 |
 | 22/12 16:04 | Fuerza | Fuerza - calentamiento + goblet reverse lunge / remo con mancuerna | 36 | 17 | 118 / 154 | 6,0 | 215 |
 
-**¿Encaja con la decisión?** ⚠️ RPE 8,0 supera el máximo recomendado (6): reduce o cambia la sesión restante.
+## Balance de la semana
 
-**Carga 7 días:** 176 en 12 sesiones (-13 % vs. semana previa) · sRPE 1.572 · monotonía 1,33.
+- Carga 7 días: **176** en 12 sesiones (-13 % vs. semana previa).
+- sRPE 7 días 1.572 · monotonía 1,33 · strain 2.087.
+- Fatiga acumulada: ATL 28,0, CTL 17,6, TSB -10,4.
+
+## Previsión orientativa para mañana
+
+- Objetivo de sueño esta noche: **8,5 h** (necesidad + parte de la deuda de 4,4 h).
+- Recuperación prevista mañana (2.º día tras TN): **74 (44–91)**. Sale de tus turnos; es orientativa.
+- La decisión de mañana la marcarán el sueño y la HRV de esta noche.
 
 ## Gráficas
 
 ![RPE frente al máximo del día](charts/rpe.svg)
 
+_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 4, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
+
 ![Carga](charts/load.svg)
 
-![Sesiones](charts/sessions.svg)
+![Disponibilidad](charts/readiness.svg)
 
-_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 4, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
+## Validación de modelos
+
+_¿La puntuación de la mañana anticipa cuánto te cuesta entrenar? Se compara con tu esfuerzo relativo (RPE × duración frente a la carga cardiaca, dentro de cada tipo de sesión). Un modelo útil tiene correlación negativa: puntuación baja → el mismo trabajo te cuesta más._
+
+**El v3 parece relacionarse con el esfuerzo (ρ -0.28), pero no resiste la prueba por bloques con corrección por comparaciones múltiples (p 0.44): los días seguidos se parecen y hay cuatro modelos comparados. El v2 sigue como oficial; el v3 solo puede hacer más prudente la zona del día.**
+
+| Modelo | ρ esfuerzo | IC 90 % | p bloques | p Holm | Días |
+|---|--:|---|--:|--:|--:|
+| Oficial v2 | -0,22 | -0,46 a 0,06 | 0,19 | 0,57 | 39 |
+| Híbrido | 0,04 | -0,23 a 0,30 | 0,86 | 1,00 | 39 |
+| v3 (en pruebas) | -0,28 | -0,51 a -0,01 | 0,11 | 0,44 | 39 |
+| Decisión operativa | 0,05 | -0,22 a 0,32 | 0,78 | 1,00 | 39 |
+
+_p bloques: permutando semanas enteras (los días seguidos se parecen), con semilla fija. p Holm: ajustada porque se comparan cuatro modelos a la vez. Un modelo solo cuenta como útil con p Holm < 0,10._
+
+- Encuesta: acumulando datos (10/15 días con predicción y encuesta al día siguiente). Solo cuentan las encuestas de antes de entrenar: 29 de 43 son de después y mezclan el entreno de ese día. Hazla por la mañana, antes de entrenar.
+
+- Encuesta al despertar: acumulando datos (0/15 mañanas con puntuación y tu recuperación de 0 a 10, antes de entrenar).
+
+- Respuesta fisiológica: ningún modelo anticipa todavía la VFC y la FC de la mañana siguiente más allá de cómo amaneciste y de lo que entrenaste (el más cercano, Oficial v2: ρ parcial -0.02, IC90 -0.31 a +0.28, n 34). A 48 h, la parte de la puntuación del Oficial v2 que no viene de tu VFC y FC de esa mañana va en contra (ρ parcial -0.46), pero sin descontar no hay relación clara (ρ -0.15): no indica que tras un día bueno encadenes carga.
+
+| Modelo | ρ parcial 24 h | ρ parcial 48 h |
+|---|--:|--:|
+| Oficial v2 | -0,02 (n 34, p Holm 1,00) | -0,46 (n 34, p Holm 0,12) |
+| Híbrido | -0,32 (n 34, p Holm 0,35) | -0,38 (n 34, p Holm 0,35) |
+| v3 (en pruebas) | -0,29 (n 34, p Holm 0,35) | -0,10 (n 34, p Holm 1,00) |
+| Decisión operativa | -0,19 (n 34, p Holm —) | -0,46 (n 34, p Holm —) |
+
+- Días entrenados con predicción: 40; por encima del RPE máximo del día: 22.
 
 ## Recuperación: tendencias de 28 días
 
@@ -121,16 +159,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-22-1938-9e143b`
+- **Identificador del informe:** `GR-2026-12-22-2003-027a15`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-22-1645 · datos sincronizados a las 19:37 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 6,3 h ✓ · última HRV hace 6,3 h ✓ · última FC hace 84 min ✓ · último Body Battery hace 86 min ✓
+- **Ciclo:** 2026-12-22-1645 · datos sincronizados a las 20:02 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 6,7 h ✓ · última HRV hace 6,7 h ✓ · última FC hace 1,8 h ✓ · último Body Battery hace 1,9 h ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 21/21 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-22 19:38 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-22 20:03 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._

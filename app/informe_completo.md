@@ -1,6 +1,6 @@
 # Garmin Recovery · Informe de tarde
 
-Martes, 22 de diciembre de 2026 · 19:38 · `GR-2026-12-22-1938-9e143b`
+Martes, 22 de diciembre de 2026 · 20:03 · `GR-2026-12-22-2003-027a15`
 
 ```cards
 Decisión|Prioriza recuperar|RPE máx. 6|red
@@ -34,7 +34,7 @@ Carga 7 días|12 sesiones|sRPE 1572|unavailable
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (19:37), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (20:02), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
@@ -154,7 +154,7 @@ Cobertura histórica fusionada (días con dato de 28):
 ### Estrés y Body Battery
 
 - Estrés medio: 32, máximo 96.
-- Body Battery: último valor 27/100, medido a las 18:12.
+- Body Battery: último valor 27/100, medido a las 18:12 (hace 1 h 52 min: no es una medición nueva).
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 29,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -346,7 +346,7 @@ Turno: hoy libre tras la noche, mañana libre.
 ### Recomendaciones
 
 1. **Prioriza recuperar** — Técnica con barra ligera, zona 2 (30–40 min) o fuerza ligera a RPE ≤ 6. Sin WOD, cargas pesadas ni series al fallo.
-2. Ajusta la sesión de hoy con las reglas por tipo del informe del ciclo (`app/informe.md`).
+2. Prioriza el próximo sueño y comprueba al despertar si HRV, FC en reposo y puntuación de sueño se acercan a tus referencias.
 3. Registra sensaciones y fatiga percibida en Intervals: ayudan a contextualizar la recuperación tras varios entrenamientos exigentes.
 
 ## 8. Análisis de mejora física y recuperación
@@ -432,4 +432,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🔴 P
 
 ---
 
-Traza: informe de tarde · ciclo 2026-12-22-1645 · generado 22/12/2026 19:38 Europe/Madrid · certificado READY · sync_run_id 51100772131.
+Traza: informe de tarde · ciclo 2026-12-22-1645 · generado 22/12/2026 20:03 Europe/Madrid · certificado READY · sync_run_id 51100772131.
