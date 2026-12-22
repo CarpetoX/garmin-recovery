@@ -1,30 +1,28 @@
 # Informe de seguimiento · 22/12/2026
 
-`GR-2026-12-22-1253-1e7fbe` · cita este identificador al reenviar el informe.
+`GR-2026-12-22-1356-fe2661` · cita este identificador al reenviar el informe.
 
-> ⚠️ Certificado con avisos: mediciones no recientes: heart_rate_live, body_battery_live.
-
-> **Hoy: ⚪ pendiente — Pendiente de datos.** RPE ≤ 6 · volumen según sensaciones.
+> **Hoy: 🔴 rojo — Prioriza recuperar.** RPE ≤ 6 · volumen 40–60 %.
 >
-> **Por qué:** faltan datos de hoy.
+> **Por qué:** lo marca Recuperación oficial (48); señales: Forma -42 % (riesgo_alto) · Sueño 3,7 h, puntuación 58, deuda 4,4 h en 3 noches.
 >
-> **Qué hacer:** Faltan datos de hoy: no se autoriza intensidad alta. Reevaluar tras sincronizar el sueño.
+> **Qué hacer:** Técnica con barra ligera, zona 2 (30–40 min) o fuerza ligera a RPE ≤ 6. Sin WOD, cargas pesadas ni series al fallo.
 
-## ⚪ Decisión: pendiente — Pendiente de datos
+## 🔴 Decisión: rojo — Prioriza recuperar
 
 | RPE máximo | Volumen | HRV | FC reposo | Sueño | Garmin Readiness |
 |--:|--:|--:|--:|--:|--:|
-| 6 | según sensaciones | 79 ms | 53 lpm | 1,20 h | 7/100 |
+| 6 | 40–60 % | 55 ms | 53 lpm | 3,73 h | 23/100 |
 
 <details><summary>Cómo se decide (modelos)</summary>
 
 | Modelo | Puntuación | Zona | Papel |
 |---|--:|---|---|
-| Recuperación oficial | 51 | ámbar | oficial |
-| Híbrido Garmin + local | 38 | rojo | informativo |
-| Modelo experimental | — | pendiente | experimental (limita) |
-| Modelo de compatibilidad | 58 | ámbar | compatibilidad |
-| Garmin Training Readiness | 7 | — | contexto |
+| Recuperación oficial | 48 | rojo | oficial |
+| Híbrido Garmin + local | 45 | rojo | informativo |
+| Modelo experimental | 64 | ámbar | experimental (limita) |
+| Modelo de compatibilidad | 49 | rojo | compatibilidad |
+| Garmin Training Readiness | 23 | — | contexto |
 
 _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conservadora entre el modelo oficial y el experimental. El híbrido (Garmin + local) es solo informativo desde V9.59. Si tu HRV de 7 días está bajo tu rango o tu FC en reposo alta, sale un aviso sin cambiar la zona. Si algún modelo está pendiente, sin datos o es de otro día, queda pendiente. Un rojo de otro día sigue limitando hasta que llegue el dato de hoy._
 
@@ -32,7 +30,9 @@ _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conser
 
 ## En el box hoy
 
-- Hasta tener datos: solo técnica ligera y movilidad; nada de intensidad alta.
+- Sin WOD ni cargas pesadas: técnica con barra ligera, movilidad o accesorios a RPE ≤ 6.
+- Alternativa: zona 2 en remo, bici o caminata (30–40 min, poder hablar).
+- Nada de singles, series al fallo ni WOD all-out.
 
 ## Cómo ajustar tu sesión de hoy
 
@@ -42,12 +42,12 @@ Aplica la regla del tipo de sesión que decidas hacer (sobre tu prescripción ha
 
 | Tipo | Ajuste de hoy | RPE máx. |
 |---|---|--:|
-| Fuerza | **Sustituir:** Técnica del patrón con barra vacía o PVC (15–20 min) + movilidad. Sin cargas. | 6 |
-| Halterofilia | **Sustituir:** Técnica con PVC o barra vacía (15–20 min): posiciones y recepciones. Sin cargas. | 6 |
-| WOD | **Sustituir:** Zona 2 suave 30–40 min (remo, bici o caminata), pudiendo hablar. | 6 |
-| Técnica | **Reducir:** Técnica ligera ≤ 15 min, sin fatiga. Revisa de nuevo cuando se confirme el sueño. | 6 |
-| Aeróbico | **Reducir:** Zona 2 suave ≤ 40 min. Revisa de nuevo cuando se confirme el sueño. | 6 |
-| Movilidad | **Mantener:** Movilidad tal como está planificada. Revisa de nuevo cuando se confirme el sueño. | 6 |
+| Fuerza | **Sustituir:** Técnica del patrón con barra vacía o PVC (15–20 min) + movilidad. Sin cargas. | 4 |
+| Halterofilia | **Sustituir:** Técnica con PVC o barra vacía (15–20 min): posiciones y recepciones. Sin cargas. | 4 |
+| WOD | **Sustituir:** Zona 2 suave 30–40 min (remo, bici o caminata), pudiendo hablar. | 4 |
+| Técnica | **Reducir:** Técnica ligera ≤ 15 min, sin fatiga. | 4 |
+| Aeróbico | **Reducir:** Zona 2 suave ≤ 40 min. | 4 |
+| Movilidad | **Mantener:** Movilidad tal como está planificada. | 4 |
 
 _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg. Para ajustar una sesión concreta, pregunta con este informe._
 
@@ -55,8 +55,11 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-22-1148-a7f05d (22/12 11:48):
-- Sin cambios en los datos.
+Frente al informe GR-2026-12-22-1253-1e7fbe (22/12 12:53):
+- **Decisión:** pendiente → **rojo**.
+- Oficial v2: 51 → 48 (-3).
+- Híbrido: 38 → 45 (+7).
+- Nueva noche registrada: HRV 79 → 55 ms, sueño 1,20 → 3,73 h, FC reposo 53 → 53 lpm.
 
 ## Actividad de hoy
 
@@ -118,16 +121,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-22-1253-1e7fbe`
+- **Identificador del informe:** `GR-2026-12-22-1356-fe2661`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-22-0830 · datos sincronizados a las 12:52 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 5,3 h ✓ · última HRV hace 5,4 h ✓ · última FC hace 4,7 h ! · último Body Battery hace 5,4 h !
+- **Ciclo:** 2026-12-22-0830-post-sleep · datos sincronizados a las 13:55
+- **Antigüedad:** fin del sueño hace 34 min ✓ · última HRV hace 35 min ✓ · última FC hace 16 min ✓ · último Body Battery hace 38 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 19/19 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
-- **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
+- **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-22 12:53 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-22 13:56 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._

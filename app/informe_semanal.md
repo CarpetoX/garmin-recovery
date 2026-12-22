@@ -1,11 +1,11 @@
 # Resumen semanal · 16/12–22/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-22-1253-1e7fbe`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-22-1356-fe2661`)._
 
 ## En una frase
 
 - 10 sesiones (−3); HRV de 7 días dentro de tu rango normal; 5 de 7 noches con datos por debajo de 7,5 h de sueño; 1 de 4 días comprobados por encima del RPE máximo.
-- Decisión registrada en 7/7 días: verde 3 · ámbar 2 · rojo 1 · pendiente 1.
+- Decisión registrada en 7/7 días: verde 3 · ámbar 2 · rojo 2.
 
 ## Gráficas de la semana
 
@@ -38,11 +38,11 @@ Monotonía 0,98 · strain 1234 · ACWR 0,54 · RPE registrado en 7/10 sesiones.
 
 | | Esta semana | Semana previa |
 |---|--:|--:|
-| HRV media | 58,7 ms | 58,9 ms |
+| HRV media | 55,3 ms | 58,9 ms |
 | FC en reposo media | 55,7 lpm | 55,1 lpm |
-| Sueño medio | 6,16 h | 7,93 h |
+| Sueño medio | 6,52 h | 7,93 h |
 
-HRV de 7 días hoy: 56,8 ms (rango normal 47,7–58,8 ms). Turnos: MT, TN, MT, TN.
+HRV de 7 días hoy: 54,0 ms (rango normal 47,7–58,8 ms). Turnos: MT, TN, MT, TN.
 
 ## Fuerza de la semana
 
