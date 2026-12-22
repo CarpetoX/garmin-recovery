@@ -41,7 +41,7 @@ def _load(path: str) -> tuple[dict, dict, dict]:
 
 
 def catalog(root: str | Path = ".") -> tuple[dict, dict, dict]:
-    return _load(str(Path(root) / FILE))
+    return _load(str((Path(root) / FILE).resolve()))  # V9.60: ruta absoluta; con la relativa, la caché mezclaba carpetas
 
 
 def canonical(name, root: str | Path = ".") -> str:

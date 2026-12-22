@@ -495,7 +495,7 @@ def build_full_report(root, result: dict, report_id: str = "", charts_dir=None) 
         recs.append("Ajusta la sesión de hoy con las reglas por tipo del informe del ciclo (`app/informe.md`).")
     try:
         from . import muscle_recovery
-        legs_note = muscle_recovery.note(muscle_recovery.compute(cf, today).get("legs"))
+        legs_note = muscle_recovery.note(muscle_recovery.compute(cf, today, root=root).get("legs"))
         if legs_note:
             recs.insert(1, "**Piernas.** " + legs_note)
     except Exception as exc:  # noqa: BLE001 — bloque opcional
