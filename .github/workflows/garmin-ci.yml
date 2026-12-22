@@ -48,12 +48,6 @@ jobs:
           python -m pip install --disable-pip-version-check 'ruff==0.16.8'
           ruff check .
 
-      # V9.45: el panel antiguo (web/dashboard.js) se retiró; se revisa el JavaScript de la página de registro
-      - name: Sintaxis del JavaScript de la página de registro
-        run: |
-          python -c "import re,pathlib; s=pathlib.Path('pagina_registro/index.html').read_text(encoding='utf-8'); pathlib.Path('/tmp/registro.js').write_text(chr(10).join(re.findall(r'<script>(.*?)</script>', s, re.S)), encoding='utf-8')"
-          node --check /tmp/registro.js
-
       - name: Validate workflow YAML, triggers and pipeline topology
         run: |
           python - <<'PY'

@@ -314,6 +314,15 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.63 — Se retira la página de registro; todo por el chat y la web
+- Decisión del atleta (22/12): la página de Claude repetía la web y el chat. En tres días la usó para 6 encuestas y 1 descanso; los entrenos, el peso, el sueño y los tests siempre por el chat. Se retira entera: `pagina_registro/`, `apps_script/HojaApp.gs`, su revisión en la CI y todos los enlaces (web, avisos del móvil e instrucciones del informe). Lo registrado se conserva.
+- **Encuesta al despertar por el chat:** tres tareas programadas de Claude («Encuesta al despertar»), con notificación y una sola al día, a la hora del turno: M o MT, 07:38; TN o libre, 08:38; tras una TN, 13:38 (según las horas reales de despertar desde octubre). Al añadir un mes a `shift_calendar.json` hay que ajustar sus días desde un chat. Instrucciones: `claude/encuesta-despertar.md`, en el proyecto de Claude; no van en el mensaje de la tarea porque se ve entero al abrir el chat.
+- Se conserva `registros_hoja.py` (pestaña `Registros` → JSON, secreto `REGISTROS_CSV_URL`): es por donde entra lo que registra un chat que no tiene el repositorio, como el de la encuesta. Las entradas nuevas llevan `source: "chat (pestaña Registros)"`. El formato de cada tipo está en `REGISTRO_ENTRENAMIENTOS.md` y una prueba importa esos ejemplos.
+- Se conserva `app/panel_claude.json`: lo lee Claude para redactar el informe.
+- La web gana en Entrenos la tarjeta **«¿Equilibro tirón y empuje?»** (repeticiones por patrón a 7 y 28 días, fuerza y WOD) con la carga de agarre de las últimas semanas; hasta ahora solo estaban en la página y en el informe.
+- Aviso del móvil: dos botones, Panel e Informe. La línea de la mañana que recordaba la encuesta desaparece, porque ya llega con su propia notificación.
+- Paso manual opcional: en Apps Script, borrar el activador `actualizarHojaApp` y el archivo `HojaApp.gs`; después sobran las pestañas `Actividades`, `Hoy` y `Panel` de la hoja (nunca `Registros` ni `RPE`).
+
 ## V9.62 — Cinco preguntas al despertar y mejor registro
 - La mini-encuesta al despertar añade agujetas y **«¿Cómo de recuperado te sientes ahora, de 0 a 10?»** (`recuperacion`, entero). Desde ahora es la respuesta con la que se validan los modelos por la mañana (`morning_index` = 10 − recuperación); antes, la media de tres preguntas, que no llegó a dar veredicto. Motivo: en el estudio de Rothschild (2024) la recuperación percibida, las agujetas, el estrés y el sueño eran lo que más ayudaba a predecir.
 - Una respuesta «al despertar» dada después de empezar a entrenar ese día se guarda, pero no entra en la validación (se compara con el inicio de la primera sesión).
@@ -484,10 +493,10 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - `pages.yml` ya no se lanza con el aviso `garmin-monitor` ni con los commits de los bots de la cadena («Garmin Recovery Bot», «github-actions[bot]»): publica cuando termina el monitor que lanza CrossFit Insights (`workflow_run`, solo si ese monitor vino de `repository_dispatch`, no de los vigilantes programados), así que incluye también `delivery_status.json` y `workflow_health.json` del ciclo. Antes cada commit de datos lanzaba otra publicación que cancelaba la anterior: 99 de 244 desde el 30/11.
 - Sigue publicando al momento con los commits que no son de la cadena: análisis de Claude, registros dictados en el chat, fusiones de código y la ejecución manual.
 
-## V9.27 — Botones en el aviso del informe
+## V9.27 — Botones en el aviso del informe (cambiados en V9.63)
 - El aviso al móvil de cada informe nuevo lleva hasta tres botones (acciones `view` de ntfy): **Registrar** (o **Apuntar RPE** si hay sesiones sin RPE) abre la página de Claude en «Entreno»; **Encuesta** si hoy aún no hay encuesta (si ya la hay, **Panel**); **Informe** abre el informe completo. Solo enlaces: ningún dato fisiológico.
 
-## V9.26 — Recuperación, progreso y análisis en la página de Claude
+## V9.26 — Recuperación, progreso y análisis en la página de Claude (retirado en V9.63)
 - **`garmin_recovery/panel_claude.py`** (paso no bloqueante en *CrossFit Insights*, tras validar la app) escribe `app/panel_claude.json` (~30 KB): decisión y modelos, señales, HRV/FC/sueño de hoy frente a tu rango, 28 días de tendencia, carga (forma, ACWR, monotonía, sRPE de 10 semanas), progreso de los ejercicios (primero los de barra, con 1RM mínimo Epley ≤ 10 reps) y récords por repeticiones, prioridades y plan de la sección 8, adherencia y validación de modelos, análisis de Claude, encuesta de 14 días y peso de 90 días. Solo copia cifras ya calculadas; si una parte falla queda vacía.
 - **`HojaApp.gs` V9.26** copia ese archivo a la pestaña `Panel` (trozos de 40.000 caracteres, con apóstrofo para que la hoja no lo interprete).
 - **La página** tiene tres secciones nuevas: Recuperación (modelos, señales, gráficas de HRV con rango, FC, sueño, franja de decisiones, carga semanal, mapa de sensaciones y peso), Progreso (evolución por ejercicio y récords) y Análisis (texto de Claude, prioridades, lo que va bien, plan de 7 días, adherencia).
@@ -496,7 +505,7 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **Fallo:** al añadir filas, Google Sheets convertía las fechas y horas que enviaba la página en números de serie («46375», «0,89»), y el importador las habría descartado. La página escribe ahora fechas y horas con apóstrofo (texto), y el importador convierte además cualquier número de serie que llegue.
 - **Descansos previstos:** la página deja marcar descanso hasta una semana por delante; el importador cuenta esas filas como `futuros` y las importa cuando llega el día (antes eran «ignorados»).
 
-## V9.24 — Página de registro en Claude
+## V9.24 — Página de registro en Claude (retirada en V9.63)
 Una página de Claude (privada, «Registro Garmin Recovery») para registrar sin chat: entrenos, encuesta de sensaciones, peso y descansos. **No sustituye nada:** el registro por chat, la hoja, los workflows y el panel siguen igual; la página es otra forma de escribir en los mismos sitios. Copia del código en `pagina_registro/index.html` (la que se usa es la de Claude).
 
 - **Entrenos:** eliges la actividad de Garmin del día (pestaña `Actividades`), dictas o escribes lo que hiciste (y, si quieres, una foto de la pizarra), Claude lo estructura con las reglas de `REGISTRO_ENTRENAMIENTOS.md` y el catálogo de ejercicios, contesta lo que falte, revisas y se añade una fila a la pestaña `RPE` (o a `Pendientes` si la actividad aún no ha llegado). Avisa si el ID ya tiene fila y nunca borra. Relee la fila al guardar.

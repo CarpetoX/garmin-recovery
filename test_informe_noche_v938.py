@@ -115,9 +115,9 @@ class InformeNocheTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             r = Path(t)
             (r / "report_ready.json").write_text(json.dumps({"cycle_id": f"{TODAY}-2245"}), encoding="utf-8")
-            night = notify.actions(r, {"date": TODAY}, datetime(2026, 12, 19, 22, 46, tzinfo=ZoneInfo("Europe/Madrid")))
+            night = notify.actions(r, datetime(2026, 12, 19, 22, 46, tzinfo=ZoneInfo("Europe/Madrid")))
             (r / "report_ready.json").write_text(json.dumps({"cycle_id": f"{TODAY}-0830"}), encoding="utf-8")
-            morning = notify.actions(r, {"date": TODAY}, datetime(2026, 12, 19, 8, 40, tzinfo=ZoneInfo("Europe/Madrid")))
+            morning = notify.actions(r, datetime(2026, 12, 19, 8, 40, tzinfo=ZoneInfo("Europe/Madrid")))
         self.assertTrue(night[-1]["url"].endswith("informe_visual.html"))
         self.assertTrue(morning[-1]["url"].endswith("informe_completo.html"))
 

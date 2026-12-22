@@ -29,17 +29,12 @@ class Botones(unittest.TestCase):
     def labels(self, msg):
         return [a["label"] for a in msg["actions"]]
 
-    def test_three_view_buttons_max(self):
-        msg = notify.build_message(repo(), NOW)
-        self.assertEqual(self.labels(msg), ["Registrar", "Encuesta", "Informe"])
-        self.assertTrue(all(a["action"] == "view" and a["url"].startswith("https://") for a in msg["actions"]))
-        self.assertLessEqual(len(msg["actions"]), 3)
-        self.assertTrue(msg["actions"][0]["url"].endswith("#entreno"))
-        self.assertTrue(msg["actions"][1]["url"].endswith("#encuesta"))
-
-    def test_rpe_pending_and_survey_done(self):
-        msg = notify.build_message(repo(survey_today=True, pending=True), NOW)
-        self.assertEqual(self.labels(msg), ["Apuntar RPE", "Panel", "Informe"])
+    def test_panel_and_report(self):
+        """V9.63: sin la página de registro, el aviso solo lleva al panel y al informe, haya o no encuesta o RPE pendiente."""
+        for kw in ({}, {"survey_today": True, "pending": True}):
+            msg = notify.build_message(repo(**kw), NOW)
+            self.assertEqual(self.labels(msg), ["Panel", "Informe"])
+            self.assertTrue(all(a["action"] == "view" and a["url"].startswith(notify.SITE_URL) for a in msg["actions"]))
 
     def test_payload_sent_to_ntfy_includes_actions(self):
         sent = {}
@@ -53,7 +48,7 @@ class Botones(unittest.TestCase):
             sent.update(json.loads(req.data))
             return Resp()
         notify.send(notify.build_message(repo(), NOW), "tema", opener=opener)
-        self.assertEqual(len(sent["actions"]), 3)
+        self.assertEqual(len(sent["actions"]), 2)
         self.assertNotIn("hrv", json.dumps(sent).lower())
 
 

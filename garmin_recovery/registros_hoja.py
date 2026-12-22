@@ -1,6 +1,8 @@
-"""V9.24: importa lo que la página de registro de Claude guarda en la pestaña «Registros» de la hoja.
+"""V9.24: importa lo que un chat de Claude guarda en la pestaña «Registros» de la hoja.
 
-La página escribe una fila por registro: ``ID registro | Fecha | Hora | Tipo | Datos JSON | Registrado``. Este módulo
+Sirve para registrar desde un chat que no tiene el repositorio a mano, como el de la encuesta al despertar (V9.63).
+Hasta el 22/12/2026 esas filas las escribía la página de registro, ya retirada; sus registros se conservan. Cada fila
+es un registro: ``ID registro | Fecha | Hora | Tipo | Datos JSON | Registrado``. Este módulo
 lee esa pestaña publicada como CSV (secreto ``REGISTROS_CSV_URL``) y añade a los JSON del repositorio lo que aún no
 esté, con el mismo formato que usa el chat:
 
@@ -8,14 +10,14 @@ esté, con el mismo formato que usa el chat:
 * ``peso`` → ``peso_registro.json``.
 * ``descanso`` → ``descansos_registro.json`` (un descanso por día; si el día ya está, no se duplica).
 * ``sueno`` (V9.30) → ``manual_sleep_overrides.json``: sueño que Garmin Connect no detecta y el reloj sí (foto del reloj
-  leída en la página). Nunca sustituye una corrección hecha por chat; sí una anterior de la página (corrección).
+  leída en el chat). Nunca sustituye una corrección hecha en el repositorio; sí una anterior de esta pestaña.
 * ``test`` (V9.30) → ``tests_registro.json`` (vía ``coaching.record_test``).
 * ``clasificacion`` (V9.35) → ``clasificacion_movimientos.json``: cómo cuenta el atleta un movimiento en el equilibrio
   (grupos de ``weekly_checks.VALID_GROUPS``; lista vacía = no cuenta). La última respuesta de un movimiento manda.
 
-Cada entrada lleva ``registro_id`` y ``source: "página de registro"``; una fila ya importada no se vuelve a importar.
+Cada entrada lleva ``registro_id`` y ``source: "chat (pestaña Registros)"``; una fila ya importada no se vuelve a importar.
 No borra nada, ignora filas mal formadas o con fecha futura y nunca hace fallar la cadena: imprime un resumen JSON.
-Los entrenamientos no pasan por aquí: la página los escribe directamente en la pestaña RPE, que la cadena ya lee.
+Los entrenamientos no pasan por aquí: van directamente a la pestaña RPE, que la cadena ya lee.
 """
 from __future__ import annotations
 
@@ -33,7 +35,7 @@ from zoneinfo import ZoneInfo
 from . import coaching, sensations, weekly_checks
 
 TZ = ZoneInfo("Europe/Madrid")
-SOURCE = "página de registro"
+SOURCE = "chat (pestaña Registros)"  # hasta el 22/12/2026, «página de registro»
 HEADER = ["ID registro", "Fecha", "Hora", "Tipo", "Datos JSON", "Registrado"]
 PESO_FILE, DESCANSO_FILE = "peso_registro.json", "descansos_registro.json"
 SLEEP_FILE = "manual_sleep_overrides.json"
@@ -162,7 +164,7 @@ def sleep_override(day: str, datos: dict, rid: str) -> dict:
     if datos.get("contexto") in ("day_sleep", "night_sleep"):
         fix["sleep_context"] = datos["contexto"]
     note = str(datos.get("note") or "").strip()[:300]
-    fix["reason"] = "Desde la página de registro (foto del reloj)" + (f": {note}" if note else ".")
+    fix["reason"] = "Desde la pestaña Registros (foto del reloj)" + (f": {note}" if note else ".")
     fix["registro_id"] = rid
     return fix
 
@@ -272,7 +274,7 @@ def importar(root: str | Path, rows: list[dict], today: str | None = None) -> di
                 continue
             prev = sleep_days.get(day)
             if isinstance(prev, dict) and not prev.get("registro_id"):
-                out["ignorados"].append({"id": rid[:40], "motivo": "ya hay una corrección de ese día hecha por chat"})
+                out["ignorados"].append({"id": rid[:40], "motivo": "ya hay una corrección de ese día en el repositorio"})
                 continue
             try:
                 sleep_days[day] = sleep_override(day, datos, rid)

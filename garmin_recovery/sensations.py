@@ -173,7 +173,7 @@ def record(root: str | Path, day: str, answers: dict[str, str], time: str | None
            extra: dict | None = None) -> dict:
     """Guarda una encuesta a partir de las etiquetas elegidas; devuelve la entrada. Rechaza etiquetas desconocidas.
 
-    V9.24: ``source`` y ``extra`` (p. ej. ``registro_id``) para las encuestas que llegan de la página de registro."""
+    V9.24: ``source`` y ``extra`` (p. ej. ``registro_id``) para las encuestas que llegan de la pestaña Registros."""
     entry: dict = {"date": day, "source": source, **(extra or {})}
     if time:
         entry["time"] = time

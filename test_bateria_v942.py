@@ -30,10 +30,7 @@ class Bateria(unittest.TestCase):
             got = co.load_tests(t)
         self.assertEqual([(x["test"], x["value"]) for x in got if x["test"] == "squat_clean_1rm"], [("squat_clean_1rm", 112.5)])
 
-    def test_pagina_y_proximo_aerobico(self):
-        page = (ROOT / "pagina_registro/index.html").read_text(encoding="utf-8")
-        for k in ("squat_clean_1rm", "squat_snatch_1rm", "hspu_max"):
-            self.assertIn(f'"{k}"', page)
+    def test_proximo_aerobico(self):
         self.assertEqual(co.next_aerobic_test([], "2026-12-20")["test"], "remo_2000")
 
 

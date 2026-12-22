@@ -1,7 +1,7 @@
-"""V9.26: resumen compacto para la página de registro de Claude (``app/panel_claude.json``).
+"""V9.26: resumen compacto que usa Claude para redactar el informe (``app/panel_claude.json``).
 
-La página de Claude no puede leer GitHub: el Apps Script (``HojaApp.gs``) copia este archivo a la pestaña «Panel» de la
-hoja y la página lo dibuja. Reúne lo que muestra el panel de GitHub Pages, ya calculado por la cadena:
+Reúne en un solo archivo lo que muestra la web, ya calculado por la cadena, para que Claude lo lea al redactar el informe
+(``INSTRUCCIONES_INFORME.md``). Hasta el 22/12/2026 también alimentaba la página de registro, ya retirada:
 
 * ``hoy``: decisión, modelos, señales que más pesan y valores de hoy frente a tu rango.
 * ``tendencia``: 28 días de HRV (con rango normal), FC en reposo, sueño, sRPE y zona.

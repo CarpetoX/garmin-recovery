@@ -61,28 +61,14 @@ class EncuestaDelDia(unittest.TestCase):
             self.assertIn("2026-12-22", sn.by_date(sn.load(t), "2026-12-22"))
 
 
-class DesdeLaPagina(unittest.TestCase):
-    def test_import_from_the_registration_page(self):
+class DesdeLaHoja(unittest.TestCase):
+    def test_import_from_the_sheet(self):
         row = {"ID registro": "sen-x", "Fecha": "2026-12-23", "Hora": "07:10", "Tipo": "sensaciones", "Registrado": "2026-12-23 07:10",
                "Datos JSON": json.dumps({"answers": MINI, "moment": "al despertar", "zones": ["Espalda baja"], "note": ""})}
         with tempfile.TemporaryDirectory() as t:
             out = registros_hoja.importar(t, [row], "2026-12-23")
             self.assertEqual((out["sensaciones"], out["ignorados"]), (1, []))
             self.assertEqual(sn.recovery(sn.load(t)[0]), 7)
-
-    def test_page_asks_the_same_five_questions(self):
-        page = (ROOT / "pagina_registro/index.html").read_text(encoding="utf-8")
-        self.assertIn(sn.RECOVERY_Q[0], page)
-        self.assertIn("const MORNING=[" + ",".join(f"'{k}'" for k in sn.MORNING_ITEMS) + "];", page)
-        self.assertIn("Al despertar · 5 preguntas", page)
-        for key in ('"top_set_rpe"', '"limiting_factor"', '"rx":true|false'):
-            self.assertIn(key, page)
-
-    def test_page_catalogue_is_up_to_date(self):
-        page = (ROOT / "pagina_registro/index.html").read_text(encoding="utf-8")
-        names = json.loads(page.split("const CATALOGO=", 1)[1].split(";\n", 1)[0])
-        cat = [e["name"] for e in json.loads((ROOT / "catalogo_ejercicios.json").read_text(encoding="utf-8"))["exercises"]]
-        self.assertEqual(sorted(set(cat) - set(names)), [], "añade estos ejercicios a CATALOGO en la página de registro")
 
 
 class Wods(unittest.TestCase):
