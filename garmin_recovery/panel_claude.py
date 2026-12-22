@@ -175,7 +175,9 @@ def _analisis(root: Path) -> dict:
 
 
 def _sensaciones(root: Path, today: str) -> list[dict]:
-    return sensations.window(sensations.load(root), today, 14)
+    entries = sensations.load(root)
+    m = sensations.morning_by_date(entries)  # V9.62
+    return [dict(r, recuperacion=sensations.recovery(m.get(r["date"]))) for r in sensations.window(entries, today, 14)]
 
 
 def _peso(root: Path, today: str) -> list[dict]:

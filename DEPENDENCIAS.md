@@ -180,7 +180,7 @@ Solo los usan las pruebas; candidatos a retirar con su prueba.
 | `notify` | — | config, improvement, optional_blocks, panel_claude, pr_records, sensations, sleep_need, weekly_checks |
 | `notify_claude_routine` | crossfit-insights.yml, garmin-ci.yml | — |
 | `panel_claude` | crossfit-insights.yml | coaching, improvement, longitudinal, pr_records, progression, sensations, weekly_checks |
-| `panel_v9` | — | brief, coaching, discomfort, heavy_streak, legacy_cards, longitudinal, longterm_history, optional_blocks, pr_records, sensations, shift_calendar, sleep_stages, visual_report |
+| `panel_v9` | — | brief, coaching, discomfort, heavy_streak, legacy_cards, longitudinal, longterm_history, optional_blocks, pr_records, sensations, shift_calendar, sleep_stages, training_blocks, visual_report |
 | `performance_report` | — | — |
 | `report` | — | fullreport, optional_blocks, planned, readiness, recovery_forecast, session_effort, session_kind, sleep_stages, week_plan, weekly |
 | `site` | — | ai_analysis, athlete_progress, config, garmin_insights, improvement, informe_noche, mdhtml, notify, optional_blocks, panel_v9, progression, recovery_context, recovery_forecast, rendimiento, running, signals, sleep_need, split_detect, training_blocks, visual_report, webreport, weekly, weight, why_changed |

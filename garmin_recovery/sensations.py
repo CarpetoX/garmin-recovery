@@ -38,7 +38,11 @@ QUESTIONS = {
 MOMENTS = ("antes del entreno", "después del entreno", "sin entreno", "al despertar")
 # V9.43: mini-encuesta al levantarse (antes de cualquier entreno): la que sirve para validar los modelos
 MORNING = "al despertar"
-MORNING_ITEMS = ("sueno", "cansancio", "molestias")
+MORNING_ITEMS = ("sueno", "cansancio", "agujetas", "molestias")  # V9.62: también las agujetas
+# V9.62: recuperación percibida al levantarse. Es la respuesta con la que se comparan los modelos: pregunta justo lo que
+# ellos intentan estimar. Se guarda como número entero (0 = agotado, 10 = recuperado del todo), no como nivel 0–3.
+RECOVERY = "recuperacion"
+RECOVERY_Q = ("¿Cómo de recuperado te sientes ahora, de 0 a 10?", "agotado, sin recuperar", "recuperado del todo, con energía")
 
 # V9: preguntas de contexto. Ayudan a explicar el día, pero NO entran en el índice de bienestar (no son estado físico).
 # Nivel 0 = lo mejor. «rendimiento» solo se pregunta si ya entrenó.
@@ -131,8 +135,15 @@ def level(entry: dict, key: str) -> int | None:
     return v if isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 3 else None
 
 
+def complete(entry: dict | None) -> bool:
+    """¿Tiene las 7 preguntas de la encuesta completa? (la mini-encuesta al despertar, no)."""
+    return bool(entry) and sum(level(entry, k) is not None for k, _, _ in ITEMS) >= MIN_ITEMS_FOR_INDEX
+
+
 def by_date(entries: list[dict], today: str) -> dict[str, dict]:
-    """Última encuesta de cada día (las fechas futuras o inválidas se ignoran)."""
+    """La encuesta que representa cada día: la última completa o, si no hay ninguna, la última (se ignoran fechas futuras).
+
+    V9.62: una mini-encuesta al despertar guardada más tarde ya no tapa la completa de ese día."""
     out: dict[str, dict] = {}
     for e in sorted(entries, key=lambda x: (str(x.get("date")), str(x.get("time") or ""))):
         d = str(e.get("date") or "")[:10]
@@ -140,7 +151,7 @@ def by_date(entries: list[dict], today: str) -> dict[str, dict]:
             _date.fromisoformat(d)
         except ValueError:
             continue
-        if d <= today:
+        if d <= today and not (complete(out.get(d)) and not complete(e)):
             out[d] = e
     return out
 
@@ -178,6 +189,11 @@ def record(root: str | Path, day: str, answers: dict[str, str], time: str | None
             if lab not in labels:
                 raise ValueError(f"respuesta desconocida para {key}: {lab}")
             entry[key] = {"level": labels.index(lab), "label": lab}
+    if RECOVERY in answers:  # V9.62: de 0 a 10
+        n = recovery({RECOVERY: answers[RECOVERY]})
+        if n is None:
+            raise ValueError(f"respuesta desconocida para {RECOVERY}: {answers[RECOVERY]}")
+        entry[RECOVERY] = n
     if moment is not None:
         if moment not in MOMENTS:
             raise ValueError(f"momento desconocido: {moment}")
@@ -207,20 +223,29 @@ def record(root: str | Path, day: str, answers: dict[str, str], time: str | None
 
 
 def morning_by_date(entries: list[dict]) -> dict[str, dict]:
-    """V9.43: la mini-encuesta al despertar de cada día (la última si hay varias)."""
+    """V9.43: la mini-encuesta al despertar de cada día: la última, y antes una con la recuperación de 0 a 10 (V9.62)."""
     out: dict[str, dict] = {}
     for e in sorted(entries, key=lambda x: (str(x.get("date")), str(x.get("time") or ""))):
-        if isinstance(e, dict) and e.get("moment") == MORNING and str(e.get("date") or "")[:10]:
-            out[str(e["date"])[:10]] = e
+        d = str(e.get("date") or "")[:10]
+        if e.get("moment") == MORNING and d and not (recovery(out.get(d)) is not None and recovery(e) is None):
+            out[d] = e
     return out
 
 
-def morning_index(entry: dict | None) -> float | None:
-    """V9.43: media de sueño percibido, cansancio y molestias (0 = lo mejor, 3 = lo peor); exige las tres."""
-    if not entry:
-        return None
-    vals = [level(entry, k) for k in MORNING_ITEMS]
-    return None if any(v is None for v in vals) else sum(vals) / len(vals)
+def recovery(entry: dict | None) -> int | None:
+    """V9.62: recuperación percibida (0–10, entero) o None."""
+    v = (entry or {}).get(RECOVERY)
+    if isinstance(v, str) and v.strip().isdigit():
+        v = int(v)
+    return v if isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 10 else None
+
+
+def morning_index(entry: dict | None) -> int | None:
+    """Cómo dices que te levantas, para comparar con los modelos: 10 − recuperación percibida (0 = lo mejor, 10 = lo peor).
+
+    V9.62: antes era la media de sueño percibido, cansancio y molestias; no llegó a dar veredicto (0 de 15 mañanas)."""
+    v = recovery(entry)
+    return None if v is None else 10 - v
 
 
 def wellbeing(entry: dict | None) -> int | None:

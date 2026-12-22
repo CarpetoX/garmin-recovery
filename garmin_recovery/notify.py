@@ -169,7 +169,7 @@ def morning_line(root: Path, result: dict, now: datetime) -> str | None:
              for m in mv.get("models") or [] if m.get("id") != "decision"), default=0)
     need = 15
     tail = f" ({n} de {need} mañanas para saber qué modelo acierta contigo)" if n < need else ""
-    return "☀️ ¿Cómo te has levantado? 3 preguntas en «Al despertar»" + tail + "."
+    return "☀️ ¿Cómo te has levantado? 5 preguntas en «Al despertar», antes de entrenar" + tail + "."
 
 
 def actions(root: Path, result: dict, now: datetime, rpe_pending: bool = False) -> list[dict]:
@@ -185,7 +185,7 @@ def actions(root: Path, result: dict, now: datetime, rpe_pending: bool = False) 
         failed("aviso:botones_encuesta", exc)
         survey_today = False
     morning_done = False
-    try:  # V9.43: por la mañana, la mini-encuesta al despertar (3 preguntas) si aún no está
+    try:  # V9.43: por la mañana, la mini-encuesta al despertar (5 preguntas) si aún no está
         from . import sensations as _sn
         morning_done = (result.get("date") or now.date().isoformat()) in _sn.morning_by_date(_sn.load(root))
     except Exception as exc:  # noqa: BLE001 — sin datos, se ofrece igual

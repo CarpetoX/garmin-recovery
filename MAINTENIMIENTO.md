@@ -314,6 +314,13 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.62 — Cinco preguntas al despertar y mejor registro
+- La mini-encuesta al despertar añade agujetas y **«¿Cómo de recuperado te sientes ahora, de 0 a 10?»** (`recuperacion`, entero). Desde ahora es la respuesta con la que se validan los modelos por la mañana (`morning_index` = 10 − recuperación); antes, la media de tres preguntas, que no llegó a dar veredicto. Motivo: en el estudio de Rothschild (2024) la recuperación percibida, las agujetas, el estrés y el sueño eran lo que más ayudaba a predecir.
+- Una respuesta «al despertar» dada después de empezar a entrenar ese día se guarda, pero no entra en la validación (se compara con el inicio de la primera sesión).
+- Corrige: la encuesta que representa el día es la última **completa**. Una mini-encuesta guardada por la tarde tapaba la completa (pasó el 22/12) y dejaba el panel sin índice de bienestar.
+- Panel: recuperación percibida junto a la oficial en «¿Cómo te sientes?» y, con dos o más mañanas, en la gráfica «¿Coincide lo que siento con lo que mide el reloj?». Página de Claude: las cinco preguntas, aviso si ya se ha entrenado, la previsión en el plan de 7 días y los dos ejercicios nuevos del catálogo.
+- WOD: `performed.rx` y `limiting_factor` (respiración, agarre, fuerza o técnica) se enseñan en cada WOD; con 5 o más, qué frena más. `REGISTRO_ENTRENAMIENTOS.md` pide además `top_set_rpe` en el ejercicio principal.
+
 ## V9.61 — Previsión de la recuperación a 7 días
 - `recovery_forecast.py`: recuperación oficial (v2) prevista para los próximos 7 días según el turno (tras TN, 2.º y 3.er día, turno de mañana, día de TN o libre), acercada a la media general cuando hay pocos días (3 días de peso) y corregida con la mitad del desvío de la última semana. Da un valor, el rango p10–p90 y un aviso: «flojo probable» (≥ 50 % de quedar por debajo de 60, o previsión por debajo de 60), «irregular» (25–50 %) o «normal».
 - No usa la carga: en la prueba del 22/12, descontado el turno, el sRPE de 1, 2 y 7 días no tenía relación clara con la mañana siguiente (66–70 mañanas).
