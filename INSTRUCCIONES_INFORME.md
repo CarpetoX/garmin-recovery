@@ -33,6 +33,7 @@ Estas son las instrucciones que sigue la tarea programada «Informe Garmin Recov
 | Progreso por ejercicio, récords, equilibrio de patrones, descarga, agarre, aeróbico | `app/panel_claude.json` (`progreso`, `mejora`, `semana`, `tests`) |
 | Molestias y sensaciones del atleta | `sensaciones_registro.json` (encuesta: molestias con zona, cansancio, sueño percibido) |
 | Recuperación prevista a 7 días (V9.61) | `app/panel_claude.json → mejora.plan[]` (`prevista`, `rango`, `aviso`) y `mejora.prevision` (cuánto acierta) |
+| Estimación de los WOD frente al resultado (V9.66) | `app/panel_claude.json → estimacion_wod` (`resumen`, `ultimos[]`: `estimado`, `rango`, `resultado`, `ritmo_pct`) |
 | Tests de referencia repetidos | `tests_registro.json` y `benchmark` en `detail_json`; índice por dominio en `app/panel_claude.json → indice` (V9.49) |
 
 Opcional: `python -m garmin_recovery run --dry-run` recalcula sin escribir.
@@ -48,12 +49,14 @@ Título: **Garmin Recovery · <Cierre matinal | Informe de tarde | Cierre noctur
 3. **Sueño.** Episodio confirmado (inicio → fin), fases (profundo, REM, ligero y vigilia si constan; si no constan, no las calcules) y lectura breve. Sin siestas no confirmadas.
 4. **Frecuencia cardíaca y tendencias.** Tabla FC diurna/nocturna hoy, 3, 7 y 28 días (marca el día parcial). Cobertura histórica fusionada (HRV, sueño, puntuación, FC reposo, en días de 28). Estrés medio y máximo; Body Battery último valor con su hora y si tiene retraso.
 5. **Rendimiento CrossFit.** Última actividad registrada y huecos. Resumen de 7 días (sesiones, días con actividad, RPE medio, sesiones de RPE alto, minutos grabados, sRPE, TRIMP, carga, volumen mínimo verificado) y de 28 días. Gráfico de barras de texto con el sRPE diario de la semana (`descanso` si está confirmado, `—` sin registro). Indica cuántos descansos confirmados hay en 7 y 28 días. Cita el día de mayor carga.
-6. **Fuerza, halterofilia y metcons.** Por sesión de los últimos 7 días, con fecha, RPE y lo confirmado en `detail_json` (ejercicios, series, cargas); volumen de barra cuantificado; 1RM mínimo estimado solo si consta. Metcons: formato, RPE, resultado y tiempos tal cual constan; no atribuyas desgloses no confirmados y conserva la diferencia entre cronómetro oficial y reloj.
+6. **Fuerza, halterofilia y metcons.** Por sesión de los últimos 7 días, con fecha, RPE y lo confirmado en `detail_json` (ejercicios, series, cargas); volumen de barra cuantificado; 1RM mínimo estimado solo si consta. Metcons: formato, RPE, resultado y tiempos tal cual constan; no atribuyas desgloses no confirmados y conserva la diferencia entre cronómetro oficial y reloj. Si el WOD de hoy está en `estimacion_wod.ultimos`, añade una frase con lo estimado, su rango y el resultado; no es una marca ni prueba evolución.
 7. **Balance y orientación.** Contexto laboral de hoy y de mañana, señales favorables y adversas, tres recomendaciones concretas según la hora y la decisión.
 
 **Mini-encuesta al despertar (V9.43).** En el cierre matinal, si hoy no hay encuesta con `moment: "al despertar"` en `sensaciones_registro.json`, recuérdala en una línea, sin enlace: le espera en el chat «Encuesta al despertar», que abre el aviso de la mañana, y también puede contestarla ahí mismo (5 respuestas, antes de entrenar: recuperación de 0 a 10, sueño percibido, cansancio, agujetas y molestias). Si la hay, úsala junto a la puntuación: di si `recuperacion` (0–10) y la puntuación oficial (0–100) coinciden o no. La validación de los modelos con ella está en `model_validation.morning_verdict`.
 
 **Respuesta fisiológica (V9.50).** `model_validation.physiology` dice si la puntuación de la mañana anticipa la VFC y la FC en reposo de la mañana siguiente (24 h) y la otra (48 h), descontando cómo amaneciste y lo que entrenaste. Úsala en el balance del domingo y cuando hables de fiarse de un modelo: copia el veredicto tal cual, con ρ, IC90 y n. Si dice que un modelo va al revés, dilo sin dramatizar: es descriptivo y con pocos días.
+
+**Tu app frente a Garmin (V9.66).** `model_validation.rival` compara la puntuación oficial con el Training Readiness de la misma mañana. En el balance del domingo, copia su `verdict` tal cual. Mientras diga «acumulando datos», no presentes a ninguna de las dos como mejor en general. No cambia la decisión.
 
 ## Criterio: explicar, medir la evolución y recomendar con razones
 

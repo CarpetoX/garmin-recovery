@@ -132,6 +132,16 @@ def validation_block(mv: dict | None) -> list[str]:
                      for k in ("h24_parcial", "h48_parcial")]
                 out.append(f"| {m['label']} | {c[0]} | {c[1]} |")
             out.append("")
+    rv = mv.get("rival") or {}
+    if rv.get("verdict"):  # V9.66: el Training Readiness de Garmin como rival
+        out += [f"- {rv['verdict']}", ""]
+        rrow = [x for x in rv.get("items") or [] if x.get("n")]
+        if rrow:
+            who = {"app": "tu app", "garmin": "Garmin", "empate": "empate"}
+            out += ["| Tu app frente a Garmin | Tu app | Garmin | Acierta más |", "|---|--:|--:|---|"]
+            out += [f"| {x['label']} ({x['n']} días) | {fmt(x.get('app'), 2)} | {fmt(x.get('garmin'), 2)} | "
+                    f"{who.get(x.get('winner'), 'faltan días')} |" for x in rrow]
+            out.append("")
     over = mv.get("days_over_cap")
     if mv.get("training_days"):
         out += [f"- Días entrenados con predicción: {mv['training_days']}; por encima del RPE máximo del día: {over}.", ""]

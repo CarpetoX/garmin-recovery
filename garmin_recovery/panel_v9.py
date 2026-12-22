@@ -217,6 +217,45 @@ def _metcon_compare(m: dict) -> str:
             f'<span>RPE</span><span>{num(m.get("rpe"), 1)}</span><span>{num(sim.get("rpe"), 1)}</span></div></div>')
 
 
+def _metcon_estimate(m: dict, score: dict | None) -> str:
+    """V9.66: lo que se habría estimado para ese WOD solo con los anteriores."""
+    from .training_blocks import clip
+    r = next((x for x in (score or {}).get("rows") or [] if x.get("date") == m.get("date") and clip(x.get("title"), 90) == m.get("title")), None)
+    if not r or not r.get("estimate"):
+        return ""
+    v = r.get("faster_pct") or 0
+    how = ", lo estimado" if not v else f"; un {abs(v)} % más {'rápido' if v > 0 else 'lento'}"
+    return (f'<p class="muted">Estimado con tus WOD anteriores: <b>{esc(r["estimate"])}</b> ({esc(r["range"])}). '
+            f'Resultado: <b>{esc(r["result"])}</b>{how}.</p>')
+
+
+def wod_estimate_details(s: dict | None) -> str:
+    """V9.66: marcador de aciertos de la estimación de WOD, plegado bajo la lista."""
+    s = s if isinstance(s, dict) else {}
+    if not s.get("rows"):
+        return f'<p class="muted">{esc(s["text"])}</p>' if s.get("text") else ""
+    def pct(v):
+        return "=" if not v else f'{"+" if v > 0 else "−"}{abs(v)}&nbsp;%'
+
+    def short(x):
+        return esc(str(x or "—").removeprefix("sin terminar, "))
+    rows = "".join(
+        f'<tr><th>{r["date"][8:]}/{r["date"][5:7]}</th><td>{short(r.get("estimate"))}</td><td>{short(r.get("result"))}</td>'
+        f'<td{"" if r.get("hit") else " class=bad"}>{pct(r.get("faster_pct"))}</td></tr>' for r in s["rows"][:8])
+    unknown = ", ".join(esc(x) for x in s.get("unknown") or [])
+    c = s.get("clean") or {}
+    clean = (f'{c["n"]} WOD, {c["mae_pct"]} % de error y {c["inside"]} dentro del rango' if c.get("n") else "aún sin WOD")
+    return ('<details class="det"><summary>¿Acierta la estimación de los WOD?</summary>'
+            + takeaway(f'Falla un <b>{num(s["mae_pct"])} %</b> de media en {s["n"]} WOD; <b>{s["inside"]}</b> quedaron dentro del rango.', "ok")
+            + (f'<p class="alert info">No sé cuánto tardas en: <b>{unknown}</b>. Esos WOD no cuentan; dímelo en el chat.</p>' if unknown else "")
+            + f'<table class="tbl"><tr><th>Día</th><th>Estimado</th><th>Hiciste</th><th>Ritmo</th></tr>{rows}</table>'
+            f'<p class="muted">Ritmo: cuánto más rápido (+) o más lento (−) de lo estimado; en rojo, fuera del rango. Rondas o repeticiones en un '
+            f'WOD por tiempo: no se terminaba. Cada WOD se estima solo con los anteriores, con lo que tardas en cada movimiento, descansos '
+            f'incluidos. Usando solo WOD parecidos fallaría un {num(s["similar_mae_pct"])} %. No entran EMOM, intervalos ni parejas.</p>'
+            f'<p class="muted">El método se fijó el 22/12 conociendo ya esos WOD. Prueba limpia, desde el {ddmm(s.get("clean_from"))}: {clean}. '
+            'Para estimar uno nuevo, manda la foto de la pizarra al chat.</p></details>')
+
+
 def _spark(points: list[tuple[str, float]], w: int = 160, h: int = 40) -> str:
     pts = [(d, v) for d, v in points if _iso(d) and _fnum(v) is not None]
     if len(pts) < 2:
@@ -712,6 +751,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                        + (f'<span class="pill {"bad" if m["rpe"] >= 9 else "warn" if m["rpe"] >= 7.5 else "ok"}">RPE {num(m["rpe"], 1)}</span>' if _fnum(m.get("rpe")) is not None else "")
                        + ({True: '<span class="pill na">Rx</span>', False: '<span class="pill na">Escalado</span>'}.get(m.get("rx"), ""))
                        + f'</div><p class="met-r">{esc(str(m.get("result") or "—"))}</p>'
+                       + _metcon_estimate(m, ex.get("wod_estimate"))
                        + (f'<p class="muted">Te frenó: {esc(" y ".join(m["limiters"]))}.</p>' if m.get("limiters") else "")
                        + (f'<p class="muted">{esc(m.get("note") or "")}'
                           + (f' FC media {num(m["hr"]["average"])} · máx. {num(m["hr"]["max"])}.' if isinstance(m.get("hr"), dict) else "") + '</p>'
@@ -722,8 +762,10 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
     if lim and met_html:
         met_html = takeaway(f'En {lim["wods"]} WOD con el dato, lo que más te frena: '
                             + ", ".join(f'<b>{esc(k)}</b> ({v})' for k, v in lim["items"][:3]) + ".") + met_html
+    if met_html:
+        met_html += wod_estimate_details(ex.get("wod_estimate"))
     metcons = card("¿Cómo me fueron los WODs?", met_html or '<p class="muted">Sin metcons registrados.</p>',
-                   "cada WOD con el más parecido que hayas hecho · orientativo")
+                   "cada WOD con lo estimado y el más parecido que hayas hecho · orientativo")
     # V9.7: ¿respeto la decisión del día? y qué marca el día siguiente
     adh = (result.get("model_validation") or {}).get("adherence") or {}
     adh_days = [x for x in adh.get("days") or [] if isinstance(x, dict)]
@@ -1153,7 +1195,8 @@ def tonight_html(t: dict | None) -> str:
 def _validation_html(mv: dict) -> str:
     """V9.50: ¿funcionan los modelos? Esfuerzo, encuesta, mañana y respuesta fisiológica a 24–48 h."""
     ph = mv.get("physiology") or {}
-    items = [x for x in (mv.get("verdict"), mv.get("survey_verdict"), mv.get("morning_verdict"), ph.get("verdict")) if x]
+    rv = mv.get("rival") or {}
+    items = [x for x in (mv.get("verdict"), mv.get("survey_verdict"), mv.get("morning_verdict"), ph.get("verdict"), rv.get("verdict")) if x]
     if not items:
         return ""
     rows = "".join(
@@ -1164,7 +1207,28 @@ def _validation_html(mv: dict) -> str:
              '<p class="muted">ρ parcial (días): puntuación de la mañana frente a VFC y FC en reposo de la mañana siguiente o la '
              'otra, descontando cómo amaneciste y lo que entrenaste. Positiva = el modelo acierta.</p>') if rows else ""
     return ('<details class="det"><summary>¿Funcionan los modelos?</summary><ul class="obs">'
-            + "".join(f"<li>{esc(x)}</li>" for x in items) + "</ul>" + table + "</details>")
+            + "".join(f"<li>{esc(x)}</li>" for x in items) + "</ul>" + rival_html(rv) + table + "</details>")
+
+
+def rival_html(rv: dict) -> str:
+    """V9.66: tu puntuación oficial frente al Training Readiness de Garmin, en los mismos días."""
+    items = [x for x in rv.get("items") or [] if isinstance(x, dict)]
+    if not any(x.get("n") for x in items):
+        return ""
+    need = rv.get("min_days") or 15
+
+    def who(x):
+        w = x.get("winner")
+        return {"app": "Tu app", "garmin": "Garmin", "empate": "Empate"}.get(w) or f'Faltan {max(0, need - (x.get("n") or 0))} días'
+    rows = "".join(f'<tr><th>{esc(x.get("label"))} ({x.get("n") or 0})</th><td>{num(x.get("app"), 2)}</td><td>{num(x.get("garmin"), 2)}</td>'
+                   f'<td>{who(x)}</td></tr>' for x in items)
+    s = next((x for x in items if x.get("n_after")), None)
+    return ('<h3>Tu app frente a Garmin</h3>'
+            f'<table class="tbl"><tr><th>Qué se compara (días)</th><th>Tu app</th><th>Garmin</th><th>Acierta más</th></tr>{rows}</table>'
+            '<p class="muted">Tu puntuación oficial y el Training Readiness de la misma mañana. 0 = ninguna relación; 1 = perfecta. '
+            'Empate: con estos días no hay diferencia clara. Manda la primera fila: lo que contestas al despertar, antes de entrenar.'
+            + (f' En sueño y cansancio, {s["n_after"]} de {s["n"]} respuestas son de después de entrenar.' if s else "")
+            + ' No cambia la decisión del día.</p>')
 
 
 def _fresh_html(dq: dict) -> str:
