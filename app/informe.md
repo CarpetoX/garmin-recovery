@@ -1,6 +1,6 @@
 # Cierre diario · 22/12/2026
 
-`GR-2026-12-22-2036-ca00b7` · cita este identificador al reenviar el informe.
+`GR-2026-12-22-2056-484965` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟠 ámbar — Entrenar con control.** RPE ≤ 7 · volumen 70–80 %.
 >
@@ -55,9 +55,8 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-22-2003-027a15 (22/12 20:03):
-- **Decisión:** rojo → **ámbar**.
-- Oficial v2: 48 → 60 (+12).
+Frente al informe GR-2026-12-22-2036-ca00b7 (22/12 20:36):
+- Sin cambios en los datos.
 
 ## Balance del día
 
@@ -116,6 +115,15 @@ _p bloques: permutando semanas enteras (los días seguidos se parecen), con semi
 | v3 (en pruebas) | -0,29 (n 34, p Holm 0,35) | -0,10 (n 34, p Holm 1,00) |
 | Decisión operativa | -0,19 (n 34, p Holm —) | -0,46 (n 34, p Holm —) |
 
+- Tu app frente a Garmin: acumulando datos (0/15 mañanas con tu recuperación de 0 a 10, antes de entrenar). De momento, tu app refleja mejor cómo sientes que has dormido (0,64 frente a 0,23, 36 días); en lo demás no hay diferencia clara.
+
+| Tu app frente a Garmin | Tu app | Garmin | Acierta más |
+|---|--:|--:|---|
+| Cómo sientes que has dormido (36 días) | 0,64 | 0,23 | tu app |
+| Cansancio (36 días) | 0,28 | 0,26 | empate |
+| Lo que te cuesta la sesión (37 días) | 0,21 | -0,09 | empate |
+| Rendir en el WOD frente a lo estimado (20 días) | 0,06 | 0,33 | empate |
+
 - Días entrenados con predicción: 40; por encima del RPE máximo del día: 22.
 
 ## Recuperación: tendencias de 28 días
@@ -160,16 +168,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-22-2036-ca00b7`
+- **Identificador del informe:** `GR-2026-12-22-2056-484965`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-22-1645 · datos sincronizados a las 20:35 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 7,2 h ✓ · última HRV hace 7,2 h ✓ · última FC hace 2,4 h ✓ · último Body Battery hace 2,4 h ✓
+- **Ciclo:** 2026-12-22-1645 · datos sincronizados a las 20:55 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 7,6 h ✓ · última HRV hace 7,6 h ✓ · última FC hace 6 min ✓ · último Body Battery hace 1,6 h ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 21/21 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-22 20:36 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-22 20:56 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._

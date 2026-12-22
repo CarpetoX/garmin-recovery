@@ -1,6 +1,6 @@
 # Garmin Recovery · Informe de tarde
 
-Martes, 22 de diciembre de 2026 · 20:36 · `GR-2026-12-22-2036-ca00b7`
+Martes, 22 de diciembre de 2026 · 20:56 · `GR-2026-12-22-2056-484965`
 
 ```cards
 Decisión|Entrenar con control|RPE máx. 7|yellow
@@ -34,7 +34,7 @@ Carga 7 días|12 sesiones|sRPE 1572|unavailable
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (20:35), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (20:55), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
@@ -78,7 +78,7 @@ La HRV está 1 % por debajo de su mediana; la FC en reposo está 2 lpm por debaj
 | Modelo de compatibilidad | 🟡 54/100 | compatibilidad |
 | Garmin Training Readiness | ⚪ 23/100 | contexto |
 | Tiempo de recuperación Garmin | 38,8 h | contexto |
-| Índice personal experimental | 34/100 | provisional |
+| Índice personal experimental | 33/100 | provisional |
 
 _Divergencia entre modelos:_ El híbrido (Garmin + local) marca rojo; es solo informativo y no cambia la zona.
 
@@ -133,7 +133,7 @@ No se incorporan siestas no confirmadas.
 
 | Ventana | FC diurna | FC nocturna |
 |---|---|---|
-| Hoy* | 75,5 lpm | 60,1 lpm |
+| Hoy* | 74,2 lpm | 60,1 lpm |
 | 3 días | 76,6 lpm | 59,1 lpm |
 | 7 días | 76,4 lpm | 62,0 lpm |
 | 28 días | 76,7 lpm | 61,2 lpm |
@@ -154,7 +154,7 @@ Cobertura histórica fusionada (días con dato de 28):
 ### Estrés y Body Battery
 
 - Estrés medio: 32, máximo 96.
-- Body Battery: último valor 27/100, medido a las 18:12 (hace 2 h 25 min: no es una medición nueva).
+- Body Battery: último valor 23/100, medido a las 19:18 (hace 1 h 38 min: no es una medición nueva).
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 29,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -341,7 +341,7 @@ No se atribuyen desgloses no confirmados ni se comparan récords no equivalentes
 ## 7. Balance y orientación
 
 Turno: hoy libre tras la noche, mañana libre.
-- Señales adversas: Training Readiness de Garmin bajo (23/100).
+- Señales adversas: Training Readiness de Garmin bajo (23/100); Body Battery bajo (23/100).
 
 ### Recomendaciones
 
@@ -432,4 +432,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟡 E
 
 ---
 
-Traza: informe de tarde · ciclo 2026-12-22-1645 · generado 22/12/2026 20:36 Europe/Madrid · certificado READY · sync_run_id 51100772131.
+Traza: informe de tarde · ciclo 2026-12-22-1645 · generado 22/12/2026 20:56 Europe/Madrid · certificado READY · sync_run_id 51100772131.
