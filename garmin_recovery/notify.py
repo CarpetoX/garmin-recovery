@@ -5,8 +5,11 @@ es de este ciclo (generado hace menos de ``max_age_min`` minutos): una ejecució
 nuevo no repite el aviso del informe anterior. El mensaje lleva solo la decisión y el enlace al panel,
 nunca datos fisiológicos. Nunca bloquea la cadena.
 
-V9.63: dos botones (acciones «view» de ntfy), el panel y el informe. Registrar se hace en el chat; la encuesta al
-despertar también llega por el chat, con su propia notificación, así que este aviso no la repite.
+V9.63: dos botones (acciones «view» de ntfy), el panel y el informe. Registrar se hace en el chat.
+
+V9.64: al despertar, mientras no haya contestado la encuesta del día, el aviso pregunta cómo se ha levantado y abre el
+chat de Claude donde le espera el formulario. No enseña la decisión: verla antes influye en la respuesta, y esa respuesta
+es la que dice si la app acierta. Al contestar, el propio chat se la dice.
 """
 from __future__ import annotations
 
@@ -19,6 +22,8 @@ from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("Europe/Madrid")
 SITE_URL = "https://carpetox.github.io/garmin-recovery/"
+# Chat del proyecto de Claude solo para la encuesta al despertar (privado: solo lo abre el atleta). Vacío = sin encuesta.
+SURVEY_CHAT_URL = "https://claude.ai/chat/3b1f17e0-7007-3a87-b4bc-fe0e4b085b49"
 LOOK = {"red": (4, "red_circle"), "yellow": (3, "yellow_circle"), "green": (3, "green_circle")}
 
 
@@ -85,6 +90,16 @@ def build_message(root: Path, now: datetime | None = None, max_age_min: float = 
     label = (dec.get("guidance") or {}).get("label") or dec.get("zone_es") or "Informe disponible"
     rpe = (dec.get("guidance") or {}).get("rpe_max")
     body = label + (f" · RPE máx. {rpe}" if rpe is not None else "")
+    title = "Informe nuevo · " + now.strftime("%H:%M")
+    try:  # V9.64
+        survey = survey_due(root, result, now)
+    except Exception as exc:  # noqa: BLE001 — sin saberlo, el aviso de siempre
+        from .optional_blocks import failed
+        failed("aviso:encuesta_despertar", exc)
+        survey = False
+    if survey:  # ni la etiqueta ni el color ni la prioridad dejan ver la decisión
+        title, priority, tag = "¿Cómo te has levantado?", 3, "sunrise"
+        body = "5 preguntas, antes de entrenar y de mirar la app. Al contestar te digo la decisión de hoy."
     try:
         tip = night_shift_tip(root, result, now)
     except Exception as exc:  # noqa: BLE001 — el consejo es opcional
@@ -111,7 +126,7 @@ def build_message(root: Path, now: datetime | None = None, max_age_min: float = 
     if pend:
         body += "\n" + pend
     try:  # V9.29: criterios del atleta para adelantar la descarga (sin cifras en el aviso)
-        dl = deload_tip(root, result)
+        dl = None if survey else deload_tip(root, result)  # habla de la HRV y de los días en rojo: después de contestar
     except Exception as exc:  # noqa: BLE001 — opcional
         from .optional_blocks import failed
         failed("aviso:descarga", exc)
@@ -128,9 +143,30 @@ def build_message(root: Path, now: datetime | None = None, max_age_min: float = 
         unclassified = []
     if unclassified:
         body += "\n❓ ¿Cómo cuento " + ", ".join(x["movimiento"] for x in unclassified[:3]) + "? Dímelo en el chat."
-    return {"title": "Informe nuevo · " + now.strftime("%H:%M"), "message": body,
-            "priority": priority, "tags": [tag], "click": SITE_URL + "informe_completo.html",
-            "actions": actions(root, now)}
+    acts = actions(root, now)
+    if survey:
+        acts = [{"action": "view", "label": "Contestar", "url": SURVEY_CHAT_URL, "clear": True}, *acts]
+    return {"title": title, "message": body, "priority": priority, "tags": [tag],
+            "click": SURVEY_CHAT_URL if survey else SITE_URL + "informe_completo.html", "actions": acts}
+
+
+def survey_due(root: Path, result: dict, now: datetime) -> bool:
+    """V9.64: ¿toca preguntar cómo se ha levantado? Hasta que conteste, por la mañana y si aún no ha entrenado hoy.
+
+    Tras una TN duerme por la mañana: se pregunta desde las 11:00, cuando el aviso sale porque el reloj ya confirmó el sueño
+    (desde octubre se ha despertado entre las 11:35 y las 13:47 y no ha entrenado antes de las 16:00)."""
+    if not SURVEY_CHAT_URL:
+        return False
+    today = now.date().isoformat()
+    if result.get("date") != today:
+        return False
+    from . import sensations, shift_calendar
+    if sensations.recovery(sensations.morning_by_date(sensations.load(root)).get(today)) is not None:
+        return False
+    if any(isinstance(s, dict) and s.get("date") == today and not s.get("removed") for s in result.get("sessions_28d") or []):
+        return False
+    post_tn = shift_calendar.resolve_day(today, shift_calendar.load_calendar(root / "shift_calendar.json"))["post_tn"]
+    return 11 <= now.hour < 18 if post_tn else 5 <= now.hour < 12
 
 
 def deload_tip(root: Path, result: dict) -> str | None:

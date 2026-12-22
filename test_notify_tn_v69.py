@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from datetime import datetime
 from pathlib import Path
+from unittest import mock
 from zoneinfo import ZoneInfo
 
 from garmin_recovery import notify
@@ -24,7 +25,8 @@ def ws(shift="TN", hours=(7.5,) * 6, last=7.8, ext=None):
 
 
 def msg(root, hour=9):
-    return notify.build_message(root, datetime(2026, 10, 18, hour, 0, tzinfo=TZ), max_age_min=600)["message"]
+    with mock.patch.object(notify, "SURVEY_CHAT_URL", ""):  # aquí se prueba el aviso de siempre, no el de la encuesta (V9.64)
+        return notify.build_message(root, datetime(2026, 10, 18, hour, 0, tzinfo=TZ), max_age_min=600)["message"]
 
 
 class TnTip(unittest.TestCase):

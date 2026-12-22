@@ -10,8 +10,8 @@ Un cambio en estos afecta a más partes: pruébalos con más cuidado.
 
 | Módulo | Lo usan |
 |---|---|
+| `shift_calendar` | 11: advanced, advanced_context, advanced_quality, crossfit, fullreport, improvement, longitudinal, notify, panel_v9, recovery_context, recovery_forecast |
 | `optional_blocks` | 10: advanced_context, fullreport, improvement, informe_noche, ledger_archive, longitudinal, notify, panel_v9, report, site |
-| `shift_calendar` | 10: advanced, advanced_context, advanced_quality, crossfit, fullreport, improvement, longitudinal, panel_v9, recovery_context, recovery_forecast |
 | `sensations` | 9: backtest, discomfort, improvement, notify, panel_claude, panel_v9, registros_hoja, visual_report, weekly_checks |
 | `advanced_core` | 8: advanced, advanced_baselines, advanced_context, advanced_hrr, advanced_load, advanced_models, advanced_quality, advanced_recovery |
 | `config` | 7: fullreport, improvement, notify, pipeline, site, webreport, weekly_compare |
@@ -177,7 +177,7 @@ Solo los usan las pruebas; candidatos a retirar con su prueba.
 | `informe_noche` | — | ai_analysis, mdhtml, optional_blocks, visual_report |
 | `legacy_cards` | — | running |
 | `mdhtml` | — | — |
-| `notify` | — | config, improvement, optional_blocks, panel_claude, pr_records, sensations, sleep_need, weekly_checks |
+| `notify` | — | config, improvement, optional_blocks, panel_claude, pr_records, sensations, shift_calendar, sleep_need, weekly_checks |
 | `notify_claude_routine` | crossfit-insights.yml, garmin-ci.yml | — |
 | `panel_claude` | crossfit-insights.yml | coaching, improvement, longitudinal, pr_records, progression, sensations, weekly_checks |
 | `panel_v9` | — | brief, coaching, discomfort, heavy_streak, informe_noche, legacy_cards, longitudinal, longterm_history, optional_blocks, pr_records, sensations, shift_calendar, sleep_stages, training_blocks, visual_report |
