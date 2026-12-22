@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T16:50:45.821564+01:00",
+  "generated_at": "2026-12-22T17:45:45.063793+01:00",
   "source_measurement_note": "La generación del JSON no es hora de medición",
   "sheet_source": "cycle_snapshot",
   "sheet_error": null,
@@ -1385,11 +1385,11 @@
     },
     {
       "date": "2026-12-22",
-      "sessions": 1,
+      "sessions": 2,
       "loads": {
-        "intervals_training_load": 17.0,
-        "garmin_activity_load": 54.6,
-        "trimp": 25.7,
+        "intervals_training_load": 31.0,
+        "garmin_activity_load": 167.3,
+        "trimp": 49.4,
         "session_rpe_load": 0
       },
       "baseline_previous_3d": {
@@ -1449,7 +1449,7 @@
     "recovery_assessment_state": "assessed"
   },
   "recovery_assessment_v2": {
-    "generated_at": "2026-12-22T16:50:24.588415+01:00",
+    "generated_at": "2026-12-22T17:45:22.626321+01:00",
     "methodology_version": "recovery-reliability-v2.3.1",
     "state": "assessed",
     "status": "red",
@@ -1574,26 +1574,26 @@
           "confirmed_sleep": {
             "state": "recent",
             "measured_at": "2026-12-22T13:21:56+01:00",
-            "age_minutes": 208.5,
+            "age_minutes": 263.4,
             "basis": "confirmed_sleep_end",
             "garmin_episode_confirmed": true
           },
           "sleep_hrv": {
             "state": "recent",
             "measured_at": "2026-12-22T13:21:33+01:00",
-            "age_minutes": 208.9,
+            "age_minutes": 263.8,
             "basis": "actual_sleep_hrv_sample"
           },
           "heart_rate_live": {
-            "state": "old_measurement",
-            "measured_at": "2026-12-22T13:40:00+01:00",
-            "age_minutes": 190.4,
+            "state": "recent",
+            "measured_at": "2026-12-22T17:12:00+01:00",
+            "age_minutes": 33.4,
             "basis": "actual_hr_sample"
           },
           "body_battery_live": {
             "state": "old_measurement",
             "measured_at": "2026-12-22T13:18:00+01:00",
-            "age_minutes": 212.4,
+            "age_minutes": 267.4,
             "basis": "actual_body_battery_sample"
           },
           "resting_hr_summary": {
@@ -1606,7 +1606,6 @@
         "invalid_core_episode": false,
         "live_data_limited": true,
         "limited_live_metrics": [
-          "heart_rate_live",
           "body_battery_live"
         ],
         "note": "Measurement timestamps are independent from file generation times. Nightly HRV is expected during sleep, not continuously."
@@ -1640,6 +1639,38 @@
     }
   },
   "activities": [
+    {
+      "activity_id": "i226433025",
+      "date": "2026-12-22",
+      "start_local": "2026-12-22T16:42:09",
+      "context": "post-TN",
+      "name": "HIIT",
+      "manual_match": "unmatched",
+      "manual_blocks": [],
+      "manual_rpe_conflict": false,
+      "rpe_used": null,
+      "rpe_interval": null,
+      "rpe_disagreement": false,
+      "recorded_minutes": 12.77,
+      "srpe_using_recorded_minutes": null,
+      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
+      "external_work": {
+        "distance_m": null,
+        "reps": null,
+        "strength_volume_kg": null
+      },
+      "internal_load_not_additive": {
+        "trimp": 23.705322,
+        "intervals_load": 14.0,
+        "hr_load": 14.0
+      },
+      "heart_rate": {
+        "average": 155.0,
+        "max": 179.0
+      },
+      "efficiency": "insufficient_matched_repeated_workouts",
+      "neuromuscular_fatigue": "not_directly_measured"
+    },
     {
       "activity_id": "i226421499",
       "date": "2026-12-22",
@@ -12016,359 +12047,6 @@
       },
       "efficiency": "insufficient_matched_repeated_workouts",
       "neuromuscular_fatigue": "not_directly_measured"
-    },
-    {
-      "activity_id": "i202685333",
-      "date": "2026-10-28",
-      "start_local": "2026-10-28T10:21:50",
-      "context": "free",
-      "name": "HIIT",
-      "manual_match": "sheet_id",
-      "manual_blocks": [
-        {
-          "activity": "Halterofilia - complex squat clean + front squat + split jerk / complex 2 squat clean + split jerk / complex squat clean + split jerk",
-          "rpe": 7.5,
-          "notes": "Halterofilia después del WOD. Calentamiento con barra vacía. Aproximación: 3 series del complex squat clean + front squat + split jerk con 40, 50 y 60 kg en 3 minutos. Complex squat clean + front squat + split jerk (4 x 1, cada 1'): 60, 65, 68 y 70 kg. Complex 2 squat clean + split jerk (3 x 1, cada 1'30\"): 75, 80 y 85 kg. Complex squat clean + split jerk (3 x 1, cada 1'30\"): 90, 95 y 100 kg. 36 repeticiones y 2.529 kg de volumen de barra (2.079 kg en las series de trabajo + 450 kg de aproximación). RPE máximo 7,5. Garmin 55,9 min.",
-          "sensations": "",
-          "detail_json": {
-            "schema_version": 1,
-            "source": "user_in_chat",
-            "type": "strength",
-            "garmin_activity_id": "i202685333",
-            "rpe": 7.5,
-            "rpe_scope": "máximo de la sesión",
-            "recorded_garmin_minutes": 55.85,
-            "context": "después del WOD E3MO3M (i202655592)",
-            "warmup": {
-              "bar_empty": true,
-              "bar_kg": null
-            },
-            "complexes": [
-              {
-                "name": "Aproximación: squat clean + front squat + split jerk",
-                "approach": true,
-                "sets": 3,
-                "interval_seconds": 60,
-                "reps": {
-                  "squat clean": 1,
-                  "front squat": 1,
-                  "split jerk": 1
-                },
-                "loads_kg": [
-                  40,
-                  50,
-                  60
-                ]
-              },
-              {
-                "name": "Complex squat clean + front squat + split jerk (4 x 1)",
-                "sets": 4,
-                "interval_seconds": 60,
-                "reps": {
-                  "squat clean": 1,
-                  "front squat": 1,
-                  "split jerk": 1
-                },
-                "loads_kg": [
-                  60,
-                  65,
-                  68,
-                  70
-                ]
-              },
-              {
-                "name": "Complex 2 squat clean + split jerk (3 x 1)",
-                "sets": 3,
-                "interval_seconds": 90,
-                "reps": {
-                  "squat clean": 2,
-                  "split jerk": 1
-                },
-                "loads_kg": [
-                  75,
-                  80,
-                  85
-                ]
-              },
-              {
-                "name": "Complex squat clean + split jerk (3 x 1)",
-                "sets": 3,
-                "interval_seconds": 90,
-                "reps": {
-                  "squat clean": 1,
-                  "split jerk": 1
-                },
-                "loads_kg": [
-                  90,
-                  95,
-                  100
-                ]
-              }
-            ],
-            "exercises": [
-              {
-                "name": "squat clean",
-                "load_unit": "kg_total_barra",
-                "sets": [
-                  {
-                    "reps": 1,
-                    "load_kg": 40,
-                    "interval_seconds": 60,
-                    "complex": "Aproximación: squat clean + front squat + split jerk",
-                    "approach": true
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 50,
-                    "interval_seconds": 60,
-                    "complex": "Aproximación: squat clean + front squat + split jerk",
-                    "approach": true
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 60,
-                    "interval_seconds": 60,
-                    "complex": "Aproximación: squat clean + front squat + split jerk",
-                    "approach": true
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 60,
-                    "interval_seconds": 60,
-                    "complex": "Complex squat clean + front squat + split jerk (4 x 1)"
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 65,
-                    "interval_seconds": 60,
-                    "complex": "Complex squat clean + front squat + split jerk (4 x 1)"
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 68,
-                    "interval_seconds": 60,
-                    "complex": "Complex squat clean + front squat + split jerk (4 x 1)"
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 70,
-                    "interval_seconds": 60,
-                    "complex": "Complex squat clean + front squat + split jerk (4 x 1)"
-                  },
-                  {
-                    "reps": 2,
-                    "load_kg": 75,
-                    "interval_seconds": 90,
-                    "complex": "Complex 2 squat clean + split jerk (3 x 1)"
-                  },
-                  {
-                    "reps": 2,
-                    "load_kg": 80,
-                    "interval_seconds": 90,
-                    "complex": "Complex 2 squat clean + split jerk (3 x 1)"
-                  },
-                  {
-                    "reps": 2,
-                    "load_kg": 85,
-                    "interval_seconds": 90,
-                    "complex": "Complex 2 squat clean + split jerk (3 x 1)"
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 90,
-                    "interval_seconds": 90,
-                    "complex": "Complex squat clean + split jerk (3 x 1)"
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 95,
-                    "interval_seconds": 90,
-                    "complex": "Complex squat clean + split jerk (3 x 1)"
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 100,
-                    "interval_seconds": 90,
-                    "complex": "Complex squat clean + split jerk (3 x 1)"
-                  }
-                ]
-              },
-              {
-                "name": "front squat",
-                "load_unit": "kg_total_barra",
-                "sets": [
-                  {
-                    "reps": 1,
-                    "load_kg": 40,
-                    "interval_seconds": 60,
-                    "complex": "Aproximación: squat clean + front squat + split jerk",
-                    "approach": true
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 50,
-                    "interval_seconds": 60,
-                    "complex": "Aproximación: squat clean + front squat + split jerk",
-                    "approach": true
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 60,
-                    "interval_seconds": 60,
-                    "complex": "Aproximación: squat clean + front squat + split jerk",
-                    "approach": true
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 60,
-                    "interval_seconds": 60,
-                    "complex": "Complex squat clean + front squat + split jerk (4 x 1)"
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 65,
-                    "interval_seconds": 60,
-                    "complex": "Complex squat clean + front squat + split jerk (4 x 1)"
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 68,
-                    "interval_seconds": 60,
-                    "complex": "Complex squat clean + front squat + split jerk (4 x 1)"
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 70,
-                    "interval_seconds": 60,
-                    "complex": "Complex squat clean + front squat + split jerk (4 x 1)"
-                  }
-                ]
-              },
-              {
-                "name": "split jerk",
-                "load_unit": "kg_total_barra",
-                "sets": [
-                  {
-                    "reps": 1,
-                    "load_kg": 40,
-                    "interval_seconds": 60,
-                    "complex": "Aproximación: squat clean + front squat + split jerk",
-                    "approach": true
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 50,
-                    "interval_seconds": 60,
-                    "complex": "Aproximación: squat clean + front squat + split jerk",
-                    "approach": true
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 60,
-                    "interval_seconds": 60,
-                    "complex": "Aproximación: squat clean + front squat + split jerk",
-                    "approach": true
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 60,
-                    "interval_seconds": 60,
-                    "complex": "Complex squat clean + front squat + split jerk (4 x 1)"
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 65,
-                    "interval_seconds": 60,
-                    "complex": "Complex squat clean + front squat + split jerk (4 x 1)"
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 68,
-                    "interval_seconds": 60,
-                    "complex": "Complex squat clean + front squat + split jerk (4 x 1)"
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 70,
-                    "interval_seconds": 60,
-                    "complex": "Complex squat clean + front squat + split jerk (4 x 1)"
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 75,
-                    "interval_seconds": 90,
-                    "complex": "Complex 2 squat clean + split jerk (3 x 1)"
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 80,
-                    "interval_seconds": 90,
-                    "complex": "Complex 2 squat clean + split jerk (3 x 1)"
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 85,
-                    "interval_seconds": 90,
-                    "complex": "Complex 2 squat clean + split jerk (3 x 1)"
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 90,
-                    "interval_seconds": 90,
-                    "complex": "Complex squat clean + split jerk (3 x 1)"
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 95,
-                    "interval_seconds": 90,
-                    "complex": "Complex squat clean + split jerk (3 x 1)"
-                  },
-                  {
-                    "reps": 1,
-                    "load_kg": 100,
-                    "interval_seconds": 90,
-                    "complex": "Complex squat clean + split jerk (3 x 1)"
-                  }
-                ]
-              }
-            ],
-            "total_reps": 36,
-            "working_reps": 27,
-            "volume_kg": 2529,
-            "working_volume_kg": 2079,
-            "approach_volume_kg": 450,
-            "top_set_kg": 100,
-            "notes": "Aproximación = 3 series del complex squat clean + front squat + split jerk con 40, 50 y 60 kg en 3 minutos (confirmado por el atleta el 28/10/2026); incluida en el volumen y marcada como aproximación. Cada ejercicio del complex se registra por separado con la carga de la serie. Peso de la barra vacía no indicado. RPE 7,5 = máximo de la sesión. Sesión hecha después del WOD."
-          },
-          "minimum_verified_volume_kg": 2529.0,
-          "volume_complete": true,
-          "structured_sets_known": 33,
-          "structured_sets_total": 33
-        }
-      ],
-      "manual_rpe_conflict": false,
-      "rpe_used": 7.5,
-      "rpe_interval": null,
-      "rpe_disagreement": false,
-      "recorded_minutes": 55.85,
-      "srpe_using_recorded_minutes": 418.9,
-      "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
-      "external_work": {
-        "distance_m": null,
-        "reps": null,
-        "strength_volume_kg": null
-      },
-      "internal_load_not_additive": {
-        "trimp": 41.444862,
-        "intervals_load": 25.0,
-        "hr_load": 25.0
-      },
-      "heart_rate": {
-        "average": 123.0,
-        "max": 153.0
-      },
-      "efficiency": "insufficient_matched_repeated_workouts",
-      "neuromuscular_fatigue": "not_directly_measured"
     }
   ],
   "muscle_load": {
@@ -18988,11 +18666,11 @@
         },
         {
           "date": "2026-12-22",
-          "sessions": 1,
+          "sessions": 2,
           "loads": {
-            "intervals_training_load": 17.0,
-            "garmin_activity_load": 54.6,
-            "trimp": 25.7,
+            "intervals_training_load": 31.0,
+            "garmin_activity_load": 167.3,
+            "trimp": 49.4,
             "session_rpe_load": 0
           },
           "baseline_previous_3d": {
@@ -19033,7 +18711,7 @@
         "M": 1
       },
       "recorded_activities_by_shift_context": {
-        "post-TN": 27,
+        "post-TN": 28,
         "TN": 32,
         "free": 65
       },
@@ -19049,20 +18727,20 @@
       "as_of_date": "2026-12-22",
       "window_summaries": {
         "recent_7d": {
-          "sessions": 11,
+          "sessions": 12,
           "sessions_with_rpe": 7,
           "high_rpe_sessions": 2,
-          "recorded_duration_minutes": 313.2,
-          "sessions_with_duration": 11,
+          "recorded_duration_minutes": 326.0,
+          "sessions_with_duration": 12,
           "srpe_from_recorded_duration": 1254.3,
           "srpe_sessions": 7,
           "minimum_recorded_external_volume_kg": 8423.0,
           "strength_blocks_with_quantified_weight": 3,
           "strength_blocks_missing_quantified_weight": 7,
-          "garmin_intervals_load_separate": 162.0,
-          "intervals_load_sessions": 11,
-          "trimp_separate": 268.5,
-          "trimp_sessions": 11,
+          "garmin_intervals_load_separate": 176.0,
+          "intervals_load_sessions": 12,
+          "trimp_separate": 292.2,
+          "trimp_sessions": 12,
           "mean_recorded_rpe": 6.79
         },
         "previous_7d": {
@@ -19083,20 +18761,20 @@
           "mean_recorded_rpe": 7.67
         },
         "recent_28d": {
-          "sessions": 48,
+          "sessions": 49,
           "sessions_with_rpe": 39,
           "high_rpe_sessions": 12,
-          "recorded_duration_minutes": 1624.5,
-          "sessions_with_duration": 48,
+          "recorded_duration_minutes": 1637.2,
+          "sessions_with_duration": 49,
           "srpe_from_recorded_duration": 9353.0,
           "srpe_sessions": 39,
           "minimum_recorded_external_volume_kg": 72512.0,
           "strength_blocks_with_quantified_weight": 20,
           "strength_blocks_missing_quantified_weight": 28,
-          "garmin_intervals_load_separate": 824.0,
-          "intervals_load_sessions": 48,
-          "trimp_separate": 1377.8,
-          "trimp_sessions": 48,
+          "garmin_intervals_load_separate": 838.0,
+          "intervals_load_sessions": 49,
+          "trimp_separate": 1401.5,
+          "trimp_sessions": 49,
           "mean_recorded_rpe": 7.14
         }
       },
@@ -19145,27 +18823,27 @@
         },
         {
           "date": "2026-12-22",
-          "sessions": 1,
+          "sessions": 2,
           "mean_recorded_rpe": null,
-          "recorded_minutes": 35.9,
+          "recorded_minutes": 48.7,
           "srpe_from_recorded_duration": 0.0
         }
       ],
       "latest_session": {
         "date": "2026-12-22",
-        "activity_id": "i226421499",
+        "activity_id": "i226433025",
         "name": "HIIT",
         "rpe": null,
-        "recorded_minutes": 35.92,
+        "recorded_minutes": 12.77,
         "heart_rate": {
-          "average": 118.0,
-          "max": 154.0
+          "average": 155.0,
+          "max": 179.0
         },
         "manual_blocks_recorded": 0
       },
       "previous_week_context": {
         "sufficient_for_descriptive_comparison": true,
-        "session_count_change": -2,
+        "session_count_change": -1,
         "mean_rpe_change": -0.88,
         "note": "El cambio de número de sesiones o RPE no demuestra mejora física ni equivalencia de entrenamiento."
       },
@@ -19199,18 +18877,19 @@
   },
   "data_quality": {
     "status": "ok",
-    "checked_at": "2026-12-22T16:50:45.821564+01:00",
+    "checked_at": "2026-12-22T17:45:45.063793+01:00",
     "advanced_age_hours": 0.0,
     "latest_activity_date": "2026-12-22",
     "latest_activity_age_days": 0,
     "sheet_rows": 128,
-    "manual_coverage_7d_pct": 90.9,
+    "manual_coverage_7d_pct": 83.3,
     "flags": [
       {
         "severity": "info",
         "code": "activities_without_manual_rpe",
-        "count": 1,
+        "count": 2,
         "ids": [
+          "i226433025",
           "i226421499"
         ]
       }
@@ -19220,9 +18899,9 @@
   "weekly_report": {
     "window_start": "2026-12-16",
     "window_end": "2026-12-22",
-    "activities": 11,
+    "activities": 12,
     "activities_with_manual_sheet_match": 10,
-    "activities_missing_manual_match": 1,
+    "activities_missing_manual_match": 2,
     "mean_rpe": 6.79,
     "recorded_srpe_sum": 1254.3,
     "recorded_srpe_note": "Only recorded duration x RPE; not equivalent to effective WOD duration, and not comparable with TRIMP.",
@@ -19260,20 +18939,20 @@
     "not_a_diagnosis": true
   },
   "report_audit": {
-    "checked_at": "2026-12-22T16:50:45.821564+01:00",
+    "checked_at": "2026-12-22T17:45:45.063793+01:00",
     "status": "ok",
     "sources": {
       "daily_summary.json": {
         "state": "ok",
-        "generated_at": "2026-12-22T16:49:27.555435+01:00",
+        "generated_at": "2026-12-22T17:44:27.435335+01:00",
         "age_hours": 0.02,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "garmin_status.json": {
         "state": "ok",
-        "generated_at": "2026-12-22T16:49:51.967763+01:00",
-        "age_hours": 0.01,
+        "generated_at": "2026-12-22T17:44:50.473113+01:00",
+        "age_hours": 0.02,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit",
         "garmin_status": "success",
@@ -19286,29 +18965,29 @@
       },
       "data_quality.json": {
         "state": "ok",
-        "generated_at": "2026-12-22T16:50:23.228221+01:00",
+        "generated_at": "2026-12-22T17:45:21.124944+01:00",
         "age_hours": 0.01,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "advanced_analytics.json": {
         "state": "ok",
-        "generated_at": "2026-12-22T16:50:23.228221+01:00",
+        "generated_at": "2026-12-22T17:45:21.124944+01:00",
         "age_hours": 0.01,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "weekly_summary.json": {
         "state": "ok",
-        "generated_at": "2026-12-22T16:49:27.555435+01:00",
+        "generated_at": "2026-12-22T17:44:27.435335+01:00",
         "age_hours": 0.02,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "garmin_heart_rate.json": {
         "state": "ok",
-        "generated_at": "2026-12-22T16:49:51.967763+01:00",
-        "age_hours": 0.01,
+        "generated_at": "2026-12-22T17:44:50.473113+01:00",
+        "age_hours": 0.02,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },

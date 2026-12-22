@@ -1,12 +1,12 @@
 # Informe de seguimiento · 22/12/2026
 
-`GR-2026-12-22-1650-ecfe3a` · cita este identificador al reenviar el informe.
+`GR-2026-12-22-1745-929e6d` · cita este identificador al reenviar el informe.
 
-> ⚠️ Certificado con avisos: mediciones no recientes: heart_rate_live, body_battery_live.
+> ⚠️ Certificado con avisos: mediciones no recientes: body_battery_live.
 
 > **Hoy: 🔴 rojo — Prioriza recuperar.** RPE ≤ 6 · volumen 40–60 %.
 >
-> **Por qué:** lo marca Recuperación oficial (48); señales: Forma -52 % (riesgo_alto) · Sueño 3,7 h, puntuación 58, deuda 4,4 h en 3 noches.
+> **Por qué:** lo marca Recuperación oficial (48); señales: Forma -59 % (riesgo_alto) · Sueño 3,7 h, puntuación 58, deuda 4,4 h en 3 noches.
 >
 > **Qué hacer:** Técnica con barra ligera, zona 2 (30–40 min) o fuerza ligera a RPE ≤ 6. Sin WOD, cargas pesadas ni series al fallo.
 
@@ -57,19 +57,19 @@ _Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-22-1356-fe2661 (22/12 13:56):
-- Híbrido: 45 → 42 (-3).
-- Sesiones nuevas desde entonces: **1** (carga +17).
+Frente al informe GR-2026-12-22-1650-ecfe3a (22/12 16:50):
+- Sesiones nuevas desde entonces: **1** (carga +14).
 
 ## Actividad de hoy
 
 | Fecha | Tipo | Sesión | Min | Carga | FC media / máx. | RPE | sRPE |
 |---|---|---|--:|--:|--:|--:|--:|
+| 22/12 16:42 | Sin detalle | HIIT | 13 | 14 | 155 / 179 | — | — |
 | 22/12 16:04 | Sin detalle | HIIT | 36 | 17 | 118 / 154 | — | — |
 
-**¿Encaja con la decisión?** La actividad de hoy (carga 17, RPE máx. 0,0) encaja con la decisión.
+**¿Encaja con la decisión?** La actividad de hoy (carga 31, RPE máx. 0,0) encaja con la decisión.
 
-**Carga 7 días:** 162 en 11 sesiones (-20 % vs. semana previa) · sRPE 1.254 · monotonía 0,98.
+**Carga 7 días:** 176 en 12 sesiones (-13 % vs. semana previa) · sRPE 1.254 · monotonía 0,98.
 
 ## Gráficas
 
@@ -96,6 +96,7 @@ _Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo 
 ## Acciones pendientes
 
 - Añade el RPE de la actividad **i226421499** (22/12 16:04, Sin detalle, 36 min, carga 17) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
+- Añade el RPE de la actividad **i226433025** (22/12 16:42, Sin detalle, 13 min, carga 14) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
 - Registra en Intervals.icu fatiga, agujetas, estrés, ánimo y motivación (1 = mejor, 4 = peor).
 
 ## Fuerza (últimos 28 días)
@@ -124,16 +125,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-22-1650-ecfe3a`
+- **Identificador del informe:** `GR-2026-12-22-1745-929e6d`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-22-1645 · datos sincronizados a las 16:49
-- **Antigüedad:** fin del sueño hace 3,5 h ✓ · última HRV hace 3,5 h ✓ · última FC hace 3,2 h ! · último Body Battery hace 3,5 h !
-- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 19/20 (+4 sin RPE por diseño: calentamiento/técnica) (sin RPE: 22/12 16:04)
+- **Ciclo:** 2026-12-22-1645 · datos sincronizados a las 17:44 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 4,4 h ✓ · última HRV hace 4,4 h ✓ · última FC hace 34 min ✓ · último Body Battery hace 4,5 h !
+- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 19/21 (+4 sin RPE por diseño: calentamiento/técnica) (sin RPE: 22/12 16:04, 22/12 16:42)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-22 16:50 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-22 17:45 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
