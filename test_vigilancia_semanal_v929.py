@@ -88,21 +88,21 @@ class Deload(unittest.TestCase):
 
     def test_three_low_hrv_days_trigger(self):
         d = wc.deload(self.trend(45), [], TODAY)
-        self.assertTrue(d["adelantar"])
+        self.assertTrue(d["cumple"])
         self.assertIn("HRV por debajo de 50 ms en 5 de los últimos 5 días", d["motivos"][0])
 
     def test_amber_after_night_shift_does_not_count(self):
         shifts = {k: "TN" for k in range(1, 9)}  # todos los días son post-TN
-        self.assertFalse(wc.deload(self.trend(60, zone="yellow", shifts=shifts), [], TODAY)["adelantar"])
-        self.assertTrue(wc.deload(self.trend(60, zone="yellow"), [], TODAY)["adelantar"])
+        self.assertFalse(wc.deload(self.trend(60, zone="yellow", shifts=shifts), [], TODAY)["cumple"])
+        self.assertTrue(wc.deload(self.trend(60, zone="yellow"), [], TODAY)["cumple"])
 
     def test_new_moderate_discomfort_triggers_but_known_zone_does_not(self):
         new = [{"date": day(1), "molestias": {"level": 2, "label": "Moderadas"}, "zonas": ["Codo izquierdo"]}]
         d = wc.deload(self.trend(60), new, TODAY)
-        self.assertTrue(d["adelantar"])
+        self.assertTrue(d["cumple"])
         self.assertEqual(d["molestias_nuevas"][0]["zona"], "Codo izquierdo")
         known = new + [{"date": day(8), "molestias": {"level": 1, "label": "Leves"}, "zonas": ["Codo izquierdo"]}]
-        self.assertFalse(wc.deload(self.trend(60), known, TODAY)["adelantar"])
+        self.assertFalse(wc.deload(self.trend(60), known, TODAY)["cumple"])
 
 
 class Grip(unittest.TestCase):

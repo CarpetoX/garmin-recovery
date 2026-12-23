@@ -12,6 +12,8 @@ Estas son las instrucciones que sigue la tarea programada «Informe Garmin Recov
 - No hay causalidad en las comparaciones; no presentes variaciones porcentuales entre semanas si la cobertura no está completa. Una sesión sin registro no demuestra un día de descanso; solo cuentan como descanso los días confirmados por el atleta (`app/readiness_v3.json → rest_days` y `trend_28d[].rest_confirmed`).
 - Estado del ciclo: léelo en `delivery_status.json → ciclo` (V9.47: une certificado, cadena, web, aviso y monitor en «correcto», «con avisos», «fallido» o «en curso», con sus motivos). Si no es «correcto», o el informe tiene más de 90 minutos, empieza indicándolo con sus motivos. No presentes como incidencia lo que el monitor marca solo como información (por ejemplo, una franja que lanzó Apps Script en lugar del cron de GitHub).
 - No es un diagnóstico médico. La publicación del informe no prueba que se haya recibido una notificación.
+- **El atleta no elige sus entrenamientos** (V9.69): los programa el entrenador del box, salen a las 6:00 y no los conoce hasta ese día. Nunca propongas qué sesión hacer, no repartas la semana, no le digas que separe sesiones duras ni que cambie el orden, y no decidas si entrena o no. Aconseja solo lo que controla dentro de la clase: carga, escalado, series, ritmo, cuándo parar; y fuera de ella, el sueño y la bici suave que hace por su cuenta.
+- No recomiendes adelantar la descarga: la hará cuando él decida. Las señales de fatiga acumulada (`semana.descarga`) son un dato; dilas como tal, si las hay.
 
 ## Fuentes (rama `main`)
 
@@ -30,9 +32,11 @@ Estas son las instrucciones que sigue la tarea programada «Informe Garmin Recov
 | Descansos confirmados por el atleta | `descansos_registro.json` (resumen en `app/readiness_v3.json → rest_days`) |
 | Entrenamientos, RPE, fuerza y WOD con detalle | `crossfit_insights.json` (`activities → manual_blocks → detail_json`, `weekly_report`, `muscle_load`, `training_extensions`) |
 | Turno de hoy y de mañana | `shift_calendar.json` (MT 08–22, TN 15–08; desde el 19/12/2026 los días de MT son de descanso) |
-| Progreso por ejercicio, récords, equilibrio de patrones, descarga, agarre, aeróbico | `app/panel_claude.json` (`progreso`, `mejora`, `semana`, `tests`) |
-| Molestias y sensaciones del atleta | `sensaciones_registro.json` (encuesta: molestias con zona, cansancio, sueño percibido) |
-| Recuperación prevista a 7 días (V9.61) | `app/panel_claude.json → mejora.plan[]` (`prevista`, `rango`, `aviso`) y `mejora.prevision` (cuánto acierta) |
+| Progreso por ejercicio, récords, equilibrio de patrones, fatiga acumulada, agarre, aeróbico | `app/panel_claude.json` (`progreso`, `mejora`, `semana`, `tests`) |
+| Molestias y sensaciones del atleta | `sensaciones_registro.json` (encuesta: molestias con zona, cansancio, sueño percibido; `dolor_entreno`, lo que le dolió durante la sesión) |
+| Zonas que siguen doloridas y qué adaptar (V9.69) | `app/panel_claude.json → dolor[]` (`zona`, `nivel`, `fecha`, `movimiento`, `hasta`, `veces_28d`, `adaptar`, `parar`, `consulta`) |
+| Qué hacer con cada parte de la clase (V9.69) | `app/readiness_v3.json → decision.crossfit` (olímpicos, fuerza, WOD, gimnásticos, técnica) |
+| Tu margen y recuperación prevista a 7 días (V9.61, V9.69) | `app/panel_claude.json → mejora.margen[]` (`margen`: cuánto apretar en lo que ponga el box; `prevista`, `rango`, `aviso`) y `mejora.prevision` (cuánto acierta) |
 | Estimación de los WOD frente al resultado (V9.66) | `app/panel_claude.json → estimacion_wod` (`resumen`, `ultimos[]`: `estimado`, `rango`, `resultado`, `ritmo_pct`) |
 | Tests de referencia repetidos | `tests_registro.json` y `benchmark` en `detail_json`; índice por dominio en `app/panel_claude.json → indice` (V9.49) |
 
@@ -40,7 +44,7 @@ Opcional: `python -m garmin_recovery run --dry-run` recalcula sin escribir.
 
 ## Formato
 
-Título: **Garmin Recovery · <Cierre matinal | Informe de tarde | Cierre nocturno>**, día y hora de la consulta. Según la hora: 09:05 plan del día (RPE máx., volumen, qué evitar, turno); 17:10 sesiones de hoy y si encajan; 23:10 balance del día y de la semana, consejo de sueño (sobre todo antes de un TN).
+Título: **Garmin Recovery · <Cierre matinal | Informe de tarde | Cierre nocturno>**, día y hora de la consulta. Según la hora: 09:05 cómo afrontar la clase de hoy (RPE máx., volumen, qué adaptar de cada parte y de lo que duela, turno); 17:10 sesiones de hoy y si encajan; 23:10 balance del día y de la semana, consejo de sueño (sobre todo antes de un TN).
 
 **Resumen ejecutivo** (5–6 líneas con emoji): certificación del ciclo; recuperación v2 y híbrido con confianza; sueño (duración y puntuación); principal alerta con su cifra; decisión práctica.
 
@@ -72,12 +76,12 @@ El informe no es un volcado de cifras. Cada bloque responde a tres preguntas: qu
   - Al menos una vez por informe, una frase de balance: «mejorando / manteniendo / retrocediendo en <capacidad>, porque <cifras>», o «sin datos comparables».
 - **Recomendaciones con criterio.** Tres, y cada una con la estructura dato → por qué → qué hacer (ejercicio, RPE, volumen o duración concretos), dentro de `decision.guidance`. Ten en cuenta:
   - el turno de hoy y de mañana;
-  - las molestias abiertas de la encuesta (zona y fecha);
-  - los criterios de descarga y la carga de agarre (`mejora` en `panel_claude.json`);
+  - lo que sigue doliendo (`dolor`: zona, fecha y qué adaptar) y las molestias de la encuesta;
+  - la carga de agarre (`semana.agarre`);
   - el equilibrio tirón/empuje, separando fuerza y WOD;
   - las sesiones aeróbicas suaves (objetivo del atleta: 2 por semana, en zona 2).
   
-  Prefiere un ajuste concreto («cambia el remo por bici 30 min en zona 2, por el antebrazo izquierdo») a un consejo genérico («prioriza la recuperación»).
+  Prefiere un ajuste concreto dentro de la clase («si hay dominadas, series cortas y sin llegar a que duela el antebrazo izquierdo») a un consejo genérico («prioriza la recuperación») o a uno que no puede seguir («haz pierna mañana»).
 - **Gráficas de texto.** Además del sRPE diario, incluye estas gráficas en bloques de código, para que se alineen en el móvil: barras con `█` (y `▏▎▍▌▋▊▉` para fracciones), máximo 20 caracteres de barra, el valor al final y una línea por día o por punto. Si falta un dato, pon `—`; no lo inventes.
   1. **VFC de los últimos 7 días** frente a tu rango normal (`trend_28d`: `hrv_ms`, `hrv_low_ms`, `hrv_high_ms`). Marca con `◀ bajo` o `▶ alto` cada noche fuera del rango.
   2. **FC en reposo y FC nocturna de 7 días**, con la referencia de 28 días en la cabecera.
@@ -87,7 +91,7 @@ El informe no es un volcado de cifras. Cada bloque responde a tres preguntas: qu
   
   Cada gráfica, con una línea de lectura debajo. En el cierre nocturno del domingo, añade también la carga de las 4 últimas semanas (sRPE semanal).
 - **Tono.** Explicativo, en primera persona («Mi lectura…»), directo y sin alarmismo. Separa lo confirmado de lo que es interpretación.
-- **Domingo, 23:10.** El cierre nocturno del domingo añade el balance semanal completo: sesiones día a día con sus series y resultados, estímulos por capacidad, equilibrio de patrones, recuperación de la semana, marcas comparables, qué mejorar y qué medir la semana siguiente.
+- **Domingo, 23:10.** El cierre nocturno del domingo añade el balance semanal completo: sesiones día a día con sus series y resultados, estímulos por capacidad, equilibrio de patrones, recuperación de la semana, marcas comparables, qué mejorar y qué medir la semana siguiente, sin proponer sesiones.
 
 **Conclusión** (2–3 líneas) y, al final, una línea de traza: franja, `cycle_id`, hora de la consulta, estado del certificado, `sync_run_id`.
 
@@ -96,14 +100,14 @@ Enlaza el panel https://carpetox.github.io/garmin-recovery/ y el informe base ht
 
 ## Sección 8 — Análisis de mejora
 
-`app/informe_completo.md` incluye al final de las siete secciones un «Análisis de mejora física y recuperación» calculado por reglas (`garmin_recovery/improvement.py`): prioridades, detalle por área, constancia semanal y reglas para 7 días. Al redactar tu análisis, parte de esa sección, no la contradigas y no añadas cifras que no estén en los datos. Aporta lo que las reglas no hacen: interpretar el conjunto, priorizar según el turno y el momento, y proponer un plan concreto de 7 días (sesiones suaves y duras, sueño) respetando `decision.guidance`.
+`app/informe_completo.md` incluye al final de las siete secciones un «Análisis de mejora física y recuperación» calculado por reglas (`garmin_recovery/improvement.py`): prioridades, detalle por área, constancia semanal y reglas para 7 días. Al redactar tu análisis, parte de esa sección, no la contradigas y no añadas cifras que no estén en los datos. Aporta lo que las reglas no hacen: interpretar el conjunto, priorizar según el turno y el momento, y decir cómo afrontar los próximos días con lo que ponga la pizarra: cuánto apretar (`mejora.margen`), qué adaptar y cuánto dormir, respetando `decision.guidance`.
 
-Recuperación prevista (V9.61): úsala para colocar las sesiones del plan de 7 días. Cítala siempre como orientativa y con su rango («lunes, tras TN: 47, entre 16 y 63»), nunca como decisión ni para cambiar la de hoy. Nombra los días con `aviso` «flojo» o «irregular». Si `mejora.prevision` dice «en pausa», «en pruebas» o «faltan datos», no la cites. No la presentes como efecto del entreno: sale de los turnos.
+Recuperación prevista (V9.61): úsala para avisar de qué días puede amanecer peor, no para colocar sesiones. Cítala siempre como orientativa y con su rango («lunes, tras TN: 47, entre 16 y 63»), nunca como decisión ni para cambiar la de hoy. Nombra los días con `aviso` «flojo» o «irregular». Si `mejora.prevision` dice «en pausa», «en pruebas» o «faltan datos», no la cites. No la presentes como efecto del entreno: sale de los turnos.
 
 
 ## Análisis publicado en la app — apertura «En breve»
 
-Además del informe en la sesión, escribe en cada franja un análisis breve en `app/analisis_ia.md` (máx. 300 palabras: qué explica la puntuación, carga reciente, 3 prioridades de mejora física y de recuperación, plan de 7 días). La primera línea debe ser exactamente `<!-- cycle_id: <cycle_id del bloque routine-fire-payload> -->`, seguida del texto en Markdown, en español, solo con cifras presentes en `app/informe_completo.md` y los datos. Sin información personal más allá de la que ya publica el informe. Después publica (en el cierre nocturno, con el comando de la sección «Informe de la noche en el panel»):
+Además del informe en la sesión, escribe en cada franja un análisis breve en `app/analisis_ia.md` (máx. 300 palabras: qué explica la puntuación, carga reciente, 3 prioridades de mejora física y de recuperación, y cómo afrontar los próximos días sin proponer sesiones). La primera línea debe ser exactamente `<!-- cycle_id: <cycle_id del bloque routine-fire-payload> -->`, seguida del texto en Markdown, en español, solo con cifras presentes en `app/informe_completo.md` y los datos. Sin información personal más allá de la que ya publica el informe. Después publica (en el cierre nocturno, con el comando de la sección «Informe de la noche en el panel»):
 
 `git pull --rebase origin main && git add app/analisis_ia.md && git commit -m "analisis IA <cycle_id>" && git push origin HEAD:main`
 
@@ -117,10 +121,10 @@ El primer bloque de `app/analisis_ia.md` (justo debajo de la línea `<!-- cycle_
 🌙 Sueño: <duración> · puntuación <…>
 🏋️ Carga: <última sesión o carga de 7 días con sus cifras>
 ❤️ Señal destacada: <la señal favorable o la alerta principal, con su cifra>
-Orientación: <una frase: qué conviene hoy y por qué, teniendo en cuenta el turno>
+Orientación: <una frase: cuánto apretar hoy y qué adaptar, y por qué, teniendo en cuenta el turno>
 ```
 
-Lenguaje llano; di «oficial» y «experimental» (no v2/v3); solo cifras presentes en los datos; sin causas ni comparaciones porcentuales entre semanas sin cobertura completa; sin diagnóstico. Si falta un dato, omite esa línea. La pestaña Hoy de la app muestra este bloque como «Resumen de hoy · Claude» (y solo usa el resumen por reglas si no hay uno del ciclo vigente). Después va el resto del análisis (qué explica la puntuación, carga reciente, 3 prioridades, plan de 7 días; máx. 300 palabras en total).
+Lenguaje llano; di «oficial» y «experimental» (no v2/v3); solo cifras presentes en los datos; sin causas ni comparaciones porcentuales entre semanas sin cobertura completa; sin diagnóstico. Si falta un dato, omite esa línea. La pestaña Hoy de la app muestra este bloque como «Resumen de hoy · Claude» (y solo usa el resumen por reglas si no hay uno del ciclo vigente). Después va el resto del análisis (qué explica la puntuación, carga reciente, 3 prioridades, cómo afrontar los próximos días; máx. 300 palabras en total).
 
 
 ## Informe de la noche en el panel (V9.38; desde V9.39, dentro del informe visual)

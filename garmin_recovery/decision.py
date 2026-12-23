@@ -34,17 +34,44 @@ ORDER = {"red": 0, "unavailable": 1, "yellow": 2, "green": 3}
 ZONE_ES = {"unavailable": "pendiente", "red": "rojo", "yellow": "ámbar", "green": "verde"}
 
 
-CROSSFIT = {
-    "green": ["Sesión planificada completa: halterofilia pesada, fuerza y WOD a intensidad alta si el calentamiento responde.",
-              "Calentamiento progresivo; si la barra va lenta en las aproximaciones, baja a la pauta ámbar."],
-    "yellow": ["Halterofilia técnica al ≤ 80 % de tus cargas habituales, sin singles pesados.",
-               "Fuerza submáxima: deja 2–3 repeticiones en reserva, sin series al fallo.",
-               "WOD a ritmo controlado (sin all-out ni lucha contra el cap); recorta un 20–30 % de volumen."],
-    "red": ["Sin WOD ni cargas pesadas: técnica con barra ligera, movilidad o accesorios a RPE ≤ 6.",
-            "Alternativa: zona 2 en remo, bici o caminata (30–40 min, poder hablar).",
-            "Nada de singles, series al fallo ni WOD all-out."],
-    "unavailable": ["Hasta tener datos: solo técnica ligera y movilidad; nada de intensidad alta."],
+# V9.69: qué hacer con cada parte de la clase según el color del día. El atleta no elige la sesión: la programa el box y la
+# conoce esa mañana, así que «sin WOD» no le servía. Cambia solo el texto: el RPE máximo y el volumen siguen en
+# ``readiness.GUIDANCE`` y la regla del rojo no se toca (se revisa a final de enero de 2027). Sustituye además a las reglas
+# por tipo de sesión del informe, que en rojo decían RPE 4 cuando la decisión permite 6.
+PARTS = ("Olímpicos", "Fuerza", "WOD", "Gimnásticos", "Técnica y bici suave")
+_EASY = {
+    "Olímpicos": "solo técnica con barra ligera, sin subir la carga.",
+    "Fuerza": "la mitad de las series y carga ligera; nada pesado ni al fallo.",
+    "WOD": "no a tope: la mitad de las rondas o del tiempo, con carga ligera y pudiendo hablar. Si no, 30–40 min de bici suave.",
+    "Gimnásticos": "la variante fácil (ring row, dominada con goma) en series cortas, lejos del fallo.",
+    "Técnica y bici suave": "sí, sin acabar cansado.",
 }
+BOARD = {
+    "green": {
+        "Olímpicos": "lo que marque la pizarra; si la barra va lenta en las aproximaciones, quédate en el 80 % de tu carga habitual.",
+        "Fuerza": "las cargas de la pizarra, con al menos 1 repetición en reserva.",
+        "WOD": "Rx si lo tienes; puedes apretar si el calentamiento responde.",
+        "Gimnásticos": "tu variante habitual; parte las series antes del fallo.",
+        "Técnica y bici suave": "sin límite especial.",
+    },
+    "yellow": {
+        "Olímpicos": "una serie menos y hasta el 80 % de tu carga habitual, sin singles pesados.",
+        "Fuerza": "una serie menos y un 10 % menos de carga; 2–3 repeticiones en reserva, nada al fallo.",
+        "WOD": "un 20–30 % menos de repeticiones o de tiempo y un 10–20 % menos de carga; ritmo controlado, sin luchar contra el cap.",
+        "Gimnásticos": "series de la mitad de tu máximo seguido; pasa a la variante fácil antes del fallo.",
+        "Técnica y bici suave": "sí, sin buscar intensidad.",
+    },
+    "red": _EASY,
+    "unavailable": _EASY,
+}
+CROSSFIT = {z: [f"{part}: {rows[part]}" for part in PARTS] for z, rows in BOARD.items()}
+CROSSFIT["unavailable"] = ["Hasta tener los datos de hoy: como en rojo.", *CROSSFIT["unavailable"]]
+
+
+def split_part(line) -> tuple[str | None, str]:
+    """«WOD: no a tope…» → («WOD», «no a tope…»); una pauta de antes de V9.69 se queda entera."""
+    part, sep, text = str(line or "").partition(": ")
+    return (part, text) if sep and part in PARTS else (None, str(line or ""))
 
 
 def _zone(status, state=None) -> str | None:

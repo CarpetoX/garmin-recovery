@@ -13,7 +13,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from statistics import mean, median, pstdev
 
-from . import sensations, shift_calendar, sleep_need, week_plan, weekly_checks, weekly_compare
+from . import discomfort, sensations, shift_calendar, sleep_need, week_plan, weekly_checks, weekly_compare
 from .config import DEFAULTS
 
 NEED = DEFAULTS["sleep_need_hours"]
@@ -67,7 +67,7 @@ def _hrv(trend, today, comp=None):
                             "Baja la intensidad unos días, protege el sueño y reevalúa en una semana.", obs)
         if d <= -5 or below:
             return _finding("hrv", "HRV", 2, obs, "Tendencia algo por debajo de tu referencia.",
-                            "Evita acumular días muy exigentes seguidos y vigila el sueño.", obs)
+                            "Baja un punto el esfuerzo en las clases (RPE 7 como mucho) y vigila el sueño.", obs)
         if d >= 5:
             return _finding("hrv", "HRV", 0, obs, "Tendencia por encima de tu referencia: buena señal de recuperación.",
                             "Puedes sostener la carga actual si el sueño acompaña.", obs)
@@ -84,7 +84,7 @@ def _hrv(trend, today, comp=None):
                         "Baja la intensidad unos días, protege el sueño y reevalúa en una semana.", obs)
     if d <= -5:
         return _finding("hrv", "HRV", 2, obs, "Tendencia algo por debajo de tu referencia.",
-                        "Evita acumular días muy exigentes seguidos y vigila el sueño.", obs)
+                        "Baja un punto el esfuerzo en las clases (RPE 7 como mucho) y vigila el sueño.", obs)
     if d >= 5:
         return _finding("hrv", "HRV", 0, obs, "Tendencia por encima de tu referencia: buena señal de recuperación.",
                         "Puedes sostener la carga actual si el sueño acompaña.", obs)
@@ -102,7 +102,7 @@ def _rhr(trend, today):
         return _finding("rhr", "FC en reposo", 3, obs, "Una FC en reposo claramente más alta que la tuya suele indicar fatiga acumulada, estrés o poco descanso.",
                         "Reduce la carga y prioriza el sueño; si se mantiene, consulta con un profesional.", obs)
     if d >= 3:
-        return _finding("rhr", "FC en reposo", 2, obs, "Algo más alta que tu referencia.", "Vigila sueño y estrés; evita encadenar esfuerzos máximos.", obs)
+        return _finding("rhr", "FC en reposo", 2, obs, "Algo más alta que tu referencia.", "Vigila sueño y estrés, y no vayas a tope dos clases seguidas.", obs)
     return _finding("rhr", "FC en reposo", 0, obs, "En línea con tu referencia.", "Sin cambios necesarios.", obs)
 
 
@@ -173,8 +173,8 @@ def _intensity(sessions, today, coverage):
     cov = "" if coverage is None or coverage >= MIN_SRPE_COV else f" (cobertura de RPE {_f(coverage)} %: lectura limitada)"
     if share > 50 or pairs >= 2:
         return _finding("intensity", "Distribución de la intensidad", 2, obs + cov, why,
-                        "Intercala sesiones de RPE 5–6 entre las duras y deja ≥ 48 h entre dos esfuerzos máximos.", obs)
-    return _finding("intensity", "Distribución de la intensidad", 0, obs + cov, why, "Buena distribución; mantén al menos una sesión suave por semana.", obs)
+                        "Las clases las programa el box: si ayer fue a RPE 8 o más, hoy controla la carga y el ritmo (RPE 7 como mucho).", obs)
+    return _finding("intensity", "Distribución de la intensidad", 0, obs + cov, why, "Buena distribución; conserva tus ratos de bici suave.", obs)
 
 
 def _weekly(sessions, today):
@@ -209,7 +209,7 @@ def _response(trend, sessions, today):
            f"frente a {_f(mean(after_other))} ms tras las demás (n={len(after_other)}); diferencia {'+' if d > 0 else ''}{_f(d)} ms.")
     why = "Es una relación descriptiva con pocos días, no demuestra causa."
     if d <= -5:
-        return _finding("response", "Respuesta a las sesiones duras", 2, obs, why, "Tras un día muy duro, planifica el siguiente suave.", obs)
+        return _finding("response", "Respuesta a las sesiones duras", 2, obs, why, "Tras un día muy duro, controla la carga y el ritmo de la clase siguiente.", obs)
     return _finding("response", "Respuesta a las sesiones duras", 0, obs, why, "Tu HRV recupera bien al día siguiente.", obs)
 
 
@@ -228,7 +228,7 @@ def _strength(crossfit):
     obs = "Mejor valor registrado en 28 días: " + "; ".join(f"{k} {_f(v)} kg" for k, v in top) + "."
     return _finding("strength", "Fuerza", 0, obs,
                     "Es un mínimo estimado (Epley sin RIR) o la carga máxima declarada: solo se comparan series con las mismas repeticiones.",
-                    "Repite 1–2 ejercicios base cada 1–2 semanas con las mismas repeticiones para medir progresión.")
+                    "Cuando la pizarra repita un levantamiento, compáralo con la última vez a las mismas repeticiones.")
 
 
 def _logging(root, trend, sessions, today):
@@ -266,13 +266,12 @@ def _weekly_findings(root, result, crossfit) -> list[dict]:
     w = weekly_checks.analyze(root, result, crossfit)
     out = []
     d = w["descarga"]
-    if d["adelantar"]:
-        out.append(_finding("deload", "Descarga", 3, "Se cumplen tus criterios para adelantar la descarga: " + "; ".join(d["motivos"]) + ".",
-                            d["criterio"], "Valora adelantar la semana de descarga (volumen al 50–60 %, sin máximos) "
-                            "o, como mínimo, 2–3 días suaves y sin agarre pesado.", "; ".join(d["motivos"])))
+    # V9.69: un dato, no un consejo. Cuándo descargar lo decide el atleta (no quiere adelantarla, 23/12/2026).
+    if d["cumple"]:
+        out.append(_finding("deload", "Fatiga acumulada", 0, "Hay señales: " + "; ".join(d["motivos"]) + ".",
+                            d["criterio"], "Es un dato para cuando decidas tu descarga.", "; ".join(d["motivos"])) | {"info": True})
     else:
-        out.append(_finding("deload", "Descarga", 0, "No se cumplen tus criterios para adelantar la descarga.", d["criterio"],
-                            "Sigue con la descarga prevista.", ""))
+        out.append(_finding("deload", "Fatiga acumulada", 0, "Sin señales.", d["criterio"], "", ""))
     e = w["equilibrio"]
     t28 = (e.get("reps_28d") or {}).get("total") or {}
     obs = (f"Repeticiones en 28 días, fuerza + WOD: tirón {t28.get('tiron', 0)}, empuje {t28.get('empuje', 0)}, "
@@ -293,13 +292,13 @@ def _weekly_findings(root, result, crossfit) -> list[dict]:
     g = w["agarre"]
     if g["aviso"]:
         out.append(_finding("grip", "Carga de agarre", 2 if g["molestias"] else 1, g["aviso"], g["nota"],
-                            "Sustituye parte de los tirones gimnásticos por remo con apoyo o jalón con agarre neutro y usa straps en peso muerto.",
+                            "En lo que traiga la pizarra, parte antes las series de dominadas y de agarre, y usa straps en el peso muerto.",
                             g["aviso"]))
     return out
 
 
 def _plan(root, result, today, sessions):
-    """Plan de 7 días; vacío si no hay calendario de turnos o falla algo (nunca rompe el análisis)."""
+    """Margen de 7 días (V9.69); vacío si no hay calendario de turnos o falla algo (nunca rompe el análisis)."""
     try:
         cal = shift_calendar.load_calendar(Path(root) / "shift_calendar.json")
         if not cal.get("source_available"):
@@ -324,15 +323,15 @@ def _plan(root, result, today, sessions):
         except (OSError, ValueError, KeyError, TypeError):
             profile = None
         return _with_forecast(week_plan.plan(today, shifts, sessions, dec.get("zone"), (dec.get("guidance") or {}).get("rpe_max"),
-                                             legs, profile, raw), root, today)
+                                             legs, profile, raw, discomfort.pain_today(root, result, today)), root, today)
     except (OSError, ValueError, KeyError):
         return []
 
 
 def _with_forecast(plan: list[dict], root, today: str) -> list[dict]:
-    """V9.61: añade a cada día su recuperación prevista. Se añade después de decidir el plan: no cambia el tipo de sesión.
+    """V9.61: añade a cada día su recuperación prevista. Se añade después de calcular el margen: no lo cambia.
 
-    Si el plan propone una sesión exigente en un día que suele salir flojo o irregular, solo lo recuerda en el motivo."""
+    Si hay margen para apretar en un día que suele salir flojo o irregular, solo lo recuerda en el motivo."""
     try:
         from . import recovery_forecast
         days = {d["date"]: d for d in recovery_forecast.build(root, today)["days"]}
@@ -402,7 +401,7 @@ def to_markdown(a: dict) -> str:
     L.append("\n### Detalle por área\n")
     icon = {0: "✅", 1: "⚠️", 2: "⚠️", 3: "🔴"}
     for f in a["findings"]:
-        ic = "ℹ️" if f["observed"].startswith(("Datos insuf", "Pocas")) else icon[f["severity"]]
+        ic = "ℹ️" if f.get("info") or f["observed"].startswith(("Datos insuf", "Pocas")) else icon[f["severity"]]
         L.append(f"- {ic} **{f['area']}.** {f['observed']} {f['why']}" + (f" {f['extra']}" if f.get("extra") else ""))
     wk = a["weekly"]
     if any(w["sessions"] for w in wk if not w["no_data"]):
@@ -421,16 +420,16 @@ def to_markdown(a: dict) -> str:
     if a.get("compare"):
         L.append(weekly_compare.to_markdown(a["compare"]).rstrip())
     if a.get("plan"):
-        L.append("\n### Plan orientativo de 7 días\n")
+        L.append("\n### Tu margen: los próximos 7 días\n")
         L.append(week_plan.to_markdown(a["plan"]))
         if a.get("forecast_text"):
             L.append(f"\n{a['forecast_text']} Orientativa: sale de tus turnos y de cómo has recuperado antes; no cambia la decisión de cada día.")
     rpe = a.get("rpe_max")
     L.append("\n### Reglas para los próximos 7 días\n")
     L.append(f"1. **Hoy:** respeta la decisión del día ({a.get('label') or '—'}, RPE máx. {_f(rpe)}).")
-    L.append("2. **Esfuerzos máximos:** como mucho 2–3 sesiones de RPE ≥ 8 en la semana y separadas ≥ 48 h.")
+    L.append("2. **Días duros seguidos:** si ayer fue a RPE ≥ 8, hoy controla la carga y el ritmo, venga lo que venga en la pizarra.")
     L.append("3. **Sueño:** suma 30–45 min cada noche en lugar de una sola noche larga; antes de un turno de noche, siesta corta.")
-    L.append("4. **Registro:** la encuesta de sensaciones cada día que entrenes y el RPE de cada sesión el mismo día.")
+    L.append("4. **Registro:** el mismo día, el RPE de cada sesión, la encuesta de sensaciones y si algo te ha dolido en el entreno.")
     L.append("5. **Reevaluación:** dentro de 7 días compara tu HRV media y tu FC en reposo con la referencia de 28 días.")
     L.append("\n_Los puntos 2 y 3 son criterios generales de entrenamiento y descanso, no una prescripción personalizada._")
     return "\n".join(L) + "\n"

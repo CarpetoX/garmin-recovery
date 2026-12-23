@@ -21,7 +21,7 @@ LAYERS = {
     "Web y avisos": r"^(site|panel_|informe_|visual_report|legacy_cards|notify|charts|ai_analysis|weekly|brief|fullreport|mdhtml|webreport|report$|performance_report|why_changed)",
 }
 LAYERS["Modelos de recuperación"] += r"|^(decision|load|quality|correlations|zone_calibration|morning_sleep_gate|muscle_recovery|history|longterm_history)$"
-LAYERS["Entrenamiento y CrossFit"] += r"|^(activity_crosscheck|discomfort|heavy_streak|hr_curves|improvement|muscle_load|planned|pr_records|registros_hoja|rest_days|strength_|week_plan|wod_|lift_|performance_enhancements)"
+LAYERS["Entrenamiento y CrossFit"] += r"|^(activity_crosscheck|discomfort|heavy_streak|hr_curves|improvement|muscle_load|pr_records|registros_hoja|rest_days|strength_|week_plan|wod_|lift_|performance_enhancements)"
 LAYERS["Certificado, cadena y monitor"] += r"|^(ingest|ops_metrics|optional_blocks|source_health|sources|validate|config|deps_map)"
 TOOLS = {"deps_map"}  # herramientas que se lanzan a mano
 

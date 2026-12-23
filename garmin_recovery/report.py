@@ -57,7 +57,7 @@ def slot_for(result: dict) -> str:
 
 
 RPE_NOTE = ("_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día "
-            "(verde 9, ámbar 7, rojo 4, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima "
+            "(verde 9, ámbar 7, rojo 6, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima "
             "del máximo. Franja superior: decisión del día._")
 
 
@@ -82,6 +82,20 @@ def summary_block(result: dict, dec: dict, g: dict, zone: str) -> list[str]:
         drivers = [d_["text"] for d_ in (result.get("readiness") or {}).get("drivers") or [] if (d_.get("z") or 0) < 0][:2]
         why = f"lo marca{'n' if len(deciding) > 1 else ''} {by}" + (f"; señales: {' · '.join(drivers)}" if drivers else "")
     return [head, ">", f"> **Por qué:** {why}.", ">", f"> **Qué hacer:** {g.get('text', '')}", ""]
+
+
+def board_block(dec: dict, g: dict, zone: str, pains: list[dict], slot: str) -> list[str]:
+    """V9.69: qué hacer con cada parte de la clase que ponga el box y con lo que siga doliendo. El atleta no elige la sesión."""
+    from .decision import split_part
+    from .discomfort import pain_markdown
+    lines = [split_part(x) for x in dec.get("crossfit") or []]
+    out = ["## Cómo adaptar la pizarra", ""] + pain_markdown(pains)
+    if not lines:
+        return out if pains else []
+    out += _open(slot == "mañana" or zone != "green" or bool(pains), f"Por partes de la clase · RPE ≤ {g.get('rpe_max', '—')}")
+    out += [x for part, text in lines if part is None for x in (text, "")]
+    out += ["| Parte | Hoy |", "|---|---|"] + [f"| {part} | {text[:1].upper() + text[1:]} |" for part, text in lines if part]
+    return out + ["", "_Las cargas y las series son sobre lo que marque la pizarra. Para una clase concreta, manda la foto al chat._", "", "</details>", ""]
 
 
 def models_details(dec: dict) -> list[str]:
@@ -842,30 +856,7 @@ def build_report(result: dict, crossfit: dict | None = None, previous: dict | No
         "",
     ]
     md += models_details(dec)
-    box = dec.get("crossfit") or []
-    plan = result.get("planned") or {}
-    if plan.get("today"):
-        md += ["## Tu sesión planificada, ajustada", "", "| Hora | Tipo | Planificado | Ajuste de hoy | RPE máx. |", "|---|---|---|---|--:|"]
-        for p_ in plan["today"]:
-            md.append(f"| {p_.get('time') or '—'} | {p_['type']} | {p_['planned'].replace('|', '/')} | "
-                      f"**{p_['action'].capitalize()}:** {p_['adjusted']} | {p_['rpe_max']} |")
-        md += ["", f"_{plan['today'][0].get('rule', '')} El ajuste nunca supera el RPE máximo de la decisión._", ""]
-    else:
-        from .planned import rules_for_today
-        if box:
-            md += ["## En el box hoy", ""] + [f"- {x}" for x in box] + [""]
-        md += ["## Cómo ajustar tu sesión de hoy", ""] + _open(slot == "mañana", "Reglas por tipo de sesión") + [
-               "Aplica la regla del tipo de sesión que decidas hacer (sobre tu prescripción habitual):", "",
-               "| Tipo | Ajuste de hoy | RPE máx. |", "|---|---|--:|"]
-        for r_ in rules_for_today(dec if dec else {"zone": "unavailable", "guidance": g}):
-            md.append(f"| {r_['type']} | **{r_['action'].capitalize()}:** {r_['rule']} | {r_['rpe_max']} |")
-        md += ["", "_Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg. "
-               "Para ajustar una sesión concreta, pregunta con este informe._", "", "</details>", ""]
-    for d in plan.get("done_check") or []:
-        md += [f"- **Plan frente a lo hecho:** {d['planned']} → RPE real {fmt(d.get('rpe'), 1)}"
-               + (f" ⚠️ por encima del máximo de hoy ({d['rpe_cap']})" if d.get("exceeded") else " ✓ dentro del límite") + "."]
-    if plan.get("done_check"):
-        md += [""]
+    md += board_block(dec, g, zone, result.get("pain") or [], slot)
     md += ["## Qué ha cambiado desde el informe anterior", ""] + [f"- {x}" if i else x for i, x in
                                                                   enumerate(changes_since(previous, snapshot(result, report_id)))] + [""]
 
@@ -874,7 +865,7 @@ def build_report(result: dict, crossfit: dict | None = None, previous: dict | No
         md += [f"**Señales coincidentes:** {coincident_signals(result)}", ""]
         md += ["## Incertidumbre", ""] + [f"- {x}" for x in uncertainty(result) + fallback_notes(result)] + [""]
         plan = shift_notes(result, trend)
-        md += ["## Plan del día", "", f"- {g.get('text', '')} RPE ≤ {g.get('rpe_max', '—')}, volumen {g.get('volume', '—')}."]
+        md += ["## Tu día", "", f"- {g.get('text', '')} RPE ≤ {g.get('rpe_max', '—')}, volumen {g.get('volume', '—')}."]
         md += [f"- {n}" for n in plan] + [""]
         md += ["## Tendencias", "", "![Disponibilidad](charts/readiness.svg)", ""]
     elif slot == "tarde":
@@ -883,7 +874,7 @@ def build_report(result: dict, crossfit: dict | None = None, previous: dict | No
         load_today = sum(s.get("load") or 0 for s in today_sessions)
         max_rpe = max([s.get("rpe") or 0 for s in today_sessions] or [0])
         fit = ("Sin sesiones registradas todavía hoy." if not today_sessions else
-               f"⚠️ RPE {fmt(max_rpe, 1)} supera el máximo recomendado ({g.get('rpe_max')}): reduce o cambia la sesión restante."
+               f"⚠️ RPE {fmt(max_rpe, 1)} supera el máximo recomendado ({g.get('rpe_max')}): si te queda otra parte, hazla suave."
                if g.get("rpe_max") is not None and max_rpe > g["rpe_max"] else
                f"La actividad de hoy (carga {fmt(load_today)}, RPE máx. {fmt(max_rpe, 1)}) encaja con la decisión.")
         md += [f"**¿Encaja con la decisión?** {fit}", ""]
@@ -908,8 +899,6 @@ def build_report(result: dict, crossfit: dict | None = None, previous: dict | No
         md += [f"- Objetivo de sueño esta noche: **{fmt(target, 1)} h** (necesidad + parte de la deuda de {fmt(slp.get('debt_hours'), 1)} h)."]
         if shift_tomorrow:
             md += [f"- Mañana turno **{shift_tomorrow}**" + (": si entrenas, antes del turno, corto y sin máximos." if shift_tomorrow == "TN" else ".")]
-        for t in (result.get("planned") or {}).get("tomorrow") or []:
-            md += [f"- Planificado para mañana {t.get('time') or ''}: **{t['planned']}** ({t['type']}). Se ajustará con el sueño y la HRV de esta noche."]
         fc = ((crossfit or {}).get("_forecast") or {}).get(tomorrow)  # V9.61
         if fc:
             from .week_plan import forecast_text

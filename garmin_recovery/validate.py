@@ -67,10 +67,6 @@ def validate(root: str | Path = ".", max_age_minutes: float | None = None, now: 
         checks += 1
         age = ((now or datetime.now(timezone.utc)) - gen).total_seconds() / 60
         _check(errors, -5 <= age <= max_age_minutes, f"json: salida generada hace {age:.0f} min (máx. {max_age_minutes:.0f})")
-    for p in (data.get("planned") or {}).get("today") or []:
-        checks += 1
-        _check(errors, p.get("rpe_max") is not None and p["rpe_max"] <= g.get("rpe_max", 10),
-               "json: un ajuste del plan supera el RPE máximo de la decisión")
     mv = data.get("model_validation")
     checks += 1
     _check(errors, isinstance(mv, dict) and mv.get("status") in {"acumulando", "v3_mejor", "v3_util", "v3_no_probado"},

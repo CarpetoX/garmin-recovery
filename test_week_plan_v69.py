@@ -26,21 +26,22 @@ class Plan(unittest.TestCase):
         self.assertEqual(w.plan("2026-10-18", FREE7, [], "green", 6)[0]["kind"], "light")
         self.assertEqual(w.plan("2026-10-18", FREE7, [], "green", 9)[0]["kind"], "hard")
 
-    def test_hard_spacing_and_weekly_cap(self):
-        k = kinds(w.plan("2026-10-18", FREE7, [], "green", 9))
-        self.assertEqual(k[:3], ["hard", "moderate", "hard"])
-        self.assertLessEqual(k.count("hard"), 3)
+    def test_only_real_hard_days_limit_the_margin(self):
+        """V9.69: no supone qué sesión pondrá el box; solo cuenta lo que ya ha pasado."""
+        self.assertEqual(kinds(w.plan("2026-10-18", FREE7, [], "green", 9)), ["hard"] * 7)
         sess = [{"date": f"2026-10-{d}", "rpe": 9} for d in (13, 15, 17)]
         r = w.plan("2026-10-18", FREE7, sess, "green", 9)
-        self.assertEqual(r[0]["kind"], "moderate")      # hace 1 día hubo una dura
-        self.assertIn("3 sesiones duras", r[1]["why"])  # cupo de la ventana móvil
+        self.assertEqual(r[0]["kind"], "moderate")
+        self.assertIn("el 17/10 fue duro (RPE 9): controla el ritmo", r[0]["why"])
+        self.assertIn("3 días duros en 7 días", r[1]["why"])  # 13, 15 y 17
+        self.assertEqual(kinds(r)[2:], ["hard"] * 5)          # el 20/10 el del 13 ya sale de la ventana
 
     def test_shifts_limit_intensity(self):
         sh = shifts(18, ["free", "TN", "free", "MT", "unknown", "free", "free", "free"], post={"2026-10-20"})
         r = w.plan("2026-10-18", sh, [], "green", 9)
         by = {x["date"][8:]: x for x in r}
         self.assertEqual(by["19"]["kind"], "moderate")   # TN
-        self.assertEqual(by["20"]["kind"], "rest")       # post-TN
+        self.assertEqual(by["20"]["kind"], "light")      # tras una TN en lunes entrena: la app no decide si va (V9.69)
         self.assertEqual(by["20"]["shift"], "post-TN")
         self.assertEqual(by["21"]["kind"], "rest")       # MT: día de descanso (V9.31)
         self.assertEqual(by["22"]["kind"], "moderate")   # turno sin confirmar

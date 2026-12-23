@@ -3,11 +3,12 @@
 * ``balance``: series de fuerza por patrón (empuje, tirón, rodilla, bisagra, olímpicos) en 7 y 28 días y, para el
   equilibrio, repeticiones de fuerza + WOD (V9.32); sesiones aeróbicas de 20 min o más en 7 días; avisos si el tirón
   se queda muy por debajo del empuje o falta la zona 2. Olímpicos: solo barra; mancuernas y kettlebell, a tirón.
-* ``deload``: los criterios del atleta para adelantar la descarga (contexto del 19/12/2026): varios días con
-  HRV < 50 ms, FC en reposo > 58 lpm o la decisión en ámbar/rojo fuera de los días post-TN, o molestias nuevas.
+* ``deload``: señales de fatiga acumulada con los criterios del atleta (19/12/2026): varios días con HRV < 50 ms, FC en
+  reposo > 58 lpm o la decisión en ámbar/rojo fuera de los días post-TN, o molestias nuevas. V9.69: es un dato para
+  cuando decida descargar; la app ya no lo recomienda.
 * ``grip``: repeticiones con agarre exigente (tirones gimnásticos, snatch/swing/peso muerto, olímpicos y tirones de
   fuerza) de los últimos 7 días frente a la media de las 3 semanas anteriores, junto con las molestias de antebrazo,
-  codo o muñeca de la encuesta.
+  codo o muñeca de la encuesta y el dolor durante el entreno (V9.69).
 
 Todo es descriptivo y sale de datos ya registrados (hoja RPE, Intervals, encuesta, decisión diaria). No es un
 diagnóstico. Nunca falla: si falta un dato, lo dice.
@@ -19,9 +20,9 @@ import re
 from datetime import date, timedelta
 from pathlib import Path
 
-from . import exercise_catalog, sensations
+from . import discomfort, exercise_catalog, sensations
 
-# Reglas del atleta para adelantar la descarga (se pueden ajustar aquí)
+# Criterios del atleta para hablar de fatiga acumulada (se pueden ajustar aquí)
 DELOAD = {"hrv_below": 50.0, "rhr_above": 58.0, "window_days": 5, "min_days": 3, "molestia_level": 2,
           "molestia_recent_days": 3, "molestia_lookback_days": 14}
 PULL_PUSH_MIN = 0.5  # tirón / empuje en 28 días por debajo de esto → aviso
@@ -272,16 +273,16 @@ def balance(crossfit: dict, activities: list, today: str, root: str | Path = "."
     alerts = []
     if push >= 50 and (ratio or 0) < PULL_PUSH_MIN:
         alerts.append(f"En 28 días, contando fuerza y WOD: {pull} repeticiones de tirón por {push} de empuje. "
-                      "Añade tirón estricto (remo con apoyo, jalón, chin-up) en cada día de fuerza.")
+                      "Si haces trabajo extra por tu cuenta, que sea tirón estricto y sin dolor (remo con apoyo, jalón, chin-up).")
     if not aerobic:
-        alerts.append("Ninguna sesión aeróbica de 20 min o más en los últimos 7 días: una de zona 2 (30–40 min, "
-                      "remo, bici o caminar rápido) ayuda a recuperar.")
+        alerts.append("Ninguna sesión aeróbica de 20 min o más en los últimos 7 días: una de zona 2 (30–40 min de "
+                      "bici, carrera suave o caminar rápido) ayuda a recuperar.")
     obs = []
     s_push, s_pull = w28.get("empuje", 0), w28.get("tiron", 0)
     if s_push >= 10 and s_pull < PULL_PUSH_MIN * s_push and pull >= PULL_PUSH_MIN * push:
         obs.append(f"En las series de fuerza el tirón es bajo ({s_pull} series frente a {s_push} de empuje en 28 días): "
-                   "tu tirón llega sobre todo de los WOD, gimnástico y con agarre. Algo de tirón estricto con apoyo "
-                   "reparte mejor la carga del antebrazo.")
+                   "tu tirón llega sobre todo de los WOD, gimnástico y con agarre. Si haces trabajo extra, algo de tirón "
+                   "estricto con apoyo reparte mejor la carga del antebrazo.")
     return {"sin_clasificar": sorted(pending.values(), key=lambda x: x["ultima"] or "", reverse=True),
             "observaciones": obs, "series_7d": w7, "series_28d": w28, "reps_7d": r7, "reps_28d": r28, "tiron_empuje_28d": ratio,
             "aerobicas_7d": aerobic, "avisos": alerts,
@@ -323,21 +324,24 @@ def deload(trend: list, survey: list, today: str) -> dict:
     if count["zona"] >= cfg["min_days"]:
         reasons.append(f"decisión en ámbar o rojo fuera de los días post-TN en {count['zona']} de los últimos "
                        f"{cfg['window_days']} días")
-    # molestias nuevas: nivel ≥ moderadas en los últimos días en una zona que no aparecía antes
-    bd = sensations.by_date(survey or [], today)
+    # molestias nuevas: nivel ≥ moderadas en los últimos días en una zona que no aparecía antes. V9.69: también las que
+    # salen durante el entreno; hasta el 22/12/2026 se apuntaban como molestias de la encuesta y ya contaban.
+    bd, pains = sensations.by_date(survey or [], today), discomfort.pain_by_day(survey or [], today)
     recent_from = t - timedelta(days=cfg["molestia_recent_days"] - 1)
     look_from = recent_from - timedelta(days=cfg["molestia_lookback_days"])
     before = {z.lower() for d, e in bd.items() if look_from <= _d(d) < recent_from for z in _zones_on(e)}
+    before |= {x["zona"].lower() for d, items in pains.items() if look_from <= _d(d) < recent_from for x in items}
+    seen = [(d, z) for d, e in bd.items() if (sensations.level(e, "molestias") or 0) >= cfg["molestia_level"]
+            for z in _zones_on(e) or ["sin zona"]]
+    seen += [(d, x["zona"]) for d, items in pains.items() for x in items if x["level"] >= cfg["molestia_level"]]
     nuevas = []
-    for d, e in sorted(bd.items()):
-        if _d(d) >= recent_from and (sensations.level(e, "molestias") or 0) >= cfg["molestia_level"]:
-            for z in _zones_on(e) or ["sin zona"]:
-                if z.lower() not in before and z not in [n["zona"] for n in nuevas]:
-                    nuevas.append({"fecha": d, "zona": z})
+    for d, z in sorted(seen):
+        if _d(d) >= recent_from and z.lower() not in before and z not in [n["zona"] for n in nuevas]:
+            nuevas.append({"fecha": d, "zona": z})
     if nuevas:
         reasons.append("molestias nuevas: " + ", ".join(f"{n['zona']} ({n['fecha'][8:10]}/{n['fecha'][5:7]})" for n in nuevas))
-    return {"adelantar": bool(reasons), "motivos": reasons, "dias": days, "molestias_nuevas": nuevas,
-            "criterio": (f"Se valora adelantar la descarga si en {cfg['min_days']} de los últimos {cfg['window_days']} días "
+    return {"cumple": bool(reasons), "motivos": reasons, "dias": days, "molestias_nuevas": nuevas,
+            "criterio": (f"Se señala si en {cfg['min_days']} de los últimos {cfg['window_days']} días "
                          f"la HRV está por debajo de {cfg['hrv_below']:.0f} ms, la FC en reposo por encima de "
                          f"{cfg['rhr_above']:.0f} lpm o la decisión en ámbar/rojo fuera de los días post-TN, o si aparecen "
                          "molestias nuevas (moderadas o más en una zona que no se había marcado en las 2 semanas previas).")}
@@ -360,11 +364,17 @@ def grip(crossfit: dict, survey: list, today: str, root: str | Path = ".") -> di
     bd = sensations.by_date(survey or [], today)
     zonas = [{"fecha": d, "zona": z, "nivel": sensations.level(e, "molestias")}
              for d, e in sorted(bd.items()) if _d(d) >= t - timedelta(days=13) for z in _zones_on(e) if GRIP_ZONES.search(z)]
+    zonas += [{"fecha": d, "zona": x["zona"], "nivel": x["level"]} for d, items in discomfort.pain_by_day(survey or [], today).items()
+              if _d(d) >= t - timedelta(days=13) for x in items if GRIP_ZONES.search(x["zona"])]
+    uniq: dict = {}
+    for m in sorted(zonas, key=lambda m: (m["fecha"], -(m["nivel"] or 0))):  # la misma zona y día, una vez
+        uniq.setdefault((m["fecha"], m["zona"]), m)
+    zonas = list(uniq.values())
     high = mean_prev is not None and mean_prev > 0 and last7 > 1.5 * mean_prev
     aviso = None
     if high and zonas:
         aviso = (f"Agarre alto: {last7} repeticiones en 7 días frente a {mean_prev} de media semanal, con molestias de "
-                 f"antebrazo, codo o muñeca en las últimas 2 semanas. Baja el volumen de tirón gimnástico y agarre.")
+                 f"antebrazo, codo o muñeca en las últimas 2 semanas. En la pizarra, parte antes las series de dominadas y agarre.")
     elif high:
         aviso = f"Agarre alto: {last7} repeticiones en 7 días frente a {mean_prev} de media semanal."
     return {"reps_7d": last7, "media_3_semanas": mean_prev, "semanas_previas": prev, "molestias": zonas, "aviso": aviso,

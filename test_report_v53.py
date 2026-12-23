@@ -145,8 +145,8 @@ class V54Tests(unittest.TestCase):
 
     def test_crossfit_guidance_matches_zone(self):
         from garmin_recovery.decision import CROSSFIT
-        self.assertTrue(all("WOD" in t or "Sin WOD" in t or "zona 2" in t for t in CROSSFIT["red"]))
-        self.assertFalse(any("intensidad alta si" in t for t in CROSSFIT["red"] + CROSSFIT["yellow"]))
+        self.assertIn("no a tope", next(t for t in CROSSFIT["red"] if t.startswith("WOD")))  # V9.69: por partes de la clase
+        self.assertFalse(any("puedes apretar" in t for t in CROSSFIT["red"] + CROSSFIT["yellow"]))
 
     def test_report_id_in_header_and_certificate(self):
         res = minimal_result()

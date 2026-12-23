@@ -47,9 +47,16 @@ class Plan(unittest.TestCase):
         withl = week_plan.plan("2026-10-19", self.SHIFTS, [], "green", 9, legs)
         self.assertEqual(without[0]["kind"], "hard")
         self.assertEqual(withl[0]["kind"], "moderate")
-        self.assertIn("sin piernas pesadas hasta el 20/10", withl[0]["why"])
+        self.assertIn("piernas cargadas: sentadilla trasera a RPE 9,5 el 18/10", withl[0]["why"])
         self.assertEqual(withl[1]["kind"], "hard")  # el 20/10 ya vale
-        self.assertNotIn("piernas pesadas hasta", withl[1]["why"])
+        self.assertNotIn("piernas", withl[1]["why"])
+
+    def test_legs_note_when_the_day_was_already_with_control(self):
+        """V9.69: si el día ya iba con control por otro motivo, lo de las piernas se añade como aviso."""
+        legs = {"until": "2026-10-20", "date": "2026-10-18", "exercise": "sentadilla trasera", "rpe": 9.5, "hours": 48}
+        out = week_plan.plan("2026-10-19", self.SHIFTS, [{"date": "2026-10-18", "rpe": 9.5}], "green", 9, legs)
+        self.assertIn("el 18/10 fue duro (RPE 9,5)", out[0]["why"])
+        self.assertIn("si tocan piernas pesadas, baja la carga hasta el 20/10", out[0]["why"])
 
 
 if __name__ == "__main__":

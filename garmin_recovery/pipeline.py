@@ -99,10 +99,6 @@ def run(root: str | Path = ".", now: datetime | None = None, write: bool = True)
     rest_reg = rest_days.load(root)
     rest_days.annotate(series, rest_reg, today)
     integrity = training_integrity(sessions, inputs.get("feedback") or {}, today)
-    from .planned import load_planned, plan_block
-    plan_rows, plan_source = load_planned(root)
-    tomorrow = (date.fromisoformat(today) + timedelta(days=1)).isoformat()
-    planned = plan_block(plan_rows, today, tomorrow, decision, list(sessions.values()), plan_source)
     cert = certificate(root, inputs, readiness, now, tz, cfg)
 
     dates = sorted(daily)
@@ -110,7 +106,7 @@ def run(root: str | Path = ".", now: datetime | None = None, write: bool = True)
         "schema_version": 1, "app_version": APP_VERSION, "model_version": MODEL_VERSION,
         "generated_at": now.isoformat(), "timezone": cfg["timezone"], "date": today,
         "decision": decision, "readiness": readiness, "load": load,
-        "certificate": cert, "training_integrity": integrity, "planned": planned,
+        "certificate": cert, "training_integrity": integrity,
         "legacy_v2": {"score": legacy.get("score"), "status": legacy.get("status"),
                       "state": legacy.get("state"), "date": (legacy.get("current") or {}).get("date")},
         "history": {"days": len(daily), "first_date": dates[0] if dates else None,
@@ -126,6 +122,8 @@ def run(root: str | Path = ".", now: datetime | None = None, write: bool = True)
         "mode_note": ("Modelo experimental en paralelo: no sustituye recovery_assessment.json. La recomendación del día es "
                       "decision.guidance (oficial/experimental, con el híbrido como salvaguarda de un nivel), no readiness.guidance."),
     }
+    from .discomfort import pain_today
+    result["pain"] = pain_today(root, result)  # V9.69: qué adaptar mientras una zona siga dolorida; no cambia la decisión
     from .backtest import update as update_validation
     from .report import slot_for
     result["model_validation"] = update_validation(root, result, slot_for(result), daily, sessions, cfg, write)

@@ -197,7 +197,7 @@ def morning_survey_index(root: Path, sessions: dict | None = None) -> dict:
 def survey_after_share(root: Path) -> tuple[int, int]:
     """(encuestas respondidas después de entrenar, total con momento indicado)."""
     from . import sensations
-    es = [e for e in sensations.load(root) if e.get("moment")]
+    es = [e for e in sensations.load(root) if e.get("moment") and not sensations.only_pain(e)]
     return sum(1 for e in es if e.get("moment") == "después del entreno"), len(es)
 
 

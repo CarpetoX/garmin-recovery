@@ -329,7 +329,7 @@ def build(root: str | Path = ".", parts: bool = False, rv3: dict | None = None):
                 f'<span>Acuerdo entre modelos <b>{esc(dec.get("agreement") or "—")}</b></span></div>'
                 f'<p>{esc(gd.get("text") or "")}</p>'
                 + ("<ul>" + "".join(f"<li>{esc(t)}</li>" for t in dec.get("crossfit") or []) + "</ul>" if dec.get("crossfit") else "")
-                + '<p class="muted">La decisión es la más prudente entre el modelo oficial, el híbrido y el experimental. No es un diagnóstico médico.</p></section>')
+                + '<p class="muted">La decisión es la más prudente entre el modelo oficial y el experimental. No es un diagnóstico médico.</p></section>')
 
     # ---------- tiles
     hrv, hrv_med = _fnum(cur.get("hrv_ms")), _fnum((base.get("hrv_ms") or {}).get("median"))
@@ -440,6 +440,9 @@ def build(root: str | Path = ".", parts: bool = False, rv3: dict | None = None):
     if todays:
         chips = "".join(f'<div class="sv"><span class="sv-q">{esc(name)}</span><span class="sv-a {_ans(todays, k, labels)[0]}">'
                         f'{esc(_ans(todays, k, labels)[1])}</span></div>' for k, name, labels in _sn.ITEMS)
+        from .discomfort import pain_by_day
+        chips += "".join(f'<div class="sv"><span class="sv-q">Dolor al entrenar</span><span class="sv-a {lvl_cls[x["level"]]}">'
+                         f'{esc(x["label"])} · {esc(x["zona"])}</span></div>' for x in pain_by_day(survey, today).get(today) or [])  # V9.69
         zones_html = ('<p class="zones">📍 ' + ", ".join(esc(z) for z in _sn.zones_of(todays)) + '</p>') if _sn.zones_of(todays) else ""
         idx = an.get("today")
         idx_html = (f'<div class="wb"><span class="wb-v {"ok" if idx >= 70 else "warn" if idx >= 50 else "bad"}">{idx}</span>'

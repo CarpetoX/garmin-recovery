@@ -53,7 +53,8 @@ Formato (español, conciso, en este orden):
    Muestra la puntuación oficial (v2) y, en una línea, v3 / híbrido / Garmin
    con su rol (decision.registry). Si hay decision.divergence, explícala.
 2. Recomendación (de decision.guidance): según la hora del ciclo
-   - 08:30 → plan del día: RPE máx., volumen, qué evitar; tener en cuenta el turno.
+   - 08:30 → cómo afrontar la clase de hoy: RPE máx., volumen, qué adaptar; tener en cuenta el turno.
+     El atleta no elige la sesión (la programa el box): no propongas entrenamientos.
    - 16:45 → sesiones de hoy (RPE, carga) y si encajan con la disponibilidad.
    - 22:45 → balance del día y semana; consejo de sueño, sobre todo antes de un TN.
 3. Qué explica la puntuación: 3–4 viñetas (↓/→/↑) con HRV 7 días vs. rango
@@ -85,9 +86,9 @@ avisa de las cifras que no consten en los datos.
 
 ```
 Además del informe en esta sesión, escribe un análisis breve (máx. 300 palabras: qué explica la
-puntuación, carga reciente, 3 prioridades de mejora física y de recuperación, plan de 7 días) en app/analisis_ia.md. La primera línea debe ser exactamente
+puntuación, carga reciente, 3 prioridades de mejora física y de recuperación, y cómo afrontar los próximos días) en app/analisis_ia.md. La primera línea debe ser exactamente
 <!-- cycle_id: <cycle_id del bloque routine-fire-payload> -->
-seguida del texto en Markdown, español. El primer bloque (hasta la primera línea en blanco, máx. 7 líneas) es un resumen breve del estado general: una línea «**En breve:**» y después líneas con emoji (🟢 Recuperación oficial /100 y confianza, con la diferencia frente a ayer si consta; 🌙 Sueño duración y puntuación; 🏋️ Carga; ❤️ señal favorable o alerta principal con su cifra) y una última línea «Orientación:» con lo que conviene hoy según turno y decisión. Lenguaje llano, «oficial» y «experimental» (nada de v2/v3), sin causas; omite la línea cuyo dato falte. El panel lo muestra en Hoy. Después, solo con cifras presentes en app/informe_completo.md y los datos. Parte de su sección 8 (análisis de mejora por reglas): no la contradigas; interpreta el conjunto y propón un plan concreto de 7 días (sesiones suaves y duras, sueño) respetando decision.guidance.
+seguida del texto en Markdown, español. El primer bloque (hasta la primera línea en blanco, máx. 7 líneas) es un resumen breve del estado general: una línea «**En breve:**» y después líneas con emoji (🟢 Recuperación oficial /100 y confianza, con la diferencia frente a ayer si consta; 🌙 Sueño duración y puntuación; 🏋️ Carga; ❤️ señal favorable o alerta principal con su cifra) y una última línea «Orientación:» con lo que conviene hoy según turno y decisión. Lenguaje llano, «oficial» y «experimental» (nada de v2/v3), sin causas; omite la línea cuyo dato falte. El panel lo muestra en Hoy. Después, solo con cifras presentes en app/informe_completo.md y los datos. Parte de su sección 8 (análisis de mejora por reglas): no la contradigas; interpreta el conjunto y di cuánto apretar, qué adaptar y cuánto dormir los próximos días, sin proponer sesiones, respetando decision.guidance.
 Sin información personal más allá de la que ya publica el informe. Después:
 git pull --rebase origin main && git add app/analisis_ia.md && git commit -m "analisis IA <cycle_id>" && git push origin HEAD:main
 Si el push falla, no reintentes más de una vez y dilo en la sesión.

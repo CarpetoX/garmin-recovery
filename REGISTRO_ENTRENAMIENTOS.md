@@ -125,7 +125,7 @@ Para que sea fiable, **siempre las mismas preguntas, con el mismo texto y en el 
 - **Completa:** las 7 preguntas siempre; el índice solo se calcula con la encuesta completa. Zonas solo si hay agujetas o molestias (respuesta libre, `zones=[...]`).
 - **No mostrar** las respuestas de días anteriores antes de contestar (evita anclarse).
 - **Cuándo:** al meter el entrenamiento del día, lanzarla siempre completa (salvo que ya exista la de ese día).
-- **Tandas:** 1) sueño, cansancio, agujetas, molestias; 2) estrés, ánimo, ganas, zonas (si hay agujetas o molestias); 3) contexto: alimentación, hidratación, alcohol y, si ya entrenó, rendimiento percibido.
+- **Tandas:** 1) sueño, cansancio, agujetas, molestias; 2) estrés, ánimo, ganas, zonas (si hay agujetas o molestias); 3) contexto: alimentación, hidratación, alcohol y, si ya entrenó, rendimiento percibido. Si registra un entreno, además, el dolor durante la sesión (apartado siguiente).
 
 Preguntas de **contexto** (`sensations.CONTEXT`): ayudan a explicar el día y aparecen en la lectura, pero **no entran en el índice de bienestar**:
 
@@ -140,7 +140,23 @@ Preguntas de **contexto** (`sensations.CONTEXT`): ayudan a explicar el día y ap
 Una encuesta por momento del día (si se repite a la misma hora, se sustituye). Se ve en el informe visual (sección Sensaciones: hoy y matriz de 14 días). Es descriptiva: no entra en los modelos de recuperación. Lo que diga sobre una sesión concreta sigue yendo en la columna «Sensaciones» de la hoja RPE.
 
 
-**Zonas de molestia con lado (V9.8).** Si hay molestias, se ofrecen las zonas de `sensations.ZONE_OPTIONS` (rodilla derecha / izquierda, hombro derecho / izquierdo, codo, muñeca, tobillo, cadera, espalda baja, espalda alta, cuello) y, si el atleta dice otra, se guarda tal cual. `record()` normaliza «rodilla dcha» → «Rodilla derecha»; una articulación sin lado se queda sin lado y el panel la cuenta como «sin indicar lado».
+**Zonas de molestia con lado (V9.8).** Si hay molestias, se ofrecen las zonas de `sensations.ZONE_OPTIONS` (rodilla derecha / izquierda, hombro derecho / izquierdo, codo, antebrazo, muñeca, tobillo, cadera, espalda baja, espalda alta, cuello) y, si el atleta dice otra, se guarda tal cual. `record()` normaliza «rodilla dcha» → «Rodilla derecha»; una articulación sin lado se queda sin lado y el panel la cuenta como «sin indicar lado».
+
+## Dolor durante el entreno (V9.69)
+
+Decisión del atleta (23/12/2026): se pregunta **solo al registrar un entreno**, en la misma tanda que el RPE, nunca por la mañana. La encuesta pregunta por las molestias de *antes* de entrenar y ese día un antebrazo «sin molestias» le dolió a mitad de la sesión: la app no se enteró.
+
+| Pregunta (texto exacto) | Opciones (nivel 0 → 3) · descripción |
+|---|---|
+| ¿Te ha dolido algo durante el entreno? | Nada («Nada») · Leve («Se nota, pero no cambio nada») · Moderado («Bajo la carga, el ritmo o las repeticiones») · Fuerte («Paro o dejo el movimiento») |
+| ¿Dónde? | Zonas con lado de `sensations.ZONE_OPTIONS` (desde V9.69, también antebrazo) o la que diga |
+| ¿Con qué movimiento empezó? | Los movimientos de la sesión que acaba de contar |
+
+- Va en la misma entrada de la encuesta: `sensations.record(root, día, respuestas, time=…, pain=[{"zona": "Antebrazo izquierdo", "nivel": "Moderado", "movimiento": "power clean"}])`. **Sin dolor, `pain=[]`**: hay que guardarlo, porque es lo que quita el recordatorio. Si no se preguntó, se omite `pain`.
+- Si la encuesta de ese día ya estaba hecha, se guarda con `respuestas={}` y la hora de ese momento: no la sustituye.
+- Desde un chat sin el repositorio, en la fila `sensaciones` de la pestaña `Registros`: `"answers":{}` y `"dolor_entreno":[{"zona":"Antebrazo izquierdo","nivel":"Moderado","movimiento":"power clean"}]` (o `[]`).
+- No es una agujeta ni entra en el índice de bienestar, los modelos o la decisión del día. Si ya lo ha contado al dictar el entreno, no se le vuelve a preguntar.
+- **Qué hace la app** (`discomfort.open_pain`): enseña qué adaptar de la pizarra en Hoy, en el informe y en `app/readiness_v3.json → pain`, hasta que **entrene esa zona sin dolor** o, como tope, 3 días si fue leve, 7 si moderado y 14 si fuerte. No sale en el aviso del móvil (decisión del atleta).
 
 ## Tests de referencia
 

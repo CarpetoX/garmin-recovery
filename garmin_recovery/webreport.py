@@ -49,7 +49,7 @@ def _weights(result: dict) -> str:
 SUBTITLES = {"Resumen": "lo esencial en 5 líneas", "1.": "estado del ciclo y calidad de los datos",
              "2.": "HRV, FC y modelos frente a tu normalidad", "3.": "duración, puntuación y fases",
              "4.": "FC, estrés y Body Battery", "5.": "carga y sesiones recientes", "6.": "series, cargas y metcons",
-             "7.": "turnos, señales y recomendaciones", "8.": "plan de mejora y de 7 días", "Conclusión": "cierre y traza del ciclo", "Análisis de Claude": "explicación en llano y plan de 7 días"}
+             "7.": "turnos, señales y recomendaciones", "8.": "mejora y tu margen de 7 días", "Conclusión": "cierre y traza del ciclo", "Análisis de Claude": "explicación en llano y tu margen de 7 días"}
 SHORT = {"Resumen": "Resumen", "Análisis de Claude": "Claude", "1.": "Calidad", "2.": "Recuperación", "3.": "Sueño", "4.": "FC", "5.": "CrossFit",
          "6.": "Fuerza", "7.": "Balance", "8.": "Mejora", "Conclusión": "Conclusión"}
 

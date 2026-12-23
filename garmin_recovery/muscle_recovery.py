@@ -96,6 +96,6 @@ def note(legs: dict | None) -> str | None:
         return None
     f = lambda v: f"{v:.1f}".replace(".", ",").replace(",0", "")  # noqa: E731
     u = legs["until"]
-    return (f"{legs['exercise'].capitalize()} a RPE {f(legs['rpe'])} el {legs['date'][8:]}/{legs['date'][5:7]}: evita otra sesión "
-            f"pesada de piernas hasta el {u[8:]}/{u[5:7]} (margen orientativo de {legs['hours']} h, sin validar). "
-            "Tren superior, técnica o aeróbico suave sí encajan.")
+    return (f"{legs['exercise'].capitalize()} a RPE {f(legs['rpe'])} el {legs['date'][8:]}/{legs['date'][5:7]}: si la pizarra trae "
+            f"piernas pesadas, baja la carga hasta el {u[8:]}/{u[5:7]} (margen orientativo de {legs['hours']} h, sin validar). "
+            "Tren superior, técnica y bici suave, normal.")
