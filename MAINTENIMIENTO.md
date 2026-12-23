@@ -314,6 +314,13 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.70 — La calculadora de WOD y halterofilia
+- Pedida por el atleta el 23/12: estimar la pizarra él mismo por la mañana. Es un artefacto privado de Claude, aparte de la web; el código está en `calculadora/` y cómo actualizarlo, en `calculadora/README.md`. No cambia la decisión del día ni el Sync.
+- **El mismo método en dos sitios.** La página calcula en el móvil con la hoja recién leída, así que `calculadora/wod.js` y `halterofilia.js` repiten `wod_estimate.py` y `lift_estimate.py`. `test_calculadora_v970.py` pasa por los dos todo el historial, 200 WOD y 200 sesiones inventados: si cambia un método y no su copia, la CI falla. También comprueba que la página solo lee la hoja y que entiende las pizarras tal como las pone la app del box.
+- Lo que la CI no puede ver es si el artefacto publicado está al día: tras cambiar `calculadora/`, hay que publicarlo otra vez.
+- La CI se lanza también cuando solo cambia `calculadora/`.
+- En la web, enlace en la decisión de Hoy y en los dos marcadores de Entrenos. A quien no sea el atleta no se le abre.
+
 ## V9.69 — La app se adapta a la pizarra del box
 Dicho por el atleta el 23/12/2026: no elige sus entrenamientos. Los programa el entrenador del box, salen a las 6:00 y no los conoce hasta ese día. La app sugería sesiones para 7 días, en rojo decía «sin WOD» y aconsejaba separar los días duros: consejos que no puede seguir. Ninguno de estos cambios toca la puntuación, el color, el RPE máximo ni el volumen (comprobado: con los mismos datos, `history/` sale idéntico).
 - **Cómo adaptar la pizarra** (`decision.BOARD`): cada color dice qué hacer con olímpicos, fuerza, WOD, gimnásticos y técnica. En la web va dentro de la decisión, abierto si el día no es verde; en el informe sustituye a «En el box hoy» y a la tabla de reglas por tipo de sesión, que en rojo ponía RPE 4 aunque la decisión permite 6 desde V9.22. La regla del rojo sigue igual hasta la revisión de final de enero.
