@@ -2,11 +2,11 @@
 
 Registro Garmin/Intervals + RPE de Google Sheets y resúmenes reproducibles. Zona horaria operativa: **Europe/Madrid**. Arquitectura conservadora: no añadir automatizaciones permanentes por cada actualización.
 
-**Estado (23/12/2026): V9.70.** Panel: https://carpetox.github.io/garmin-recovery/ · Informe visual: `informe_visual.html` en el panel. Los cambios recientes y su porqué están en `MAINTENIMIENTO.md` (de lo más antiguo a lo más nuevo); las reglas para Claude, en `CLAUDE.md`; cómo redacta Claude el informe, en `INSTRUCCIONES_INFORME.md`; renovar el acceso a Garmin, en `GUIA_TOKEN_GARMIN.md`; qué módulo depende de cuál, en `DEPENDENCIAS.md` (generado). Las secciones por versión de este README describen cuándo apareció cada función y pueden haber cambiado después.
+**Estado (23/12/2026): V9.71.** Panel: https://carpetox.github.io/garmin-recovery/ · Informe visual: `informe_visual.html` en el panel. Los cambios recientes y su porqué están en `MAINTENIMIENTO.md` (de lo más antiguo a lo más nuevo); las reglas para Claude, en `CLAUDE.md`; cómo redacta Claude el informe, en `INSTRUCCIONES_INFORME.md`; renovar el acceso a Garmin, en `GUIA_TOKEN_GARMIN.md`; qué módulo depende de cuál, en `DEPENDENCIAS.md` (generado). Las secciones por versión de este README describen cuándo apareció cada función y pueden haber cambiado después.
 
 **Decisión del día (V9.59):** la zona más conservadora entre el v2 (oficial) y el v3 (experimental: limita, pero no sustituye al oficial). El híbrido (Garmin Training Readiness + local) es solo informativo; si la HRV de 7 días está bajo tu rango o la FC en reposo alta, sale un aviso sin cambiar la zona. Pautas: verde RPE ≤ 9, ámbar RPE ≤ 7, rojo RPE ≤ 6 (la clase con carga ligera, la mitad de volumen y sin ir a tope), pendiente RPE ≤ 6. El atleta no elige la sesión: la programa el box y la conoce a las 6:00 de ese día, así que la app dice cómo adaptar cada parte de la pizarra, no qué entrenar (V9.69).
 
-## Qué hay ahora (V9.70)
+## Qué hay ahora (V9.71)
 
 - **Panel** (`panel_v9.py`), 5 pestañas: Hoy (decisión y cómo adaptar la pizarra, qué adaptar si algo duele, tu semana, frente a tu normal, sensaciones y tu margen con la recuperación prevista a 7 días), Recuperación (modelos, sueño, VFC, turnos, energía), Entrenos (sesiones, curva de FC, cada WOD y cada bloque de halterofilia frente a lo estimado, equilibrio tirón/empuje y carga de agarre), Progreso (índice por dominio, récords, máximos, tests, halterofilia, peso) y Sistema (estado único del ciclo, puntualidad con quién lanzó cada franja, regla de decisión y «¿Funcionan los modelos?», completitud y frescura de los datos).
 - **Informe visual** (`informe_noche.py`): gráficas del ciclo y el análisis de Claude de la noche; los días anteriores en `dia/`.
@@ -29,7 +29,7 @@ Registro Garmin/Intervals + RPE de Google Sheets y resúmenes reproducibles. Zon
 | 2 | `garmin-heart-rate.yml` | FC, HRV, sueño, estrés y Body Battery de Garmin; guarda el token renovado (V9.16) |
 | 3 | `advanced-analytics-rpe.yml` | RPE de la hoja, recuperación y calidad de datos |
 | 4 | `crossfit-insights.yml` | Fuerza, WOD, informes, certificado del ciclo y avisos de la cadena |
-| Tras el ciclo | `pages.yml` | Publica el panel en GitHub Pages (aviso `garmin-monitor` o cambios en el código y los registros) |
+| Tras el ciclo | `pages.yml` | Publica el panel en GitHub Pages: la lanza el monitor al acabar y, al momento, el análisis de Claude, los registros del chat y los cambios de código |
 | Programado | `monitor-monthly.yml` | Vigilancia 11:05, 19:20 y 01:20: salud de la cadena, franjas perdidas, avisos al móvil, informe mensual |
 | Programado | `backup-monthly.yml` | Copia de seguridad el día 1 de cada mes |
 | Manual | `longterm-history.yml` | Descarga el historial largo de Garmin |
@@ -68,7 +68,7 @@ Paquete `garmin_recovery/` que se ejecuta dentro de *Advanced Analytics* (paso n
 
 Si alguna comprobación falla, CrossFit Insights restaura el `app/` y el `history/` anteriores, de modo que nunca se publica un informe roto, y guarda el motivo en `app/validation.json`.
 
-**V6.1, web instalable:** el panel se publica en **https://carpetox.github.io/garmin-recovery/** después de cada ciclo (workflow `pages.yml`, que se lanza con el mismo aviso que el monitor). Se puede añadir a la pantalla de inicio del móvil y abre a pantalla completa, con el último panel disponible aunque no haya red. Incluye:
+**V6.1, web instalable:** el panel se publica en **https://carpetox.github.io/garmin-recovery/** después de cada ciclo (workflow `pages.yml`, que lanza el monitor al acabar). Se puede añadir a la pantalla de inicio del móvil y abre a pantalla completa, con el último panel disponible aunque no haya red. Incluye:
 - el resumen de tres líneas;
 - un **calendario de 4 semanas** con la decisión de cada día, el RPE máximo y un anillo rojo si se superó; al tocar un día se ven el sueño, la HRV, la FC y las sesiones;
 - el **RPE frente al máximo del día**, con valores al pasar el dedo o el ratón;

@@ -1,15 +1,11 @@
 name: Garmin Recovery Web (GitHub Pages)
 
 # Publica el panel como web instalable en el móvil (https://carpetox.github.io/garmin-recovery/).
-# V9.28: una publicación por ciclo, cuando acaba el monitor que lanza CrossFit Insights al publicar
-# (lo último que escribe la cadena: delivery_status.json y workflow_health.json). Antes, cada commit de
-# datos de la cadena lanzaba otra publicación que cancelaba la anterior (99 de 244 desde el 30/11).
-# Fuera de la cadena se sigue publicando al momento: análisis de Claude, registros dictados en el chat
-# y cambios de código. Los commits de los bots de la cadena no publican: llega la publicación de fin de ciclo.
+# V9.71: al acabar cada ciclo la lanza el monitor (workflow_dispatch), con los datos y el estado del ciclo ya guardados.
+# V9.28 lo intentaba con workflow_run, que GitHub no encadena a un monitor lanzado con el token de la propia cadena.
+# Lo que no escribe la cadena publica al momento: el análisis de Claude, los registros dictados en el chat y los cambios
+# de código. Los commits de los bots de la cadena no publican: ya lo hace el monitor al acabar.
 on:
-  workflow_run:
-    workflows: ["Garmin Workflow Monitor and Monthly Report"]
-    types: [completed]
   workflow_dispatch:
   push:
     branches: [main]
@@ -37,11 +33,10 @@ concurrency:
 
 jobs:
   build:
-    # fin de ciclo = monitor lanzado por la cadena (no los vigilantes programados); push solo si no es un bot de la cadena
+    # un commit de los bots de la cadena no publica
     if: >-
-      (github.event_name != 'workflow_run' || github.event.workflow_run.event == 'repository_dispatch') &&
-      (github.event_name != 'push' ||
-       !contains(fromJSON('["Garmin Recovery Bot", "github-actions[bot]"]'), github.event.head_commit.author.name))
+      github.event_name != 'push' ||
+      !contains(fromJSON('["Garmin Recovery Bot", "github-actions[bot]"]'), github.event.head_commit.author.name)
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

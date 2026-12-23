@@ -314,6 +314,14 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.71 — La web se publica sola al acabar cada ciclo
+- **Fallo** (visto el 23/12, aprobado el arreglo por el atleta): la publicación de fin de ciclo de V9.28 no saltaba. `pages.yml` esperaba con `workflow_run` a que acabara el monitor, pero GitHub no encadena ese evento a un workflow lanzado con el token de la propia cadena: 0 veces en 21 ciclos (20 a 23/12).
+  - La web se actualizaba porque la tarea que escribe `app/analisis_ia.md` lo sube unos 30 s después de CrossFit. Sin análisis nuevo, se quedaba con los datos del ciclo anterior. Pasó una vez, el 23/12 a las 17:16, tras un Sync a mano sin novedades.
+  - Además, esa publicación sale antes de que acabe el monitor: la tarjeta «Ciclo …» de Sistema enseñaba el estado del ciclo anterior hasta que algo volviera a publicar la web.
+- **Ahora** el monitor la lanza con `workflow_dispatch` como último paso, después de guardar `delivery_status.json` y `workflow_health.json`. Necesita `actions: write`. En un ciclo normal la web se publica dos veces: al llegar el análisis, unos 70 s después de CrossFit, y al acabar el monitor.
+- Si a los 90 s nadie la ha publicado, `cycle_delivery` la pide él mismo y espera a que termine, en vez de esperar 5 minutos y dar «Web publicada: sin confirmar».
+- `pages.yml` deja de escuchar `workflow_run`: solo servía para lanzar publicaciones que se saltaban tras los vigilantes programados.
+
 ## V9.70 — La calculadora de WOD y halterofilia
 - Pedida por el atleta el 23/12: estimar la pizarra él mismo por la mañana. Es un artefacto privado de Claude, aparte de la web; el código está en `calculadora/` y cómo actualizarlo, en `calculadora/README.md`. No cambia la decisión del día ni el Sync.
 - **El mismo método en dos sitios.** La página calcula en el móvil con la hoja recién leída, así que `calculadora/wod.js` y `halterofilia.js` repiten `wod_estimate.py` y `lift_estimate.py`. `test_calculadora_v970.py` pasa por los dos todo el historial, 200 WOD y 200 sesiones inventados: si cambia un método y no su copia, la CI falla. También comprueba que la página solo lee la hoja y que entiende las pizarras tal como las pone la app del box.
