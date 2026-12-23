@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "cycle_id": "2026-12-23-1645",
-  "evaluated_at": "2026-12-23T17:16:16.028817+01:00",
-  "state": "unconfirmed",
+  "evaluated_at": "2026-12-23T18:02:39.084895+01:00",
+  "state": "complete_without_notification",
   "stages": {
     "sync": {
       "state": "ok",
@@ -21,8 +21,11 @@
       "conclusion": "publishing_in_same_job"
     },
     "web": {
-      "state": "unknown",
-      "note": "no se encontró un despliegue posterior al ciclo"
+      "state": "ok",
+      "conclusion": "success",
+      "run_id": 51388925178,
+      "at": "2026-12-23T17:02:23Z",
+      "note": "la publicó el monitor: en 90 s no la había publicado nadie (sin análisis nuevo de Claude)"
     },
     "notification": {
       "state": "skipped",
@@ -33,7 +36,6 @@
   "ciclo": {
     "estado": "con avisos",
     "motivos": [
-      "Web publicada: sin confirmar",
       "el monitor no pudo enlazar los datos publicados con el certificado (p. ej., un Sync manual fuera de franja)"
     ],
     "fuentes": "report_ready.json (certificado) + etapas de este archivo (web y aviso) + workflow_health.json (monitor)",
