@@ -1,6 +1,6 @@
 # Garmin Recovery · Informe de tarde
 
-Miércoles, 23 de diciembre de 2026 · 16:50 · `GR-2026-12-23-1650-e7683f`
+Miércoles, 23 de diciembre de 2026 · 17:10 · `GR-2026-12-23-1710-183bd2`
 
 ```cards
 Decisión|Listo para entrenar|RPE máx. 9|green
@@ -34,7 +34,7 @@ Carga 7 días|15 sesiones|sRPE 2005|unavailable
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-La calidad describe los datos disponibles, no el software. No se han incorporado mediciones posteriores al ciclo.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (17:09), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
@@ -153,7 +153,7 @@ Cobertura histórica fusionada (días con dato de 28):
 ### Estrés y Body Battery
 
 - Estrés medio: 28, máximo 84.
-- Body Battery: último valor 41/100, medido a las 15:00 (hace 1 h 51 min: no es una medición nueva).
+- Body Battery: último valor 41/100, medido a las 15:00 (hace 2 h 10 min: no es una medición nueva).
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 29,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -438,4 +438,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟢 L
 
 ---
 
-Traza: informe de tarde · ciclo 2026-12-23-1645 · generado 23/12/2026 16:50 Europe/Madrid · certificado READY · sync_run_id 51373479952.
+Traza: informe de tarde · ciclo 2026-12-23-1645 · generado 23/12/2026 17:10 Europe/Madrid · certificado READY · sync_run_id 51373479952.
