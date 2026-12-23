@@ -107,7 +107,7 @@ Recuperación prevista (V9.61): úsala para avisar de qué días puede amanecer 
 
 ## Análisis publicado en la app — apertura «En breve»
 
-Además del informe en la sesión, escribe en cada franja un análisis breve en `app/analisis_ia.md` (máx. 300 palabras: qué explica la puntuación, carga reciente, 3 prioridades de mejora física y de recuperación, y cómo afrontar los próximos días sin proponer sesiones). La primera línea debe ser exactamente `<!-- cycle_id: <cycle_id del bloque routine-fire-payload> -->`, seguida del texto en Markdown, en español, solo con cifras presentes en `app/informe_completo.md` y los datos. Sin información personal más allá de la que ya publica el informe. Después publica (en el cierre nocturno, con el comando de la sección «Informe de la noche en el panel»):
+Además del informe en la sesión, escribe en cada franja un análisis breve en `app/analisis_ia.md` (máx. 300 palabras: qué explica la puntuación, carga reciente, 3 prioridades de mejora física y de recuperación, y un apartado «Tu margen» de los próximos días, sin proponer sesiones). La primera línea debe ser exactamente `<!-- cycle_id: <cycle_id del bloque routine-fire-payload> -->`, seguida del texto en Markdown, en español, solo con cifras presentes en `app/informe_completo.md` y los datos. Sin información personal más allá de la que ya publica el informe. Después publica (en el cierre nocturno, con el comando de la sección «Informe de la noche en el panel»):
 
 `git pull --rebase origin main && git add app/analisis_ia.md && git commit -m "analisis IA <cycle_id>" && git push origin HEAD:main`
 
@@ -124,7 +124,7 @@ El primer bloque de `app/analisis_ia.md` (justo debajo de la línea `<!-- cycle_
 Orientación: <una frase: cuánto apretar hoy y qué adaptar, y por qué, teniendo en cuenta el turno>
 ```
 
-Lenguaje llano; di «oficial» y «experimental» (no v2/v3); solo cifras presentes en los datos; sin causas ni comparaciones porcentuales entre semanas sin cobertura completa; sin diagnóstico. Si falta un dato, omite esa línea. La pestaña Hoy de la app muestra este bloque como «Resumen de hoy · Claude» (y solo usa el resumen por reglas si no hay uno del ciclo vigente). Después va el resto del análisis (qué explica la puntuación, carga reciente, 3 prioridades, cómo afrontar los próximos días; máx. 300 palabras en total).
+Lenguaje llano; di «oficial» y «experimental» (no v2/v3); solo cifras presentes en los datos; sin causas ni comparaciones porcentuales entre semanas sin cobertura completa; sin diagnóstico. Si falta un dato, omite esa línea. La pestaña Hoy de la app muestra este bloque como «Resumen de hoy · Claude» (y solo usa el resumen por reglas si no hay uno del ciclo vigente). Después va el resto del análisis (qué explica la puntuación, carga reciente, 3 prioridades y «Tu margen»; máx. 300 palabras en total).
 
 
 ## Informe de la noche en el panel (V9.38; desde V9.39, dentro del informe visual)
