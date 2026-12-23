@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "cycle_id": "2026-12-23-1645",
-  "evaluated_at": "2026-12-23T18:02:39.084895+01:00",
-  "state": "complete_without_notification",
+  "cycle_id": "2026-12-23-2245",
+  "evaluated_at": "2026-12-23T22:52:14.280826+01:00",
+  "state": "complete",
   "stages": {
     "sync": {
       "state": "ok",
@@ -23,21 +23,20 @@
     "web": {
       "state": "ok",
       "conclusion": "success",
-      "run_id": 51388925178,
-      "at": "2026-12-23T17:02:23Z",
-      "note": "la publicó el monitor: en 90 s no la había publicado nadie (sin análisis nuevo de Claude)"
+      "run_id": 51446572720,
+      "at": "2026-12-23T21:52:12Z",
+      "note": "un despliegue anterior se canceló porque llegó este más nuevo: no es un fallo"
     },
     "notification": {
-      "state": "skipped",
-      "note": "aviso omitido: no había novedades (V9.46)"
+      "state": "ok",
+      "http": 200,
+      "note": "ntfy aceptó el mensaje; no hay acuse de lectura en el móvil"
     }
   },
   "scope": "Notificación enviada = aceptada por ntfy; no prueba que se haya leído.",
   "ciclo": {
-    "estado": "con avisos",
-    "motivos": [
-      "el monitor no pudo enlazar los datos publicados con el certificado (p. ej., un Sync manual fuera de franja)"
-    ],
+    "estado": "correcto",
+    "motivos": [],
     "fuentes": "report_ready.json (certificado) + etapas de este archivo (web y aviso) + workflow_health.json (monitor)",
     "nota": "Estado único del ciclo (V9.47): es el que deben leer el panel y el informe de Claude."
   }
