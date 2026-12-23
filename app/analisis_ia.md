@@ -1,27 +1,27 @@
-<!-- cycle_id: 2026-12-22-2245 -->
-**En breve:** día para entrenar con control; ya has entrenado, toca dormir.
-🟡 Recuperación oficial: 60/100, confianza alta; 28 puntos menos que ayer.
-🌙 Sueño: 3 h 44 min, puntuación 58.
-🏋️ Carga 7 días: 176 en 12 sesiones (−13 % vs. semana previa).
-❤️ Alerta: sueño corto, con 4,4 h de deuda en 3 noches.
-Orientación: nada más hoy; mañana libre, decide al despertar.
+<!-- cycle_id: 2026-12-23-0830 -->
+**En breve:** buena noche, pero el día sigue pendiente; hoy, suave.
+🟢 Recuperación oficial: 85/100, confianza alta; 25 puntos más que en el informe anterior.
+🌙 Sueño: 8 h 06 min, puntuación 83 (aún sin confirmar del todo).
+🏋️ Carga 7 días: 176 en 12 sesiones (+43 % vs. semana previa).
+❤️ Alerta: Garmin indica preparación baja (22/100) y 54,1 h de recuperación.
+Orientación: día libre; técnica, movilidad o aeróbico suave, RPE máx. 6.
 
-**Qué explica la puntuación.** En contra: sueño corto, forma (−59 %, riesgo alto) y Garmin Readiness bajo (23). A favor: FC en reposo 53 lpm (mediana 55). La HRV media de 7 días, 54 ms, está dentro del rango normal (47,7–58,8). Oficial (60) y experimental (64) coinciden en ámbar; el híbrido (42, rojo) solo informa.
+**Qué explica el estado.** A favor: HRV de 56 ms (media de 7 días 54,4 ms, dentro de tu rango 48–58,5) y 8 h 06 min de sueño. En contra: forma (−42 %, riesgo alto), FC en reposo 57 lpm (mediana 55) y deuda de sueño de 3,8 h en 3 noches. La decisión queda pendiente porque al sincronizar faltaba el margen de 30 min tras despertar. El modelo experimental no tiene puntuación; el híbrido (49, rojo) solo informa.
 
-**Carga reciente.** sRPE 1.572, monotonía 1,33. Hoy: fuerza RPE 6 (36 min, carga 17) y WOD RPE 8 (13 min, carga 14). El WOD superó el máximo de 7.
+**Carga reciente.** sRPE 1.572, monotonía 1,33. Ayer: fuerza RPE 6 (36 min, carga 17) y WOD RPE 8 (13 min, carga 14).
 
 **Prioridades**
-1. **Sueño:** objetivo esta noche 8,5 h; deuda de 7 noches 9,7 h. Suma 30–45 min cada noche.
-2. **Intensidad:** 32 % de sesiones con RPE ≥ 8; intercala RPE 5–6 y deja ≥ 48 h entre máximos.
-3. **Sensaciones:** registra en Intervals fatiga, agujetas, estrés, ánimo y motivación.
+1. **Sueño:** objetivo esta noche 8,7 h; deuda de 7 noches 8,9 h. Suma 30–45 min cada noche.
+2. **Intensidad:** 32 % de sesiones con RPE ≥ 8 y 4 veces dos días duros seguidos; intercala RPE 5–6 y deja ≥ 48 h entre máximos.
+3. **Seguimiento:** mantén la encuesta y el RPE; en Intervals no constan sensaciones.
 
 **Plan 7 días** (manda la decisión de cada mañana)
-- Mié 23 (libre): moderada, RPE 5–6.
-- Jue 24 (libre): exigente solo con buen sueño y decisión favorable.
+- Mié 23 (libre): suave o movilidad, RPE ≤ 6.
+- Jue 24 (libre): exigente solo con sueño confirmado y decisión favorable.
 - Vie 25 (M): moderada por la tarde.
 - Sáb 26 (MT): descanso.
 - Dom 27 (TN): moderada por la mañana; siesta corta antes del turno.
-- Lun 28: descanso y sueño.
-- Mar 29 (libre): suave, según la decisión del día.
+- Lun 28 (tras TN): descanso y sueño.
+- Mar 29 (libre): exigente si la decisión lo permite.
 
 No es un diagnóstico médico.
