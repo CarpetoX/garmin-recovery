@@ -20,11 +20,14 @@ WEEK = {"equilibrio": {"reps_28d": {"fuerza": {"tiron": 10, "empuje": 40}, "wod"
                    "molestias": [{"fecha": "2026-12-18", "zona": "Antebrazo izquierdo"}, {"fecha": "2026-12-19", "zona": "Antebrazo izquierdo"}]}}
 
 
+CALC = panel_v9.CALCULATOR_URL  # V9.70: el único artefacto al que se enlaza
+
+
 class SinEnlacesRotos(unittest.TestCase):
     def test_no_code_or_guide_points_to_the_retired_page(self):
         files = [*ROOT.glob("garmin_recovery/*.py"), *ROOT.glob(".github/workflows/*.yml"),
                  ROOT / "INSTRUCCIONES_INFORME.md", ROOT / "REGISTRO_ENTRENAMIENTOS.md", ROOT / "README.md"]
-        bad = [p.name for p in files if re.search(r"claude\.ai/artifact|pagina_registro/", p.read_text(encoding="utf-8"))]
+        bad = [p.name for p in files if re.search(r"claude\.ai/artifact|pagina_registro/", p.read_text(encoding="utf-8").replace(CALC, ""))]
         self.assertEqual(bad, [])
         self.assertFalse((ROOT / "pagina_registro").exists())
 
@@ -32,7 +35,7 @@ class SinEnlacesRotos(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             site.build_site(ROOT, t, history=False)
             html = (Path(t) / "index.html").read_text(encoding="utf-8")
-        self.assertNotIn("claude.ai/", html)
+        self.assertNotIn("claude.ai/", html.replace(CALC, ""))
         self.assertIn("¿Equilibro tirón y empuje?", html)
         self.assertIn(".pt-t{", html)  # los estilos de las barras viajan con la tarjeta
 

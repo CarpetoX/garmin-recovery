@@ -229,6 +229,14 @@ def _metcon_estimate(m: dict, score: dict | None) -> str:
             f'Resultado: <b>{esc(r["result"])}</b>{how}.</p>')
 
 
+# V9.70: artefacto privado del atleta en Claude; el código está en calculadora/. Solo se le abre a él.
+CALCULATOR_URL = "https://claude.ai/artifact/LRKXGKsy4vTHJuRtZKwpjZ"
+
+
+def calculator_link(text: str) -> str:
+    return f'<a class="calc" href="{CALCULATOR_URL}" target="_blank" rel="noopener">{esc(text)}</a>'
+
+
 def wod_estimate_details(s: dict | None) -> str:
     """V9.66: marcador de aciertos de la estimación de WOD, plegado bajo la lista."""
     s = s if isinstance(s, dict) else {}
@@ -253,7 +261,7 @@ def wod_estimate_details(s: dict | None) -> str:
             f'WOD por tiempo: no se terminaba. Cada WOD se estima solo con los anteriores, con lo que tardas en cada movimiento, descansos '
             f'incluidos. Usando solo WOD parecidos fallaría un {num(s["similar_mae_pct"])} %. No entran EMOM, intervalos ni parejas.</p>'
             f'<p class="muted">El método se fijó el 22/12 conociendo ya esos WOD. Prueba limpia, desde el {ddmm(s.get("clean_from"))}: {clean}. '
-            'Para estimar uno nuevo, manda la foto de la pizarra al chat.</p></details>')
+            f'Para estimar uno nuevo, usa la {calculator_link("calculadora")} o manda la foto de la pizarra al chat.</p></details>')
 
 
 def lift_estimate_card(s: dict | None) -> str:
@@ -285,7 +293,7 @@ def lift_estimate_card(s: dict | None) -> str:
                 + (f'. La primera vez que haces un movimiento o un complex falla más: un {num(new["mae_pct"])} %, y no cuenta en la media' if new["n"] else "")
                 + '. No predice tu máximo.</p>'
                 f'<p class="muted">El método se fijó el 22/12 conociendo ya esas sesiones. Prueba limpia, desde el {ddmm(s["clean_from"])}: {clean}. '
-                'Para estimar una nueva, manda la foto de la pizarra al chat.</p></details>', sub)
+                f'Para estimar una nueva, usa la {calculator_link("calculadora")} o manda la foto de la pizarra al chat.</p></details>', sub)
 
 
 def _spark(points: list[tuple[str, float]], w: int = 160, h: int = 40) -> str:
@@ -505,7 +513,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
             + (f' · {esc(agree)}' if agree else "") + '</p></div></div>'
             f'<p>{esc(gd.get("text") or "")}</p>'
             + "".join(f'<p class="muted">{esc(x)}</p>' for x in dec.get("divergence") or [] if "híbrido" in str(x) or str(x).startswith("Aviso"))
-            + board_html(dec, gd) + "</section>")
+            + board_html(dec, gd) + f'<p class="calc-p">{calculator_link("Estimar la pizarra con la calculadora")}</p></section>')
     # V9.69: lo que siga doliendo al entrenar, con lo que hay que adaptar de la pizarra
     zsess = dsc.sessions_from(cf, result.get("sessions_28d") or [])
     pains = dsc.open_pain(survey, today, zsess)
@@ -1588,6 +1596,8 @@ border-radius:16px;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tabs a[data-t=recuperacion]{flex:1.35}.tabs a[data-t=sistema]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h10M18 7h2M4 17h2M10 17h10'/%3E%3Ccircle cx='16' cy='7' r='2'/%3E%3Ccircle cx='8' cy='17' r='2'/%3E%3C/svg%3E")}
 }
 @media print{.tabs{display:none}.card{box-shadow:none}}
+/* V9.70: enlace a la calculadora */
+.calc{color:var(--s1);font-weight:600}.hero .calc-p{margin:4px 0 -8px;font-size:13px}.hero .calc{display:inline-block;padding:8px 0;text-decoration:none}
 /* V9.69: adaptar la pizarra y zonas con dolor */
 .adp{list-style:none;margin:0;padding:0}.adp li{padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45;color:var(--text-2)}.adp li:first-child{border-top:0}
 .adp b{color:var(--text)}.hero .adp{margin-top:4px;padding:0}.adp-s{margin:8px 0 0;font-size:14px;line-height:1.45}
