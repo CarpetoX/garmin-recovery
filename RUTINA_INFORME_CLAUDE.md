@@ -86,13 +86,27 @@ avisa de las cifras que no consten en los datos.
 
 ```
 Además del informe en esta sesión, escribe un análisis breve (máx. 300 palabras: qué explica la
-puntuación, carga reciente, 3 prioridades de mejora física y de recuperación, y cómo afrontar los próximos días) en app/analisis_ia.md. La primera línea debe ser exactamente
+puntuación, carga reciente, 3 prioridades de mejora física y de recuperación, y «Tu margen») en app/analisis_ia.md. La primera línea debe ser exactamente
 <!-- cycle_id: <cycle_id del bloque routine-fire-payload> -->
 seguida del texto en Markdown, español. El primer bloque (hasta la primera línea en blanco, máx. 7 líneas) es un resumen breve del estado general: una línea «**En breve:**» y después líneas con emoji (🟢 Recuperación oficial /100 y confianza, con la diferencia frente a ayer si consta; 🌙 Sueño duración y puntuación; 🏋️ Carga; ❤️ señal favorable o alerta principal con su cifra) y una última línea «Orientación:» con lo que conviene hoy según turno y decisión. Lenguaje llano, «oficial» y «experimental» (nada de v2/v3), sin causas; omite la línea cuyo dato falte. El panel lo muestra en Hoy. Después, solo con cifras presentes en app/informe_completo.md y los datos. Parte de su sección 8 (análisis de mejora por reglas): no la contradigas; interpreta el conjunto y di cuánto apretar, qué adaptar y cuánto dormir los próximos días, sin proponer sesiones, respetando decision.guidance.
 Sin información personal más allá de la que ya publica el informe. Después:
 git pull --rebase origin main && git add app/analisis_ia.md && git commit -m "analisis IA <cycle_id>" && git push origin HEAD:main
 Si el push falla, no reintentes más de una vez y dilo en la sesión.
 ```
+
+## V9.69 — «Tu margen» en lugar del plan de 7 días
+
+La tarea **no lee este archivo**: usa el texto que tiene guardado. Y Claude no puede cambiarlo, porque la creó el atleta desde la web: cada cambio lo pega él en la tarea «Informe Garmin Recovery» (<https://claude.ai/code/routines>). Este se pega al final de las instrucciones. «Tu margen» lo aprobó él el 23/12/2026; las dos últimas líneas recogen decisiones suyas anteriores (V9.59 y V9.68) que no habían llegado a la tarea:
+
+```
+CAMBIOS DEL 23/12/2026 (mandan sobre lo anterior):
+- El atleta no elige sus entrenamientos: los programa el box y los conoce ese mismo día. No propongas sesiones, no repartas la semana, no decidas si entrena y no recomiendes adelantar la descarga. Aconseja solo lo que controla: carga, escalado, ritmo, series, cuándo parar y sueño.
+- En app/analisis_ia.md, en lugar del plan de 7 días, escribe el apartado «Tu margen»: cuánto apretar cada uno de los próximos 7 días (app/panel_claude.json → mejora.margen), qué adaptar si algo sigue doliendo (app/panel_claude.json → dolor) y cuánto dormir.
+- El color del día lo deciden el modelo oficial y el experimental; el híbrido solo informa.
+- Las sensaciones están en sensaciones_registro.json, no en Intervals: no pidas que las rellene allí.
+```
+
+Para comprobarlo: el siguiente `app/analisis_ia.md` lleva «Tu margen» y no «Plan 7 días». Los informes programados siguen `INSTRUCCIONES_INFORME.md`, que ya lo dice.
 
 ## V7.5 — Bloque «En breve»
 
