@@ -1,27 +1,27 @@
 <!-- cycle_id: 2026-12-23-0830-post-sleep -->
-**En breve:** día en verde y ya has entrenado; el resto del día, suave.
+**En breve:** día en verde y ya has entrenado; si haces algo más, suave.
 🟢 Recuperación oficial: 85/100, confianza alta; 25 puntos más que ayer.
 🌙 Sueño: 8 h 06 min, puntuación 83.
 🏋️ Carga 7 días: 219 en 15 sesiones (+78 % vs. semana previa).
-❤️ Alerta: forma −65 % (riesgo alto); Garmin daba preparación baja (22/100) al despertar.
-Orientación: día libre; movilidad o nada más, y anota el RPE de hoy.
+❤️ Alerta: dolor moderado en el antebrazo izquierdo (2.ª vez en 28 días).
+Orientación: día libre; no añadas intensidad y cuida el agarre.
 
-**Qué explica el estado.** A favor: HRV de 56 ms (media de 7 días 54,4 ms, dentro de tu rango 48–58,5) y 8,1 h de sueño. En contra: la forma, FC en reposo 57 lpm (mediana 55) y deuda de sueño de 3,8 h en 3 noches. El modelo experimental da 70 (verde). El híbrido marca 49 (rojo), solo informa.
+**Qué explica el estado.** A favor: HRV de 56 ms (media de 7 días 54,4 ms, dentro de tu rango 48–58,5), 8,1 h de sueño y estrés 32 ayer (mediana 33). En contra: forma −65 % (riesgo alto), FC en reposo 57 lpm (mediana 55) y deuda de 3,8 h en 3 noches. El modelo experimental da 70 (verde). El híbrido marca 49 (rojo) y solo informa; Garmin daba 22/100 al despertar.
 
-**Carga reciente.** sRPE 1.572, monotonía 1,33. Hoy: 3 sesiones HIIT (96 min, carga 43) sin RPE, así que el sRPE no las incluye.
+**Carga reciente.** sRPE 2.005, monotonía 1,89. Hoy: halterofilia (RPE 6,5) y WOD (RPE 8). Los WOD de 21, 22 y 23 fueron de RPE 8 o más.
 
 **Prioridades**
-1. **Sueño:** esta noche necesitas unas 8,7 h; deuda de 7 noches 8,9 h. Suma 30–45 min cada noche.
-2. **Intensidad:** 32 % de sesiones con RPE ≥ 8 y 4 veces dos días duros seguidos; intercala RPE 5–6 y deja ≥ 48 h entre máximos.
-3. **Registro:** completa el RPE de las 3 sesiones de hoy.
+1. **Sueño:** esta noche, unas 8,7 h estimadas; deuda de 7 noches 8,9 h. Suma 30–45 min cada noche.
+2. **Antebrazo:** menos agarre y carga; para si el dolor aparece al aproximar o sube. Si vuelve o no mejora en una semana, fisio.
+3. **Intensidad:** 32 % de sesiones con RPE ≥ 8; tras un día duro, RPE 7 como mucho.
 
 **Plan 7 días** (manda la decisión de cada mañana)
-- Mié 23 (libre): suave o movilidad.
-- Jue 24 (libre): exigente solo si la mañana acompaña.
+- Mié 23 (libre): suave.
+- Jue 24 (libre): con control, RPE ≤ 7.
 - Vie 25 (M): moderada por la tarde.
 - Sáb 26 (MT): descanso.
 - Dom 27 (TN): moderada por la mañana; siesta corta antes del turno.
-- Lun 28 (tras TN): descanso y sueño.
-- Mar 29 (libre): exigente si la decisión lo permite.
+- Lun 28 (tras TN): dormir; como mucho, suave.
+- Mar 29 (libre): aprieta solo donde no moleste el antebrazo.
 
 No es un diagnóstico médico.
