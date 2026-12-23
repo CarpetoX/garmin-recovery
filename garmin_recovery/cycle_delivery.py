@@ -5,6 +5,9 @@ después: si la web se desplegó y si ntfy aceptó el aviso. Escribe ``delivery_
 
 Alcance honesto: «notificación enviada» significa que el servidor ntfy aceptó el mensaje (HTTP 2xx); no hay acuse de
 lectura en el móvil. Las funciones de decisión son puras; la red solo se usa en ``main`` y se inyecta en las pruebas.
+
+V9.71: si nadie ha publicado la web tras el ciclo (lo normal es que lo haga el análisis de Claude al subirse, unos 30 s
+después), la publica el monitor. La publicación final, ya con este estado guardado, la lanza ``monitor-monthly.yml``.
 """
 from __future__ import annotations
 
@@ -21,6 +24,7 @@ from zoneinfo import ZoneInfo
 TZ = ZoneInfo("Europe/Madrid")
 CHAIN = ("sync", "heart", "advanced", "crossfit")
 CHAIN_OK = {"success", "publishing_in_same_job"}
+GRACE_S = 90   # V9.71: cuánto se espera al análisis de Claude antes de publicar la web desde aquí
 NOTIFY_LINE = re.compile(r'\{"notify":\s*"([a-z_]+)"(?:,\s*"http":\s*(\d+))?')
 LABELS = {"sync": "Sync", "heart": "Frecuencia cardíaca", "advanced": "Analítica", "crossfit": "CrossFit",
           "web": "Web publicada", "notification": "Notificación"}
@@ -35,9 +39,11 @@ def chain_stages(ready: dict) -> dict:
     return out
 
 
-def web_stage(pages_run: dict | None) -> dict:
+def web_stage(pages_run: dict | None, launched: bool | None = None) -> dict:
+    """``launched``: None, no hizo falta publicarla desde el monitor; True, la publicó él; False, GitHub no lo aceptó."""
     if not pages_run:
-        return {"state": "unknown", "note": "no se encontró un despliegue posterior al ciclo"}
+        return {"state": "unknown", "note": "no se encontró un despliegue posterior al ciclo"
+                + ("" if launched is None else "; el monitor lo pidió y aún no aparece" if launched else "; GitHub no aceptó la petición del monitor")}
     st, concl = pages_run.get("status"), pages_run.get("conclusion")
     if st != "completed":
         return {"state": "pending", "note": "despliegue en curso", "run_id": pages_run.get("id")}
@@ -45,6 +51,8 @@ def web_stage(pages_run: dict | None) -> dict:
            "at": pages_run.get("updated_at")}
     if pages_run.get("superseded_runs"):
         out["note"] = "un despliegue anterior se canceló porque llegó este más nuevo: no es un fallo"
+    elif launched:
+        out["note"] = f"la publicó el monitor: en {GRACE_S} s no la había publicado nadie (sin análisis nuevo de Claude)"
     return out
 
 
@@ -120,9 +128,9 @@ def unified(ready: dict, status: dict, health: dict) -> dict:
             "nota": "Estado único del ciclo (V9.47): es el que deben leer el panel y el informe de Claude."}
 
 
-def assess(ready: dict, pages_run: dict | None, notify_log: str | None, now: datetime) -> dict:
+def assess(ready: dict, pages_run: dict | None, notify_log: str | None, now: datetime, launched: bool | None = None) -> dict:
     stages = chain_stages(ready)
-    stages["web"] = web_stage(pages_run)
+    stages["web"] = web_stage(pages_run, launched)
     stages["notification"] = notify_from_log(notify_log)
     return {"schema_version": 1, "cycle_id": ready.get("cycle_id"), "evaluated_at": now.isoformat(),
             "state": overall(stages), "stages": stages,
@@ -154,6 +162,17 @@ def api_text(url: str, token: str) -> str:
         return r.read().decode("utf-8", "replace")
 
 
+def launch_pages(url: str, token: str) -> bool:
+    """V9.71: pide la publicación de la web (``workflow_dispatch``). False si GitHub no la acepta; nunca interrumpe."""
+    req = urllib.request.Request(url, data=json.dumps({"ref": "main"}).encode("utf-8"), method="POST",
+                                 headers=_headers(token) | {"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=25) as r:
+            return 200 <= r.status < 300
+    except OSError:
+        return False
+
+
 def find_pages_run(runs: list, after: datetime) -> dict | None:
     """Primer despliegue de Pages creado desde el cierre de CrossFit (el más antiguo posterior).
 
@@ -175,7 +194,7 @@ def find_pages_run(runs: list, after: datetime) -> dict | None:
     return cands[-1][1] if cands else None
 
 
-def main(root: str = ".", fetch_json=api_json, fetch_text=api_text, sleep=time.sleep, wait_s: int = 300) -> int:
+def main(root: str = ".", fetch_json=api_json, fetch_text=api_text, sleep=time.sleep, wait_s: int = 300, launch=launch_pages) -> int:
     root_p = Path(root)
     repo, token = os.environ.get("GITHUB_REPOSITORY", ""), os.environ.get("GH_TOKEN", "")
     try:
@@ -200,8 +219,8 @@ def main(root: str = ".", fetch_json=api_json, fetch_text=api_text, sleep=time.s
                 notify_log = fetch_text(f"{base}/actions/jobs/{job['id']}/logs", token)
         except (OSError, ValueError, KeyError):
             notify_log = None
-        pages = None
-        for _ in range(max(1, wait_s // 15)):
+        pages, launched = None, None
+        for i in range(max(1, wait_s // 15)):
             try:
                 pages = find_pages_run(fetch_json(f"{base}/actions/workflows/pages.yml/runs?per_page=20", token)
                                        .get("workflow_runs") or [], after)
@@ -209,8 +228,10 @@ def main(root: str = ".", fetch_json=api_json, fetch_text=api_text, sleep=time.s
                 pages = None
             if pages and pages.get("status") == "completed":
                 break
+            if not pages and launched is None and i * 15 >= GRACE_S:
+                launched = launch(f"{base}/actions/workflows/pages.yml/dispatches", token)
             sleep(15)
-        status = assess(ready, pages, notify_log, datetime.now(TZ))
+        status = assess(ready, pages, notify_log, datetime.now(TZ), launched)
         try:  # V9.47: estado único
             health = json.loads((root_p / "workflow_health.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
