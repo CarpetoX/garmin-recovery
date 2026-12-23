@@ -6,9 +6,9 @@
 ❤️ Alerta: dolor moderado en el antebrazo izquierdo (2.ª vez en 28 días).
 Orientación: día libre; no añadas intensidad y prioriza el sueño de esta noche.
 
-**Qué explica el estado.** A favor: HRV de 56 ms (media de 7 días 54,4 ms, dentro de tu rango 48–58,5), 8,1 h de sueño y estrés 32 ayer (mediana 33). En contra: forma −65 % (riesgo alto), FC en reposo 57 lpm (mediana 55) y deuda de 3,8 h en 3 noches. El modelo experimental da 70 (verde). El híbrido marca 49 (rojo) y solo informa; Garmin da 22/100.
+**Qué explica el estado.** A favor: HRV de 56 ms (media de 7 días 54,4 ms, dentro de tu rango 48–58,5), 8,1 h de sueño y estrés 32 ayer (mediana 33). En contra: forma −65 % (riesgo alto), FC en reposo 57 lpm (mediana 55) y deuda de 3,8 h en 3 noches. Experimental 70; híbrido 49 (solo informa); Garmin 22.
 
-**Carga reciente.** sRPE 2.005, monotonía 1,89. Hoy: halterofilia (RPE 6,5) y WOD (RPE 8), dentro del máximo de 9. El 21 y el 22 también hubo un WOD de RPE 8 o más.
+**Carga.** sRPE 2.005, monotonía 1,89. Hoy: halterofilia (RPE 6,5) y WOD (RPE 8), dentro del máximo de 9. El 21 y el 22 también hubo un WOD de RPE 8 o más.
 
 **Prioridades**
 1. **Sueño:** esta noche, unas 8,7 h estimadas; deuda de 7 noches 8,9 h. Suma 30–45 min cada noche.
@@ -16,7 +16,7 @@ Orientación: día libre; no añadas intensidad y prioriza el sueño de esta noc
 3. **Intensidad:** 32 % de sesiones con RPE ≥ 8; tras un día duro, RPE 7 como mucho.
 
 **Tu margen** (manda la decisión de cada mañana)
-- Mié 23 (libre): ya está hecho; si haces algo más, suave.
+- Mié 23: hecho; si añades algo, suave.
 - Jue 24 (libre): con control, RPE ≤ 7.
 - Vie 25 (M): con control, por la tarde.
 - Sáb 26 (MT): la app lo marca como descanso.
