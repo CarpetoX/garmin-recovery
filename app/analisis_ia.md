@@ -1,22 +1,22 @@
 <!-- cycle_id: 2026-12-23-0830-post-sleep -->
-**En breve:** buena noche y día en verde; puedes entrenar, mejor sin máximos.
+**En breve:** día en verde y ya has entrenado; el resto del día, suave.
 🟢 Recuperación oficial: 85/100, confianza alta; 25 puntos más que ayer.
 🌙 Sueño: 8 h 06 min, puntuación 83.
-🏋️ Carga 7 días: 176 en 12 sesiones (+43 % vs. semana previa).
-❤️ Alerta: Garmin indica preparación baja (22/100) y 54,1 h de recuperación.
-Orientación: día libre; sesión moderada. El tope de hoy es RPE 9 si el calentamiento responde.
+🏋️ Carga 7 días: 219 en 15 sesiones (+78 % vs. semana previa).
+❤️ Alerta: forma −65 % (riesgo alto); Garmin daba preparación baja (22/100) al despertar.
+Orientación: día libre; movilidad o nada más, y anota el RPE de hoy.
 
-**Qué explica el estado.** A favor: HRV de 56 ms (media de 7 días 54,4 ms, dentro de tu rango 48–58,5) y 8,1 h de sueño. En contra: forma (−42 %, riesgo alto), FC en reposo 57 lpm (mediana 55) y deuda de sueño de 3,8 h en 3 noches. El modelo experimental da 71 (verde). El híbrido marca 49 (rojo), solo informa.
+**Qué explica el estado.** A favor: HRV de 56 ms (media de 7 días 54,4 ms, dentro de tu rango 48–58,5) y 8,1 h de sueño. En contra: la forma, FC en reposo 57 lpm (mediana 55) y deuda de sueño de 3,8 h en 3 noches. El modelo experimental da 70 (verde). El híbrido marca 49 (rojo), solo informa.
 
-**Carga reciente.** sRPE 1.572, monotonía 1,33. Ayer: fuerza RPE 6 (36 min, carga 17) y WOD RPE 8 (13 min, carga 14).
+**Carga reciente.** sRPE 1.572, monotonía 1,33. Hoy: 3 sesiones HIIT (96 min, carga 43) sin RPE, así que el sRPE no las incluye.
 
 **Prioridades**
 1. **Sueño:** esta noche necesitas unas 8,7 h; deuda de 7 noches 8,9 h. Suma 30–45 min cada noche.
 2. **Intensidad:** 32 % de sesiones con RPE ≥ 8 y 4 veces dos días duros seguidos; intercala RPE 5–6 y deja ≥ 48 h entre máximos.
-3. **Seguimiento:** mantén la encuesta y el RPE; en Intervals no constan sensaciones.
+3. **Registro:** completa el RPE de las 3 sesiones de hoy.
 
 **Plan 7 días** (manda la decisión de cada mañana)
-- Mié 23 (libre): moderada, RPE 5–6.
+- Mié 23 (libre): suave o movilidad.
 - Jue 24 (libre): exigente solo si la mañana acompaña.
 - Vie 25 (M): moderada por la tarde.
 - Sáb 26 (MT): descanso.
