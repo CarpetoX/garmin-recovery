@@ -7,10 +7,12 @@ Reúne en un solo archivo lo que muestra la web, ya calculado por la cadena, par
 * ``tendencia``: 28 días de HRV (con rango normal), FC en reposo, sueño, sRPE y zona.
 * ``carga``: forma, ACWR, monotonía y sRPE de las últimas semanas completas.
 * ``progreso``: evolución de los ejercicios con más sesiones y tus récords por repeticiones.
-* ``mejora``: prioridades y plan de 7 días del análisis por reglas (sección 8), adherencia y validación de modelos.
+* ``mejora``: prioridades y margen de 7 días del análisis por reglas (sección 8), adherencia y validación de modelos. V9.69:
+  ``margen`` dice cuánto apretar cada día, no qué sesión hacer (la programa el box).
+* ``dolor`` (V9.69): zonas que siguen doloridas al entrenar y qué adaptar de la pizarra (``discomfort.open_pain``).
 * ``analisis_ia``: el texto del análisis de Claude publicado en la app.
 * ``sensaciones`` y ``peso``: encuesta de 14 días y peso de 90 días.
-* ``semana`` (V9.29): equilibrio de patrones, criterios de descarga y carga de agarre (``weekly_checks``).
+* ``semana`` (V9.29): equilibrio de patrones, señales de fatiga acumulada y carga de agarre (``weekly_checks``).
 * ``estimacion_wod`` (V9.66): cuánto acierta la estimación de WOD y los tres últimos (``wod_estimate``).
 
 Solo copia o resume cifras que ya existen; nunca falla la cadena (si algo falta, esa parte queda vacía).
@@ -23,7 +25,7 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-from . import coaching, improvement, pr_records, progression, sensations, weekly_checks
+from . import coaching, improvement, pr_records, progression, sensations, week_plan, weekly_checks
 
 OUT = Path("app") / "panel_claude.json"
 MAX_EXERCISES, MAX_POINTS, WEEKS = 16, 20, 10
@@ -155,8 +157,9 @@ def _mejora(root: Path, result: dict, crossfit: dict) -> dict:
     adh = mv.get("adherence") or {}
     return {"prioridades": [f(x) for x in a.get("priorities") or []],
             "bien": [f(x) for x in a.get("good") or []],
-            "plan": [{"fecha": p.get("date"), "dia": p.get("dow"), "turno": p.get("shift"), "tipo": p.get("kind"),
-                      "motivo": p.get("why")} | _prevision(p.get("forecast")) for p in a.get("plan") or []],
+            "margen": [{"fecha": p.get("date"), "dia": p.get("dow"), "turno": p.get("shift"),
+                        "margen": week_plan.KIND_ES.get(p.get("kind"), p.get("kind")).lower(), "motivo": p.get("why")}
+                       | _prevision(p.get("forecast")) for p in a.get("plan") or []],
             "prevision": a.get("forecast_text"),
             "adherencia": {k: adh.get(k) for k in ("window_days", "trained_days", "over", "over_pct", "over_red",
                                                     "next_v2_after_over", "next_v2_after_within",
@@ -165,6 +168,13 @@ def _mejora(root: Path, result: dict, crossfit: dict) -> dict:
             "validacion_manana": mv.get("morning_verdict"),
             "validacion_fisiologica": (mv.get("physiology") or {}).get("verdict"),
             "validacion_garmin": (mv.get("rival") or {}).get("verdict")}
+
+
+def _dolor(result: dict) -> list[dict]:
+    """V9.69: lo que sigue doliendo al entrenar y qué adaptar (lo mismo que enseña la web)."""
+    return [{"zona": p["zone"], "nivel": p["label"], "fecha": p["date"], "movimiento": p.get("move"), "hasta": p["until"],
+             "veces_28d": p["episodes_28d"], "adaptar": {a: b for a, b in p["adapt"]}, "parar": p["stop"], "consulta": p.get("ask")}
+            for p in result.get("pain") or []]
 
 
 def _estimacion_wod(root: Path) -> dict:
@@ -214,7 +224,8 @@ def build(root: str | Path = ".", result: dict | None = None) -> dict:
     out = {"version": 1, "fecha": today, "generado": result.get("generated_at"), "errores": []}
     parts = (("hoy", lambda: _hoy(result)), ("tendencia", lambda: _tendencia(result)),
              ("carga", lambda: _carga(result, root, today)), ("progreso", lambda: _progreso(root)),
-             ("mejora", lambda: _mejora(root, result, crossfit)), ("analisis_ia", lambda: _analisis(root)),
+             ("mejora", lambda: _mejora(root, result, crossfit)), ("dolor", lambda: _dolor(result)),
+             ("analisis_ia", lambda: _analisis(root)),
              ("sensaciones", lambda: _sensaciones(root, today)), ("peso", lambda: _peso(root, today)),
              ("semana", lambda: weekly_checks.analyze(root, result, crossfit)),
              ("tests", lambda: coaching.tests_summary(coaching.load_tests(root), today)),

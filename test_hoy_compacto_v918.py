@@ -44,7 +44,7 @@ class Page(unittest.TestCase):
         for gone in ('class="glance"', "¿Cuánto estás entrenando?", "Hoy y mañana", "Cambios recientes", "Señales a favor y en contra", "Esta noche</h2>"):
             self.assertNotIn(gone, h, gone)
         self.assertIn('class="rr"', h)
-        self.assertLess(h.index("Tu semana"), h.index("Tu plan"))
+        self.assertLess(h.index("Tu semana"), h.index("Tu margen"))
         self.assertGreater(h.index("de tu semana media") if "de tu semana media" in h else h.index("Tu semana") + 1, h.index("Tu semana"))
 
     def test_no_class_clash_with_weekly_bars(self):

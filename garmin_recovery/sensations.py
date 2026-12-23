@@ -1,4 +1,4 @@
-"""Encuesta diaria de sensaciones (V8.18). Puro, sin red.
+"""Encuesta diaria de sensaciones (V8.18) y dolor durante el entreno (V9.69). Puro, sin red.
 
 El atleta responde en el chat cuatro preguntas (cansancio, agujetas, estrés, ánimo) y se guardan en
 `sensaciones_registro.json`. Cada respuesta es un nivel 0–3 donde 0 es lo mejor (fresco, sin agujetas, estrés bajo,
@@ -44,6 +44,15 @@ MORNING_ITEMS = ("sueno", "cansancio", "agujetas", "molestias")  # V9.62: tambi�
 RECOVERY = "recuperacion"
 RECOVERY_Q = ("¿Cómo de recuperado te sientes ahora, de 0 a 10?", "agotado, sin recuperar", "recuperado del todo, con energía")
 
+# V9.69: dolor durante el entreno. Se pregunta solo al registrar un entreno: la encuesta pregunta por las molestias de
+# antes de entrenar y el 23/12/2026 un antebrazo «sin molestias» dolió a mitad de la sesión. Se guarda como lista en la
+# misma entrada (vacía = preguntado y sin dolor); si falta la clave, no se preguntó. No entra en el índice ni en los modelos.
+PAIN = "dolor_entreno"
+PAIN_LEVELS = ["Ninguno", "Leve", "Moderado", "Fuerte"]
+PAIN_Q = ("¿Te ha dolido algo durante el entreno?",
+          ["Nada", "Se nota, pero no cambio nada", "Bajo la carga, el ritmo o las repeticiones", "Paro o dejo el movimiento"])
+PAIN_WHERE, PAIN_MOVE = "¿Dónde?", "¿Con qué movimiento empezó?"
+
 # V9: preguntas de contexto. Ayudan a explicar el día, pero NO entran en el índice de bienestar (no son estado físico).
 # Nivel 0 = lo mejor. «rendimiento» solo se pregunta si ya entrenó.
 CONTEXT = [
@@ -78,12 +87,13 @@ def _migrate(e: dict) -> dict:
 
 
 # V9.8: zonas cerradas con lado. En la encuesta se ofrecen estas (las de lado, siempre con lado).
-JOINTS = ["Rodilla", "Hombro", "Codo", "Muñeca", "Tobillo", "Cadera"]  # tienen lado
+JOINTS = ["Rodilla", "Hombro", "Codo", "Antebrazo", "Muñeca", "Tobillo", "Cadera"]  # tienen lado (antebrazo, V9.69)
+MASCULINE = ("Hombro", "Codo", "Antebrazo", "Tobillo")
 MIDLINE = ["Espalda baja", "Espalda alta", "Cuello"]  # sin lado
 SIDES = {"derecha": "derecha", "derecho": "derecha", "dcha": "derecha", "der": "derecha", "d": "derecha",
          "izquierda": "izquierda", "izquierdo": "izquierda", "izda": "izquierda", "izq": "izquierda", "i": "izquierda",
          "ambas": "ambos lados", "ambos": "ambos lados", "las dos": "ambos lados", "los dos": "ambos lados"}
-ZONE_OPTIONS = [f"{j} {s}" for j in JOINTS for s in (("derecho", "izquierdo") if j in ("Hombro", "Codo", "Tobillo") else ("derecha", "izquierda"))] + MIDLINE
+ZONE_OPTIONS = [f"{j} {s}" for j in JOINTS for s in (("derecho", "izquierdo") if j in MASCULINE else ("derecha", "izquierda"))] + MIDLINE
 
 
 def _plain(text: str) -> str:
@@ -103,7 +113,7 @@ def normalize_zone(z) -> str:
             if not rest:
                 return j
             if side:
-                masc = j in ("Hombro", "Codo", "Tobillo")
+                masc = j in MASCULINE
                 word = {"derecha": "derecho" if masc else "derecha", "izquierda": "izquierdo" if masc else "izquierda"}.get(side, side)
                 return f"{j} {word}"
             return raw
@@ -140,9 +150,50 @@ def complete(entry: dict | None) -> bool:
     return bool(entry) and sum(level(entry, k) is not None for k, _, _ in ITEMS) >= MIN_ITEMS_FOR_INDEX
 
 
+def only_pain(entry: dict | None) -> bool:
+    """V9.69: ¿la entrada solo dice si dolió entrenando? No es una encuesta: no cuenta como tal ni tapa la del día."""
+    e = entry or {}
+    return PAIN in e and recovery(e) is None and all(level(e, k) is None for k, _, _ in ITEMS)
+
+
 def answered(root: str | Path, day: str) -> bool:
     """V9.68: ¿hay alguna encuesta de ese día (completa o al despertar)? Solo para los avisos: no toca ningún modelo."""
-    return any(str(e.get("date") or "")[:10] == day for e in load(root))
+    return any(str(e.get("date") or "")[:10] == day and not only_pain(e) for e in load(root))
+
+
+def pain_items(value) -> list[dict]:
+    """V9.69: valida el dolor durante el entreno. ``[]`` = sin dolor. Cada elemento: zona, nivel y, si se sabe, movimiento.
+
+    El nivel se da con su etiqueta («Moderado») o con 1–3; «Ninguno» no puede ir con una zona."""
+    if not isinstance(value, list):
+        raise ValueError("el dolor durante el entreno va como lista")
+    out: list[dict] = []
+    for x in value:
+        if not isinstance(x, dict):
+            raise ValueError("cada dolor lleva zona y nivel")
+        zone, lv = normalize_zone(x.get("zona")), x.get("nivel", x.get("level"))
+        if isinstance(lv, str) and lv.strip().capitalize() in PAIN_LEVELS:
+            lv = PAIN_LEVELS.index(lv.strip().capitalize())
+        if not zone or isinstance(lv, bool) or lv not in (1, 2, 3):
+            raise ValueError(f"dolor sin zona o con nivel desconocido: {x}")
+        item = {"zona": zone, "level": int(lv), "label": PAIN_LEVELS[int(lv)]}
+        move = str(x.get("movimiento") or "").strip()[:80]
+        out.append(item | ({"movimiento": move} if move else {}))
+    return out
+
+
+def pain_of(entry: dict | None) -> list[dict] | None:
+    """Dolor durante el entreno de una entrada: lista (vacía si no hubo) o None si no se preguntó."""
+    v = (entry or {}).get(PAIN)
+    if not isinstance(v, list):
+        return None
+    out = []
+    for x in v:
+        try:
+            out += pain_items([x])
+        except ValueError:
+            continue  # un registro mal formado no rompe la web
+    return out
 
 
 def by_date(entries: list[dict], today: str) -> dict[str, dict]:
@@ -156,6 +207,8 @@ def by_date(entries: list[dict], today: str) -> dict[str, dict]:
             _date.fromisoformat(d)
         except ValueError:
             continue
+        if only_pain(e):
+            continue  # V9.69
         if d <= today and not (complete(out.get(d)) and not complete(e)):
             out[d] = e
     return out
@@ -175,10 +228,12 @@ def window(entries: list[dict], today: str, days: int = 14) -> list[dict]:
 
 def record(root: str | Path, day: str, answers: dict[str, str], time: str | None = None, note: str | None = None,
            zones: list[str] | None = None, moment: str | None = None, source: str = "encuesta en el chat",
-           extra: dict | None = None) -> dict:
+           extra: dict | None = None, pain: list[dict] | None = None) -> dict:
     """Guarda una encuesta a partir de las etiquetas elegidas; devuelve la entrada. Rechaza etiquetas desconocidas.
 
-    V9.24: ``source`` y ``extra`` (p. ej. ``registro_id``) para las encuestas que llegan de la pestaña Registros."""
+    V9.24: ``source`` y ``extra`` (p. ej. ``registro_id``) para las encuestas que llegan de la pestaña Registros.
+    V9.69: ``pain`` es el dolor durante el entreno (``[]`` = no dolió nada; None = no se preguntó). Si la encuesta del día
+    ya estaba hecha, se guarda con ``answers={}`` y su propia hora: no la sustituye."""
     entry: dict = {"date": day, "source": source, **(extra or {})}
     if time:
         entry["time"] = time
@@ -206,6 +261,8 @@ def record(root: str | Path, day: str, answers: dict[str, str], time: str | None
     zs = [normalize_zone(z) for z in zones or [] if str(z).strip()]  # V9.8: zonas con lado
     if zs:
         entry["zonas"] = zs
+    if pain is not None:
+        entry[PAIN] = pain_items(pain)
     if note:
         entry["note"] = note
     p = Path(root) / FILE

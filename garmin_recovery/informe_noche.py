@@ -364,6 +364,8 @@ def build(root: str | Path = ".", rv3: dict | None = None) -> str:
         from .optional_blocks import failed
         failed("web:informe_visual_partes", exc)
         vparts = {}
+    from .discomfort import pain_line
+    from .panel_v9 import board_html
     dec = rv3.get("decision") or {}
     zone = dec.get("zone") or ""
     gd = dec.get("guidance") or {}
@@ -383,8 +385,9 @@ def build(root: str | Path = ".", rv3: dict | None = None) -> str:
             f'<p class="kv"><span>{vr.zone_pill(zone)}</span><span>RPE máx. <b>{num(gd.get("rpe_max"))}</b></span>'
             f'<span>Volumen <b>{esc(gd.get("volume") or "—")}</b></span></p>'
             f'<p class="sub">{esc(gd.get("text") or "")}</p></div></div>'
-            + (('<details><summary>Pautas para el box</summary><ul>' + "".join(f"<li>{esc(x)}</li>" for x in dec.get("crossfit") or [])
-                + "</ul></details>") if dec.get("crossfit") else "")
+            + board_html(dec, gd)
+            + "".join(f'<p>📍 {esc(pain_line(p))}. {esc(p["intro"])}'
+                      + ("" if snapshot else ' Qué hacer con cada parte, en <a href="./">Hoy</a>.') + "</p>" for p in rv3.get("pain") or [])  # V9.69
             + "".join(f'<p class="muted">{esc(x)}</p>' for x in dec.get("divergence") or []) + "</section>")
     tiles = ('<div class="tiles">'
              + delta_tile("VFC", last.get("hrv_ms"), "ms", med("hrv_ms"), "mediana", "up")
@@ -456,6 +459,8 @@ PATTERNS_CSS = """.grid2{display:grid;grid-template-columns:repeat(auto-fit,minm
 """
 
 CSS = PATTERNS_CSS + """
+.card .adp{list-style:none;margin:4px 0 0;padding:0}.adp li{padding:7px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45}.adp li:first-child{border-top:0}
+.nh details summary{cursor:pointer;color:var(--s1);font-weight:600;font-size:13px;margin-top:8px}
 .nh-g{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}
 .ring{width:120px;height:120px}.rg-bg{fill:none;stroke:var(--surface-2);stroke-width:12}
 .rg{fill:none;stroke-width:12;stroke-linecap:round}.rg.ok{stroke:var(--ok)}.rg.warn{stroke:var(--warn)}.rg.bad{stroke:var(--bad)}.rg.na{stroke:var(--text-3)}

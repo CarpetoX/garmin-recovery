@@ -128,7 +128,7 @@ def build_message(root: Path, now: datetime | None = None, max_age_min: float = 
         pend = None
     if pend:
         body += "\n" + pend
-    try:  # V9.29: criterios del atleta para adelantar la descarga (sin cifras en el aviso)
+    try:  # V9.29: señales de fatiga acumulada, con los criterios del atleta (sin cifras en el aviso)
         dl = None if survey else deload_tip(root, result)  # habla de la HRV y de los días en rojo: después de contestar
     except Exception as exc:  # noqa: BLE001 — opcional
         from .optional_blocks import failed
@@ -175,18 +175,16 @@ def survey_state(root: Path, result: dict, now: datetime) -> str | None:
     awake = sleep.get("date") == today and sleep.get("wake_confirmed") is True
     return "preguntar" if awake or now.hour >= 14 else "dormir"
 
+
 def deload_tip(root: Path, result: dict) -> str | None:
-    """V9.29: aviso si se cumplen los criterios de descarga; solo el tipo de señal, nunca cifras fisiológicas."""
+    """V9.29: señales de fatiga acumulada; solo el tipo de señal, nunca cifras fisiológicas.
+
+    V9.69: es un dato, no un consejo. Las molestias no salen aquí: las dice él y se recuerdan en la web y en el chat."""
     from . import sensations, weekly_checks
     d = weekly_checks.deload(result.get("trend_28d") or [], sensations.load(root), result.get("date") or "")
-    if not d["adelantar"]:
-        return None
-    kinds = []
-    for m in d["motivos"]:
-        kinds.append("HRV baja varios días" if m.startswith("HRV") else "FC en reposo alta varios días" if m.startswith("FC")
-                     else "varios días en ámbar o rojo" if m.startswith("decisión") else
-                     "molestia nueva (" + ", ".join(n["zona"] for n in d["molestias_nuevas"]) + ")")
-    return "⚠️ Se cumplen tus criterios para valorar adelantar la descarga: " + "; ".join(kinds) + "."
+    names = (("HRV", "HRV baja varios días"), ("FC", "FC en reposo alta varios días"), ("decisión", "varios días en ámbar o rojo"))
+    kinds = [text for m in d["motivos"] for start, text in names if m.startswith(start)]
+    return "ℹ️ Señales de fatiga acumulada: " + "; ".join(kinds) + ". Es un dato: cuándo descargar lo decides tú." if kinds else None
 
 
 def actions(root: Path, now: datetime) -> list[dict]:
@@ -225,7 +223,6 @@ def watchdog_message(slot: str) -> dict:
 
 
 DOW = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
-KIND = {"light": "suave", "moderate": "moderada", "hard": "exigente", "rest": "descanso"}
 
 
 def is_weekly_slot(root: Path, now: datetime) -> bool:
@@ -235,7 +232,7 @@ def is_weekly_slot(root: Path, now: datetime) -> bool:
 
 
 def weekly_message(root: Path, now: datetime | None = None) -> dict | None:
-    """V9.29: resumen de la semana (lunes–domingo) y propuesta para la siguiente, sin datos fisiológicos."""
+    """V9.29: resumen de la semana (lunes–domingo) y tu margen de la siguiente (V9.69), sin datos fisiológicos."""
     root, now = Path(root), (now or datetime.now(TZ)).astimezone(TZ)
     result = _read(root / "app" / "readiness_v3.json")
     if not result:
@@ -268,16 +265,16 @@ def weekly_message(root: Path, now: datetime | None = None) -> dict | None:
         prs = []
     if prs:
         lines.append("🏆 " + "; ".join(prs[:4]) + ".")
-    if w["descarga"]["adelantar"]:
-        lines.append("⚠️ Se cumplen tus criterios para valorar adelantar la descarga.")
+    if w["descarga"]["cumple"]:
+        lines.append("ℹ️ Hay señales de fatiga acumulada: un dato para cuando decidas tu descarga.")
     for a in w["equilibrio"]["avisos"][:2]:
         lines.append("• " + a.split(". ")[0].rstrip(".") + ".")
     plan = [d for d in improvement.analyze(root, result, crossfit).get("plan") or [] if str(d.get("date")) > today][:7]
     if plan:
-        sh = {"free": "libre"}
-        lines.append("Próxima semana: " + "; ".join(
-            f"{d.get('dow') or DOW[datetime.fromisoformat(d['date']).weekday()]} {sh.get(d.get('shift'), d.get('shift'))} → "
-            f"{KIND.get(d.get('kind'), d.get('kind'))}" for d in plan) + ".")
+        from .week_plan import KIND_ES, SHIFT_ES
+        lines.append("Tu margen la próxima semana, venga lo que venga en la pizarra: " + "; ".join(
+            f"{d.get('dow') or DOW[datetime.fromisoformat(d['date']).weekday()]} {SHIFT_ES.get(d.get('shift'), d.get('shift'))} → "
+            f"{KIND_ES[d['kind']].lower() if d.get('kind') in KIND_ES else d.get('kind')}" for d in plan) + ".")
     return {"title": "Resumen de la semana", "message": "\n".join(lines)[:1500], "priority": 3, "tags": ["calendar"],
             "click": SITE_URL + "#entrenos",
             "actions": [{"action": "view", "label": "Entrenos", "url": SITE_URL + "#entrenos", "clear": True},

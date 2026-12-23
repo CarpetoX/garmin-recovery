@@ -76,7 +76,7 @@ def compute(result: dict, garmin_day: dict | None) -> dict:
         why = (f"La recuperación oficial ({_n(official)}) mira sobre todo cómo has dormido y tu HRV y FC de anoche frente a tu "
                f"normalidad; el Training Readiness de Garmin ({_n(tr_score)}, {TR_LEVEL_ES.get(tr.get('level'), 'sin nivel')}) "
                "pesa además el tiempo de recuperación pendiente y la HRV de la semana. Garmin solo es contexto: no entra en la "
-               "decisión, que sale del más prudente de los modelos oficial, híbrido y experimental.")
+               "decisión, que sale del más prudente de los modelos oficial y experimental.")
     return {"show": show, "official": official, "hybrid": hybrid, "garmin": tr_score,
             "garmin_level": TR_LEVEL_ES.get(tr.get("level")), "zone": dec.get("zone"),
             "favorable": fav, "restrictive": res, "why": why,

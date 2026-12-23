@@ -6,7 +6,8 @@ es un registro: ``ID registro | Fecha | Hora | Tipo | Datos JSON | Registrado``.
 lee esa pestaña publicada como CSV (secreto ``REGISTROS_CSV_URL``) y añade a los JSON del repositorio lo que aún no
 esté, con el mismo formato que usa el chat:
 
-* ``sensaciones`` → ``sensaciones_registro.json`` (vía ``sensations.record``; etiquetas validadas).
+* ``sensaciones`` → ``sensaciones_registro.json`` (vía ``sensations.record``; etiquetas validadas). V9.69: también el dolor
+  durante el entreno (``dolor_entreno``).
 * ``peso`` → ``peso_registro.json``.
 * ``descanso`` → ``descansos_registro.json`` (un descanso por día; si el día ya está, no se duplica).
 * ``sueno`` (V9.30) → ``manual_sleep_overrides.json``: sueño que Garmin Connect no detecta y el reloj sí (foto del reloj
@@ -231,7 +232,7 @@ def importar(root: str | Path, rows: list[dict], today: str | None = None) -> di
             try:
                 sensations.record(root, day, answers, time=hora or None, note=note,
                                   zones=[z for z in datos.get("zones") or [] if isinstance(z, str)],
-                                  moment=moment, source=SOURCE, extra=extra)
+                                  moment=moment, source=SOURCE, extra=extra, pain=datos.get(sensations.PAIN))
             except ValueError as exc:
                 out["ignorados"].append({"id": rid[:40], "motivo": str(exc)[:120]})
                 continue

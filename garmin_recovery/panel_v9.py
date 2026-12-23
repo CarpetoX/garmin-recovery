@@ -495,10 +495,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
         alerts += ('<div class="alert warn"><b>Hoy es día post-TN.</b> '
                    + (f'En tus días post-TN la recuperación media es {num(ptn["score"])} ({ptn["days"]} días; el resto, {num(ptn["rest_score"])}) '
                       f'y entrenas a RPE {num(ptn["rpe"], 1)} ({ptn["rpe_sessions"]} sesiones). ' if ptn else "")
-                   + 'Mejor técnica, aeróbico suave o siesta antes de entrenar; deja lo intenso para mañana.</div>')
-    if dl.get("status") == "due":
-        alerts += (f'<div class="alert info"><b>Considera una semana de descarga.</b> Llevas {dl["run"]} semanas completas seguidas sin una '
-                   f'semana ligera (≤ {num(dl["threshold"])} de carga, el 70 % de tu media). Orientativo, no un límite.</div>')
+                   + 'Primero duerme. Si entrenas, manda el color de hoy: adapta la carga y el ritmo.</div>')
 
     # =================== HOY
     agree = {"total": "modelos de acuerdo", "partial": "modelos en parte de acuerdo"}.get(dec.get("agreement"), "")
@@ -508,8 +505,11 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
             + (f' · {esc(agree)}' if agree else "") + '</p></div></div>'
             f'<p>{esc(gd.get("text") or "")}</p>'
             + "".join(f'<p class="muted">{esc(x)}</p>' for x in dec.get("divergence") or [] if "híbrido" in str(x) or str(x).startswith("Aviso"))
-            + (('<details><summary>Pautas para el box</summary><ul>' + "".join(f"<li>{esc(x)}</li>" for x in dec.get("crossfit") or []) + "</ul></details>")
-               if dec.get("crossfit") else "") + "</section>")
+            + board_html(dec, gd) + "</section>")
+    # V9.69: lo que siga doliendo al entrenar, con lo que hay que adaptar de la pizarra
+    zsess = dsc.sessions_from(cf, result.get("sessions_28d") or [])
+    pains = dsc.open_pain(survey, today, zsess)
+    hero += pain_html(pains)
 
     # récords (los usa «Mis récords» en Progreso)
     try:
@@ -580,6 +580,8 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
 
     # sensaciones
     e_today = s_by.get(today)
+    hurt = dsc.pain_by_day(survey, today).get(today) or []  # V9.69
+    hurt_chips = "".join(f'<span class="chip-l l{x["level"]}">Dolor al entrenar: {esc(x["label"])} · {esc(x["zona"])}</span>' for x in hurt)
     if e_today:
         chips = "".join(
             f'<span class="chip-l l{sn.level(e_today, k)}">{esc(n)}: {esc(labels[sn.level(e_today, k)])}</span>'
@@ -589,7 +591,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
         cal_txt = an.get("calibration") or {}
         sens_body = (f'<div class="wb"><span class="wb-v {"ok" if (an.get("today") or 0) >= 70 else "warn" if (an.get("today") or 0) >= 50 else "bad"}">'
                      f'{num(an.get("today"))}</span><span class="wb-l">índice de bienestar<small>0–100 · solo con la encuesta completa</small></span></div>'
-                     f'<div class="chips">{chips}</div>' + (f'<p class="zones">📍 {zones}</p>' if zones else "")
+                     f'<div class="chips">{chips}{hurt_chips}</div>' + (f'<p class="zones">📍 {zones}</p>' if zones else "")
                      + (f'<ul class="obs">{obs}</ul>' if obs else "")
                      + (f'<p class="muted">Calibrando tu normalidad: {cal_txt.get("surveys", 0)} de {cal_txt.get("needed", 10)} encuestas previas.</p>'
                         if not cal_txt.get("personal") else ""))
@@ -598,7 +600,8 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
     if e_today:
         worst = sorted(((sn.level(e_today, k), n, labels) for k, n, labels in sn.ITEMS if (sn.level(e_today, k) or 0) >= 2),
                        key=lambda x: -x[0])[:3]
-        summary = " · ".join(f"{n.lower()}: {lab[lv].lower()}" for lv, n, lab in worst) or "sin nada destacable"
+        summary = " · ".join([f'dolor {x["label"].lower()} al entrenar: {x["zona"].lower()}' for x in hurt]
+                             + [f"{n.lower()}: {lab[lv].lower()}" for lv, n, lab in worst]) or "sin nada destacable"
         wbv = an.get("today") or 0
         feel_head = (f'<div><h2>¿Cómo te sientes?</h2><p class="muted">{esc(summary)} · toca para ver la encuesta</p></div>'
                      f'<span class="wb-v {"ok" if wbv >= 70 else "warn" if wbv >= 50 else "bad"}">{num(an.get("today"))}</span>')
@@ -628,14 +631,14 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
         return f'<span class="chip">{"libre tras TN" if ctx == "post-TN" else "libre"}</span>'
     lead = ex.get("ai_lead") or []
     lead_html = f'<p class="lead">{esc(lead[0])}</p>' if lead and isinstance(lead[0], str) else ""
-    plan_card = card("Tu plan", lead_html
+    plan_card = card("Tu margen", lead_html
                      + (f'<ul class="sess-l">{lines}</ul>' if lines else "")
                      + week_plan_html(ex.get("plan")) + forecast_details(ex.get("forecast")) if ex.get("plan") else
                      lead_html + f'<div class="shifts"><div><span class="s-d">Hoy</span>{shift(t)}</div>'
                      f'<div><span class="s-d">Mañana</span>{shift(t + timedelta(days=1))}</div><div><span class="s-d">Pasado</span>{shift(t + timedelta(days=2))}</div></div>',
-                     "hoy y los próximos días según tus turnos · orientativo, por reglas")
+                     "cuánto apretar en lo que ponga la pizarra · orientativo, por reglas")
     # V9.40: Hoy corto. Lo que antes iba en «Ver todo el detalle» está en su sitio: carga en «Tu semana», molestias en
-    # Recuperación, récords en Progreso, próxima sesión exigente en «Tu plan», «Esta noche» en el sueño y las señales en los modelos.
+    # Recuperación, récords en Progreso, los próximos días en «Tu margen», «Esta noche» en el sueño y las señales en los modelos.
     tab_hoy = (hero + alerts + week_card + '<div class="grid">' + normal_card + '<div class="col">' + feel_short + "</div></div>" + plan_card)
 
     # =================== RECUPERACIÓN
@@ -685,7 +688,6 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
         f'<td>{num(r["post"]["rpe"], 1)}</td><td>{num(r["rest"]["rpe"], 1)}</td><td>{r["post"]["days_scored"]} / {r["post"]["sessions"]}</td></tr>' for r in ptn_months)
     # V9.7: molestias por zona, cruzadas con las sesiones que cargan esa zona
     z_html = ""
-    zsess = dsc.sessions_from(cf, result.get("sessions_28d") or [])
     zfree = dsc.free_dates(survey, today)
     for g in zhist[:4]:
         ls = dsc.loading_sessions(g["joint"], g["dates"], zsess)
@@ -701,15 +703,17 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                    f'máximo {esc(g["max_label"].lower())} · última {ddmm(g["last"])}'
                    + (f' · {g["unsided_days"]} {"día" if g["unsided_days"] == 1 else "días"} sin indicar lado' if g.get("unsided_days") else "")
                    + '</small>'
+                   + "".join(f'<p>Dolor {esc(x["label"])} durante el entreno del {ddmm(x["date"])}'
+                             + (f', con {esc(x["move"])}' if x.get("move") else "") + '.</p>' for x in g.get("trained") or [])
                    + (f'<p class="muted">Lo que más se repite antes de los días con molestia (y menos antes de los días sin ella):</p>'
                       f'<ul class="sess-l">{ctr_html}</ul>' if ctr_html else "")
                    + (f'<p class="muted">Sesiones de ese día o de los 2 anteriores que cargan la zona:</p><ul class="sess-l">{items}</ul>' if items else "")
                    + "</div>")
     zone_card = card("¿Dónde tengo molestias?",
                      (takeaway(esc(f'{zhist[0]["label"]}: {zhist[0]["days_7"]} de los últimos 7 días.'),
-                               "warn" if zhist[0]["days_7"] >= dsc.PERSISTENT_DAYS else "ok") + z_html
-                      + '<p class="muted">Zonas que marcas en la encuesta cuando tienes molestias. Coincidir con una sesión no prueba que la cause.</p>')
-                     if zhist else '<p class="muted">Sin molestias por zona en 28 días.</p>', "28 días · lo que dices en la encuesta")
+                               "warn" if zhist[0]["days_7"] >= dsc.PERSISTENT_DAYS or any(p["level"] >= 2 for p in pains) else "ok") + z_html
+                      + '<p class="muted">Zonas que marcas en la encuesta o que te duelen al entrenar. Coincidir con una sesión no prueba que la cause.</p>')
+                     if zhist else '<p class="muted">Sin molestias por zona en 28 días.</p>', "28 días · lo que dices en la encuesta y al registrar un entreno")
     try:  # V9.39: respiración nocturna (antes solo en el panel antiguo)
         from .legacy_cards import _respiration_html
         resp_card = _respiration_html((ex.get("garmin_insights") or {}).get("respiration"))
@@ -721,7 +725,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
     sleep = sleep[:-len("</section>")] + tonight_html(ex.get("tonight")) + "</section>"
     shifts_card = card("¿Cómo me afectan los turnos?",
                        (takeaway(f'Tras un TN tu recuperación media es <b>{num(ptn["score"])}</b> ({ptn["days"]} días; resto {num(ptn["rest_score"])}), '
-                                 f'pero entrenas a RPE <b>{num(ptn["rpe"], 1)}</b> ({ptn["rpe_sessions"]} sesiones). Mejor sesiones suaves esos días.', "warn")
+                                 f'pero entrenas a RPE <b>{num(ptn["rpe"], 1)}</b> ({ptn["rpe_sessions"]} sesiones). Esos días, baja la carga y el ritmo de la clase.', "warn")
                         if ptn and (ptn["score"] or 0) < (ptn["rest_score"] or 0) else "")
                        + (('<table class="tbl"><thead><tr><th></th><th>Recup.</th><th>HRV</th><th>Sueño h</th><th>RPE</th><th>días</th></tr></thead>'
                            f'<tbody>{dt_rows}</tbody></table>') if dt_rows else '<p class="muted">Aún no hay días suficientes por turno.</p>')
@@ -740,9 +744,11 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
     if len(weeks) >= 2:
         a, b = weeks[-1], weeks[-2]
         wk_tk = takeaway(f'Última semana completa: {a["sessions"]} sesiones y {num(a["total"])} de carga; la anterior, {b["sessions"]} y {num(b["total"])}.')
-    dl_txt = ({"due": f'<p class="alert info"><b>Semana de descarga recomendable:</b> {dl.get("run")} semanas seguidas por encima de {num(dl.get("threshold"))}.</p>',
+    # V9.69: un dato, no un consejo (antes, además, aviso en Hoy). Cuándo descargar lo decide el atleta.
+    dl_txt = ({"due": f'<p class="alert info">Llevas <b>{dl.get("run")} semanas completas</b> sin una ligera (≤ {num(dl.get("threshold"))} de carga, el 70 % de tu media). '
+                      'Es un dato para cuando decidas tu descarga.</p>',
                "ok": f'<p class="muted">Última semana ligera (≤ {num(dl.get("threshold"))}): {ddmm(dl.get("last_light")) if dl.get("last_light") else "ninguna en el historial"}. '
-                     f'Se sugiere descarga tras {co.HEAVY_RUN} semanas seguidas sin una ligera.</p>'}.get(dl.get("status"), '<p class="muted">Aún no hay 4 semanas completas para valorar la descarga.</p>'))
+                     f'Se señala a partir de {co.HEAVY_RUN} semanas seguidas sin una ligera.</p>'}.get(dl.get("status"), '<p class="muted">Aún no hay 4 semanas completas para valorar la descarga.</p>'))
     ratio_txt = (f'Las sesiones sin RPE se estiman con su TRIMP × {num(est_ratio["ratio"], 1)} (tu relación mediana sRPE/TRIMP en {est_ratio["n"]} sesiones).'
                  if est_ratio else "Aún no hay sesiones suficientes con RPE y TRIMP para estimar la carga de las sesiones sin RPE.")
 
@@ -814,7 +820,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                        f'{num(adh.get("next_hrv_after_within"))} ms.')
         else:
             cmp_txt = f' Para comparar el día siguiente hacen falta al menos {adh.get("min_group", 3)} días en cada grupo.'
-        adh_card = card("¿Respeto el plan del día?",
+        adh_card = card("¿Respeto el tope del día?",
                         takeaway(f'En {adh.get("window_days")} días entrenaste <b>{adh.get("trained_days")}</b> días con RPE; en '
                                  f'<b>{adh.get("over")}</b> superaste el RPE máximo recomendado ({num(adh.get("over_pct"))} %), '
                                  f'{adh.get("over_red")} de ellos en rojo.' + cmp_txt,
@@ -827,7 +833,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
                           'los días en rojo suelen ser tras un turno de noche y el siguiente suele ser de descanso.</p>',
                         "RPE más alto del día frente al máximo recomendado")
     else:
-        adh_card = card("¿Respeto el plan del día?", '<p class="muted">Aún no hay días con decisión previa al entreno y RPE.</p>')
+        adh_card = card("¿Respeto el tope del día?", '<p class="muted">Aún no hay días con decisión previa al entreno y RPE.</p>')
     # V9.12: grupo muscular con sesiones pesadas seguidas
     from . import heavy_streak as hs
     try:
@@ -838,7 +844,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
         f'<li><b>{esc(a["label"])}</b>: {len(a["days"])} sesiones pesadas en {a["window_days"]} días · '
         + " · ".join(f'{ddmm(d)} {esc(", ".join(a["exercises"][d]))}' for d in a["days"]) + "</li>" for a in hv)
     heavy_card = card("¿Estoy cargando demasiado un grupo muscular?",
-                      (takeaway("Antes de otra sesión pesada de ese grupo, deja 48–72 h o hazla ligera.", "warn")
+                      (takeaway("Si la pizarra vuelve a cargar ese grupo, hazlo ligero.", "warn")
                        + f'<ul class="obs">{hv_rows}</ul>') if hv else
                       takeaway("Ningún grupo muscular acumula sesiones pesadas seguidas en los últimos 4 días.", "ok"),
                       "sesiones de fuerza con RPE 7 o más, barra o mancuernas")
@@ -1149,9 +1155,34 @@ def vs_yesterday(ex: dict, result: dict, today: str) -> str:
             + "".join(f'<span class="yc {"ok" if ok else "bad"}">{esc(n)} {esc(v)}</span>' for n, v, ok in chips) + "</p>")
 
 
+def board_html(dec: dict, gd: dict) -> str:
+    """V9.69: qué hacer con cada parte de la clase, plegado dentro de la decisión y abierto si el día no es verde."""
+    from .decision import split_part
+    lines = [split_part(x) for x in dec.get("crossfit") or []]
+    if not lines:
+        return ""
+    rows = "".join(f"<li><b>{esc(part)}:</b> {esc(text)}</li>" if part else f"<li>{esc(text)}</li>" for part, text in lines)
+    return (f'<details{"" if dec.get("zone") == "green" else " open"}><summary>Cómo adaptar la pizarra'
+            + (f' · RPE ≤ {num(gd.get("rpe_max"))}' if _fnum(gd.get("rpe_max")) is not None else "") + f'</summary><ul class="adp">{rows}</ul></details>')
+
+
+def pain_html(pains: list[dict]) -> str:
+    """V9.69: una tarjeta por zona dolorida: qué adaptar, cuándo parar y hasta cuándo se recuerda."""
+    out = ""
+    for p in pains or []:
+        when = f'{"dolor" if p.get("trained") else "molestia"} {dsc._agree(p)} el {ddmm(p["date"])}' + (f', con {p["move"]}' if p.get("move") else "")
+        rows = "".join(f"<li><b>{esc(a)}:</b> {esc(b)}.</li>" for a, b in p["adapt"])
+        out += card(f'{p["zone"]}: qué adaptar', takeaway(esc(p["intro"]), "bad" if p["level"] >= 3 else "warn" if p["level"] == 2 else "")
+                    + f'<ul class="adp">{rows}</ul><p class="adp-s">{esc(p["stop"])}</p>' + (f'<p class="adp-s">{esc(p["ask"])}</p>' if p.get("ask") else "")
+                    + f'<p class="muted">Se quita cuando entrenes la zona sin dolor o, como tarde, después del {ddmm(p["until"])}. Orientativo.</p>', esc(when), "pain")
+    return out
+
+
 def week_plan_html(plan: list | None) -> str:
-    """V9.40: los próximos 7 días en una tira compacta (tipo de sesión y turno)."""
-    kind = {"hard": ("Exigente", "bad"), "moderate": ("Moderada", "warn"), "light": ("Suave", "s1"), "rest": ("Descanso", "ok")}
+    """V9.40: los próximos 7 días en una tira compacta. V9.69: cuánto apretar, no qué sesión hacer."""
+    from .week_plan import KIND_ES
+    cls_of = {"hard": "ok", "moderate": "warn", "light": "s1", "rest": "na"}
+    kind = {k: (KIND_ES[k], c) for k, c in cls_of.items()}
     sh = {"free": "libre", "post-TN": "tras TN", "unknown": "—", "MT": "MT", "TN": "TN", "M": "M"}
     rows = ""
     for r in plan or []:
@@ -1557,6 +1588,10 @@ border-radius:16px;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tabs a[data-t=recuperacion]{flex:1.35}.tabs a[data-t=sistema]{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h10M18 7h2M4 17h2M10 17h10'/%3E%3Ccircle cx='16' cy='7' r='2'/%3E%3Ccircle cx='8' cy='17' r='2'/%3E%3C/svg%3E")}
 }
 @media print{.tabs{display:none}.card{box-shadow:none}}
+/* V9.69: adaptar la pizarra y zonas con dolor */
+.adp{list-style:none;margin:0;padding:0}.adp li{padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45;color:var(--text-2)}.adp li:first-child{border-top:0}
+.adp b{color:var(--text)}.hero .adp{margin-top:4px;padding:0}.adp-s{margin:8px 0 0;font-size:14px;line-height:1.45}
+.pain{border-color:color-mix(in srgb,var(--warn) 40%,var(--line))}
 /* V9.18: Hoy compacta */
 .hero-r{display:flex;align-items:center;gap:16px}.hero-m{min-width:0;display:flex;flex-direction:column;gap:4px}.hero-m .pill{align-self:flex-start}
 .hero-m h2{margin:0}.hero-l{margin:0!important;font-size:13.5px!important;color:var(--text-2)}
@@ -1572,7 +1607,7 @@ border-radius:16px;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tx-v{text-align:right;font-size:20px;font-weight:720;font-variant-numeric:tabular-nums}.tx-v small{font-size:12px;font-weight:400;color:var(--text-3)}
 .spk-b{fill:var(--s1);opacity:.14}.spk-l{fill:none;stroke:var(--s1);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .spk-d{fill:var(--s1);stroke:var(--surface);stroke-width:1.5}.spk.empty{display:block;width:110px;height:34px}
-.hrc{margin:4px 0 2px}.hzb{opacity:.13}.hzb1{fill:var(--s1)}.hzb2{fill:var(--ok)}.hzb3{fill:var(--warn)}.hzb4{fill:var(--s4)}.hzb5{fill:var(--bad)}.old .chg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.old .chg-card{background:var(--surface-2);border-radius:12px;padding:10px 12px;min-width:0}.old .chg-top{display:flex;justify-content:space-between;font-size:12px;color:var(--text-2)}.old .chg-ar{font-style:normal;font-weight:800}.old .chg-card.pos .chg-ar,.old .chg-card.pos .chg-chip{color:var(--ok)}.old .chg-card.neg .chg-ar,.old .chg-card.neg .chg-chip{color:var(--bad)}.old .chg-val b{font-size:22px;font-weight:750}.old .chg-val small{font-size:12px;color:var(--text-3);margin-left:3px}.old .chg-bot{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;font-weight:700}.old .chg-sp{width:64px;height:22px;flex:none}.old .chg-card.pos .chg-sp{stroke:var(--ok);fill:var(--ok)}.old .chg-card.neg .chg-sp{stroke:var(--bad);fill:var(--bad)}.old .chg-sp path{fill:none}.old .chg-note{font-size:12px;color:var(--text-2)}.old .sg-models{display:flex;gap:8px;margin:6px 0 10px}.old .sg-m{flex:1;background:var(--surface-2);border-radius:12px;padding:8px 10px}.old .sg-m b{display:block;font-size:22px}.old .sg-m span{font-size:12px;color:var(--text-2)}.old .sg-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.old .sg-col.fav h3{color:var(--ok)}.old .sg-col.res h3{color:var(--bad)}.old .sg-adv{font-size:14px;margin:10px 0 4px}.old .big{font-size:34px;font-weight:800;margin:4px 0}.old .big small{font-size:14px;color:var(--text-2)}.old ul.parts li{display:flex;justify-content:space-between}.old .tip-line{font-size:13px;background:var(--surface-2);border-radius:10px;padding:8px 10px}.old ol.plan{list-style:none;margin:0;padding:0}.old ol.plan li{display:grid;grid-template-columns:3em 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.old .pd{text-align:center;color:var(--text-3);font-size:11px;line-height:1.2}.old .pd b{font-size:17px;color:var(--text)}.old .why{color:var(--text-3);font-size:12px}.old .k-hard b:first-child{color:var(--bad)}.old .k-mod b:first-child{color:var(--warn)}.old .k-light b:first-child{color:var(--s1)}.old .k-rest b:first-child{color:var(--ok)}.yday{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:12px}.yday-l{color:var(--text-3)}.yc{padding:3px 9px;border-radius:999px;font-weight:650;background:var(--surface-2)}.yc.ok{color:var(--ok);background:var(--ok-w)}.yc.bad{color:var(--bad);background:var(--bad-w)}.plan7{list-style:none;margin:0;padding:0}.plan7 li{display:grid;grid-template-columns:2.6em 6.2em 3.6em 1fr;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13px}.plan7 li:first-child{border-top:0}.pl-d{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--text-3);line-height:1.1;text-transform:capitalize}.pl-d b{font-size:16px;color:var(--text)}.pl-k{font-weight:700;font-size:12px;padding:3px 8px;border-radius:999px;text-align:center}.pl-k.ok{background:var(--ok-w);color:var(--ok)}.pl-k.warn{background:var(--warn-w);color:var(--warn)}.pl-k.bad{background:var(--bad-w);color:var(--bad)}.pl-k.s1{background:color-mix(in srgb,var(--s1) 14%,transparent);color:var(--s1)}.pl-s{font-size:12px;font-weight:650;color:var(--text-2)}.pl-w{font-size:12px;color:var(--text-3)}.fc-l{margin:12px 0 2px}.pl-f{grid-column:2/-1;display:grid;grid-template-columns:minmax(0,1fr) 2.6em 7.4em;gap:8px;align-items:center;font-size:12px}.fc-t{position:relative;height:8px;border-radius:999px;background:var(--surface-2)}.fc-t i{position:absolute;top:0;bottom:0;border-radius:999px;background:currentColor;opacity:.28}.fc-t b{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:currentColor;box-shadow:0 0 0 2px var(--surface)}.pl-f.ok{color:var(--ok)}.pl-f.warn{color:var(--warn)}.pl-f.bad{color:var(--bad)}.fc-n{font-weight:750;font-variant-numeric:tabular-nums;text-align:right}.fc-w{font-weight:650}.sgx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:8px}.sg-col.fav h3{color:var(--ok)}.sg-col.res h3{color:var(--bad)}.tonight{font-size:14px;margin:4px 0}@media (max-width:480px){.plan7 li{grid-template-columns:2.4em 5.8em 1fr}.pl-w{grid-column:2/-1}}.old .rs-svg{width:100%;height:auto;display:block;margin:8px 0}.old .rs-band{fill:var(--s1);opacity:.14}.old .rs-med{stroke:var(--text-3);stroke-dasharray:4 4;stroke-width:1}.old .rs-line,.old .pg-line{fill:none;stroke:var(--s1);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.old .rs-dot{fill:var(--s1)}.old .rs-hot{fill:var(--s4)}.old .rs-last{stroke:var(--surface);stroke-width:2}.old .rs-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}th small.role{display:block;font-size:11px;color:var(--text-3);font-weight:400}.old .h2sub{margin:0 0 10px;color:var(--text-2);font-size:13px}.old .scroll{overflow-x:auto}.old table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.old th,.old td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}.old .num{text-align:right}.old .tile{background:var(--surface-2);border-radius:12px;padding:10px 12px;margin:6px 0}.old .tile .value{font-size:26px;font-weight:800}.old .tile .value small{font-size:13px;font-weight:500;color:var(--text-2);margin-left:4px}.old .delta{font-size:12px;color:var(--text-2)}.old ul.clean{list-style:none;margin:0;padding:0}.old ul.clean li{padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}.old a{color:var(--s1)}.old .rs-chip{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--surface-2);font-size:12px;margin:2px 4px 2px 0}.old .rs-alert{color:var(--warn);font-size:13px}.old .steps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0}.old .steps li{background:var(--surface-2);border-radius:8px;padding:4px 8px;font-size:12px}.old .rn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}.old .lf{background:var(--surface-2);border-radius:12px;padding:10px 12px}.old .lf-title{font-weight:700}.old .pg-note{font-size:12px;color:var(--text-3)}
+.hrc{margin:4px 0 2px}.hzb{opacity:.13}.hzb1{fill:var(--s1)}.hzb2{fill:var(--ok)}.hzb3{fill:var(--warn)}.hzb4{fill:var(--s4)}.hzb5{fill:var(--bad)}.old .chg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.old .chg-card{background:var(--surface-2);border-radius:12px;padding:10px 12px;min-width:0}.old .chg-top{display:flex;justify-content:space-between;font-size:12px;color:var(--text-2)}.old .chg-ar{font-style:normal;font-weight:800}.old .chg-card.pos .chg-ar,.old .chg-card.pos .chg-chip{color:var(--ok)}.old .chg-card.neg .chg-ar,.old .chg-card.neg .chg-chip{color:var(--bad)}.old .chg-val b{font-size:22px;font-weight:750}.old .chg-val small{font-size:12px;color:var(--text-3);margin-left:3px}.old .chg-bot{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;font-weight:700}.old .chg-sp{width:64px;height:22px;flex:none}.old .chg-card.pos .chg-sp{stroke:var(--ok);fill:var(--ok)}.old .chg-card.neg .chg-sp{stroke:var(--bad);fill:var(--bad)}.old .chg-sp path{fill:none}.old .chg-note{font-size:12px;color:var(--text-2)}.old .sg-models{display:flex;gap:8px;margin:6px 0 10px}.old .sg-m{flex:1;background:var(--surface-2);border-radius:12px;padding:8px 10px}.old .sg-m b{display:block;font-size:22px}.old .sg-m span{font-size:12px;color:var(--text-2)}.old .sg-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.old .sg-col.fav h3{color:var(--ok)}.old .sg-col.res h3{color:var(--bad)}.old .sg-adv{font-size:14px;margin:10px 0 4px}.old .big{font-size:34px;font-weight:800;margin:4px 0}.old .big small{font-size:14px;color:var(--text-2)}.old ul.parts li{display:flex;justify-content:space-between}.old .tip-line{font-size:13px;background:var(--surface-2);border-radius:10px;padding:8px 10px}.old ol.plan{list-style:none;margin:0;padding:0}.old ol.plan li{display:grid;grid-template-columns:3em 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.old .pd{text-align:center;color:var(--text-3);font-size:11px;line-height:1.2}.old .pd b{font-size:17px;color:var(--text)}.old .why{color:var(--text-3);font-size:12px}.old .k-hard b:first-child{color:var(--bad)}.old .k-mod b:first-child{color:var(--warn)}.old .k-light b:first-child{color:var(--s1)}.old .k-rest b:first-child{color:var(--ok)}.yday{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:12px}.yday-l{color:var(--text-3)}.yc{padding:3px 9px;border-radius:999px;font-weight:650;background:var(--surface-2)}.yc.ok{color:var(--ok);background:var(--ok-w)}.yc.bad{color:var(--bad);background:var(--bad-w)}.plan7{list-style:none;margin:0;padding:0}.plan7 li{display:grid;grid-template-columns:2.6em 9em 3.8em 1fr;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13px}.plan7 li:first-child{border-top:0}.pl-d{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--text-3);line-height:1.1;text-transform:capitalize}.pl-d b{font-size:16px;color:var(--text)}.pl-k{font-weight:700;font-size:12px;padding:3px 8px;border-radius:999px;text-align:center;white-space:nowrap}.pl-k.ok{background:var(--ok-w);color:var(--ok)}.pl-k.warn{background:var(--warn-w);color:var(--warn)}.pl-k.bad{background:var(--bad-w);color:var(--bad)}.pl-k.s1{background:color-mix(in srgb,var(--s1) 14%,transparent);color:var(--s1)}.pl-k.na{background:var(--surface-2);color:var(--text-2)}.pl-s{font-size:12px;font-weight:650;color:var(--text-2)}.pl-w{font-size:12px;color:var(--text-3)}.fc-l{margin:12px 0 2px}.pl-f{grid-column:2/-1;display:grid;grid-template-columns:minmax(0,1fr) 2.6em 7.4em;gap:8px;align-items:center;font-size:12px}.fc-t{position:relative;height:8px;border-radius:999px;background:var(--surface-2)}.fc-t i{position:absolute;top:0;bottom:0;border-radius:999px;background:currentColor;opacity:.28}.fc-t b{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:currentColor;box-shadow:0 0 0 2px var(--surface)}.pl-f.ok{color:var(--ok)}.pl-f.warn{color:var(--warn)}.pl-f.bad{color:var(--bad)}.fc-n{font-weight:750;font-variant-numeric:tabular-nums;text-align:right}.fc-w{font-weight:650}.sgx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:8px}.sg-col.fav h3{color:var(--ok)}.sg-col.res h3{color:var(--bad)}.tonight{font-size:14px;margin:4px 0}@media (max-width:480px){.plan7 li{grid-template-columns:2.4em 9em 1fr}.pl-w{grid-column:2/-1}}.old .rs-svg{width:100%;height:auto;display:block;margin:8px 0}.old .rs-band{fill:var(--s1);opacity:.14}.old .rs-med{stroke:var(--text-3);stroke-dasharray:4 4;stroke-width:1}.old .rs-line,.old .pg-line{fill:none;stroke:var(--s1);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.old .rs-dot{fill:var(--s1)}.old .rs-hot{fill:var(--s4)}.old .rs-last{stroke:var(--surface);stroke-width:2}.old .rs-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}th small.role{display:block;font-size:11px;color:var(--text-3);font-weight:400}.old .h2sub{margin:0 0 10px;color:var(--text-2);font-size:13px}.old .scroll{overflow-x:auto}.old table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.old th,.old td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}.old .num{text-align:right}.old .tile{background:var(--surface-2);border-radius:12px;padding:10px 12px;margin:6px 0}.old .tile .value{font-size:26px;font-weight:800}.old .tile .value small{font-size:13px;font-weight:500;color:var(--text-2);margin-left:4px}.old .delta{font-size:12px;color:var(--text-2)}.old ul.clean{list-style:none;margin:0;padding:0}.old ul.clean li{padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}.old a{color:var(--s1)}.old .rs-chip{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--surface-2);font-size:12px;margin:2px 4px 2px 0}.old .rs-alert{color:var(--warn);font-size:13px}.old .steps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0}.old .steps li{background:var(--surface-2);border-radius:8px;padding:4px 8px;font-size:12px}.old .rn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}.old .lf{background:var(--surface-2);border-radius:12px;padding:10px 12px}.old .lf-title{font-weight:700}.old .pg-note{font-size:12px;color:var(--text-3)}
 .feel{display:flex;align-items:center;justify-content:space-between;gap:12px}summary.feel{cursor:pointer;list-style:none}summary.feel::-webkit-details-marker{display:none}.feel-x[open] summary.feel{margin-bottom:8px}.feel h2{margin:0 0 4px}.feel .muted{margin:0}
 .feel .wb-v{font-size:28px;font-weight:800}.det{margin-top:10px}.det summary,.more>summary{cursor:pointer;color:var(--s1);font-weight:600}
 .more{margin:4px 0 0}.more>summary{display:block;text-align:center;padding:12px;border-radius:14px;background:var(--surface);border:1px solid var(--line);margin-bottom:14px}

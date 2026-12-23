@@ -492,7 +492,7 @@ def build_full_report(root, result: dict, report_id: str = "", charts_dir=None) 
     if now.hour >= 20:
         recs.append("Prioriza el próximo sueño y comprueba al despertar si HRV, FC en reposo y puntuación de sueño se acercan a tus referencias.")
     else:
-        recs.append("Ajusta la sesión de hoy con las reglas por tipo del informe del ciclo (`app/informe.md`).")
+        recs.append("Adapta la pizarra parte por parte con «Cómo adaptar la pizarra» del informe del ciclo (`app/informe.md`).")
     try:
         from . import muscle_recovery
         legs_note = muscle_recovery.note(muscle_recovery.compute(cf, today, root=root).get("legs"))
@@ -500,6 +500,10 @@ def build_full_report(root, result: dict, report_id: str = "", charts_dir=None) 
             recs.insert(1, "**Piernas.** " + legs_note)
     except Exception as exc:  # noqa: BLE001 — bloque opcional
         optional_blocks.failed("muscle_recovery", exc)
+    from . import discomfort
+    for p in reversed(result.get("pain") or []):  # V9.69: zonas que siguen doloridas y qué adaptar
+        recs.insert(1, f"**{discomfort.pain_line(p)}.** {p['intro']} " + " ".join(f"{a}: {b}." for a, b in p["adapt"])
+                    + f" {p['stop']}" + (f" {p['ask']}" if p.get("ask") else ""))
     from . import sensations
     if not sensations.answered(root, today):  # V9.68: mira la encuesta del chat, no Intervals
         recs.append("Falta la encuesta de sensaciones de hoy: respóndela en el chat.")

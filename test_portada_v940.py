@@ -59,7 +59,7 @@ class Portada(unittest.TestCase):
         self.assertIn("HRV +23 ms", h)
         self.assertIn('class="yc ok"', h)
         plan = pv.week_plan_html([{"date": "2026-12-23", "dow": "mié", "kind": "hard", "shift": "free", "why": "<b>x</b>"}])
-        self.assertIn("Exigente", plan)
+        self.assertIn("Puedes apretar", plan)
         self.assertNotIn("<b>x</b>", plan)
         self.assertEqual(pv.tonight_html(None), "")
         self.assertIn("8,7 h", pv.tonight_html({"need": {"need_tonight_h": 8.7, "debt_3n_h": 4.4, "debt_7n_h": 6.4}}))

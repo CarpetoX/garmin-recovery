@@ -79,14 +79,6 @@ class ValidateTests(unittest.TestCase):
         (d / "app" / "readiness_v3.json").write_text("{roto", encoding="utf-8")
         self.assertEqual(validate(d)["status"], "failed")
 
-    def test_plan_above_cap_detected(self):
-        d = self.copy()
-        p = d / "app" / "readiness_v3.json"
-        data = json.loads(p.read_text(encoding="utf-8"))
-        data.setdefault("planned", {})["today"] = [{"rpe_max": 10}]
-        p.write_text(json.dumps(data), encoding="utf-8")
-        self.assertIn("json: un ajuste del plan supera el RPE máximo de la decisión", validate(d)["errors"])
-
 
 if __name__ == "__main__":
     unittest.main()

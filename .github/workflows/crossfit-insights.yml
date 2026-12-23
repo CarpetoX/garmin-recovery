@@ -101,8 +101,6 @@ jobs:
         id: app_v5
         continue-on-error: true
         timeout-minutes: 5
-        env:
-          PLANNED_CSV_URL: ${{ secrets.PLANNED_CSV_URL }}
         run: python -m garmin_recovery run
 
       # V5.6/V5.7: nunca publicar un informe roto. Sin "set -e": la restauración se ejecuta

@@ -160,30 +160,12 @@ class F7F8Load(unittest.TestCase):
 
 class F9OlympicConsistency(unittest.TestCase):
     def test_same_percentage_everywhere(self):
-        from garmin_recovery.planned import adjust
         txt = " ".join(CROSSFIT["yellow"])
         self.assertIn("80 %", txt)
         self.assertNotIn("70 %", txt)
-        self.assertIn("80 %", adjust({"type": "Halterofilia", "activity": "x"}, "yellow", 7)["adjusted"])
 
 
 class MinorFixes(unittest.TestCase):
-    def test_plan_parsing(self):
-        from garmin_recovery import planned as pl
-        self.assertEqual(pl.parse_load_spec("80 % 1RM"), {"kind": "percent", "values": [80.0]})
-        self.assertEqual(pl.parse_load_spec("2x20")["kind"], "per_implement")
-        self.assertEqual(pl.parse_loads("150,160"), [150.0, 160.0])
-        self.assertEqual(pl.parse_loads("167,5"), [167.5])
-        self.assertEqual(pl.parse_rpe("7-8"), 7.0)
-        self.assertEqual([pl.reduced_sets(n) for n in (1, 2, 3, 4, 5)], [1, 1, 2, 3, 4])
-        adj = pl.adjust({"type": "Fuerza", "activity": "x", "format": "5x3", "load_text": "80 % 1RM", "rpe_target": "7-8"}, "green", 9)
-        self.assertEqual(adj["rpe_max"], 7)
-        self.assertIn("80 % 1RM", adj["planned"])
-        self.assertNotIn("1RM kg", adj["planned"])
-        self.assertIn("150–160 kg", pl.adjust({"type": "Fuerza", "activity": "x", "load_text": "150–160"}, "green", 9)["planned"])
-        self.assertNotIn("kg kg", pl.adjust({"type": "Fuerza", "activity": "x", "load_text": "100 kg"}, "green", 9)["planned"])
-        self.assertNotIn("kg", pl.adjust({"type": "Fuerza", "activity": "x", "load_text": "80 % 1RM"}, "yellow", 7)["adjusted"].split("intensidad")[1].split(";")[0])
-
     def test_removed_sessions_flagged_and_excluded(self):
         from garmin_recovery.history import flag_removed_sessions, recompute_daily_load
         sessions = {"a": {"id": "a", "date": "2026-10-10", "load": 10.0},
@@ -239,12 +221,6 @@ class ReviewFixes(unittest.TestCase):
             daily[d] = {"date": d, "load": 20.0, "srpe": (200.0 + 50 * i) if has_rpe else 0.0, "sessions": 1}
             sessions[f"s{i}"] = {"id": f"s{i}", "date": d, "rpe": 6.0 if has_rpe else None}
         self.assertIsNone(compute_load(daily, sessions, TODAY.isoformat(), DEFAULTS)["monotony"])
-
-    def test_percent_ignores_sets_and_reps(self):
-        from garmin_recovery.planned import parse_load_spec
-        self.assertEqual(parse_load_spec("80% x3")["values"], [80.0])
-        self.assertEqual(parse_load_spec("3x2 @ 85 %")["values"], [85.0])
-        self.assertEqual(parse_load_spec("75-80 %")["values"], [75.0, 80.0])
 
     def test_stale_model_score_not_recorded_as_today(self):
         d = decide("green", "green", "green", v2_date="2026-10-16")

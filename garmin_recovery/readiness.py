@@ -211,11 +211,11 @@ def zone_for(score: float | None, cfg: dict) -> str:
 
 GUIDANCE = {
     "green": {"label": "Listo para entrenar", "rpe_max": 9, "volume": "100 %",
-              "text": "Entrena según lo planificado. Intensidad alta permitida si el calentamiento responde bien."},
+              "text": "Haz la clase como venga. Puedes apretar si el calentamiento responde bien."},
     "yellow": {"label": "Entrenar con control", "rpe_max": 7, "volume": "70–80 %",
-               "text": "Mantén técnica y fuerza submáxima; reduce volumen un 20–30 % y evita series al fallo y WOD máximos."},
+               "text": "Haz la clase con control: un 20–30 % menos de volumen, sin series al fallo ni WOD a tope."},
     "red": {"label": "Prioriza recuperar", "rpe_max": 6, "volume": "40–60 %",
-            "text": "Técnica con barra ligera, zona 2 (30–40 min) o fuerza ligera a RPE ≤ 6. Sin WOD, cargas pesadas ni series al fallo."},
+            "text": "Si vas a clase, adáptala: carga ligera, la mitad de volumen y un ritmo que te deje hablar (RPE ≤ 6). Nada pesado, al fallo ni a tope."},
     "unavailable": {"label": "Pendiente de datos", "rpe_max": 6, "volume": "según sensaciones",
                     "text": "Faltan datos de hoy: no se autoriza intensidad alta. Reevaluar tras sincronizar el sueño."},
 }
