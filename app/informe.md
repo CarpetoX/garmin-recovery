@@ -1,14 +1,12 @@
-# Informe matutino · 23/12/2026
+# Informe de seguimiento · 23/12/2026
 
-`GR-2026-12-23-1145-38a505` · cita este identificador al reenviar el informe.
-
-> ⚠️ Certificado con avisos: mediciones no recientes: body_battery_live.
+`GR-2026-12-23-1420-dcde69` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟢 verde — Listo para entrenar.** RPE ≤ 9 · volumen 100 %.
 >
 > **Por qué:** lo marcan Recuperación oficial (85) y Modelo experimental (70); señales: Forma -65 % (riesgo_alto) · FC en reposo 57 lpm (+2 vs. tu mediana).
 >
-> **Qué hacer:** Entrena según lo planificado. Intensidad alta permitida si el calentamiento responde bien.
+> **Qué hacer:** Haz la clase como venga. Puedes apretar si el calentamiento responde bien.
 
 ## 🟢 Decisión: verde — Listo para entrenar
 
@@ -30,62 +28,62 @@ _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conser
 
 </details>
 
-## En el box hoy
+## Cómo adaptar la pizarra
 
-- Sesión planificada completa: halterofilia pesada, fuerza y WOD a intensidad alta si el calentamiento responde.
-- Calentamiento progresivo; si la barra va lenta en las aproximaciones, baja a la pauta ámbar.
+**📍 Antebrazo izquierdo, dolor moderado el 23/12 (complex clean pull + hang power clean + power clean).** Adapta desde la primera serie.
 
-## Cómo ajustar tu sesión de hoy
+- **Dominadas, C2B, T2B y muscle-ups:** menos repeticiones y series cortas; si duele, algo sin agarre (V-sit, flexiones).
+- **Olímpicos:** menos carga, sin buscar la serie pesada; straps en los tirones, no en las cargadas.
+- **Mancuerna, kettlebell y peso muerto:** menos peso, straps en el peso muerto y más trabajo con el otro brazo.
+- **Pierna, empuje, carrera y bici:** normal si sujetar no molesta.
+- Para si el dolor aparece en las aproximaciones o sube de una serie a otra. Es la 2.ª vez en 28 días: si vuelve o no mejora en una semana, consúltalo con un fisio.
 
-<details open><summary>Reglas por tipo de sesión</summary>
+_Se quita cuando entrenes la zona sin dolor o, como tarde, después del 30/12. Orientativo._
 
-Aplica la regla del tipo de sesión que decidas hacer (sobre tu prescripción habitual):
+<details open><summary>Por partes de la clase · RPE ≤ 9</summary>
 
-| Tipo | Ajuste de hoy | RPE máx. |
-|---|---|--:|
-| Fuerza | **Mantener:** Según lo planificado. | 9 |
-| Halterofilia | **Mantener:** Según lo planificado. | 9 |
-| WOD | **Mantener:** Según lo planificado. | 9 |
-| Técnica | **Mantener:** Según lo planificado. | 9 |
-| Aeróbico | **Mantener:** Según lo planificado. | 9 |
-| Movilidad | **Mantener:** Según lo planificado. | 9 |
+| Parte | Hoy |
+|---|---|
+| Olímpicos | Lo que marque la pizarra; si la barra va lenta en las aproximaciones, quédate en el 80 % de tu carga habitual. |
+| Fuerza | Las cargas de la pizarra, con al menos 1 repetición en reserva. |
+| WOD | Rx si lo tienes; puedes apretar si el calentamiento responde. |
+| Gimnásticos | Tu variante habitual; parte las series antes del fallo. |
+| Técnica y bici suave | Sin límite especial. |
 
-_Ejemplo en ámbar: sentadilla 5 × 3 a 150–160 kg → 4 × 3 a 135–142,5 kg. Para ajustar una sesión concreta, pregunta con este informe._
+_Las cargas y las series son sobre lo que marque la pizarra. Para una clase concreta, manda la foto al chat._
 
 </details>
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-23-0853-e046eb (23/12 08:53):
-- v3: 71 → 70 (-1).
-- Sesiones nuevas desde entonces: **3** (carga +43).
+Frente al informe GR-2026-12-23-1145-38a505 (23/12 11:45):
+- Sesiones con RPE: 18 → 20.
 
-## Qué ha cambiado respecto a tu línea base
+## Actividad de hoy
 
-- **HRV:** 56 ms esta noche (+6 % vs. base 53 ms); media de 7 días 54,4 ms, dentro de tu rango normal (48–58 ms).
-- **FC:** reposo 57 lpm (+2 vs. mediana 55); nocturna 62,4 lpm (+0,6).
-- **Sueño:** 8,10 h, puntuación 83; deuda 3,8 h en 3 noches frente a 7,5 h de necesidad.
-- **Estrés Garmin ayer:** 32 de media (tu mediana 33).
+| Fecha | Tipo | Sesión | Min | Carga | FC media / máx. | RPE | sRPE |
+|---|---|---|--:|--:|--:|--:|--:|
+| 23/12 10:20 | Halterofilia | Halterofilia - complex clean pull + hang power clean + power clean 3x1, power clean 3x3, push press 3x5 | 50 | 20 | 117 / 145 | 6,5 | 326 |
+| 23/12 09:50 | WOD | WOD AMRAP 12' - DB hang clean + S2OH / chest to bar / burpee over DB | 13 | 13 | 147 / 175 | 8,0 | 107 |
+| 23/12 09:17 | Técnica | Técnica - kipping y butterfly pull-up (+ calentamiento) | 33 | 10 | 108 / 142 | — | — |
 
-**Señales coincidentes:** 1 de 5 señales en contra (Carga de entrenamiento). Sin datos: Sensaciones (Intervals).
+**¿Encaja con la decisión?** La actividad de hoy (carga 43, RPE máx. 8,0) encaja con la decisión.
 
-## Incertidumbre
+**Carga 7 días:** 219 en 15 sesiones (+78 % vs. semana previa) · sRPE 2.005 · monotonía 1,89.
 
-- Confianza de los datos: **alta**
-- Confianza de la recomendación: **media** (modelo experimental: limita la zona del día junto al oficial, pero aún no lo sustituye)
-- El híbrido (Garmin + local) marca rojo; es solo informativo y no cambia la zona.
+## Gráficas
 
-## Plan del día
+![RPE frente al máximo del día](charts/rpe.svg)
 
-- Entrena según lo planificado. Intensidad alta permitida si el calentamiento responde bien. RPE ≤ 9, volumen 100 %.
+![Carga](charts/load.svg)
 
-## Tendencias
+![Sesiones](charts/sessions.svg)
 
-![Disponibilidad](charts/readiness.svg)
+_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 6, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
 
 ## Recuperación: tendencias de 28 días
 
-<details open><summary>HRV, FC y sueño</summary>
+<details><summary>HRV, FC y sueño</summary>
 
 ![HRV](charts/hrv.svg)
 
@@ -95,18 +93,15 @@ Frente al informe GR-2026-12-23-0853-e046eb (23/12 08:53):
 
 </details>
 
-## Acciones pendientes
-
-- Añade el RPE de la actividad **i226733796** (23/12 09:17, Sin detalle, 33 min, carga 10) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
-- Añade el RPE de la actividad **i226733811** (23/12 09:50, Sin detalle, 13 min, carga 13) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
-- Añade el RPE de la actividad **i226756821** (23/12 10:20, Sin detalle, 50 min, carga 20) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
-
 ## Fuerza (últimos 28 días)
 
 <details><summary>Tabla y progresión</summary>
 
 | Fecha | Ejercicio | Implemento | Carga máx. | Mejor serie | 1RM mín. | Volumen verificado | Series | RPE sesión |
 |---|---|---|---|--:|--:|--:|--:|--:|
+| 23/12 | clean pull + hang power clean + power clean | barra | 95,0 kg con barra | 95 × 3 | 104,5 kg | 795 kg | 3/3 | 6,5 |
+| 23/12 | power clean | barra | 100,0 kg con barra | 100 × 2 | 106,7 kg | 725 kg | 3/3 | 6,5 |
+| 23/12 | push press | barra | 65,0 kg con barra | 65 × 5 | 75,8 kg | 925 kg | 3/3 | 6,5 |
 | 22/12 | goblet reverse lunge | sin especificar | 32,5 kg (unidad sin especificar) | — | — | 1.950 kg | 3/3 | 6,0 |
 | 22/12 | remo con mancuerna | sin especificar | 32,5 kg (unidad sin especificar) | — | — | 975 kg | 3/3 | 6,0 |
 | 21/12 | power snatch | barra | 73,0 kg con barra | 73 × 1 | 73,0 kg | 763 kg | 6/6 | 7,0 |
@@ -116,9 +111,6 @@ Frente al informe GR-2026-12-23-0853-e046eb (23/12 08:53):
 | 19/12 | sentadilla isométrica en pared | peso corporal | peso corporal | — | — | — | —/4 | 5,0 |
 | 19/12 | curl femoral tumbado | máquina de placas | 67,0 kg indicados en máquina | — | — | 2.328 kg | 4/4 | 5,0 |
 | 18/12 | front squat | barra | 135,0 kg con barra | 135 × 2 | 144,0 kg | 1.190 kg | 5/5 | 7,5 |
-| 15/12 | 3 position squat snatch | barra | 58,0 kg con barra | 58 × 3 | 63,8 kg | 786 kg | 5/5 | 7,0 |
-| 15/12 | squat snatch | barra | 66,0 kg con barra | 66 × 3 | 72,6 kg | 567 kg | 3/3 | 7,0 |
-| 15/12 | shoulder press con mancuernas | mancuernas (par) | 45,0 kg total (2 × 22,5 kg) | 45 × 5 | 52,5 kg | 900 kg | 4/4 | 7,5 |
 
 _1RM mín. = Epley con tu mejor serie (kg × repeticiones, hasta 10). Si la serie no fue al fallo, tu 1RM real es igual o mayor: es un mínimo, no un máximo. No usa el RPE de la sesión._
 _Volumen = kg × repeticiones de las series con carga conocida. No se comparan implementos distintos (barra, mancuernas, máquinas); las máquinas no son comparables con peso libre; el RPE es de la sesión, no de cada serie._
@@ -127,16 +119,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-23-1145-38a505`
+- **Identificador del informe:** `GR-2026-12-23-1420-dcde69`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-23-0830-post-sleep · datos sincronizados a las 11:45 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 3,5 h ✓ · última HRV hace 3,6 h ✓ · última FC hace 2,5 h ✓ · último Body Battery hace 3,9 h !
-- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 18/21 (+3 sin RPE por diseño: calentamiento/técnica) (sin RPE: 23/12 09:17, 23/12 09:50, 23/12 10:20)
+- **Ciclo:** 2026-12-23-0830-post-sleep · datos sincronizados a las 14:18 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 6,1 h ✓ · última HRV hace 6,1 h ✓ · última FC hace 2,0 h ✓ · último Body Battery hace 2,3 h ✓
+- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 20/20 (+4 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
-- **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
+- **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-23 11:45 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-23 14:20 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._

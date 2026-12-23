@@ -1,10 +1,10 @@
 # Resumen semanal · 17/12–23/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-23-1145-38a505`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-23-1420-dcde69`)._
 
 ## En una frase
 
-- 15 sesiones (+6); HRV de 7 días dentro de tu rango normal; 4 de 7 noches con datos por debajo de 7,5 h de sueño; 2 de 5 días comprobados por encima del RPE máximo.
+- 15 sesiones (+6); HRV de 7 días dentro de tu rango normal; 4 de 7 noches con datos por debajo de 7,5 h de sueño; 2 de 6 días comprobados por encima del RPE máximo.
 - Decisión registrada en 7/7 días: verde 4 · ámbar 2 · rojo 1.
 
 ## Gráficas de la semana
@@ -28,9 +28,9 @@ _Barras: RPE de la sesión más dura de cada día; raya gris: máximo que permit
 | Sesiones | 15 | 9 |
 | Minutos | 422 | 312 |
 | Carga (Intervals) | 219 | 123 |
-| sRPE (RPE × min) | 1572 | 2332 |
+| sRPE (RPE × min) | 2005 | 2332 |
 
-Monotonía 1,33 · strain 2087 · ACWR 0,73 · RPE registrado en 9/15 sesiones.
+Monotonía 1,89 · strain 3787 · ACWR 0,88 · RPE registrado en 11/15 sesiones.
 
 **Días por encima del RPE máximo de la decisión:** 18/12 (RPE 7,5 > 6), 22/12 (RPE 8,0 > 7).
 
@@ -56,6 +56,9 @@ HRV de 7 días hoy: 54,4 ms (rango normal 48,0–58,5 ms). Turnos: TN, MT, TN.
 | 21/12 | power snatch | 73,0 kg | 73 × 1 | 73,0 kg | 6/6 |
 | 22/12 | goblet reverse lunge | 32,5 kg | — | — | 3/3 |
 | 22/12 | remo con mancuerna | 32,5 kg | — | — | 3/3 |
+| 23/12 | clean pull + hang power clean + power clean | 95,0 kg | 95 × 3 | 104,5 kg | 3/3 |
+| 23/12 | power clean | 100,0 kg | 100 × 2 | 106,7 kg | 3/3 |
+| 23/12 | push press | 65,0 kg | 65 × 5 | 75,8 kg | 3/3 |
 
 _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es igual o mayor. Solo es comparable con el mismo ejercicio e implemento._
 
@@ -88,10 +91,10 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 ## Calidad de los datos
 
 - Noches con HRV: 7/7 · con sueño: 7/7.
-- Sesiones con RPE: 9/15.
+- Sesiones con RPE: 11/15.
 
 ## Validación de modelos
 
-El v3 parece relacionarse con el esfuerzo (ρ -0.28), pero no resiste la prueba por bloques con corrección por comparaciones múltiples (p 0.44): los días seguidos se parecen y hay cuatro modelos comparados. El v2 sigue como oficial; el v3 solo puede hacer más prudente la zona del día.
+El v3 parece relacionarse con el esfuerzo (ρ -0.29), pero no resiste la prueba por bloques con corrección por comparaciones múltiples (p 0.32): los días seguidos se parecen y hay cuatro modelos comparados. El v2 sigue como oficial; el v3 solo puede hacer más prudente la zona del día.
 
 _No es un diagnóstico médico._
