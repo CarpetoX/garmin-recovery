@@ -1,10 +1,10 @@
 # Informe matutino · 24/12/2026
 
-`GR-2026-12-24-0943-fd8d2e` · cita este identificador al reenviar el informe.
+`GR-2026-12-24-1144-22a518` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟠 ámbar — Entrenar con control.** RPE ≤ 7 · volumen 70–80 %.
 >
-> **Por qué:** lo marca Modelo experimental (69); señales: Forma -47 % (riesgo_alto) · Sueño 6,7 h, puntuación 80, deuda 4,5 h en 3 noches.
+> **Por qué:** lo marca Modelo experimental (69); señales: Forma -67 % (riesgo_alto) · Sueño 6,7 h, puntuación 80, deuda 4,5 h en 3 noches.
 >
 > **Qué hacer:** Haz la clase con control: un 20–30 % menos de volumen, sin series al fallo ni WOD a tope.
 
@@ -21,7 +21,7 @@
 | Recuperación oficial | 81 | verde | oficial |
 | Híbrido Garmin + local | 49 | rojo | informativo |
 | Modelo experimental | 69 | ámbar | experimental (limita) |
-| Modelo de compatibilidad | 93 | verde | compatibilidad |
+| Modelo de compatibilidad | 87 | verde | compatibilidad |
 | Garmin Training Readiness | 7 | — | contexto |
 
 _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conservadora entre el modelo oficial y el experimental. El híbrido (Garmin + local) es solo informativo desde V9.59. Si tu HRV de 7 días está bajo tu rango o tu FC en reposo alta, sale un aviso sin cambiar la zona. Si algún modelo está pendiente, sin datos o es de otro día, queda pendiente. Un rojo de otro día sigue limitando hasta que llegue el dato de hoy._
@@ -66,10 +66,8 @@ _Las cargas y las series son sobre lo que marque la pizarra. Para una clase conc
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-24-0908-c76188 (24/12 09:08):
-- **Decisión:** pendiente → **ámbar**.
-- Híbrido: 74 → 49 (-25).
-- Nueva noche registrada: HRV — → 61 ms, sueño — → 6,73 h, FC reposo 60 → 56 lpm.
+Frente al informe GR-2026-12-24-0943-fd8d2e (24/12 09:43):
+- Sesiones nuevas desde entonces: **2** (carga +39).
 
 ## Qué ha cambiado respecto a tu línea base
 
@@ -106,6 +104,11 @@ Frente al informe GR-2026-12-24-0908-c76188 (24/12 09:08):
 
 </details>
 
+## Acciones pendientes
+
+- Añade el RPE de la actividad **i227199405** (24/12 10:22, Sin detalle, 11 min, carga 4) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
+- Añade el RPE de la actividad **i227215211** (24/12 10:36, Sin detalle, 31 min, carga 35) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
+
 ## Fuerza (últimos 28 días)
 
 <details><summary>Tabla y progresión</summary>
@@ -132,16 +135,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-24-0943-fd8d2e`
+- **Identificador del informe:** `GR-2026-12-24-1144-22a518`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-24-0830-post-sleep · datos sincronizados a las 09:42
-- **Antigüedad:** fin del sueño hace 40 min ✓ · última HRV hace 42 min ✓ · última FC hace 27 min ✓ · último Body Battery hace 46 min ✓
-- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 18/18 (+4 sin RPE por diseño: calentamiento/técnica)
+- **Ciclo:** 2026-12-24-0830-post-sleep · datos sincronizados a las 11:43 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 2,7 h ✓ · última HRV hace 2,7 h ✓ · última FC hace 22 min ✓ · último Body Battery hace 38 min ✓
+- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 18/20 (+4 sin RPE por diseño: calentamiento/técnica) (sin RPE: 24/12 10:22, 24/12 10:36)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-24 09:43 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-24 11:44 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
