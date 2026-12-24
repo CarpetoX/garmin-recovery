@@ -1051,8 +1051,9 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
         f'<td class="num">{num(r["probable"], 1)} <small>({num(r["range"][0], 1)}–{num(r["range"][1], 1)})</small></td></tr>'
         for r in pj.get("rows") or [])
     proj_card = card("Halterofilia: ¿voy según lo previsto?",
-                     ('<table class="tbl"><thead><tr><th>Levantamiento</th><th>Mejor single</th><th>Previsto hoy</th><th>Estado</th>'
-                      f'<th>Verano {esc(str(pj.get("target_date", ""))[:4])}</th></tr></thead><tbody>{p_rows}</tbody></table>'
+                     ('<div class="tbl-x" tabindex="0" role="region" aria-label="Tabla de levantamientos">'
+                      '<table class="tbl"><thead><tr><th>Levantamiento</th><th>Mejor single</th><th>Previsto hoy</th><th>Estado</th>'
+                      f'<th>Verano {esc(str(pj.get("target_date", ""))[:4])}</th></tr></thead><tbody>{p_rows}</tbody></table></div>'
                       f'<p class="muted">Proyección estimada el {ddmm(pj.get("estimated_on"))} (escenario probable y rango conservador–optimista hasta el '
                       f'{ddmm(pj.get("target_date"))}); el progreso se frena con el tiempo. Es una estimación, no una medición: '
                       'el estado compara tu mejor single nuevo con lo previsto para hoy.</p>') if p_rows else
@@ -1564,6 +1565,7 @@ background:radial-gradient(130% 120% at 0% 0%,color-mix(in srgb,var(--zc) 17%,tr
 .tbl{font-size:13.5px}.tbl th,.tbl td{padding:9px 6px}
 .tbl thead th{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
 .tbl tbody tr:last-child td{border-bottom:0}
+.tbl-x{overflow-x:auto}
 .card details summary{font-size:13px}
 .legend{color:var(--text-3)}
 .chart .tick{fill:var(--text-3)}.chart .grid{stroke:var(--line);opacity:.8}
