@@ -19,7 +19,17 @@
     /[a-záéíóúñ]/.test(t) || t.length < 5
       ? t
       : t.toLowerCase().replace(/\b(db|kb|s2oh|t2b|c2b|hspu|ghd|du|hs|sdhp)\b/g, x => x.toUpperCase());
-  const nuevo = () => ({ format: 'amrap', min: '', rounds: '', cap: '', scheme: '', items: [] });
+  // pair: por parejas y a repartir; partner: lo que tarda su pareja frente a él (1,2 = un 20 % más)
+  const nuevo = () => ({
+    format: 'amrap',
+    min: '',
+    rounds: '',
+    cap: '',
+    scheme: '',
+    pair: false,
+    partner: 1,
+    items: [],
+  });
 
   /** Movimiento de cardio que corresponde a un nombre, si se mide en metros o calorías. */
   const cardio = (name, unit) => {
@@ -50,7 +60,11 @@
     );
     if (/\b(2|dos)\s*(db|dbs|mancuernas|kb|kbs|kettlebells)\b|\bdouble (db|dumbbell|kb)|\bdos mancuernas\b/i.test(s))
       imp = 2;
-    s = s.replace(/\s+/g, ' ').trim();
+    // «60/45 cal»: hombres y mujeres, el mayor
+    s = s
+      .replace(/\s+/g, ' ')
+      .trim()
+      .replace(/^(\d+)\s*\/\s*(\d+)(?!\s*[\d/])/, (_, a, b) => String(Math.max(a, b)));
     let m = /^(\d+(?:\s*-\s*\d+)+)\s*(?:reps?\b|repeticiones\b)?\s*(?:de\s+)?(.+)$/i.exec(s),
       qty = '',
       unit = 'reps',
@@ -102,6 +116,10 @@
     return out;
   }
 
+  const DOS = /\b(?:equipos?|teams?)\s+(?:de|of)\s+(?:2|dos|two)\b/gi,
+    PAREJA = /\(?\s*(?:\b(?:por|en|in)\s+)?\b(?:parejas?|partners?|pairs)\b\s*\)?/gi,
+    REPARTIR = /\(?\s*\ba\s+repartir(?:\s+como\s+quer[aá]is)?\b\s*\)?/gi,
+    A_LA_VEZ = /\bsincro|\bsync|\bjunt[oa]s\b|\ba\s+la\s+vez\b|\btogether\b|\bcada\s+uno\b/i;
   function wod(texto) {
     const w = nuevo(),
       dudas = [];
@@ -123,10 +141,18 @@
       });
       return hit;
     };
-    if (
-      /\bemom\b|\btabata\b|\b(?:cada|every)\s*\d+(?:[.,:]\d+)?\s*(?:'|min)|\bparejas?\b|\bequipos?\b|\bteam\b/i.test(t)
-    )
-      return { w, dudas, no: /parej|equipo|team/i.test(t) ? 'es por parejas o equipos' : 'lleva intervalos marcados' };
+    t = t.replace(DOS, 'parejas');
+    const reparte = t.search(REPARTIR) >= 0,
+      pareja = reparte || t.search(PAREJA) >= 0;
+    if (/\bemom\b|\btabata\b|\b(?:cada|every)\s*\d+(?:[.,:]\d+)?\s*(?:'|min)/i.test(t))
+      return { w, dudas, no: 'lleva intervalos marcados' };
+    if (/\bequipos?\b|\bteams?\b|\btr[ií]os?\b/i.test(t)) return { w, dudas, no: 'es por equipos' };
+    if (pareja) {
+      if (A_LA_VEZ.test(t)) return { w, dudas, no: 'es por parejas y no es todo a repartir' };
+      w.pair = true;
+      t = t.replace(PAREJA, ' ').replace(REPARTIR, ' ');
+      if (!reparte) dudas.push('No pone cómo os lo repartís: cuento que trabaja uno mientras el otro descansa.');
+    }
     quita(/\b(\d+(?:[.,]\d+)?)\s*(?:'|min\w*)\s*(?:de\s+)?(?:time\s*cap|tc|cap|tope)\b\s*:?/i, a => {
       w.cap = txt(dec(a[1]));
     }) ||
@@ -359,9 +385,10 @@ Responde solo con un objeto JSON con esta forma:
 {"wod": {...} o null, "halterofilia": {...} o null, "otras": ["..."], "dudas": ["..."]}
 
 "wod" es la parte que se hace contra el reloj:
-{"formato": "amrap"|"rondas"|"series"|"tiempo"|"no_vale", "motivo": texto o null, "minutos": número o null, "rondas": número o null, "series": [21,15,9] o null, "tope_minutos": número o null, "movimientos": [{"clave": "...", "nombre": "como lo pone la pizarra, corto", "reps": número o null, "series": [10,8,6] o null, "metros": número o null, "calorias": número o null, "kg": número o null, "mancuernas": 1|2|null}]}
+{"formato": "amrap"|"rondas"|"series"|"tiempo"|"no_vale", "motivo": texto o null, "parejas": true|false, "minutos": número o null, "rondas": número o null, "series": [21,15,9] o null, "tope_minutos": número o null, "movimientos": [{"clave": "...", "nombre": "como lo pone la pizarra, corto", "reps": número o null, "series": [10,8,6] o null, "metros": número o null, "calorias": número o null, "kg": número o null, "mancuernas": 1|2|null}]}
 - "amrap": rondas en "minutos". "rondas": N rondas por tiempo. "series": un esquema como 21-15-9; si un movimiento lleva otro esquema, ponlo en sus "series". "tiempo": todo una sola vez, por tiempo.
-- EMOM, intervalos con descanso, tabata, por parejas o equipos: "no_vale", y di por qué en "motivo".
+- "parejas": true si es por parejas a repartir, es decir, si trabaja uno mientras el otro descansa. Deja las cantidades como están, sin dividirlas. Si no pone cómo se reparte, true y dilo en "dudas".
+- EMOM, intervalos con descanso, tabata, equipos de más de dos, o parejas con algo sincronizado, juntos o que hace cada uno: "no_vale", y di por qué en "motivo".
 - "clave": la que más se parezca de esta lista, o null si ninguna sirve: ${claves}.
 - "kg": lo que pesa UNA barra cargada, mancuerna, kettlebell o balón. Si hay dos pesos (22,5/15), el mayor. Si está en libras, pásalo a kg y dilo en "dudas".
 - "mancuernas": 2 solo si pone que son dos; 1 si pone una; null si no lo pone (de esto no hace falta avisar en "dudas").
@@ -392,6 +419,7 @@ Responde solo con un objeto JSON con esta forma:
       const w = nuevo(),
         comun = nums(a.series);
       w.format = ['amrap', 'rondas', 'series', 'tiempo'].includes(a.formato) ? a.formato : comun ? 'series' : 'tiempo';
+      w.pair = a.parejas === true;
       w.min = txt(n(a.minutos));
       w.cap = txt(n(a.tope_minutos));
       w.rounds = txt(n(a.rondas));

@@ -2,8 +2,12 @@
 
 Un WOD continuo (por tiempo, por rondas o AMRAP) se convierte en segundos: cantidad de cada movimiento × sus segundos de
 partida. De los WOD anteriores se aprenden un factor personal (cuánto tarda de verdad, con descansos y cambios) y un ajuste
-por movimiento; con pocos datos manda el valor de partida. No entran EMOM, intervalos con descanso, parejas ni WOD sin un
-resultado claro.
+por movimiento; con pocos datos manda el valor de partida. No entran EMOM, intervalos con descanso ni WOD sin un resultado
+claro.
+
+V9.72: los WOD por parejas a repartir (trabaja uno mientras el otro descansa) se estiman aparte, con lo que tardaría él solo
+y cuánto les cunde ir en pareja, que sale de los que ya ha hecho así. No cuentan para su ritmo ni para el marcador. En el
+chat se añade {"team": "parejas", "split": "a repartir"} y, si el compañero va más lento o más rápido, "partner_pace": 1.2 o 0.8.
 
 Marcador de aciertos: cada WOD se estima solo con los anteriores y se compara con lo que hizo. En el rango caben 8 de cada
 10 errores ya vistos. Los tiempos de partida y la regla de la carga quedaron fijados el 22/12/2026, conociendo ya esos WOD:
@@ -89,6 +93,8 @@ RANGE_Q, RANGE_MIN, RANGE_DEFAULT = 0.80, 0.12, 0.30
 SIMILAR_MIN = 0.30              # parte del tiempo que dos WOD comparten para decir que se parecen
 CLEAN_FROM = "2026-12-23"       # WOD posteriores a fijar los tiempos de partida
 UNFINISHED = "sin terminar, "
+SHARED = "a repartir"
+PAIR_START = 0.60               # por parejas, parte de lo que tardaría solo: fijado el 24/12/2026 con sus dos primeros; cuenta como uno más
 INTERVALS = re.compile(r"emom|\be\d+ ?mo|cada \d|descanso|\d ?x ?amrap|amrap ?x ?\d|\bx ?\d+\b|acumulado|tabata")
 
 
@@ -248,7 +254,8 @@ def _result_text(perf: dict, kind: str, sec: float) -> str:
         return mmss(sec)
     rounds = next((perf[k] for k in ("rounds_complete", "rounds_completed") if isinstance(perf.get(k), (int, float))), None)
     if rounds is not None:
-        part = [(("m", x["distance_m"]) if _num(x.get("distance_m")) else ("reps", _num(x.get("reps")) or 0)) for x in _partial(perf)]
+        part = [("m", x["distance_m"]) if _num(x.get("distance_m")) else ("cal", x["calories"]) if _num(x.get("calories")) else
+                ("reps", _num(x.get("reps")) or 0) for x in _partial(perf)]
         if not any(u == "reps" and v for u, v in part):
             part.append(("reps", _extra(perf)))
         txt = _progress_text(rounds, part)
@@ -258,22 +265,31 @@ def _result_text(perf: dict, kind: str, sec: float) -> str:
     return txt if kind == "amrap" else UNFINISHED + txt
 
 
-def _excluded(d: dict, title: str) -> str | None:
-    """Por qué un WOD no se puede estimar así (None si se puede)."""
+def shared(d: dict) -> bool:
+    """Por parejas y todo a repartir: trabaja uno mientras el otro descansa. No vale lo que hacen a la vez ni un equipo mayor."""
+    lines = _lines(d)
+    return "pareja" in _plain(d.get("team")) and bool(lines) and all(_plain(x.get("split") or d.get("split")) == SHARED for x in lines)
+
+
+def _excluded(d: dict, title: str, pairs: bool = False) -> str | None:
+    """Por qué un WOD no se puede estimar así (None si se puede). ``pairs``: con la cuenta por parejas."""
     t, fmt = _plain(title), _plain(d.get("format"))
-    if d.get("team") or d.get("partner_workout") or "pareja" in t + fmt or "equipo" in t + fmt:
-        return "es por parejas o equipos"
+    several = d.get("team") or d.get("partner_workout") or "pareja" in t + fmt or "equipo" in t + fmt
+    if (not shared(d)) if pairs else several:
+        return "es por equipos, o por parejas sin ser todo a repartir"
     if INTERVALS.search(fmt) or any(d.get(k) for k in ("interval_seconds", "rest_seconds", "work_seconds", "intervals_per_round")):
         return "lleva intervalos o descansos marcados"
     return None
 
 
-def parse(detail: dict | None, title: str = "") -> dict | None:
+def parse(detail: dict | None, title: str = "", pairs: bool = False) -> dict | None:
     """Un WOD registrado → {"seconds", "work", "kind", "result", "detail"} o None si no sirve de referencia."""
     d = detail if isinstance(detail, dict) else {}
     perf = d.get("performed") if isinstance(d.get("performed"), dict) else {}
-    if d.get("type") != "metcon" or _excluded(d, title):
+    if d.get("type") != "metcon" or _excluded(d, title, pairs):
         return None
+    if pairs:
+        perf = {k: v for k, v in perf.items() if k != "totals"}  # los totales son solo su parte; las rondas, de los dos
     finish = _num(d.get("finish_time_seconds")) or _num(perf.get("finish_time_seconds"))
     p = plan(d)
     if finish:
@@ -292,10 +308,11 @@ def parse(detail: dict | None, title: str = "") -> dict | None:
     return {"seconds": float(sec), "work": work, "kind": kind, "result": _result_text(perf, kind, sec), "detail": d}
 
 
-def load_history(root: str | Path, unknown: list | None = None) -> list[dict]:
+def load_history(root: str | Path, unknown: list | None = None, pairs: bool = False) -> list[dict]:
     """Los WOD de la hoja que sirven de referencia (training_feedback.json), de más antiguo a más reciente.
 
-    En ``unknown`` se apuntan los movimientos que no reconoce, para preguntarlos en vez de dejar fuera el WOD sin decirlo."""
+    En ``unknown`` se apuntan los movimientos que no reconoce, para preguntarlos en vez de dejar fuera el WOD sin decirlo.
+    Con ``pairs``, los que hizo por parejas a repartir, en lugar de los individuales."""
     try:
         rows = json.loads((Path(root) / "training_feedback.json").read_text(encoding="utf-8")).get("source_rows_AH") or []
     except (OSError, ValueError, AttributeError):
@@ -304,8 +321,8 @@ def load_history(root: str | Path, unknown: list | None = None) -> list[dict]:
     for i, r in enumerate(rows):
         try:
             d = json.loads(r.get("Detalle JSON") or "{}")
-            p = parse(d, r.get("Actividad") or "")
-            if p is None and unknown is not None and d.get("type") == "metcon" and not _excluded(d, r.get("Actividad") or ""):
+            p = parse(d, r.get("Actividad") or "", pairs)
+            if p is None and unknown is not None and d.get("type") == "metcon" and not _excluded(d, r.get("Actividad") or "", pairs):
                 unknown += [x for x in plan(d)["unknown"] if x not in unknown]
         except (ValueError, AttributeError, TypeError, KeyError):
             continue  # una fila rara no deja al resto sin estimación
@@ -383,6 +400,11 @@ def similar_seconds(work: dict, history: list[dict]) -> float:
 
 
 # ------------------------------------------------------------------ estimar
+def _times(p: dict, k: float) -> dict:
+    """El mismo WOD, con ``k`` veces el tiempo."""
+    return p | {"round": [x | {"sec": x["sec"] * k} for x in p["round"]]}
+
+
 def _at(p: dict, model: dict) -> str:
     """Resultado de un WOD al ritmo aprendido."""
     sec = [x["sec"] * pace(model, x["key"]) for x in p["round"]]
@@ -427,18 +449,53 @@ def forecast(p: dict, model: dict, half: float) -> dict:
     return {"estimate": _at(p, model), "range": _range(p, model, half)}
 
 
+def _outcome(w: dict, model: dict, half: float, k: float = 1.0) -> dict:
+    """Un WOD ya hecho frente a lo estimado. ``error`` = ln(real / estimado): positivo, tardó más (o hizo menos)."""
+    est = seconds_for(w["work"], model) * k
+    err = math.log(w["seconds"] / est)
+    return {**w, "expected": est, "error": err, "half": half, "hit": abs(err) <= half, "faster_pct": round((est / w["seconds"] - 1) * 100),
+            **forecast(_times(plan(w["detail"]), k), model, half)}
+
+
 def backtest(history: list[dict]) -> list[dict]:
-    """Cada WOD estimado solo con los anteriores. ``error`` = ln(real / estimado): positivo, tardó más (o hizo menos)."""
+    """Cada WOD estimado solo con los anteriores."""
     out = []
     for i in range(MIN_WODS, len(history)):
         w, past = history[i], history[:i]
-        model, half = fit(past), spread([x["error"] for x in out])
-        est, sim = seconds_for(w["work"], model), similar_seconds(w["work"], past)
-        err = math.log(w["seconds"] / est)
-        out.append({**w, "expected": est, "error": err, "similar_error": math.log(w["seconds"] / sim), "half": half,
-                    "hit": abs(err) <= half, "faster_pct": round((est / w["seconds"] - 1) * 100),
-                    **forecast(plan(w["detail"]), model, half)})
+        out.append(_outcome(w, fit(past), spread([x["error"] for x in out]))
+                   | {"similar_error": math.log(w["seconds"] / similar_seconds(w["work"], past))})
     return out
+
+
+# ------------------------------------------------------------------ por parejas, a repartir
+def _partner(d: dict) -> float:
+    """Cuánto cambia el tiempo según el compañero (1,2: tarda un 20 % más que él), que hace la mitad."""
+    return 1 + ((_num(d.get("partner_pace")) or 1) - 1) / 2
+
+
+def pair_factor(pairs: list[dict], model: dict) -> float:
+    """Parte de lo que tardaría solo que tardan entre los dos: media (en logaritmo) de sus WOD por parejas y el valor de partida."""
+    logs = [math.log(w["seconds"] / seconds_for(w["work"], model) / _partner(w["detail"])) for w in pairs]
+    return math.exp((math.log(PAIR_START) + sum(logs)) / (1 + len(logs)))
+
+
+def pair_backtest(pairs: list[dict], history: list[dict], bt: list[dict]) -> list[dict]:
+    """Cada WOD por parejas estimado solo con lo anterior a ese día."""
+    out = []
+    for i, w in enumerate(pairs):
+        past = [h for h in history if h["date"] < w["date"]]
+        if len(past) < MIN_WODS:
+            continue
+        model = fit(past)
+        half = max(spread([x["error"] for x in bt if x["date"] < w["date"]]), spread([x["error"] for x in out]))
+        out.append(_outcome(w, model, half, pair_factor(pairs[:i], model) * _partner(w["detail"])))
+    return out
+
+
+def _rows(bt: list[dict]) -> list[dict]:
+    """Lo estimado y lo hecho, de más reciente a más antiguo."""
+    return [{k: x.get(k) for k in ("date", "title", "activity_id", "kind", "result", "estimate", "range", "faster_pct", "hit", "rpe")}
+            for x in reversed(bt)]
 
 
 def _mae(errors: list[float]) -> float:
@@ -450,10 +507,10 @@ def scoreboard(root: str | Path = ".", history: list[dict] | None = None) -> dic
     """Marcador de aciertos para la web, el informe y el chat."""
     unknown: list[str] = []
     h = load_history(root, unknown) if history is None else history
+    if history is None:
+        load_history(root, unknown, pairs=True)  # por parejas no cuentan aquí, pero también se avisa de lo que no reconoce
     bt = backtest(h)
-    out = {"wods": len(h), "n": len(bt), "min_wods": MIN_WODS, "unknown": unknown, "rows": [
-        {k: x.get(k) for k in ("date", "title", "activity_id", "kind", "result", "estimate", "range", "faster_pct", "hit", "rpe")}
-        for x in reversed(bt)]}
+    out = {"wods": len(h), "n": len(bt), "min_wods": MIN_WODS, "unknown": unknown, "rows": _rows(bt)}
     if not bt:
         return out | {"text": f"Estimación de WOD: hacen falta más de {MIN_WODS} WOD con resultado claro ({len(h)} hasta ahora)."}
     new = [x for x in bt if x["date"] >= CLEAN_FROM]
@@ -472,9 +529,12 @@ def performance_by_day(history: list[dict]) -> dict[str, float]:
     return {d: sum(v) / len(v) for d, v in days.items()}
 
 
-def estimate(detail: dict, history: list[dict]) -> dict:
-    """Estimación de un WOD que aún no ha hecho. ``detail`` va como el Detalle JSON de la hoja, sin ``performed``."""
-    why = _excluded(detail, str(detail.get("title") or ""))
+def estimate(detail: dict, history: list[dict], pairs: list[dict] | None = None) -> dict:
+    """Estimación de un WOD que aún no ha hecho. ``detail`` va como el Detalle JSON de la hoja, sin ``performed``.
+
+    ``pairs``: los que hizo por parejas (``load_history(root, pairs=True)``), para estimar otro igual."""
+    pair, pairs = shared(detail), pairs or []
+    why = _excluded(detail, str(detail.get("title") or ""), pair)
     p = plan(detail)
     if not why and p["unknown"]:
         why = "no reconozco (o les falta la cantidad): " + ", ".join(p["unknown"])
@@ -485,16 +545,21 @@ def estimate(detail: dict, history: list[dict]) -> dict:
     if why:
         return {"ok": False, "why": why}
     bt, model = backtest(history), fit(history)
-    half = spread([x["error"] for x in bt])
+    half, duo, seen = spread([x["error"] for x in bt]), None, set(model["seen"])
+    if pair:
+        seen |= {k for w in pairs for k in w["work"]}
+        done, k = pair_backtest(pairs, history, bt), pair_factor(pairs, model) * _partner(detail)
+        half, p = max(half, spread([x["error"] for x in done])), _times(p, k)
+        duo = {"factor": k, "n": len(pairs), "rows": _rows(done)}
     one = _work(p["round"])
     sims = sorted(((overlap(one, h["work"]), h) for h in history), key=lambda x: (x[0], x[1]["date"]), reverse=True)
     lines: dict[str, float] = {}
     for x in p["round"]:
         lines[x["name"]] = lines.get(x["name"], 0.0) + x["sec"] * pace(model, x["key"])
-    return {"ok": True, "kind": p["kind"], "rounds": p["n"], "limit": p["limit"], **forecast(p, model, half),
+    return {"ok": True, "kind": p["kind"], "rounds": p["n"], "limit": p["limit"], "pair": duo, **forecast(p, model, half),
             "round_seconds": sum(lines.values()), "lines": lines,
             "similar_estimate": _at(p, {"k": similar_seconds(one, history) / sum(one.values()), "moves": {}}),
-            "no_history": sorted({NAMES[x["key"]] for x in p["round"] if x["key"] not in model["seen"]}),
+            "no_history": sorted({NAMES[x["key"]] for x in p["round"] if x["key"] not in seen}),
             "similar": [{"date": h["date"], "title": h["title"], "result": h["result"], "rpe": h["rpe"], "overlap": round(s, 2)}
                         for s, h in sims[:3] if s >= SIMILAR_MIN], "scoreboard": scoreboard(history=history)}
 
@@ -509,7 +574,9 @@ def describe(e: dict) -> str:
     """La estimación en texto, para el chat."""
     if not e["ok"]:
         return f"No puedo estimarlo con este método: {e['why']}."
-    out = [f"Estimación: {e['estimate']}", f"Rango (8 de cada 10 veces): {e['range']}",
+    duo = e["pair"]
+    known = "8 de cada 10 veces" if not duo or len(duo["rows"]) >= 5 else "ancho: aún hay pocos WOD suyos por parejas"
+    out = [f"Estimación{' de los dos juntos' if duo else ''}: {e['estimate']}", f"Rango ({known}): {e['range']}",
            ("Una ronda" if e["kind"] == "amrap" or e["rounds"] > 1 else "Todo el WOD") + f": {mmss(e['round_seconds'])} · "
            + ", ".join(f"{k} {mmss(v)}" for k, v in e["lines"].items()) + " (con sus descansos)",
            f"Solo con WOD parecidos saldría: {e['similar_estimate']}"]
@@ -520,7 +587,15 @@ def describe(e: dict) -> str:
         out.append(f"Parecido ({round(s['overlap'] * 100)} % del tiempo en común): {s['date'][8:]}/{s['date'][5:7]} {s['title']} → {s['result']}{rpe}")
     if not e["similar"]:
         out.append("Sin WOD parecidos en el historial")
+    if duo:
+        out.append(f"Por parejas, a repartir: el {round(duo['factor'] * 100)} % de lo que tardaría solo ({mmss(e['round_seconds'] / duo['factor'])}), "
+                   f"según sus {duo['n']} WOD así. Son:")
+        return "\n".join(out + [_row_text(r) for r in duo["rows"]])
     return "\n".join(out + [describe_scoreboard(e["scoreboard"], 0)])
+
+
+def _row_text(r: dict) -> str:
+    return f"{r['date'][8:]}/{r['date'][5:7]} {r['title'][:60]} · estimado {r['estimate']} ({r['range']}) · hiciste {r['result']} · {versus(r)}"
 
 
 def describe_scoreboard(s: dict, rows: int = 10) -> str:
@@ -530,9 +605,7 @@ def describe_scoreboard(s: dict, rows: int = 10) -> str:
         out[0] += f" Solo con WOD parecidos fallaría un {s['similar_mae_pct']} %."
         out[0] += (f" Prueba limpia (desde el {CLEAN_FROM[8:]}/{CLEAN_FROM[5:7]}): " + (f"{c['n']} WOD, {c['mae_pct']} %, {c['inside']} dentro."
                                                                                     if c["n"] else "aún sin WOD."))
-    for r in s["rows"][:rows]:
-        out.append(f"{r['date'][8:]}/{r['date'][5:7]} {r['title'][:60]} · estimado {r['estimate']} ({r['range']}) · hiciste {r['result']} · {versus(r)}")
-    return "\n".join(out)
+    return "\n".join(out + [_row_text(r) for r in s["rows"][:rows]])
 
 
 def main(argv: list[str]) -> int:
@@ -547,7 +620,7 @@ def main(argv: list[str]) -> int:
     except ValueError as exc:
         print(f"No entiendo el WOD: {exc}")
         return 2
-    print(describe(estimate(detail, load_history(root))))
+    print(describe(estimate(detail, load_history(root), load_history(root, pairs=True))))
     return 0
 
 

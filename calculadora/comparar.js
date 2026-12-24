@@ -10,18 +10,23 @@ const pick = (o, claves) => Object.fromEntries(claves.map(k => [k, o[k] === unde
 const de = (o, claves) => claves.map(k => o[k]);
 
 const wh = WOD.loadHistory(filas);
+const wp = WOD.loadHistory(filas, null, true);
 const lh = LIFT.loadHistory(filas);
-const wk = WOD.learn(wh);
+const wk = WOD.learn(wh, wp);
 const lk = LIFT.learn(lh, hoy);
 const mw = WOD.scoreboard(wh, wk.bt);
 const ml = LIFT.scoreboard(lh, lk.bt);
+const hechos = a => a.map(h => de(h, ['date', 'seconds', 'kind', 'result', 'work']));
+const filasWod = a =>
+  a.map(x =>
+    pick(x, ['date', 'title', 'activity_id', 'kind', 'result', 'estimate', 'range', 'faster_pct', 'hit', 'rpe']),
+  );
 
 process.stdout.write(
   JSON.stringify({
-    wod_historial: wh.map(h => de(h, ['date', 'seconds', 'kind', 'result', 'work'])),
-    wod_filas: mw.rows.map(x =>
-      pick(x, ['date', 'title', 'activity_id', 'kind', 'result', 'estimate', 'range', 'faster_pct', 'hit', 'rpe']),
-    ),
+    wod_historial: hechos(wh),
+    parejas_historial: hechos(wp),
+    wod_filas: filasWod(mw.rows),
     wod_marcador: pick(mw, ['n', 'mae_pct', 'similar_mae_pct', 'inside', 'clean']),
     hal_filas: ml.rows.map(x =>
       pick(x, [
@@ -39,6 +44,7 @@ process.stdout.write(
         ok: true,
         ...pick(e, ['estimate', 'range', 'round_seconds', 'similar_estimate', 'lines', 'no_history']),
         similar: e.similar.map(s => [s.date, s.title, s.result, s.rpe, Number(s.overlap.toFixed(2))]),
+        pair: e.pair && { factor: e.pair.factor, n: e.pair.n, rows: filasWod(e.pair.rows) },
       };
     }),
     sesiones: sesiones.map(d => {

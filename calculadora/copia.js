@@ -23,13 +23,16 @@ const poda = o => {
 /** Todo lo que la página saca de unas filas, para comprobar que la poda no cambia nada. */
 function resumen(filas) {
   const wh = WOD.loadHistory(filas);
+  const wp = WOD.loadHistory(filas, null, true);
   const lh = LIFT.loadHistory(filas);
-  const wk = WOD.learn(wh);
+  const wk = WOD.learn(wh, wp);
   const lk = LIFT.learn(lh, '2027-01-01');
   const todo = {
     wh,
+    wp,
     lh,
     wods: WOD.scoreboard(wh, wk.bt),
+    parejas: wk.pbt,
     bloques: LIFT.scoreboard(lh, lk.bt),
     singles: LIFT.bestSingles(filas),
     modelos: [wk.model, lk.model],
@@ -44,7 +47,10 @@ function resumen(filas) {
 
 const hoja = JSON.parse(fs.readFileSync(de, 'utf8')).source_rows_AH;
 const cuenta = r =>
-  WOD.loadHistory([r]).length || LIFT.loadHistory([r]).length || Object.keys(LIFT.bestSingles([r])).length;
+  WOD.loadHistory([r]).length ||
+  WOD.loadHistory([r], null, true).length ||
+  LIFT.loadHistory([r]).length ||
+  Object.keys(LIFT.bestSingles([r])).length;
 const datos = hoja
   .filter(r => r['Detalle JSON'] && cuenta(r))
   .map(r => ({

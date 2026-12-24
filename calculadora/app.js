@@ -218,6 +218,7 @@
 
   function usar(filas) {
     const wh = WOD.loadHistory(filas),
+      wp = WOD.loadHistory(filas, null, true),
       lh = LIFT.loadHistory(filas),
       usos = {};
     for (const h of wh)
@@ -239,8 +240,9 @@
     D = {
       filas,
       wh,
+      wp,
       lh,
-      wk: WOD.learn(wh),
+      wk: WOD.learn(wh, wp),
       lk: LIFT.learn(lh, hoy()),
       singles: LIFT.bestSingles(filas),
       usos,
@@ -251,9 +253,11 @@
   const sabeWod = () => {
     const x = S.wod.ejemplo;
     if (!x) return D.wk;
-    const i = D.wh.findIndex(h => h.activity_id === x.id && h.date === x.date);
+    const es = h => h.activity_id === x.id && h.date === x.date,
+      i = D.wp.some(es) ? D.wh.filter(h => h.date < x.date).length : D.wh.findIndex(es);
     if (i < WOD.MIN_WODS) return D.wk;
-    return (D.antes['w' + i] = D.antes['w' + i] || WOD.learn(D.wh.slice(0, i)));
+    const pares = D.wp.filter(h => h.date < x.date);
+    return (D.antes['w' + i] = D.antes['w' + i] || WOD.learn(D.wh.slice(0, i), pares));
   };
   const sabeHal = () => {
     const x = S.hal.ejemplo;
@@ -263,7 +267,11 @@
   };
 
   // ---------------------------------------------------------------- de la pizarra al método
-  function detalle(w) {
+  const detalle = w => ({
+    ...enIndividual(w),
+    ...(w.pair ? { team: 'parejas', split: 'a repartir', partner_pace: w.partner } : {}),
+  });
+  function enIndividual(w) {
     const comun = w.format === 'series' ? serie(w.scheme) : null;
     const una = (x, q, set, row) => {
       const o = { name: x.name || 'movimiento', row };
@@ -334,6 +342,8 @@
     w.format = p.kind === 'amrap' ? 'amrap' : p.sets ? 'series' : p.n > 1 ? 'rondas' : 'tiempo';
     if (p.limit) w[p.kind === 'amrap' ? 'min' : 'cap'] = txt(p.limit / 60);
     if (p.n > 1) w.rounds = String(p.n);
+    w.pair = WOD.shared(d);
+    w.partner = (w.pair && d.partner_pace) || 1;
     if (p.sets && comun) w.scheme = comun.join('-');
     w.items = L.map(x => {
       const own = Array.isArray(x.reps_scheme) ? x.reps_scheme.join('-') : null,
@@ -439,13 +449,23 @@
         },
         cif,
       ),
-      el('p', { class: 'led-txt' }, sin, '8 de cada 10 veces acabas entre:'),
+      el(
+        'p',
+        { class: 'led-txt' },
+        sin,
+        e.pair ? 'Los dos juntos acabáis normalmente entre:' : '8 de cada 10 veces acabas entre:',
+      ),
       extra,
     );
   }
 
   // ---------------------------------------------------------------- pestaña WOD
   let filasUi = [];
+  const RITMOS = [
+    [1.2, 'Más lenta'],
+    [1, 'Como yo'],
+    [0.8, 'Más rápida'],
+  ];
   function cambioWod(repinta) {
     S.wod.ejemplo = null;
     $('w-ejemplo').hidden = true;
@@ -501,6 +521,52 @@
     if (w.format === 'rondas') cab.append(campo('rounds', ['', 'rondas', 'Rondas'], '', 'numeric'));
     if (w.format === 'series') cab.append(campo('scheme', ['', '', 'Esquema de repeticiones'], 'larga', 'text'));
     if (w.format !== 'amrap') cab.append(campo('cap', ['tope', 'min', 'Tope en minutos']));
+    const pareja = el(
+      'div',
+      { class: 'duo' },
+      el(
+        'button',
+        {
+          'aria-pressed': String(!!w.pair),
+          onclick: () => {
+            w.pair = !w.pair;
+            w.partner = 1;
+            cambioWod(true);
+          },
+        },
+        'Por parejas',
+      ),
+      w.pair && [
+        el(
+          'p',
+          {},
+          'A repartir: trabaja uno mientras el otro descansa. Pon las cantidades de los dos y cómo va tu pareja:',
+        ),
+        el(
+          'div',
+          { class: 'ritmo', role: 'group', 'aria-label': 'Cómo va tu pareja' },
+          RITMOS.map(([v, t]) =>
+            el(
+              'button',
+              {
+                'aria-pressed': String(w.partner === v),
+                onclick: () => {
+                  w.partner = v;
+                  cambioWod(true);
+                },
+              },
+              t,
+            ),
+          ),
+        ),
+        w.partner !== 1 &&
+          el(
+            'p',
+            {},
+            `Cuento que tarda un 20 % ${w.partner > 1 ? 'más' : 'menos'} que tú. Como hace la mitad, el tiempo cambia un 10 %.`,
+          ),
+      ],
+    );
     filasUi = w.items.map((x, i) => {
       const info = el('span'),
         kg =
@@ -594,11 +660,12 @@
       pon(
         'w-ejemplo',
         el('b', {}, `De ejemplo, tu WOD del ${dia(ej.date)}. `),
-        `Hiciste ${ej.result}. Todo está calculado como si fuera ese día.`,
+        `${w.pair ? 'Hicisteis' : 'Hiciste'} ${ej.result}. Todo está calculado como si fuera ese día.`,
       );
     pon(
       'w-tablero',
       cab,
+      pareja,
       el(
         'ul',
         { class: 'filas' },
@@ -713,7 +780,7 @@
             ? 'Falta la cantidad'
             : null;
       f.info.className = mal ? 'mal' : '';
-      f.info.textContent = mal || (e.ok && !D.usos[x.key] ? 'Sin datos tuyos: menos fiable' : '');
+      f.info.textContent = mal || (e.ok && !e.seen.has(x.key) ? 'Sin datos tuyos: menos fiable' : '');
       f.info.hidden = !f.info.textContent;
       f.info.parentElement.hidden = f.info.hidden && f.info.parentElement.children.length === 1;
     });
@@ -906,6 +973,11 @@
   }
 
   // --- reloj por rondas y ritmo para una marca
+  /** Lo que le toca de un movimiento si lo reparten a medias. */
+  const mitad = (e, row) => {
+    const q = sum(e.plan.round.filter(x => x.row === row).map(x => x.qty)) / 2;
+    return ` ${Number.isInteger(q) ? g(q) : `${Math.floor(q)} o ${Math.ceil(q)}`} cada uno`;
+  };
   function pintarReloj(e, por) {
     const w = W(),
       h = hitos(e),
@@ -926,7 +998,7 @@
           'li',
           {},
           el('i', { style: { '--c': `var(--c${i % 8})` } }),
-          el('span', {}, x.name),
+          el('span', {}, x.name, e.pair && el('small', {}, mitad(e, i))),
           el('b', {}, mmss(por[i])),
           m && el('span', { class: 'meta' }, mmss(por[i] * m.ratio)),
         ),
@@ -935,9 +1007,10 @@
     const cab = el(
       'p',
       { style: { 'margin-bottom': '6px' } },
-      ronda ? 'Una ronda te lleva ' : 'Todo el WOD te lleva ',
+      ronda ? 'Una ronda ' : 'Todo el WOD ',
+      e.pair ? 'os lleva ' : 'te lleva ',
       el('b', {}, mmss(t)),
-      ', con tus descansos.',
+      e.pair ? ` entre los dos. Tú solo tardarías ${mmss(t / e.pair.factor)}.` : ', con tus descansos.',
     );
     const focus = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.meta : null;
     const inp = (k, label, ph) =>
@@ -984,6 +1057,7 @@
           ? 'justo lo previsto.'
           : `un ${Math.abs(m.pct)} % más ${m.pct > 0 ? 'rápido' : 'lento'} de lo previsto. `,
         m.pct > 0 &&
+          !e.pair &&
           (m.veces
             ? `En ${m.veces} de tus ${m.de} WOD mejoraste lo previsto al menos en eso.`
             : `En ninguno de tus ${m.de} WOD has mejorado tanto lo previsto.`),
@@ -1043,12 +1117,38 @@
     const p = d.performed || {};
     return p.rx === true ? 'Rx' : p.rx === false ? 'escalado' : null;
   };
-  function pintarParecidos(e) {
-    const con = D.wh.filter(h => frenos(h.detail).length),
-      claves = new Set(e.plan.round.map(x => x.key)),
-      toca = con.filter(
-        h => Object.keys(h.work).some(k => claves.has(k)) && !(S.wod.ejemplo && S.wod.ejemplo.date <= h.date),
+  /** Un WOD suyo ya hecho, con lo que le costó y un botón para ponerlo en la pizarra. */
+  const ficha = (h, nota) =>
+    el(
+      'li',
+      {},
+      el('p', {}, el('b', {}, dia(h.date)), ' ', h.title.replace(/^WOD\s+(parejas\s+)?/, '')),
+      el(
+        'p',
+        { class: 'res' },
+        mayus(h.result),
+        h.rpe ? `, RPE ${g(h.rpe).replace('.', ',')}` : '',
+        rx(h.detail) ? `, ${rx(h.detail)}` : '',
       ),
+      el('p', { class: 'nota' }, nota, frenos(h.detail).length ? ` Te frenó: ${frenos(h.detail).join(' y ')}.` : ''),
+      el(
+        'button',
+        {
+          class: 'liso',
+          onclick: () => {
+            ponerWod(h);
+            todoWod();
+          },
+        },
+        'Ponerlo en la pizarra',
+      ),
+    );
+  function pintarParecidos(e) {
+    const antes = h => !(S.wod.ejemplo && S.wod.ejemplo.date <= h.date),
+      con = [...D.wh, ...D.wp].filter(h => frenos(h.detail).length),
+      claves = new Set(e.plan.round.map(x => x.key)),
+      toca = con.filter(h => Object.keys(h.work).some(k => claves.has(k)) && antes(h)),
+      pares = D.wp.filter(antes).reverse(),
       cuenta = {};
     toca.forEach(h =>
       frenos(h.detail).forEach(f => {
@@ -1076,48 +1176,40 @@
             con.length ? 'Aún no lo has apuntado en ningún WOD con estos movimientos.' : 'Aún no consta en ningún WOD.',
           ),
         ];
-    pon(
-      'w-parecidos',
-      el('h2', {}, 'Tus WOD parecidos'),
-      e.similar.length
-        ? el(
+    const parecidos = e.similar.length
+      ? [
+          el(
             'ul',
             { class: 'paridos' },
-            e.similar.map(h =>
-              el(
-                'li',
-                {},
-                el('p', {}, el('b', {}, dia(h.date)), ' ', h.title.replace(/^WOD\s+/, '')),
-                el(
-                  'p',
-                  { class: 'res' },
-                  mayus(h.result),
-                  h.rpe ? `, RPE ${g(h.rpe).replace('.', ',')}` : '',
-                  rx(h.detail) ? `, ${rx(h.detail)}` : '',
-                ),
-                el(
-                  'p',
-                  { class: 'nota' },
-                  `Comparte el ${Math.round(h.overlap * 100)} % del trabajo.`,
-                  frenos(h.detail).length ? ` Te frenó: ${frenos(h.detail).join(' y ')}.` : '',
-                ),
-                el(
-                  'button',
-                  {
-                    class: 'liso',
-                    onclick: () => {
-                      ponerWod(h);
-                      todoWod();
-                    },
-                  },
-                  'Ponerlo en la pizarra',
-                ),
-              ),
-            ),
-          )
-        : el('p', { class: 'nota' }, 'No tienes ningún WOD que se parezca: la estimación es menos fiable.'),
-      e.similar.length > 0 &&
-        el('p', { class: 'nota' }, 'Solo con los parecidos saldría: ', el('b', {}, e.similar_estimate), '.'),
+            e.similar.map(h => ficha(h, `Comparte el ${Math.round(h.overlap * 100)} % del trabajo.`)),
+          ),
+          el(
+            'p',
+            { class: 'nota' },
+            e.pair ? 'Con esos ritmos, entre los dos saldría: ' : 'Solo con los parecidos saldría: ',
+            el('b', {}, e.similar_estimate),
+            '.',
+          ),
+        ]
+      : el('p', { class: 'nota' }, 'No tienes ningún WOD que se parezca: la estimación es menos fiable.');
+    pon(
+      'w-parecidos',
+      e.pair
+        ? [
+            el('h2', {}, 'Tus WOD por parejas'),
+            pares.length
+              ? el(
+                  'ul',
+                  { class: 'paridos' },
+                  pares.slice(0, 4).map(h => ficha(h, '')),
+                )
+              : el('p', { class: 'nota' }, 'Aún no tienes ninguno a repartir: parto de un valor general.'),
+            e.similar.length > 0 && [
+              el('h3', { style: { 'margin-top': '20px' } }, 'Parecidos que hiciste tú solo'),
+              parecidos,
+            ],
+          ]
+        : [el('h2', {}, 'Tus WOD parecidos'), parecidos],
       el('h3', { style: { 'margin-top': '20px' } }, 'Qué te frenó antes'),
       freno,
       el(
@@ -1127,8 +1219,39 @@
       ),
     );
   }
+  const tablaAciertos = (filas, hizo) =>
+    el(
+      'table',
+      { style: { 'margin-top': '10px' } },
+      el(
+        'thead',
+        {},
+        el(
+          'tr',
+          {},
+          ['Día', 'Estimado', hizo].map(t => el('th', { scope: 'col' }, t)),
+        ),
+      ),
+      el(
+        'tbody',
+        {},
+        filas
+          .slice(0, 10)
+          .map(r =>
+            el(
+              'tr',
+              {},
+              el('td', {}, dia(r.date)),
+              el('td', {}, mayus(r.estimate || '–')),
+              el('td', {}, mayus(r.result), r.hit ? '' : el('span', { class: 'nota' }, ' (fuera del rango)')),
+            ),
+          ),
+      ),
+    );
   function pintarAciertos() {
-    const s = WOD.scoreboard(D.wh, D.wk.bt);
+    const s = WOD.scoreboard(D.wh, D.wk.bt),
+      duo = W().pair,
+      pares = [...D.wk.pbt].reverse();
     const abierto = !!$('w-acierta').querySelector('details[open]');
     pon(
       'w-acierta',
@@ -1136,6 +1259,22 @@
         'details',
         { open: abierto },
         el('summary', {}, '¿Cuánto acierta?'),
+        duo && [
+          el(
+            'p',
+            {},
+            'Por parejas parto de lo que tardarías tú solo y de cuánto os cundió en tus WOD a repartir. ',
+            pares.length < 5 &&
+              `Con solo ${D.wp.length}, el rango es ancho a propósito: cada uno que registres lo afina.`,
+          ),
+          el(
+            'p',
+            { class: 'nota' },
+            'La cuenta se ajustó conociendo los del 31/10 y el 24/12: la prueba de verdad son los siguientes.',
+          ),
+          pares.length > 0 && tablaAciertos(pares, 'Hicisteis'),
+          el('h3', { style: { 'margin-top': '20px' } }, 'Cuando vas solo'),
+        ],
         s.n
           ? [
               el(
@@ -1150,34 +1289,7 @@
                 { class: 'nota' },
                 `Cada uno se estimó solo con los anteriores. No cuenta cómo llegas ese día: guardia, sueño o molestias.`,
               ),
-              el(
-                'table',
-                { style: { 'margin-top': '10px' } },
-                el(
-                  'thead',
-                  {},
-                  el(
-                    'tr',
-                    {},
-                    ['Día', 'Estimado', 'Hiciste'].map(t => el('th', { scope: 'col' }, t)),
-                  ),
-                ),
-                el(
-                  'tbody',
-                  {},
-                  s.rows
-                    .slice(0, 10)
-                    .map(r =>
-                      el(
-                        'tr',
-                        {},
-                        el('td', {}, dia(r.date)),
-                        el('td', {}, mayus(r.estimate || '–')),
-                        el('td', {}, mayus(r.result), r.hit ? '' : el('span', { class: 'nota' }, ' (fuera del rango)')),
-                      ),
-                    ),
-                ),
-              ),
+              !duo && tablaAciertos(s.rows, 'Hiciste'),
             ]
           : el('p', {}, 'Hacen falta más WOD con resultado claro.'),
       ),
@@ -1185,7 +1297,10 @@
   }
   /** Mientras no haya nada suyo en la pizarra, el ejemplo es siempre lo último que hizo. */
   function ejemplos() {
-    if (D.wh.length && (S.wod.ejemplo ? S.wod.ejemplo.auto : !S.empezado)) ponerWod(D.wh[D.wh.length - 1], true);
+    const ultimo = [...D.wh, ...D.wp]
+      .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.order - b.order))
+      .pop();
+    if (ultimo && (S.wod.ejemplo ? S.wod.ejemplo.auto : !S.empezado)) ponerWod(ultimo, true);
     if (D.lh.length && (S.hal.ejemplo ? S.hal.ejemplo.auto : !S.empezado))
       ponerSesion(D.lh[D.lh.length - 1].date, true);
     S.empezado = true;
@@ -1856,7 +1971,7 @@
           {},
           el('b', {}, 'Ese WOD no lo puedo estimar: '),
           r.no.replace(/\.$/, ''),
-          '. El método solo vale para WOD seguidos e individuales.',
+          '. El método vale para WOD seguidos, tú solo o por parejas a repartir.',
         ),
       lista('Dudas', r.dudas || []),
       lista('No lo estimo', r.otras || []),
@@ -1927,7 +2042,8 @@
       ],
     );
   }
-  const resumen = () => `${D.wh.length} WOD y ${D.lh.length} bloques tuyos`;
+  const resumen = () =>
+    `${D.wh.length} WOD${D.wp.length ? `, ${D.wp.length} por parejas` : ''} y ${D.lh.length} bloques tuyos`;
   function aFilas(v) {
     const i = v.findIndex(r => Array.isArray(r) && r.includes('Detalle JSON')),
       cab =

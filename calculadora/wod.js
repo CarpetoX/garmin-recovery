@@ -141,7 +141,9 @@
     RANGE_DEFAULT = 0.3,
     SIMILAR_MIN = 0.3,
     CLEAN_FROM = '2026-12-23',
-    UNFINISHED = 'sin terminar, ';
+    UNFINISHED = 'sin terminar, ',
+    SHARED = 'a repartir',
+    PAIR_START = 0.6;
   const INTERVALS = /emom|\be\d+ ?mo|cada \d|descanso|\d ?x ?amrap|amrap ?x ?\d|\bx ?\d+\b|acumulado|tabata/;
 
   // ---------------------------------------------------------------- leer un WOD
@@ -302,7 +304,9 @@
     const k = ['rounds_complete', 'rounds_completed'].find(x => isNumber(perf[x]));
     let txt;
     if (k !== undefined) {
-      const part = partial(perf).map(x => (num(x.distance_m) ? ['m', x.distance_m] : ['reps', num(x.reps) || 0]));
+      const part = partial(perf).map(x =>
+        num(x.distance_m) ? ['m', x.distance_m] : num(x.calories) ? ['cal', x.calories] : ['reps', num(x.reps) || 0],
+      );
       if (!part.some(([u, v]) => u === 'reps' && v)) part.push(['reps', extra(perf)]);
       txt = progressText(Number(perf[k]), part);
     } else {
@@ -312,11 +316,17 @@
     return kind === 'amrap' ? txt : UNFINISHED + txt;
   }
 
-  function excluded(d, title) {
+  /** Por parejas y todo a repartir: trabaja uno mientras el otro descansa. */
+  function shared(d) {
+    const L = linesOf(d);
+    return plain(d.team).includes('pareja') && L.length > 0 && L.every(x => plain(x.split || d.split) === SHARED);
+  }
+
+  function excluded(d, title, pairs) {
     const t = plain(title),
-      fmt = plain(d.format);
-    if (d.team || d.partner_workout || (t + fmt).includes('pareja') || (t + fmt).includes('equipo'))
-      return 'es por parejas o equipos';
+      fmt = plain(d.format),
+      several = d.team || d.partner_workout || (t + fmt).includes('pareja') || (t + fmt).includes('equipo');
+    if (pairs ? !shared(d) : several) return 'es por equipos, o por parejas sin ser todo a repartir';
     if (
       INTERVALS.test(fmt) ||
       ['interval_seconds', 'rest_seconds', 'work_seconds', 'intervals_per_round'].some(k => d[k])
@@ -325,10 +335,11 @@
     return null;
   }
 
-  function parse(detail, title) {
+  function parse(detail, title, pairs) {
     const d = isDict(detail) ? detail : {},
-      perf = isDict(d.performed) ? d.performed : {};
-    if (d.type !== 'metcon' || excluded(d, title || '')) return null;
+      perf = isDict(d.performed) ? { ...d.performed } : {};
+    if (d.type !== 'metcon' || excluded(d, title || '', pairs)) return null;
+    if (pairs) delete perf.totals; // los totales son solo su parte; las rondas, de los dos
     const finish = num(d.finish_time_seconds) || num(perf.finish_time_seconds),
       p = plan(d);
     let kind, sec;
@@ -343,16 +354,17 @@
     return { seconds: sec, work: w, kind, result: resultText(perf, kind, sec), detail: d };
   }
 
-  /** Los WOD de la hoja que sirven de referencia, de más antiguo a más reciente. rows: [{Fecha, 'ID actividad', Actividad, Notas, 'Detalle JSON'}] */
-  function loadHistory(rows, unknown) {
+  /** Los WOD de la hoja que sirven de referencia, de más antiguo a más reciente. rows: [{Fecha, 'ID actividad', Actividad, Notas, 'Detalle JSON'}]
+      Con pairs, los que hizo por parejas a repartir, en lugar de los individuales. */
+  function loadHistory(rows, unknown, pairs) {
     const out = [];
     rows.forEach((r, i) => {
       let p = null,
         d;
       try {
         d = isDict(r['Detalle JSON']) ? r['Detalle JSON'] : JSON.parse(r['Detalle JSON'] || '{}');
-        p = parse(d, r.Actividad || '');
-        if (!p && unknown && d.type === 'metcon' && !excluded(d, r.Actividad || ''))
+        p = parse(d, r.Actividad || '', pairs);
+        if (!p && unknown && d.type === 'metcon' && !excluded(d, r.Actividad || '', pairs))
           plan(d).unknown.forEach(x => {
             if (!unknown.includes(x)) unknown.push(x);
           });
@@ -439,6 +451,9 @@
   }
 
   // ---------------------------------------------------------------- estimar
+  /** El mismo WOD, con k veces el tiempo. */
+  const times = (p, k) => ({ ...p, round: p.round.map(x => ({ ...x, sec: x.sec * k })) });
+
   /** Resultado de un WOD al ritmo aprendido, por piezas. */
   function reach(p, model) {
     const sec = p.round.map(x => x.sec * pace(model, x.key)),
@@ -488,37 +503,64 @@
   const forecast = (p, model, half) =>
     ready(p) ? { estimate: at(p, model), range: range(p, model, half) } : { estimate: null, range: null };
 
+  /** Un WOD ya hecho frente a lo estimado. */
+  function outcome(w, model, half, k = 1) {
+    const est = secondsFor(w.work, model) * k,
+      err = Math.log(w.seconds / est);
+    return {
+      ...w,
+      expected: est,
+      error: err,
+      half,
+      hit: Math.abs(err) <= half,
+      faster_pct: pyRound((est / w.seconds - 1) * 100),
+      ...forecast(times(plan(w.detail), k), model, half),
+    };
+  }
+
   function backtest(history) {
     const out = [];
     for (let i = MIN_WODS; i < history.length; i++) {
       const w = history[i],
-        past = history.slice(0, i),
-        model = fit(past),
-        half = spread(out.map(x => x.error));
-      const est = secondsFor(w.work, model),
-        sim = similarSeconds(w.work, past),
-        err = Math.log(w.seconds / est);
+        past = history.slice(0, i);
       out.push({
-        ...w,
-        expected: est,
-        error: err,
-        similar_error: Math.log(w.seconds / sim),
-        half,
-        hit: Math.abs(err) <= half,
-        faster_pct: pyRound((est / w.seconds - 1) * 100),
-        ...forecast(plan(w.detail), model, half),
+        ...outcome(w, fit(past), spread(out.map(x => x.error))),
+        similar_error: Math.log(w.seconds / similarSeconds(w.work, past)),
       });
     }
+    return out;
+  }
+
+  // ---------------------------------------------------------------- por parejas, a repartir
+  /** Cuánto cambia el tiempo según el compañero (1,2: tarda un 20 % más que él), que hace la mitad. */
+  const partner = d => 1 + ((num(d.partner_pace) || 1) - 1) / 2;
+
+  /** Parte de lo que tardaría solo que tardan entre los dos: media de sus WOD por parejas y el valor de partida. */
+  function pairFactor(pairs, model) {
+    const logs = pairs.map(w => Math.log(w.seconds / secondsFor(w.work, model) / partner(w.detail)));
+    return Math.exp((Math.log(PAIR_START) + sum(logs)) / (1 + logs.length));
+  }
+
+  /** Cada WOD por parejas estimado solo con lo anterior a ese día. */
+  function pairBacktest(pairs, history, bt) {
+    const out = [];
+    pairs.forEach((w, i) => {
+      const past = history.filter(h => h.date < w.date);
+      if (past.length < MIN_WODS) return;
+      const model = fit(past),
+        half = Math.max(spread(bt.filter(x => x.date < w.date).map(x => x.error)), spread(out.map(x => x.error)));
+      out.push(outcome(w, model, half, pairFactor(pairs.slice(0, i), model) * partner(w.detail)));
+    });
     return out;
   }
 
   const mae = errors => (sum(errors.map(e => Math.abs(Math.exp(-e) - 1))) / errors.length) * 100;
 
   /** Lo aprendido hasta hoy: se calcula una vez por historial. */
-  function learn(history) {
+  function learn(history, pairs = []) {
     const bt = backtest(history),
       model = fit(history);
-    return { history, bt, model, half: spread(bt.map(x => x.error)) };
+    return { history, bt, model, half: spread(bt.map(x => x.error)), pairs, pbt: pairBacktest(pairs, history, bt) };
   }
 
   function scoreboard(history, bt) {
@@ -542,15 +584,26 @@
   }
 
   function estimate(detail, history, known) {
-    let why = excluded(detail, String(detail.title || ''));
-    const p = plan(detail);
+    const pair = shared(detail);
+    let why = excluded(detail, String(detail.title || ''), pair),
+      p = plan(detail);
     if (!why && p.unknown.length) why = 'no reconozco (o les falta la cantidad): ' + p.unknown.join(', ');
     if (!why && (!p.round.length || (p.kind === 'amrap' && !p.limit)))
       why = 'falta la lista de movimientos o la duración';
     if (!why && history.length < MIN_WODS) why = `solo hay ${history.length} WOD anteriores con resultado claro`;
     if (why) return { ok: false, why, unknown: p.unknown };
-    const { bt, model, half } = known || learn(history),
-      one = work(p.round);
+    const { bt, model, pairs, pbt, ...k0 } = known || learn(history),
+      seen = new Set(Object.keys(model.seen));
+    let half = k0.half,
+      duo = null;
+    if (pair) {
+      const k = pairFactor(pairs, model) * partner(detail);
+      pairs.forEach(w => Object.keys(w.work).forEach(x => seen.add(x)));
+      half = Math.max(half, spread(pbt.map(x => x.error)));
+      p = times(p, k);
+      duo = { factor: k, n: pairs.length, rows: [...pbt].reverse() };
+    }
+    const one = work(p.round);
     const sims = history
       .map(h => [overlap(one, h.work), h])
       .sort((a, b) => b[0] - a[0] || (a[1].date < b[1].date ? 1 : a[1].date > b[1].date ? -1 : 0));
@@ -561,16 +614,18 @@
       kind: p.kind,
       rounds: p.n,
       limit: p.limit,
+      pair: duo,
       plan: p,
       model,
       half,
       bt,
+      seen,
       ...forecast(p, model, half),
       reach: reach(p, model),
       round_seconds: sum(Object.values(lines)),
       lines,
       similar_estimate: at(p, { k: similarSeconds(one, history) / sum(Object.values(one)), moves: {} }),
-      no_history: [...new Set(p.round.filter(x => !(x.key in model.seen)).map(x => NAMES[x.key] || x.name))].sort(),
+      no_history: [...new Set(p.round.filter(x => !seen.has(x.key)).map(x => NAMES[x.key] || x.name))].sort(),
       similar: sims
         .slice(0, 3)
         .filter(([s]) => s >= SIMILAR_MIN)
@@ -610,6 +665,7 @@
     scoreboard,
     estimate,
     mmss,
+    shared,
     excluded,
     MIN_WODS,
     CLEAN_FROM,

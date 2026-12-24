@@ -259,7 +259,7 @@ def wod_estimate_details(s: dict | None) -> str:
             + f'<table class="tbl"><tr><th>Día</th><th>Estimado</th><th>Hiciste</th><th>Ritmo</th></tr>{rows}</table>'
             f'<p class="muted">Ritmo: cuánto más rápido (+) o más lento (−) de lo estimado; en rojo, fuera del rango. Rondas o repeticiones en un '
             f'WOD por tiempo: no se terminaba. Cada WOD se estima solo con los anteriores, con lo que tardas en cada movimiento, descansos '
-            f'incluidos. Usando solo WOD parecidos fallaría un {num(s["similar_mae_pct"])} %. No entran EMOM, intervalos ni parejas.</p>'
+            f'incluidos. Usando solo WOD parecidos fallaría un {num(s["similar_mae_pct"])} %. No entran EMOM ni intervalos; los de parejas se estiman aparte, en la calculadora.</p>'
             f'<p class="muted">El método se fijó el 22/12 conociendo ya esos WOD. Prueba limpia, desde el {ddmm(s.get("clean_from"))}: {clean}. '
             f'Para estimar uno nuevo, usa la {calculator_link("calculadora")} o manda la foto de la pizarra al chat.</p></details>')
 
