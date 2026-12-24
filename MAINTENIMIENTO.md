@@ -622,3 +622,6 @@ Una página de Claude (privada, «Registro Garmin Recovery») para registrar sin
 - **Frente a tu normal:** cada indicador con su línea de 7 días sobre la banda habitual (p10–p90, la misma de antes). Las barras de rango siguen dentro de «Rangos al detalle».
 - **Cómo te sientes:** el índice de bienestar y los ítems peores de la encuesta. La tarjeta completa, el vistazo (carga, molestias, récords, próxima exigente), la carga semanal y «Hoy y mañana» siguen dentro de «Ver todo el detalle»: no se ha quitado nada.
 - Clases nuevas con prefijo propio (`wkx-`, `tx-`) para no chocar con las barras semanales de Entrenos.
+
+## V9.74 — La tabla de levantamientos no desborda el móvil
+- En pantallas de 320 px la pestaña Progreso se salía 64 px por la derecha por la tabla «Halterofilia: ¿voy según lo previsto?». Ahora la tabla se desplaza dentro de su tarjeta (`.tbl-x`, enfocable con teclado).
