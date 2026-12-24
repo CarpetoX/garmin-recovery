@@ -1,6 +1,6 @@
 # Informe matutino · 24/12/2026
 
-`GR-2026-12-24-1200-f26ff3` · cita este identificador al reenviar el informe.
+`GR-2026-12-24-1214-ebbf98` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟠 ámbar — Entrenar con control.** RPE ≤ 7 · volumen 70–80 %.
 >
@@ -66,8 +66,8 @@ _Las cargas y las series son sobre lo que marque la pizarra. Para una clase conc
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-24-1144-22a518 (24/12 11:44):
-- Sesiones con RPE: 18 → 19.
+Frente al informe GR-2026-12-24-1200-f26ff3 (24/12 12:00):
+- Sin cambios en los datos.
 
 ## Qué ha cambiado respecto a tu línea base
 
@@ -130,16 +130,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-24-1200-f26ff3`
+- **Identificador del informe:** `GR-2026-12-24-1214-ebbf98`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-24-0830-post-sleep · datos sincronizados a las 11:59 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 3,0 h ✓ · última HRV hace 3,0 h ✓ · última FC hace 38 min ✓ · último Body Battery hace 54 min ✓
+- **Ciclo:** 2026-12-24-0830-post-sleep · datos sincronizados a las 12:13 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 3,2 h ✓ · última HRV hace 3,2 h ✓ · última FC hace 52 min ✓ · último Body Battery hace 68 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 19/19 (+5 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-24 12:00 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-24 12:14 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._

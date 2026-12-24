@@ -1,6 +1,6 @@
 # Garmin Recovery · Informe de tarde
 
-Jueves, 24 de diciembre de 2026 · 12:00 · `GR-2026-12-24-1200-f26ff3`
+Jueves, 24 de diciembre de 2026 · 12:14 · `GR-2026-12-24-1214-ebbf98`
 
 ```cards
 Decisión|Entrenar con control|RPE máx. 7|yellow
@@ -34,7 +34,7 @@ Carga 7 días|14 sesiones|sRPE 2093|unavailable
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (11:59), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (12:13), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
@@ -435,4 +435,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟡 E
 
 ---
 
-Traza: informe de tarde · ciclo 2026-12-24-0830-post-sleep · generado 24/12/2026 12:00 Europe/Madrid · certificado READY · sync_run_id 51547931128.
+Traza: informe de tarde · ciclo 2026-12-24-0830-post-sleep · generado 24/12/2026 12:14 Europe/Madrid · certificado READY · sync_run_id 51547931128.
