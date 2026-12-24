@@ -1,6 +1,6 @@
 # Garmin Recovery · Informe de tarde
 
-Jueves, 24 de diciembre de 2026 · 16:50 · `GR-2026-12-24-1650-77b3f7`
+Jueves, 24 de diciembre de 2026 · 21:30 · `GR-2026-12-24-2130-945c36`
 
 ```cards
 Decisión|Entrenar con control|RPE máx. 7|yellow
@@ -34,7 +34,7 @@ Carga 7 días|14 sesiones|sRPE 2093|unavailable
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-La calidad describe los datos disponibles, no el software. No se han incorporado mediciones posteriores al ciclo.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (21:29), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
@@ -78,7 +78,7 @@ La HRV está 11 % por encima de su mediana; la FC en reposo está 1 lpm por enci
 | Modelo de compatibilidad | 🟢 87/100 | compatibilidad |
 | Garmin Training Readiness | ⚪ 7/100 | contexto |
 | Tiempo de recuperación Garmin | 67,0 h | contexto |
-| Índice personal experimental | 27/100 | provisional |
+| Índice personal experimental | 25/100 | provisional |
 
 _Divergencia entre modelos:_ El híbrido (Garmin + local) marca rojo; es solo informativo y no cambia la zona.
 
@@ -130,7 +130,7 @@ No se incorporan siestas no confirmadas.
 
 | Ventana | FC diurna | FC nocturna |
 |---|---|---|
-| Hoy* | 87,2 lpm | 60,3 lpm |
+| Hoy* | 82,7 lpm | 60,3 lpm |
 | 3 días | 76,7 lpm | 61,2 lpm |
 | 7 días | 76,4 lpm | 61,6 lpm |
 | 28 días | 76,7 lpm | 61,4 lpm |
@@ -150,8 +150,8 @@ Cobertura histórica fusionada (días con dato de 28):
 
 ### Estrés y Body Battery
 
-- Estrés medio: 32, máximo 90.
-- Body Battery: último valor 38/100, medido a las 14:48 (hace 2 h 03 min: no es una medición nueva).
+- Estrés medio: 33, máximo 90.
+- Body Battery: último valor 31/100, medido a las 17:24 (hace 4 h 06 min: no es una medición nueva).
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 24,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -349,7 +349,7 @@ Turno: hoy libre, mañana M (08–15).
 1. **Entrenar con control** — Haz la clase con control: un 20–30 % menos de volumen, sin series al fallo ni WOD a tope.
 2. **Antebrazo izquierdo, dolor moderado el 23/12 (complex clean pull + hang power clean + power clean).** Adapta desde la primera serie. Dominadas, C2B, T2B y muscle-ups: menos repeticiones y series cortas; si duele, algo sin agarre (V-sit, flexiones). Olímpicos: menos carga, sin buscar la serie pesada; straps en los tirones, no en las cargadas. Mancuerna, kettlebell y peso muerto: menos peso, straps en el peso muerto y más trabajo con el otro brazo. Pierna, empuje, carrera y bici: normal si sujetar no molesta. Para si el dolor aparece en las aproximaciones o sube de una serie a otra. Es la 2.ª vez en 28 días: si vuelve o no mejora en una semana, consúltalo con un fisio.
 3. **Rodilla derecha, molestia leve el 24/12.** Haz la clase y, si vuelve a notarse, adapta así. Sentadilla, zancada, thruster y wall ball: menos carga y hasta la profundidad que no duela. Olímpicos: versión power, sin recibir abajo. Saltos, box jump, comba y carrera: step-up bajo, bici o remo. Empuje, tirón y core: normal. Para si el dolor aparece en las aproximaciones o sube de una serie a otra. Es la 2.ª vez en 28 días: si vuelve o no mejora en una semana, consúltalo con un fisio.
-4. Adapta la pizarra parte por parte con «Cómo adaptar la pizarra» del informe del ciclo (`app/informe.md`).
+4. Prioriza el próximo sueño y comprueba al despertar si HRV, FC en reposo y puntuación de sueño se acercan a tus referencias.
 
 ## 8. Análisis de mejora física y recuperación
 
@@ -434,4 +434,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟡 E
 
 ---
 
-Traza: informe de tarde · ciclo 2026-12-24-1645 · generado 24/12/2026 16:50 Europe/Madrid · certificado READY · sync_run_id 51618367153.
+Traza: informe de tarde · ciclo 2026-12-24-1645 · generado 24/12/2026 21:30 Europe/Madrid · certificado READY · sync_run_id 51618367153.
