@@ -314,6 +314,12 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 - **`writer_expiry`:** salta 14 días antes de que caduque `GARMIN_SECRET_WRITER`. La fecha sale de la cabecera `GitHub-Authentication-Token-Expiration` de una consulta a la clave pública del repositorio; sin cabecera, el token no caduca (`no_expiry`). Un fallo de red se apunta como `error` y no avisa.
 - Ambas claves están en los ámbitos `chain` (issue) y `watchdog` (issue + ntfy al móvil, una vez por problema). Pasos para renovar: `GUIA_TOKEN_GARMIN.md`.
 
+## V9.73 — Una respuesta vacía no borra las actividades
+- **Fallo** (revisión del 24/12): si Intervals.icu respondía bien pero sin actividades, `sync_fetch_activities` guardaba `activities.json` vacío y marcaba la descarga como correcta: la semana quedaba con 0 sesiones y carga 0. Bienestar ya estaba protegido.
+- **Arreglo** (`ingest.suspicious_empty`): si lo guardado tiene actividades dentro de los 90 días pedidos, un vacío cuenta como fallo de la fuente (`kind: empty`). Se conservan `activities.json` y `activities.csv`, la cadena sigue y, al tercer fallo seguido, salta el aviso de siempre.
+- Un vacío sigue valiendo si no hay nada guardado o todo es de hace más de 90 días. Límite: no detecta una respuesta incompleta, solo la vacía.
+- Pruebas: `test_actividades_vacias_v973.py`.
+
 ## V9.72 — WOD por parejas en la estimación y la calculadora
 - Pedido por el atleta el 24/12, tras un AMRAP de 30' por parejas. Solo vale si es todo **a repartir**: trabaja uno mientras el otro descansa. Si hay algo a la vez (sincronizado, correr juntos) o son más de dos, dice por qué no lo estima.
 - **La cuenta** (`wod_estimate.pair_factor`): lo que tardaría él solo, por la parte de ese tiempo que tardan entre los dos. Esa parte es la media de sus WOD a repartir y de un valor de partida, 0,60, que cuenta como uno más. A 24/12 hay dos: 0,60 el 31/10 y 0,62 el 24/12. Si el compañero tarda un 20 % más o menos que él, el tiempo cambia un 10 %, porque hace la mitad.

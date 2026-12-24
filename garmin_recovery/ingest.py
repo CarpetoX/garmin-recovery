@@ -94,6 +94,17 @@ def newest_date(rows, field: str) -> str | None:
     return max(vals) if vals else None
 
 
+def suspicious_empty(rows, previous_file: str | Path, field: str, oldest: str) -> bool:
+    """V9.73: respuesta vacía cuando lo guardado tiene filas dentro de la ventana pedida (desde ``oldest``)."""
+    if rows != []:
+        return False
+    try:
+        previous = json.loads(Path(previous_file).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return isinstance(previous, list) and (newest_date(previous, field) or "") >= oldest
+
+
 TRANSIENT = ("rate_limit", "server", "network")
 
 
