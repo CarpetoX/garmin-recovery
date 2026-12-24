@@ -1,10 +1,10 @@
 # Resumen semanal · 18/12–24/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-24-1144-22a518`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-24-1200-f26ff3`)._
 
 ## En una frase
 
-- 14 sesiones (+4); HRV de 7 días dentro de tu rango normal; 4 de 7 noches con datos por debajo de 7,5 h de sueño; 2 de 5 días comprobados por encima del RPE máximo.
+- 14 sesiones (+4); HRV de 7 días dentro de tu rango normal; 4 de 7 noches con datos por debajo de 7,5 h de sueño; 3 de 6 días comprobados por encima del RPE máximo.
 - Decisión registrada en 7/7 días: verde 3 · ámbar 3 · rojo 1.
 
 ## Gráficas de la semana
@@ -28,11 +28,11 @@ _Barras: RPE de la sesión más dura de cada día; raya gris: máximo que permit
 | Sesiones | 14 | 10 |
 | Minutos | 428 | 329 |
 | Carga (Intervals) | 227 | 143 |
-| sRPE (RPE × min) | 1842 | 2272 |
+| sRPE (RPE × min) | 2093 | 2272 |
 
-Monotonía 1,44 · strain 2649 · ACWR 0,81 · RPE registrado en 10/14 sesiones.
+Monotonía 2,09 · strain 4370 · ACWR 0,90 · RPE registrado en 11/14 sesiones.
 
-**Días por encima del RPE máximo de la decisión:** 18/12 (RPE 7,5 > 6), 22/12 (RPE 8,0 > 7).
+**Días por encima del RPE máximo de la decisión:** 18/12 (RPE 7,5 > 6), 22/12 (RPE 8,0 > 7), 24/12 (RPE 8,0 > 7).
 
 ## Recuperación
 
@@ -91,10 +91,10 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 ## Calidad de los datos
 
 - Noches con HRV: 7/7 · con sueño: 7/7.
-- Sesiones con RPE: 10/14.
+- Sesiones con RPE: 11/14.
 
 ## Validación de modelos
 
-El v3 parece relacionarse con el esfuerzo (ρ -0.29), pero no resiste la prueba por bloques con corrección por comparaciones múltiples (p 0.32): los días seguidos se parecen y hay cuatro modelos comparados. El v2 sigue como oficial; el v3 solo puede hacer más prudente la zona del día.
+El v3 parece relacionarse con el esfuerzo (ρ -0.27), pero no resiste la prueba por bloques con corrección por comparaciones múltiples (p 0.46): los días seguidos se parecen y hay cuatro modelos comparados. El v2 sigue como oficial; el v3 solo puede hacer más prudente la zona del día.
 
 _No es un diagnóstico médico._

@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-24T11:44:06.712044+01:00",
+  "generated_at": "2026-12-24T12:00:03.777223+01:00",
   "source_measurement_note": "La generación del JSON no es hora de medición",
   "sheet_source": "cycle_snapshot",
   "sheet_error": null,
-  "sheet_rows_loaded": 133,
+  "sheet_rows_loaded": 135,
   "sheet_fetch_policy": "same_advanced_run_sha256_snapshot",
-  "sheet_latest_date": "2026-12-23",
+  "sheet_latest_date": "2026-12-24",
   "latest_activity_date": "2026-12-24",
   "sheet_has_detail_json": true,
   "manual_source_rule": "Advanced RPE snapshot para workflow encadenado; CSV en vivo para ejecución manual.",
@@ -1389,7 +1389,7 @@
         "intervals_training_load": 39.0,
         "garmin_activity_load": 169.8,
         "trimp": 66.6,
-        "session_rpe_load": 0
+        "session_rpe_load": 250.4
       },
       "baseline_previous_3d": {
         "hrv": 55.37,
@@ -1448,7 +1448,7 @@
     "recovery_assessment_state": "assessed"
   },
   "recovery_assessment_v2": {
-    "generated_at": "2026-12-24T11:43:49.029053+01:00",
+    "generated_at": "2026-12-24T11:59:39.495225+01:00",
     "methodology_version": "recovery-reliability-v2.3.1",
     "state": "assessed",
     "status": "green",
@@ -1565,26 +1565,26 @@
           "confirmed_sleep": {
             "state": "recent",
             "measured_at": "2026-12-24T09:03:00+01:00",
-            "age_minutes": 160.8,
+            "age_minutes": 176.7,
             "basis": "confirmed_sleep_end",
             "garmin_episode_confirmed": true
           },
           "sleep_hrv": {
             "state": "recent",
             "measured_at": "2026-12-24T09:01:34+01:00",
-            "age_minutes": 162.3,
+            "age_minutes": 178.1,
             "basis": "actual_sleep_hrv_sample"
           },
           "heart_rate_live": {
             "state": "recent",
             "measured_at": "2026-12-24T11:22:00+01:00",
-            "age_minutes": 21.8,
+            "age_minutes": 37.7,
             "basis": "actual_hr_sample"
           },
           "body_battery_live": {
             "state": "recent",
             "measured_at": "2026-12-24T11:06:00+01:00",
-            "age_minutes": 37.8,
+            "age_minutes": 53.7,
             "basis": "actual_body_battery_sample"
           },
           "resting_hr_summary": {
@@ -1616,8 +1616,8 @@
           "easy_aerobic": "usual_program_if_well",
           "mobility": "usual_program_if_well"
         },
-        "recent_sessions_with_declared_rpe": 4,
-        "recent_high_rpe_sessions": 2,
+        "recent_sessions_with_declared_rpe": 5,
+        "recent_high_rpe_sessions": 3,
         "note": "Guidance only; no direct measure of neuromuscular readiness, and sleepiness can affect coordination independently of muscle fatigue."
       }
     },
@@ -1634,14 +1634,145 @@
       "start_local": "2026-12-24T10:36:40",
       "context": "free",
       "name": "HIIT",
-      "manual_match": "unmatched",
-      "manual_blocks": [],
+      "manual_match": "sheet_id",
+      "manual_blocks": [
+        {
+          "activity": "WOD parejas AMRAP 30' - DB thruster / cal SkiErg / burpee to plate / lunge / goblet squat / sit-up",
+          "rpe": 8.0,
+          "notes": "Parejas, AMRAP 30' a repartir por series: 70 DB thruster a una mano + 60 cal SkiErg + 50 burpees to plate + 40 reverse lunges + 20 goblet squats + 30 sit-ups, con una mancuerna de 22,5 kg. Resultado de la pareja: 2 rondas + 70 thrusters + 60 cal + 33 burpees. Su parte: 100 thrusters (los dos brazos por igual), 115 cal, 50 burpees, 50 lunges, 20 goblet squats y 30 sit-ups (2.700 kg). RPE 8. Le frenó la respiración. Dolor leve en el antebrazo izquierdo desde los thrusters. Garmin 31,3 min (FC media 157, máx. 176).",
+          "sensations": "",
+          "detail_json": {
+            "wod_volume_kg": 2700,
+            "schema_version": 1,
+            "source": "user_in_chat",
+            "type": "metcon",
+            "format": "AMRAP",
+            "team": "parejas",
+            "partner_workout": true,
+            "duration_minutes": 30,
+            "garmin_activity_id": "i227215211",
+            "rpe": 8,
+            "recorded_garmin_minutes": 31.28,
+            "prescribed_round": [
+              {
+                "name": "DB thruster",
+                "reps": 70,
+                "load_kg": 22.5,
+                "load_unit": "kg_mancuerna",
+                "implements": 1,
+                "single_arm": true,
+                "split": "a repartir"
+              },
+              {
+                "name": "SkiErg",
+                "calories": 60,
+                "split": "a repartir"
+              },
+              {
+                "name": "burpee to plate",
+                "reps": 50,
+                "split": "a repartir"
+              },
+              {
+                "name": "reverse lunge",
+                "reps": 40,
+                "split": "a repartir"
+              },
+              {
+                "name": "goblet squat",
+                "reps": 20,
+                "load_kg": 22.5,
+                "load_unit": "kg_mancuerna",
+                "implements": 1,
+                "split": "a repartir"
+              },
+              {
+                "name": "sit-ups",
+                "reps": 30,
+                "split": "a repartir"
+              }
+            ],
+            "performed": {
+              "rounds_complete": 2,
+              "extra_reps": 163,
+              "partial_round": [
+                {
+                  "name": "DB thruster",
+                  "reps": 70
+                },
+                {
+                  "name": "SkiErg",
+                  "calories": 60
+                },
+                {
+                  "name": "burpee to plate",
+                  "reps": 33
+                }
+              ],
+              "score": "2 rondas + 70 thrusters + 60 cal + 33 burpees (resultado de la pareja)",
+              "rx": true,
+              "totals": {
+                "db_thruster_reps": 100,
+                "skierg_cal": 115,
+                "burpee_to_plate_reps": 50,
+                "reverse_lunge_reps": 50,
+                "goblet_squat_reps": 20,
+                "sit_up_reps": 30
+              },
+              "db_volume_kg": 2700,
+              "team_totals": {
+                "db_thruster_reps": 210,
+                "skierg_cal": 180,
+                "burpee_to_plate_reps": 133,
+                "reverse_lunge_reps": 80,
+                "goblet_squat_reps": 40,
+                "sit_up_reps": 60
+              },
+              "individual_split": {
+                "thruster": [
+                  30,
+                  30,
+                  40
+                ],
+                "skierg_cal": [
+                  40,
+                  40,
+                  35
+                ],
+                "burpee_to_plate": [
+                  20,
+                  20,
+                  10
+                ],
+                "reverse_lunge": [
+                  30,
+                  20
+                ],
+                "goblet_squat": [
+                  10,
+                  10
+                ],
+                "sit_up": [
+                  15,
+                  15
+                ]
+              }
+            },
+            "limiting_factor": "respiración",
+            "notes": "Por parejas y a repartir por series alternas; empezó el compañero. Series de 10, salvo las calorías (15 el atleta y 10 el compañero; en el último cambio, 20 y 15) y los abdominales (15 cada uno). performed.totals, wod_volume_kg e individual_split (por ronda) son solo del atleta; rondas y score, de la pareja. Reparto de thrusters y calorías deducido de los turnos y confirmado por el atleta; los burpees (20, 20 y 10), dictados por él. En cada ronda hicieron 20 goblet squats y 30 sit-ups, al revés que la pizarra (30 y 20). La pizarra no indica carga en las reverse lunges. Thrusters con los dos brazos por igual. Dolor leve en el antebrazo izquierdo desde los thrusters."
+          },
+          "minimum_verified_volume_kg": null,
+          "volume_complete": false,
+          "structured_sets_known": 0,
+          "structured_sets_total": 0
+        }
+      ],
       "manual_rpe_conflict": false,
-      "rpe_used": null,
+      "rpe_used": 8.0,
       "rpe_interval": null,
       "rpe_disagreement": false,
       "recorded_minutes": 31.28,
-      "srpe_using_recorded_minutes": null,
+      "srpe_using_recorded_minutes": 250.2,
       "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
       "external_work": {
         "distance_m": null,
@@ -1666,8 +1797,29 @@
       "start_local": "2026-12-24T10:22:12",
       "context": "free",
       "name": "HIIT",
-      "manual_match": "unmatched",
-      "manual_blocks": [],
+      "manual_match": "sheet_id",
+      "manual_blocks": [
+        {
+          "activity": "Calentamiento - previo al WOD por parejas",
+          "rpe": null,
+          "notes": "Calentamiento general antes del WOD. Sin RPE: sesión no puntuada por decisión del atleta. Garmin 11,5 min.",
+          "sensations": "",
+          "detail_json": {
+            "schema_version": 1,
+            "source": "user_in_chat",
+            "type": "warmup",
+            "garmin_activity_id": "i227199405",
+            "exercise": "calentamiento general",
+            "rpe": null,
+            "recorded_garmin_minutes": 11.45,
+            "notes": "Calentamiento previo al WOD por parejas. Sin RPE: sesión no puntuada por decisión del atleta."
+          },
+          "minimum_verified_volume_kg": null,
+          "volume_complete": false,
+          "structured_sets_known": 0,
+          "structured_sets_total": 0
+        }
+      ],
       "manual_rpe_conflict": false,
       "rpe_used": null,
       "rpe_interval": null,
@@ -16645,6 +16797,50 @@
     "metcon_exposure": {
       "entries": [
         {
+          "date": "2026-12-24",
+          "activity_id": "i227215211",
+          "movement": "DB thruster",
+          "verified_reps": 100,
+          "verified_distance_m": null,
+          "declared_load_kg": null,
+          "evidence": "performed.totals",
+          "time_cap_minutes": null,
+          "recorded_garmin_minutes": 31.28
+        },
+        {
+          "date": "2026-12-24",
+          "activity_id": "i227215211",
+          "movement": "burpee to plate",
+          "verified_reps": 50,
+          "verified_distance_m": null,
+          "declared_load_kg": null,
+          "evidence": "performed.totals",
+          "time_cap_minutes": null,
+          "recorded_garmin_minutes": 31.28
+        },
+        {
+          "date": "2026-12-24",
+          "activity_id": "i227215211",
+          "movement": "reverse lunge",
+          "verified_reps": 50,
+          "verified_distance_m": null,
+          "declared_load_kg": null,
+          "evidence": "performed.totals",
+          "time_cap_minutes": null,
+          "recorded_garmin_minutes": 31.28
+        },
+        {
+          "date": "2026-12-24",
+          "activity_id": "i227215211",
+          "movement": "goblet squat",
+          "verified_reps": 20,
+          "verified_distance_m": null,
+          "declared_load_kg": null,
+          "evidence": "performed.totals",
+          "time_cap_minutes": null,
+          "recorded_garmin_minutes": 31.28
+        },
+        {
           "date": "2026-12-23",
           "activity_id": "i226733811",
           "movement": "chest to bar pull-ups",
@@ -17439,6 +17635,26 @@
       ],
       "movement_work": {
         "7d": {
+          "db thruster": {
+            "reps": 100,
+            "distance_m": 0.0,
+            "entries": 1
+          },
+          "burpee to plate": {
+            "reps": 50,
+            "distance_m": 0.0,
+            "entries": 1
+          },
+          "reverse lunge": {
+            "reps": 50,
+            "distance_m": 0.0,
+            "entries": 1
+          },
+          "goblet squat": {
+            "reps": 88,
+            "distance_m": 0.0,
+            "entries": 2
+          },
           "chest to bar pull-ups": {
             "reps": 53,
             "distance_m": 0.0,
@@ -17468,14 +17684,29 @@
             "reps": 50,
             "distance_m": 0.0,
             "entries": 1
-          },
-          "goblet squat": {
-            "reps": 68,
-            "distance_m": 0.0,
-            "entries": 1
           }
         },
         "28d": {
+          "db thruster": {
+            "reps": 100,
+            "distance_m": 0.0,
+            "entries": 1
+          },
+          "burpee to plate": {
+            "reps": 104,
+            "distance_m": 0.0,
+            "entries": 2
+          },
+          "reverse lunge": {
+            "reps": 50,
+            "distance_m": 0.0,
+            "entries": 1
+          },
+          "goblet squat": {
+            "reps": 88,
+            "distance_m": 0.0,
+            "entries": 2
+          },
           "chest to bar pull-ups": {
             "reps": 103,
             "distance_m": 0.0,
@@ -17503,11 +17734,6 @@
           },
           "db snatch": {
             "reps": 50,
-            "distance_m": 0.0,
-            "entries": 1
-          },
-          "goblet squat": {
-            "reps": 68,
             "distance_m": 0.0,
             "entries": 1
           },
@@ -17553,11 +17779,6 @@
           },
           "power snatch": {
             "reps": 60,
-            "distance_m": 0.0,
-            "entries": 1
-          },
-          "burpee to plate": {
-            "reps": 54,
             "distance_m": 0.0,
             "entries": 1
           },
@@ -18945,7 +19166,7 @@
             "intervals_training_load": 39.0,
             "garmin_activity_load": 169.8,
             "trimp": 66.6,
-            "session_rpe_load": 0
+            "session_rpe_load": 250.4
           },
           "baseline_previous_3d": {
             "hrv": 55.37,
@@ -19002,20 +19223,20 @@
       "window_summaries": {
         "recent_7d": {
           "sessions": 14,
-          "sessions_with_rpe": 10,
-          "high_rpe_sessions": 3,
+          "sessions_with_rpe": 11,
+          "high_rpe_sessions": 4,
           "recorded_duration_minutes": 428.5,
           "sessions_with_duration": 14,
-          "srpe_from_recorded_duration": 1841.9,
-          "srpe_sessions": 10,
+          "srpe_from_recorded_duration": 2092.1,
+          "srpe_sessions": 11,
           "minimum_recorded_external_volume_kg": 10868.0,
           "strength_blocks_with_quantified_weight": 4,
-          "strength_blocks_missing_quantified_weight": 8,
+          "strength_blocks_missing_quantified_weight": 10,
           "garmin_intervals_load_separate": 227.0,
           "intervals_load_sessions": 14,
           "trimp_separate": 375.4,
           "trimp_sessions": 14,
-          "mean_recorded_rpe": 6.7
+          "mean_recorded_rpe": 6.82
         },
         "previous_7d": {
           "sessions": 10,
@@ -19036,20 +19257,20 @@
         },
         "recent_28d": {
           "sessions": 51,
-          "sessions_with_rpe": 40,
-          "high_rpe_sessions": 13,
+          "sessions_with_rpe": 41,
+          "high_rpe_sessions": 14,
           "recorded_duration_minutes": 1612.5,
           "sessions_with_duration": 51,
-          "srpe_from_recorded_duration": 9073.6,
-          "srpe_sessions": 40,
+          "srpe_from_recorded_duration": 9323.8,
+          "srpe_sessions": 41,
           "minimum_recorded_external_volume_kg": 66187.0,
           "strength_blocks_with_quantified_weight": 19,
-          "strength_blocks_missing_quantified_weight": 30,
+          "strength_blocks_missing_quantified_weight": 32,
           "garmin_intervals_load_separate": 829.0,
           "intervals_load_sessions": 51,
           "trimp_separate": 1381.9,
           "trimp_sessions": 51,
-          "mean_recorded_rpe": 7.15
+          "mean_recorded_rpe": 7.17
         }
       },
       "daily_chart_7d": [
@@ -19098,27 +19319,27 @@
         {
           "date": "2026-12-24",
           "sessions": 2,
-          "mean_recorded_rpe": null,
+          "mean_recorded_rpe": 8.0,
           "recorded_minutes": 42.7,
-          "srpe_from_recorded_duration": 0.0
+          "srpe_from_recorded_duration": 250.2
         }
       ],
       "latest_session": {
         "date": "2026-12-24",
         "activity_id": "i227215211",
         "name": "HIIT",
-        "rpe": null,
+        "rpe": 8.0,
         "recorded_minutes": 31.28,
         "heart_rate": {
           "average": 157.0,
           "max": 176.0
         },
-        "manual_blocks_recorded": 0
+        "manual_blocks_recorded": 1
       },
       "previous_week_context": {
         "sufficient_for_descriptive_comparison": true,
         "session_count_change": 4,
-        "mean_rpe_change": -1.11,
+        "mean_rpe_change": -0.99,
         "note": "El cambio de número de sesiones o RPE no demuestra mejora física ni equivalencia de entrenamiento."
       },
       "benchmark_comparisons": [],
@@ -19155,33 +19376,23 @@
   },
   "data_quality": {
     "status": "ok",
-    "checked_at": "2026-12-24T11:44:06.712044+01:00",
+    "checked_at": "2026-12-24T12:00:03.777223+01:00",
     "advanced_age_hours": 0.0,
     "latest_activity_date": "2026-12-24",
     "latest_activity_age_days": 0,
-    "sheet_rows": 133,
-    "manual_coverage_7d_pct": 85.7,
-    "flags": [
-      {
-        "severity": "info",
-        "code": "activities_without_manual_rpe",
-        "count": 2,
-        "ids": [
-          "i227215211",
-          "i227199405"
-        ]
-      }
-    ],
+    "sheet_rows": 135,
+    "manual_coverage_7d_pct": 100.0,
+    "flags": [],
     "scope_note": "No activity for 3+ days may reflect rest; freshness of Garmin raw measurements is not verified from this summary alone."
   },
   "weekly_report": {
     "window_start": "2026-12-18",
     "window_end": "2026-12-24",
     "activities": 14,
-    "activities_with_manual_sheet_match": 12,
-    "activities_missing_manual_match": 2,
-    "mean_rpe": 6.7,
-    "recorded_srpe_sum": 1841.9,
+    "activities_with_manual_sheet_match": 14,
+    "activities_missing_manual_match": 0,
+    "mean_rpe": 6.82,
+    "recorded_srpe_sum": 2092.1,
     "recorded_srpe_note": "Only recorded duration x RPE; not equivalent to effective WOD duration, and not comparable with TRIMP.",
     "minimum_verified_strength_volume_kg": 10868.0,
     "strength_blocks_with_missing_weights": 0,
@@ -19217,20 +19428,20 @@
     "not_a_diagnosis": true
   },
   "report_audit": {
-    "checked_at": "2026-12-24T11:44:06.712044+01:00",
+    "checked_at": "2026-12-24T12:00:03.777223+01:00",
     "status": "ok",
     "sources": {
       "daily_summary.json": {
         "state": "ok",
-        "generated_at": "2026-12-24T11:42:51.296407+01:00",
+        "generated_at": "2026-12-24T11:58:44.997377+01:00",
         "age_hours": 0.02,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "garmin_status.json": {
         "state": "ok",
-        "generated_at": "2026-12-24T11:43:14.005917+01:00",
-        "age_hours": 0.01,
+        "generated_at": "2026-12-24T11:59:03.578767+01:00",
+        "age_hours": 0.02,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit",
         "garmin_status": "success",
@@ -19243,29 +19454,29 @@
       },
       "data_quality.json": {
         "state": "ok",
-        "generated_at": "2026-12-24T11:43:46.915925+01:00",
+        "generated_at": "2026-12-24T11:59:38.265288+01:00",
         "age_hours": 0.01,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "advanced_analytics.json": {
         "state": "ok",
-        "generated_at": "2026-12-24T11:43:46.915925+01:00",
+        "generated_at": "2026-12-24T11:59:38.265288+01:00",
         "age_hours": 0.01,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "weekly_summary.json": {
         "state": "ok",
-        "generated_at": "2026-12-24T11:42:51.296407+01:00",
+        "generated_at": "2026-12-24T11:58:44.997377+01:00",
         "age_hours": 0.02,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "garmin_heart_rate.json": {
         "state": "ok",
-        "generated_at": "2026-12-24T11:43:14.005917+01:00",
-        "age_hours": 0.01,
+        "generated_at": "2026-12-24T11:59:03.578767+01:00",
+        "age_hours": 0.02,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
