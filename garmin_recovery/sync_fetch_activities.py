@@ -27,6 +27,12 @@ activities = ingest.fetch_or_keep("activities", url, key, "activities.json")
 if activities is None:
     raise SystemExit(0)  # fallo pasajero: se siguen usando los datos previos
 
+if ingest.suspicious_empty(activities, "activities.json", "start_date_local", oldest.isoformat()):
+    # V9.73: hay actividades guardadas de estos mismos días; un vacío es un fallo de la fuente, no un borrado
+    ingest.write_status("activities", False, ingest.IngestError("empty", "Intervals.icu devolvió 0 actividades"))
+    print("AVISO activities: respuesta vacía; se conservan los datos previos de activities.json")
+    raise SystemExit(0)
+
 if not isinstance(activities, list):
     raise RuntimeError("Respuesta de actividades no válida")
 
