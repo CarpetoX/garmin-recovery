@@ -67,27 +67,48 @@ def inventados(n: int) -> tuple[list[dict], list[dict]]:
         if k == 3 and r.random() < .4:
             filas.append({"name": "toes to bar", "reps_scheme": [10] * r.randint(2, 5)})
         wods.append({a: b for a, b in d.items() if b is not None})
+    # uno de cada tres, también por parejas; a veces hacen algo a la vez y no vale
+    duo = random.Random(972)
+    wods += [w | {"team": "parejas", "split": duo.choice(["a repartir"] * 5 + ["juntos"]), "partner_pace": duo.choice([None, .8, 1, 1.2])} for w in wods[::3]]
     sesiones = [({"rpe": r.choice([6, 6.5, 7, 7.5, 8, 9, 9.5])} if r.random() < .5 else {})
                 | {"exercises": [{"name": r.choice(LIFTS), "scheme": r.choice(SCHEMES)} for _ in range(r.randint(1, 4))]} for _ in range(n)]
     return wods, sesiones
 
 
-def en_python(wods: list[dict], sesiones: list[dict]) -> dict:
+def con_parejas() -> list[dict]:
+    """Las filas de la hoja y otras inventadas por parejas, de todos los formatos y con su parte en ``totals``."""
+    r, filas = random.Random(973), json.loads(FEEDBACK.read_text(encoding="utf-8"))["source_rows_AH"]
+    for i, dia in enumerate(("10-12", "11-05", "11-12", "11-19", "11-26", "12-03", "12-10", "12-17", "12-30")):
+        ronda = [fila(r, False) | {"split": "a repartir"} for _ in range(r.randint(2, 4))]
+        parte = {k: v for k, v in ronda[0].items() if k != "split"}
+        d = [{"format": "AMRAP", "duration_minutes": 20, "performed": {"rounds_complete": r.randint(1, 3), "partial_round": [parte], "totals": {"burpee_reps": 40}}},
+             {"format": "4 RFT", "finish_time_seconds": r.randint(600, 1500), "performed": {"completed": True}},
+             {"format": "5 RFT", "time_cap_minutes": 15, "performed": {"completed": False, "rounds_complete": 3, "extra_reps": 7}}][i % 3]
+        d |= {"type": "metcon", "team": "parejas", "partner_workout": True, "partner_pace": r.choice([None, 1.2, .8]), "prescribed_round": ronda, "rpe": 8}
+        filas.append({"Fecha": f"2026-{dia}", "ID actividad": f"p{i}", "Actividad": f"WOD parejas {i}", "Detalle JSON": json.dumps(d)})
+    return filas
+
+
+def en_python(filas: list[dict], wods: list[dict], sesiones: list[dict]) -> dict:
     """Lo mismo que devuelve ``calculadora/comparar.js``, con el método original."""
     def pick(o, claves):
         return {k: o.get(k) for k in claves}
 
-    hw, hl = W.load_history(ROOT), L.load_history(ROOT)
+    with tempfile.TemporaryDirectory() as t:
+        (Path(t) / "training_feedback.json").write_text(json.dumps({"source_rows_AH": filas}), encoding="utf-8")
+        hw, hp, hl = W.load_history(t), W.load_history(t, pairs=True), L.load_history(t)
     mw, ml, out = W.scoreboard(history=hw), L.scoreboard(history=hl), {"wods": [], "sesiones": []}
-    out |= {"wod_historial": [[h[k] for k in ("date", "seconds", "kind", "result", "work")] for h in hw], "wod_filas": mw["rows"], "hal_filas": ml["rows"],
+    out |= {a: [[h[k] for k in ("date", "seconds", "kind", "result", "work")] for h in b] for a, b in (("wod_historial", hw), ("parejas_historial", hp))}
+    out |= {"wod_filas": mw["rows"], "hal_filas": ml["rows"],
             "wod_marcador": pick(mw, ("n", "mae_pct", "similar_mae_pct", "inside", "clean")),
             "hal_marcador": pick(ml, ("n", "mae_pct", "mae_kg", "inside", "known_mae_pct", "new", "repeat", "clean", "sessions", "blocks"))}
     # lo aprendido es igual para todos: se calcula una vez
     bw, fw, bl, fl = W.backtest(hw), W.fit(hw), L.backtest(hl), L.fit(hl, TODAY)
-    with mock.patch.multiple(W, backtest=lambda h: bw, fit=lambda h: fw, scoreboard=lambda **k: {}):
+    bp = W.pair_backtest(hp, hw, bw)
+    with mock.patch.multiple(W, backtest=lambda h: bw, fit=lambda h: fw, pair_backtest=lambda p, h, b: bp, scoreboard=lambda **k: {}):
         for d in wods:
-            e = W.estimate(d, hw)
-            out["wods"].append(pick(e, ("ok", "estimate", "range", "round_seconds", "similar_estimate", "lines", "no_history"))
+            e = W.estimate(d, hw, hp)
+            out["wods"].append(pick(e, ("ok", "estimate", "range", "round_seconds", "similar_estimate", "lines", "no_history", "pair"))
                                | {"similar": [[s[k] for k in ("date", "title", "result", "rpe", "overlap")] for s in e["similar"]]} if e["ok"] else e)
     with mock.patch.multiple(L, backtest=lambda h: bl, fit=lambda h, t: fl, scoreboard=lambda **k: {}):
         for d in sesiones:
@@ -98,8 +119,8 @@ def en_python(wods: list[dict], sesiones: list[dict]) -> dict:
     return out
 
 
-def en_la_pagina(wods: list[dict], sesiones: list[dict], carpeta: Path = CALC) -> dict:
-    datos = {"filas": json.loads(FEEDBACK.read_text(encoding="utf-8"))["source_rows_AH"], "wods": wods, "sesiones": sesiones, "hoy": TODAY}
+def en_la_pagina(filas: list[dict], wods: list[dict], sesiones: list[dict], carpeta: Path = CALC) -> dict:
+    datos = {"filas": filas, "wods": wods, "sesiones": sesiones, "hoy": TODAY}
     return json.loads(node(str(CALC / "comparar.js"), str(carpeta), entrada=json.dumps(datos)))
 
 
@@ -125,8 +146,8 @@ def diferencias(a, b, donde: str = "") -> list[str]:
 class MismosNumeros(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.wods, cls.sesiones = inventados(200)
-        cls.py, cls.js = en_python(cls.wods, cls.sesiones), en_la_pagina(cls.wods, cls.sesiones)
+        cls.casos = (con_parejas(), *inventados(200))
+        cls.py, cls.js = en_python(*cls.casos), en_la_pagina(*cls.casos)
 
     def igual(self, *claves):
         malas = [x for k in claves for x in diferencias(self.py[k], self.js[k], k)]
@@ -137,24 +158,33 @@ class MismosNumeros(unittest.TestCase):
         self.assertGreater(len(self.py["hal_filas"]), 15)
         self.igual("wod_historial", "wod_filas", "wod_marcador", "hal_filas", "hal_marcador")
 
+    def test_sus_wod_por_parejas(self):
+        self.assertGreater(len(self.py["parejas_historial"]), 9)
+        self.assertEqual({h[2] for h in self.py["parejas_historial"]}, {"amrap", "time", "cap"})
+        self.igual("parejas_historial")
+
     def test_wod_y_sesiones_inventados(self):
         # hay de los dos tipos: los que estima y los que no, con el mismo motivo
         for k in ("wods", "sesiones"):
-            n = sum(x["ok"] for x in self.py[k])
-            self.assertTrue(120 < n < 200, (k, n))
+            n = sum(x["ok"] for x in self.py[k]) / len(self.py[k])
+            self.assertTrue(.6 < n < 1, (k, n))
+        duos = [x["pair"] for x in self.py["wods"] if x["ok"] and x["pair"]]
+        self.assertGreater(len(duos), 30)
+        self.assertGreater(len(duos[0]["rows"]), 5)   # con más de cinco, el rango ya sale de sus errores por parejas
         self.igual("wods", "sesiones")
 
     def test_avisa_si_cambia_solo_uno_de_los_dos(self):
         """La comparación sirve: si en la página un burpee tardara un segundo más, o un hang pesara menos, saltaría."""
         for archivo, antes, despues, k in (("wod.js", "rx('burpee'), 4.5", "rx('burpee'), 5.5", "wods"),
+                                           ("wod.js", "PAIR_START = 0.6;", "PAIR_START = 0.7;", "wods"),
                                            ("halterofilia.js", "'power clean', 0.95]", "'power clean', 0.9]", "sesiones")):
-            with self.subTest(archivo), tempfile.TemporaryDirectory() as t:
+            with self.subTest(despues), tempfile.TemporaryDirectory() as t:
                 for f in ("wod.js", "halterofilia.js"):
                     shutil.copy(CALC / f, t)
                 s = (CALC / archivo).read_text(encoding="utf-8")
                 self.assertEqual(s.count(antes), 1)
                 (Path(t) / archivo).write_text(s.replace(antes, despues), encoding="utf-8")
-                self.assertTrue(diferencias(self.py[k], en_la_pagina(self.wods, self.sesiones, Path(t))[k]))
+                self.assertTrue(diferencias(self.py[k], en_la_pagina(*self.casos, Path(t))[k]))
 
 
 WOD_BOX = ("Crossfit Rising Deer\nHoy\nTÉCNICA\nKIPPING PULL UP\nBUTTERFLY PULL UP\n12' AMRAP\n14 DB HANG CLEAN + S2OH 22.5/15 kg\n"
@@ -163,8 +193,12 @@ HAL_BOX = ("FUERZA\n3 X 1 COMPLEX\nCLEAN PULL 1 rep\nHANG POWER CLEAN 1 rep\nPOW
            "Cada 2’ 10\" entre reps\nFUERZA\nPUSH PRESS 3 x 5\nCada 2’")
 WOD_LEIDO = ["amrap", "12", "", "", "", [["db_clean_oh", "14", "reps", "22,5", 1], ["c2b", "12", "reps", "", 1], ["burpee", "10", "reps", "", 1]]]
 HAL_LEIDA = [["clean pull + hang power clean + power clean", "3x1", ""], ["power clean", "3x3", ""], ["push press", "3x5", ""]]
+DUO_BOX = ("Crossfit Rising Deer\nHoy\n30' AMRAP\n70 SINGLE ARM DB THRUSTER 22.5/15 kg\n60/45 cal CALORIES ANY MACHINE\n50 BURPEE TO PLATE\n"
+           "40 REVERSE LUNGE\n30 GLOBET SQUAT 22.5/15 kg\n20 SIT UPS\nPAREJAS a repartir")
+DUO_LEIDO = ["amrap", "30", "", "", "", [["db_thruster", "70", "reps", "22,5", 1], ["machine", "60", "cal", "", 1], ["burpee", "50", "reps", "", 1],
+                                         ["lunge", "40", "reps", "", 1], ["squat", "30", "reps", "22,5", 1], ["sit_up", "20", "reps", "", 1]]]
 LEE = """require('./wod.js'); require('./halterofilia.js'); require('./leer.js');
-const corto = r => ({ hal: r.hal && r.hal.blocks.map(b => [b.name, b.scheme, b.pct]), no: r.no, otras: r.otras, dudas: r.dudas,
+const corto = r => ({ pareja: r.w && r.w.pair, hal: r.hal && r.hal.blocks.map(b => [b.name, b.scheme, b.pct]), no: r.no, otras: r.otras, dudas: r.dudas,
   wod: r.w && [r.w.format, r.w.min, r.w.rounds, r.w.cap, r.w.scheme, r.w.items.map(x => [x.key, x.qty, x.unit, x.kg, x.imp])] });
 const casos = JSON.parse(require('fs').readFileSync(0, 'utf8'));
 process.stdout.write(JSON.stringify(casos.map(c => corto(Array.isArray(c) ? LEER.leer(...c) : LEER.deClaude(c)))));"""
@@ -195,9 +229,22 @@ class LeerLaPizarra(unittest.TestCase):
         self.assertEqual(emom["hal"], [["power clean", "8x1", ""]])
 
     def test_dice_lo_que_no_vale(self):
-        emom, parejas, cada = self.lee(["EMOM 10: 5 burpees", "wod"], ["AMRAP 20 por parejas: 10 burpees", "wod"], ["Cada 3' x 5: 10 burpees, 200 m run", "wod"])
-        self.assertEqual([x["no"] for x in (emom, parejas, cada)], ["lleva intervalos marcados", "es por parejas o equipos", "lleva intervalos marcados"])
-        self.assertTrue(all(x["wod"] is None for x in (emom, parejas, cada)))
+        intervalos, a_la_vez = "lleva intervalos marcados", "es por parejas y no es todo a repartir"
+        casos = {"EMOM 10: 5 burpees": intervalos, "Cada 3' x 5: 10 burpees, 200 m run": intervalos, "EMOM 10 por parejas: 5 burpees": intervalos,
+                 "Equipos de 3: AMRAP 20\n60 burpees a repartir": "es por equipos", "AMRAP 20 por parejas: 10 burpees sincronizados": a_la_vez,
+                 "PAREJAS a repartir\n5 RFT\n400 m run juntos\n50 burpees": a_la_vez}
+        for caso, r in zip(casos, self.lee(*([c, "wod"] for c in casos))):
+            self.assertEqual((r["no"], r["wod"]), (casos[caso], None), caso)
+
+    def test_por_parejas(self):
+        """La del 24/12, tal como la pone la app del box. Si no dice cómo se reparte, lo avisa."""
+        box, dos, solo = self.lee([DUO_BOX, "wod"], ["Teams of 2, AMRAP 20: 40 burpees", "wod"], [WOD_BOX, "wod"])
+        self.assertEqual((box["pareja"], box["wod"], box["dudas"]), (True, DUO_LEIDO, []))
+        self.assertEqual((dos["pareja"], dos["wod"][5], len(dos["dudas"])), (True, [["burpee", "40", "reps", "", 1]], 1))
+        self.assertIn("trabaja uno mientras el otro descansa", dos["dudas"][0])
+        self.assertIs(solo["pareja"], False)
+        foto = {"wod": {"formato": "amrap", "parejas": True, "minutos": 30, "movimientos": [{"clave": "burpee", "nombre": "BURPEE TO PLATE", "reps": 50}]}}
+        self.assertEqual([x["pareja"] for x in self.lee(foto, {"wod": foto["wod"] | {"parejas": "no"}})], [True, False])
 
     def test_lo_que_lee_claude(self):
         """No se fía de la respuesta: movimientos que no existen fuera, y avisa si no consta una o dos mancuernas."""
