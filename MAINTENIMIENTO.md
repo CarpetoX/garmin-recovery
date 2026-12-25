@@ -29,6 +29,27 @@ Los cron usan `timezone: Europe/Madrid`. GitHub los retrasa 2–5 h: Apps Script
 10. Los archivos generados (`app/`, `history/`) solo los escribe la cadena; no se suben a mano.
 11. El repositorio es público por decisión del propietario (ChatGPT lo lee). No es un hallazgo de calidad; lo obligatorio es que no haya secretos en el código ni en los datos.
 
+## Decisiones hasta el 31/01/2027
+
+Tomadas por el atleta el 25/12/2026. Se revisan el domingo 31/01/2027. Si antes pide algo que las contradiga, recuérdaselas y decide él.
+
+1. **Para qué sirve la app:** saber si mejora.
+2. **Cambios:** solo arreglos de fallos. Las ideas nuevas se apuntan en «Para febrero», aquí abajo, y no se programan antes.
+3. **Tests:** la primera batería, los días 24, 26, 28 y 31 de enero, en el orden de `coaching.BATTERY_PLAN`. Ninguno cae tras un TN y hay al menos 48 h entre uno y otro. El 26 y el 31 entra a las 15:00: por la mañana. La descarga, antes del 24, cuando él decida.
+4. **Color del día:** solo informa, no pone tope. El dolor sí le hace parar, también en los tests. La app sigue calculando y guardando la decisión igual, porque hace falta para el punto 5.
+5. **El 31/01 el color sale de la portada** si la app no gana a Garmin en acertar cómo se levanta (`model_validation.rival`, juez `manana`, V9.66). Un empate también lo quita. El veredicto necesita 15 mañanas con nota de 0 a 10 antes de entrenar; a 25/12 hay 3.
+6. **Portada, desde febrero:** su semana y cómo ha amanecido (sueño, pulso y VFC frente a su normal). Si mejora se mira en un repaso los domingos, no a diario.
+7. **Registro:** todo, como hasta ahora, también los días malos: entreno, encuesta al despertar y encuesta de después de entrenar.
+
+Sin decidir, preguntarle cuando toque:
+
+- Un test hecho con la app en rojo esa mañana no entra en el veredicto del índice (V9.49), aunque el color solo informe. Si uno de los cuatro días amanece en rojo, ¿lo mueve?
+- Si el 31/01 no hay 15 mañanas contestadas, ¿qué pasa con el color?
+
+### Para febrero
+
+- Rehacer la portada con el punto 6.
+
 ## Código obsoleto
 
 `sync.yml` ya no tiene código Python en línea: `garmin_recovery/sync_fetch_wellness.py`, `garmin_recovery/sync_fetch_activities.py` y `garmin_recovery/sync_daily_analysis.py` (salida idéntica comprobada byte a byte; tests `test_garmin_recovery/sync_daily_analysis.py` y `test_structure_v59.py`).
