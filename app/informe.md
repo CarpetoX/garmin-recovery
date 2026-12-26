@@ -1,6 +1,8 @@
-# Informe de seguimiento · 26/12/2026
+# Cierre diario · 26/12/2026
 
-`GR-2026-12-26-1650-ce896c` · cita este identificador al reenviar el informe.
+`GR-2026-12-26-2250-9e4d74` · cita este identificador al reenviar el informe.
+
+> ⚠️ Certificado con avisos: mediciones no recientes: body_battery_live.
 
 > **Hoy: 🟢 verde — Listo para entrenar.** RPE ≤ 9 · volumen 100 %.
 >
@@ -56,26 +58,75 @@ _Las cargas y las series son sobre lo que marque la pizarra. Para una clase conc
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-26-0835-166a88 (26/12 08:35):
+Frente al informe GR-2026-12-26-1650-ce896c (26/12 16:50):
 - Sin cambios en los datos.
 
-## Actividad de hoy
+## Balance del día
 
 _Sin sesiones registradas._
 
-**¿Encaja con la decisión?** Sin sesiones registradas todavía hoy.
+## Balance de la semana
 
-**Carga 7 días:** 176 en 11 sesiones (-9 % vs. semana previa) · sRPE 1.363 · monotonía 1,02.
+- Carga 7 días: **176** en 11 sesiones (-9 % vs. semana previa).
+- sRPE 7 días 1.363 · monotonía 1,02 · strain 1.397.
+- Fatiga acumulada: ATL 23,5, CTL 17,8, TSB -5,7.
+
+## Previsión orientativa para mañana
+
+- Objetivo de sueño esta noche: **8,5 h** (necesidad + parte de la deuda de 3,0 h).
+- Mañana turno **TN**: si entrenas, antes del turno, corto y sin máximos.
+- Recuperación prevista mañana (día de TN): **84 (53–98)**. Sale de tus turnos; es orientativa.
+- La decisión de mañana la marcarán el sueño y la HRV de esta noche.
 
 ## Gráficas
 
 ![RPE frente al máximo del día](charts/rpe.svg)
 
+_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 6, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
+
 ![Carga](charts/load.svg)
 
-![Sesiones](charts/sessions.svg)
+![Disponibilidad](charts/readiness.svg)
 
-_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 6, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
+## Validación de modelos
+
+_¿La puntuación de la mañana anticipa cuánto te cuesta entrenar? Se compara con tu esfuerzo relativo (RPE × duración frente a la carga cardiaca, dentro de cada tipo de sesión). Un modelo útil tiene correlación negativa: puntuación baja → el mismo trabajo te cuesta más._
+
+**El v3 parece relacionarse con el esfuerzo (ρ -0.27), pero no resiste la prueba por bloques con corrección por comparaciones múltiples (p 0.46): los días seguidos se parecen y hay cuatro modelos comparados. El v2 sigue como oficial; el v3 solo puede hacer más prudente la zona del día.**
+
+| Modelo | ρ esfuerzo | IC 90 % | p bloques | p Holm | Días |
+|---|--:|---|--:|--:|--:|
+| Oficial v2 | -0,21 | -0,44 a 0,06 | 0,18 | 0,54 | 41 |
+| Híbrido | 0,02 | -0,24 a 0,28 | 0,91 | 1,00 | 41 |
+| v3 (en pruebas) | -0,27 | -0,50 a -0,01 | 0,12 | 0,46 | 41 |
+| Decisión operativa | 0,08 | -0,19 a 0,33 | 0,62 | 1,00 | 41 |
+
+_p bloques: permutando semanas enteras (los días seguidos se parecen), con semilla fija. p Holm: ajustada porque se comparan cuatro modelos a la vez. Un modelo solo cuenta como útil con p Holm < 0,10._
+
+- Encuesta: acumulando datos (10/15 días con predicción y encuesta al día siguiente). Solo cuentan las encuestas de antes de entrenar: 31 de 49 son de después y mezclan el entreno de ese día. Hazla por la mañana, antes de entrenar.
+
+- Encuesta al despertar: acumulando datos (0/15 mañanas con puntuación y tu recuperación de 0 a 10, antes de entrenar).
+
+- Respuesta fisiológica: ningún modelo anticipa todavía la VFC y la FC de la mañana siguiente más allá de cómo amaneciste y de lo que entrenaste (el más cercano, Oficial v2: ρ parcial -0.03, IC90 -0.31 a +0.26, n 37). A 48 h, la parte de la puntuación del Oficial v2 que no viene de tu VFC y FC de esa mañana va en contra (ρ parcial -0.48), pero sin descontar no hay relación clara (ρ -0.17): no indica que tras un día bueno encadenes carga.
+
+| Modelo | ρ parcial 24 h | ρ parcial 48 h |
+|---|--:|--:|
+| Oficial v2 | -0,03 (n 37, p Holm 0,90) | -0,48 (n 37, p Holm 0,05) |
+| Híbrido | -0,33 (n 37, p Holm 0,28) | -0,37 (n 37, p Holm 0,28) |
+| v3 (en pruebas) | -0,30 (n 37, p Holm 0,28) | -0,18 (n 37, p Holm 0,51) |
+| Decisión operativa | -0,15 (n 37, p Holm —) | -0,46 (n 37, p Holm —) |
+
+- Tu app frente a Garmin: acumulando datos (4/15 mañanas con tu recuperación de 0 a 10, antes de entrenar). De momento, tu app refleja mejor cómo sientes que has dormido (0,66 frente a 0,26, 40 días); en lo demás no hay diferencia clara.
+
+| Tu app frente a Garmin | Tu app | Garmin | Acierta más |
+|---|--:|--:|---|
+| Cómo te levantas, de 0 a 10 (4 días) | — | — | faltan días |
+| Cómo sientes que has dormido (40 días) | 0,66 | 0,26 | tu app |
+| Cansancio (40 días) | 0,31 | 0,24 | empate |
+| Lo que te cuesta la sesión (39 días) | 0,20 | -0,08 | empate |
+| Rendir en el WOD frente a lo estimado (21 días) | 0,06 | 0,30 | empate |
+
+- Días entrenados con predicción: 42; por encima del RPE máximo del día: 23.
 
 ## Recuperación: tendencias de 28 días
 
@@ -115,16 +166,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-26-1650-ce896c`
+- **Identificador del informe:** `GR-2026-12-26-2250-9e4d74`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-26-1645 · datos sincronizados a las 16:49
-- **Antigüedad:** fin del sueño hace 9,3 h ✓ · última HRV hace 9,3 h ✓ · última FC hace 30 min ✓ · último Body Battery hace 44 min ✓
+- **Ciclo:** 2026-12-26-2245 · datos sincronizados a las 22:49
+- **Antigüedad:** fin del sueño hace 15,3 h ✓ · última HRV hace 15,3 h ✓ · última FC hace 2,7 h ✓ · último Body Battery hace 3,7 h !
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 19/19 (+5 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
-- **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
+- **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-26 16:50 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-26 22:50 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._

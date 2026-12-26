@@ -1,6 +1,6 @@
-# Garmin Recovery · Informe de tarde
+# Garmin Recovery · Cierre nocturno
 
-Sábado, 26 de diciembre de 2026 · 16:50 · `GR-2026-12-26-1650-ce896c`
+Sábado, 26 de diciembre de 2026 · 22:50 · `GR-2026-12-26-2250-9e4d74`
 
 ```cards
 Decisión|Listo para entrenar|RPE máx. 9|green
@@ -13,7 +13,7 @@ Carga 7 días|11 sesiones|sRPE 1363|unavailable
 
 ## Resumen ejecutivo
 
-- 🟢 **Certificación:** ciclo 2026-12-26-1645 validado; 4 de 4 procesos finalizados correctamente.
+- 🟢 **Certificación:** ciclo 2026-12-26-2245 validado; 4 de 4 procesos finalizados correctamente.
 - 🟢 **Recuperación:** 88/100 (oficial, confianza high). Híbrido: 74/100. **Decisión: Listo para entrenar**, RPE máx. 9.
 - 🌙 **Sueño:** 7 h 31 min, puntuación 89/100.
 - ❤️ **Principal alerta:** HRV 70 ms, 27,3 % por encima de tu mediana de 28 días.
@@ -23,13 +23,13 @@ Carga 7 días|11 sesiones|sRPE 1363|unavailable
 
 | Comprobación | Resultado |
 |---|---|
-| Ciclo | 2026-12-26-1645 |
+| Ciclo | 2026-12-26-2245 |
 | Estado del certificado | READY |
 | Sync | Correcto |
 | Heart Rate | Correcto |
 | Advanced Analytics | Correcto |
 | CrossFit Insights | Correcto (publicando en este mismo ciclo) |
-| Certificado generado | 16:50:28 |
+| Certificado generado | 22:50:35 |
 | Instantánea inmutable (SHA-256) | Disponible |
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
@@ -91,7 +91,6 @@ Modelo experimental: 67 → 78 (yellow → green). Cambios notables frente a aye
 - FC nocturna: 64,2 → 58,3 lpm (favorable)
 - Sueño: 5,3 → 7,5 h (favorable)
 - Puntuación de sueño: 72 → 89 (favorable)
-- Estrés medio: 31 → 23 (favorable)
 
 Son diferencias observadas, no causas.
 
@@ -134,7 +133,7 @@ No se incorporan siestas no confirmadas.
 
 | Ventana | FC diurna | FC nocturna |
 |---|---|---|
-| Hoy* | 70,2 lpm | 58,3 lpm |
+| Hoy* | 69,5 lpm | 58,3 lpm |
 | 3 días | 72,7 lpm | 60,6 lpm |
 | 7 días | 75,3 lpm | 60,3 lpm |
 | 28 días | 76,7 lpm | 61,5 lpm |
@@ -154,8 +153,8 @@ Cobertura histórica fusionada (días con dato de 28):
 
 ### Estrés y Body Battery
 
-- Estrés medio: 23, máximo 81.
-- Body Battery: último valor 47/100, medido a las 16:06.
+- Estrés medio: 25, máximo 87.
+- Body Battery: último valor 37/100, medido a las 19:09 (hace 3 h 42 min: no es una medición nueva).
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 24,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -346,7 +345,7 @@ Turno: hoy MT (08–22), mañana TN (15–08).
 
 1. **Listo para entrenar** — Haz la clase como venga. Puedes apretar si el calentamiento responde bien.
 2. **Antebrazo izquierdo, dolor moderado el 23/12 (complex clean pull + hang power clean + power clean).** Adapta desde la primera serie. Dominadas, C2B, T2B y muscle-ups: menos repeticiones y series cortas; si duele, algo sin agarre (V-sit, flexiones). Olímpicos: menos carga, sin buscar la serie pesada; straps en los tirones, no en las cargadas. Mancuerna, kettlebell y peso muerto: menos peso, straps en el peso muerto y más trabajo con el otro brazo. Pierna, empuje, carrera y bici: normal si sujetar no molesta. Para si el dolor aparece en las aproximaciones o sube de una serie a otra. Es la 2.ª vez en 28 días: si vuelve o no mejora en una semana, consúltalo con un fisio.
-3. Adapta la pizarra parte por parte con «Cómo adaptar la pizarra» del informe del ciclo (`app/informe.md`).
+3. Prioriza el próximo sueño y comprueba al despertar si HRV, FC en reposo y puntuación de sueño se acercan a tus referencias.
 
 ## 8. Análisis de mejora física y recuperación
 
@@ -431,4 +430,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟢 L
 
 ---
 
-Traza: informe de tarde · ciclo 2026-12-26-1645 · generado 26/12/2026 16:50 Europe/Madrid · certificado READY · sync_run_id 51970680334.
+Traza: cierre nocturno · ciclo 2026-12-26-2245 · generado 26/12/2026 22:50 Europe/Madrid · certificado READY · sync_run_id 52013652883.
