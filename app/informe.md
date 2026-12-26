@@ -1,6 +1,6 @@
-# Informe matutino · 26/12/2026
+# Informe de seguimiento · 26/12/2026
 
-`GR-2026-12-26-0835-166a88` · cita este identificador al reenviar el informe.
+`GR-2026-12-26-1650-ce896c` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟢 verde — Listo para entrenar.** RPE ≤ 9 · volumen 100 %.
 >
@@ -56,40 +56,30 @@ _Las cargas y las series son sobre lo que marque la pizarra. Para una clase conc
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-25-2250-ff6944 (25/12 22:50):
-- **Decisión:** ámbar → **verde**.
-- Oficial v2: 65 → 88 (+23).
-- Híbrido: 48 → 74 (+26).
-- v3: 65 → 78 (+13).
-- Nueva noche registrada: HRV 54 → 70 ms, sueño 5,28 → 7,52 h, FC reposo 59 → 52 lpm.
+Frente al informe GR-2026-12-26-0835-166a88 (26/12 08:35):
+- Sin cambios en los datos.
 
-## Qué ha cambiado respecto a tu línea base
+## Actividad de hoy
 
-- **HRV:** 70 ms esta noche (+32 % vs. base 53 ms); media de 7 días 62,3 ms, por encima de tu rango normal (48–59 ms).
-- **FC:** reposo 52 lpm (-4 vs. mediana 56); nocturna 58,3 lpm (-3,7).
-- **Sueño:** 7,52 h, puntuación 89; deuda 3,0 h en 3 noches frente a 7,5 h de necesidad.
-- **Estrés Garmin ayer:** 31 de media (tu mediana 33).
+_Sin sesiones registradas._
 
-**Señales coincidentes:** 1 de 5 señales en contra (Carga de entrenamiento); a favor: Variabilidad cardiaca (HRV), FC en reposo y nocturna. Sin datos: Sensaciones (Intervals).
+**¿Encaja con la decisión?** Sin sesiones registradas todavía hoy.
 
-## Incertidumbre
+**Carga 7 días:** 176 en 11 sesiones (-9 % vs. semana previa) · sRPE 1.363 · monotonía 1,02.
 
-- Confianza de los datos: **alta**
-- Confianza de la recomendación: **media** (modelo experimental: limita la zona del día junto al oficial, pero aún no lo sustituye)
-- El híbrido (Garmin + local) marca ámbar; es solo informativo y no cambia la zona.
+## Gráficas
 
-## Tu día
+![RPE frente al máximo del día](charts/rpe.svg)
 
-- Haz la clase como venga. Puedes apretar si el calentamiento responde bien. RPE ≤ 9, volumen 100 %.
-- Turno de hoy: MT.
+![Carga](charts/load.svg)
 
-## Tendencias
+![Sesiones](charts/sessions.svg)
 
-![Disponibilidad](charts/readiness.svg)
+_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 6, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
 
 ## Recuperación: tendencias de 28 días
 
-<details open><summary>HRV, FC y sueño</summary>
+<details><summary>HRV, FC y sueño</summary>
 
 ![HRV](charts/hrv.svg)
 
@@ -125,16 +115,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-26-0835-166a88`
+- **Identificador del informe:** `GR-2026-12-26-1650-ce896c`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-26-0830 · datos sincronizados a las 08:34
-- **Antigüedad:** fin del sueño hace 62 min ✓ · última HRV hace 64 min ✓ · última FC hace 22 min ✓ · último Body Battery hace 63 min ✓
+- **Ciclo:** 2026-12-26-1645 · datos sincronizados a las 16:49
+- **Antigüedad:** fin del sueño hace 9,3 h ✓ · última HRV hace 9,3 h ✓ · última FC hace 30 min ✓ · último Body Battery hace 44 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 19/19 (+5 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-26 08:35 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-26 16:50 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
