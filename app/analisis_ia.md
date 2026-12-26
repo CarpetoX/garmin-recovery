@@ -1,25 +1,27 @@
-<!-- cycle_id: 2026-12-25-2245 -->
-**En breve:** cierre de un día de descanso tras una noche corta.
-🟡 Recuperación oficial: 65/100, confianza alta (16 puntos menos que ayer).
-🌙 Sueño: 5 h 17 min, puntuación 72.
-🏋️ Carga 7 días: sRPE 1.716 en 12 sesiones.
-❤️ Alerta: FC en reposo 59 lpm, mediana 55.
-Orientación: mañana turno MT (08–22), día de descanso; acuéstate ya y busca 8,5 h de cama o lo más cercano posible.
+<!-- cycle_id: 2026-12-26-0830 -->
+**En breve:** buena recuperación tras la noche de hoy.
+🟢 Recuperación oficial: 88/100, confianza alta (23 puntos más que ayer).
+🌙 Sueño: 7 h 31 min, puntuación 89.
+🏋️ Carga 7 días: sRPE 1.363 en 11 sesiones.
+❤️ A favor: HRV 70 ms esta noche, base 53.
+Orientación: turno MT (08–22), día de descanso; mañana es TN, acuéstate 30–45 min antes.
 
-**Qué explica la puntuación.** Oficial y experimental coinciden en 65 (ámbar). Pesan la forma (−48 %, riesgo alto), el sueño (3,0 h de deuda en 3 noches) y la FC en reposo y nocturna (59 y 64,2 lpm). A favor, HRV media de 7 días de 58,6 ms (rango 48–58,5). El híbrido (48, rojo) solo informa.
+**Qué explica la puntuación.** Oficial (88) y experimental (78) dan verde. La HRV media de 7 días (62,3 ms) supera tu rango normal (47,7–58,8) y la FC en reposo es 52 lpm, mediana 55,5. Resta la forma (−32 %, riesgo alto) y quedan 3,0 h de deuda de sueño en 3 noches. El híbrido (74, ámbar) solo informa; Garmin da 39.
 
-**Carga.** Un 16 % más que la semana previa; monotonía 1,39. Hoy, descanso confirmado.
+**Carga.** 176 frente a 194 la semana previa (−9,3 %); monotonía 1,02. Ayer y hoy, descanso.
 
 **Prioridades**
-1. **Sueño:** necesidad estimada 7,9 h; objetivo 8,5 h. Después, 30–45 min más cada noche.
-2. **Intensidad:** tras un día a RPE 8 o más, RPE 7 como mucho; controla carga y ritmo.
-3. **Antebrazo izquierdo:** series cortas de agarre, menos carga en olímpicos, straps en tirones; para si el dolor aparece o sube. Van dos episodios en 28 días: si vuelve o no mejora en una semana, fisio.
+1. **Sueño:** 30–45 min más cada noche, sobre todo antes del turno.
+2. **Intensidad:** si el día anterior fue a RPE 8 o más, RPE 7 como mucho; controla carga y ritmo.
+3. **Antebrazo izquierdo:** hoy no marcas molestias, pero sigue en vigilancia hasta entrenarlo sin dolor o el 30/12.
 
 **Tu margen** (manda la decisión de cada día)
-- Sáb 26 (MT): descanso por turno.
+- Sáb 26 (MT): descanso. Si hubiera clase, RPE máx. 9.
 - Dom 27 (TN): con control, por la mañana.
 - Lun 28 (tras TN): suave; primero duerme (previsión floja).
-- Mar 29 y mié 30: con control; aprieta solo donde el antebrazo no moleste.
-- Jue 31: puedes apretar.
+- Mar 29 y mié 30: con control; aprieta solo donde no moleste.
+- Jue 31 y vie 1: puedes apretar.
+
+**Si el antebrazo duele:** series cortas de agarre, menos carga en olímpicos, straps en tirones; para si aparece o sube. Van dos episodios en 28 días: si vuelve o no mejora en una semana, fisio.
 
 No es un diagnóstico médico.
