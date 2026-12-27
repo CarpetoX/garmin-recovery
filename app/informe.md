@@ -1,18 +1,18 @@
 # Informe matutino · 27/12/2026
 
-`GR-2026-12-27-0943-f51367` · cita este identificador al reenviar el informe.
+`GR-2026-12-27-1003-c52e41` · cita este identificador al reenviar el informe.
 
-> **Hoy: ⚪ pendiente — Pendiente de datos.** RPE ≤ 6 · volumen según sensaciones.
+> **Hoy: 🟢 verde — Listo para entrenar.** RPE ≤ 9 · volumen 100 %.
 >
-> **Por qué:** faltan datos de hoy.
+> **Por qué:** lo marcan Recuperación oficial (88) y Modelo experimental (82); señales: Forma -17 % (optimo).
 >
-> **Qué hacer:** Faltan datos de hoy: no se autoriza intensidad alta. Reevaluar tras sincronizar el sueño.
+> **Qué hacer:** Haz la clase como venga. Puedes apretar si el calentamiento responde bien.
 
-## ⚪ Decisión: pendiente — Pendiente de datos
+## 🟢 Decisión: verde — Listo para entrenar
 
 | RPE máximo | Volumen | HRV | FC reposo | Sueño | Garmin Readiness |
 |--:|--:|--:|--:|--:|--:|
-| 6 | según sensaciones | 72 ms | 54 lpm | 8,23 h | 69/100 |
+| 9 | 100 % | 72 ms | 54 lpm | 8,23 h | 69/100 |
 
 <details><summary>Cómo se decide (modelos)</summary>
 
@@ -20,7 +20,7 @@
 |---|--:|---|---|
 | Recuperación oficial | 88 | verde | oficial |
 | Híbrido Garmin + local | 88 | verde | informativo |
-| Modelo experimental | — | pendiente | experimental (limita) |
+| Modelo experimental | 82 | verde | experimental (limita) |
 | Modelo de compatibilidad | 100 | verde | compatibilidad |
 | Garmin Training Readiness | 69 | — | contexto |
 
@@ -40,17 +40,15 @@ _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conser
 
 _Se quita cuando entrenes la zona sin dolor o, como tarde, después del 30/12. Orientativo._
 
-<details open><summary>Por partes de la clase · RPE ≤ 6</summary>
-
-Hasta tener los datos de hoy: como en rojo.
+<details open><summary>Por partes de la clase · RPE ≤ 9</summary>
 
 | Parte | Hoy |
 |---|---|
-| Olímpicos | Solo técnica con barra ligera, sin subir la carga. |
-| Fuerza | La mitad de las series y carga ligera; nada pesado ni al fallo. |
-| WOD | No a tope: la mitad de las rondas o del tiempo, con carga ligera y pudiendo hablar. Si no, 30–40 min de bici suave. |
-| Gimnásticos | La variante fácil (ring row, dominada con goma) en series cortas, lejos del fallo. |
-| Técnica y bici suave | Sí, sin acabar cansado. |
+| Olímpicos | Lo que marque la pizarra; si la barra va lenta en las aproximaciones, quédate en el 80 % de tu carga habitual. |
+| Fuerza | Las cargas de la pizarra, con al menos 1 repetición en reserva. |
+| WOD | Rx si lo tienes; puedes apretar si el calentamiento responde. |
+| Gimnásticos | Tu variante habitual; parte las series antes del fallo. |
+| Técnica y bici suave | Sin límite especial. |
 
 _Las cargas y las series son sobre lo que marque la pizarra. Para una clase concreta, manda la foto al chat._
 
@@ -58,9 +56,8 @@ _Las cargas y las series son sobre lo que marque la pizarra. Para una clase conc
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-27-0908-96ffe5 (27/12 09:08):
-- Híbrido: 74 → 88 (+14).
-- Nueva noche registrada: HRV — → 72 ms, sueño — → 8,23 h, FC reposo 58 → 54 lpm.
+Frente al informe GR-2026-12-27-0943-f51367 (27/12 09:43):
+- **Decisión:** pendiente → **verde**.
 
 ## Qué ha cambiado respecto a tu línea base
 
@@ -73,12 +70,12 @@ Frente al informe GR-2026-12-27-0908-96ffe5 (27/12 09:08):
 
 ## Incertidumbre
 
-- Confianza de los datos: **baja** (sueño de hoy sin confirmar)
-- Confianza de la recomendación: **baja** (sin evaluación completa hoy)
+- Confianza de los datos: **alta**
+- Confianza de la recomendación: **media** (modelo experimental: limita la zona del día junto al oficial, pero aún no lo sustituye)
 
 ## Tu día
 
-- Faltan datos de hoy: no se autoriza intensidad alta. Reevaluar tras sincronizar el sueño. RPE ≤ 6, volumen según sensaciones.
+- Haz la clase como venga. Puedes apretar si el calentamiento responde bien. RPE ≤ 9, volumen 100 %.
 - Hoy turno de noche: si entrenas, que sea antes del turno, corto y sin máximos.
 
 ## Tendencias
@@ -127,16 +124,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-27-0943-f51367`
+- **Identificador del informe:** `GR-2026-12-27-1003-c52e41`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-27-0830 · datos sincronizados a las 09:42 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 12 min ✓ · última HRV hace 17 min ✓ · última FC hace 3 min ✓ · último Body Battery hace 43 min ✓
+- **Ciclo:** 2026-12-27-0830-post-sleep · datos sincronizados a las 10:02
+- **Antigüedad:** fin del sueño hace 33 min ✓ · última HRV hace 37 min ✓ · última FC hace 9 min ✓ · último Body Battery hace 63 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 18/18 (+5 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-27 09:43 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-27 10:03 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._

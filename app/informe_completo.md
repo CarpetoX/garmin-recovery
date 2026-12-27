@@ -1,9 +1,9 @@
 # Garmin Recovery · Cierre matinal
 
-Domingo, 27 de diciembre de 2026 · 09:43 · `GR-2026-12-27-0943-f51367`
+Domingo, 27 de diciembre de 2026 · 10:03 · `GR-2026-12-27-1003-c52e41`
 
 ```cards
-Decisión|Pendiente de datos|RPE máx. 6|unavailable
+Decisión|Listo para entrenar|RPE máx. 9|green
 Recuperación oficial|88/100|confianza high|green
 HRV|72 ms|+30 % vs mediana|green
 Sueño|8 h 14 min|puntuación 88|unavailable
@@ -13,28 +13,28 @@ Carga 7 días|11 sesiones|sRPE 1363|unavailable
 
 ## Resumen ejecutivo
 
-- 🟢 **Certificación:** ciclo 2026-12-27-0830 validado; 4 de 4 procesos finalizados correctamente.
-- ⚪ **Recuperación:** 88/100 (oficial, confianza high). Híbrido: 88/100. **Decisión: Pendiente de datos**, RPE máx. 6.
+- 🟢 **Certificación:** ciclo 2026-12-27-0830-post-sleep validado; 4 de 4 procesos finalizados correctamente.
+- 🟢 **Recuperación:** 88/100 (oficial, confianza high). Híbrido: 88/100. **Decisión: Listo para entrenar**, RPE máx. 9.
 - 🌙 **Sueño:** 8 h 14 min, puntuación 88/100.
 - ❤️ **Principal alerta:** HRV 72 ms, 29,7 % por encima de tu mediana de 28 días.
-- 🏋️ **Qué hacer:** Faltan datos de hoy: no se autoriza intensidad alta. Reevaluar tras sincronizar el sueño.
+- 🏋️ **Qué hacer:** Haz la clase como venga. Puedes apretar si el calentamiento responde bien.
 
 ## 1. Certificación y calidad
 
 | Comprobación | Resultado |
 |---|---|
-| Ciclo | 2026-12-27-0830 |
+| Ciclo | 2026-12-27-0830-post-sleep |
 | Estado del certificado | READY |
 | Sync | Correcto |
 | Heart Rate | Correcto |
 | Advanced Analytics | Correcto |
 | CrossFit Insights | Correcto (publicando en este mismo ciclo) |
-| Certificado generado | 08:35:36 |
+| Certificado generado | 10:03:28 |
 | Instantánea inmutable (SHA-256) | Disponible |
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (09:42), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
+La calidad describe los datos disponibles, no el software. No se han incorporado mediciones posteriores al ciclo.
 
 ### Fuentes de datos
 
@@ -74,7 +74,7 @@ La HRV está 30 % por encima de su mediana; la FC en reposo está 1 lpm por deba
 |---|---|---|
 | Recuperación oficial | 🟢 88/100 | oficial |
 | Híbrido Garmin + local | 🟢 88/100 | informativo |
-| Modelo experimental | — | experimental (limita) |
+| Modelo experimental | 🟢 82/100 | experimental (limita) |
 | Modelo de compatibilidad | 🟢 100/100 | compatibilidad |
 | Garmin Training Readiness | ⚪ 69/100 | contexto |
 | Tiempo de recuperación Garmin | 23,5 h | contexto |
@@ -129,7 +129,7 @@ No se incorporan siestas no confirmadas.
 
 | Ventana | FC diurna | FC nocturna |
 |---|---|---|
-| Hoy* | 61,5 lpm | 57,7 lpm |
+| Hoy* | 62,5 lpm | 57,7 lpm |
 | 3 días | 68,5 lpm | 59,5 lpm |
 | 7 días | 75,1 lpm | 59,9 lpm |
 | 28 días | 76,5 lpm | 61,4 lpm |
@@ -338,7 +338,7 @@ Turno: hoy TN (15–08), mañana libre tras la noche.
 
 ### Recomendaciones
 
-1. **Pendiente de datos** — Faltan datos de hoy: no se autoriza intensidad alta. Reevaluar tras sincronizar el sueño.
+1. **Listo para entrenar** — Haz la clase como venga. Puedes apretar si el calentamiento responde bien.
 2. **Antebrazo izquierdo, dolor moderado el 23/12 (complex clean pull + hang power clean + power clean).** Adapta desde la primera serie. Dominadas, C2B, T2B y muscle-ups: menos repeticiones y series cortas; si duele, algo sin agarre (V-sit, flexiones). Olímpicos: menos carga, sin buscar la serie pesada; straps en los tirones, no en las cargadas. Mancuerna, kettlebell y peso muerto: menos peso, straps en el peso muerto y más trabajo con el otro brazo. Pierna, empuje, carrera y bici: normal si sujetar no molesta. Para si el dolor aparece en las aproximaciones o sube de una serie a otra. Es la 2.ª vez en 28 días: si vuelve o no mejora en una semana, consúltalo con un fisio.
 3. Adapta la pizarra parte por parte con «Cómo adaptar la pizarra» del informe del ciclo (`app/informe.md`).
 4. Falta la encuesta de sensaciones de hoy: respóndela en el chat.
@@ -398,7 +398,7 @@ _Barras: ▁ valor más bajo, █ más alto de las últimas 4 semanas; «·» si
 
 | Día | Turno | Recuperación prevista | Margen | Motivo |
 |---|---|---|---|---|
-| dom 27/12 | TN | — | 🔵 Suave | la decisión de hoy limita la intensidad |
+| dom 27/12 | TN | — | 🟡 Con control | TN por la tarde: si entrenas, por la mañana y con control |
 | lun 28/12 | tras TN | 53 (22–67), flojo probable | 🔵 Suave | primero duerme; ese día manda el color |
 | mar 29/12 | libre | 81 (50–95) | 🟡 Con control | antebrazo izquierdo con dolor: aprieta solo donde no moleste |
 | mié 30/12 | libre | 72 (41–86), irregular | 🟡 Con control | antebrazo izquierdo con dolor: aprieta solo donde no moleste |
@@ -412,7 +412,7 @@ La previsión falla 12,8 puntos de media; tu media fallaría 17,0 y «mañana co
 
 ### Reglas para los próximos 7 días
 
-1. **Hoy:** respeta la decisión del día (Pendiente de datos, RPE máx. 6).
+1. **Hoy:** respeta la decisión del día (Listo para entrenar, RPE máx. 9).
 2. **Días duros seguidos:** si ayer fue a RPE ≥ 8, hoy controla la carga y el ritmo, venga lo que venga en la pizarra.
 3. **Sueño:** suma 30–45 min cada noche en lugar de una sola noche larga; antes de un turno de noche, siesta corta.
 4. **Registro:** el mismo día, el RPE de cada sesión, la encuesta de sensaciones y si algo te ha dolido en el entreno.
@@ -422,8 +422,8 @@ _Los puntos 2 y 3 son criterios generales de entrenamiento y descanso, no una pr
 
 ## Conclusión
 
-Datos insuficientes para evaluar la recuperación de hoy: la decisión es **⚪ Pendiente de datos**. No es un diagnóstico médico. Que el informe esté publicado no prueba que se haya leído una notificación.
+Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟢 Listo para entrenar**. No es un diagnóstico médico. Que el informe esté publicado no prueba que se haya leído una notificación.
 
 ---
 
-Traza: cierre matinal · ciclo 2026-12-27-0830 · generado 27/12/2026 09:43 Europe/Madrid · certificado READY · sync_run_id 52075752877.
+Traza: cierre matinal · ciclo 2026-12-27-0830-post-sleep · generado 27/12/2026 10:03 Europe/Madrid · certificado READY · sync_run_id 52085141617.

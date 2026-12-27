@@ -2,34 +2,34 @@
   "schema_version": 1,
   "app_version": "6.1.0",
   "model_version": "readiness-v3.2",
-  "generated_at": "2026-12-27T09:43:11.126175+01:00",
+  "generated_at": "2026-12-27T10:03:29.795490+01:00",
   "timezone": "Europe/Madrid",
   "date": "2026-12-27",
   "decision": {
-    "zone": "unavailable",
-    "zone_es": "pendiente",
+    "zone": "green",
+    "zone_es": "verde",
     "guidance": {
-      "label": "Pendiente de datos",
-      "rpe_max": 6,
-      "volume": "según sensaciones",
-      "text": "Faltan datos de hoy: no se autoriza intensidad alta. Reevaluar tras sincronizar el sueño."
+      "label": "Listo para entrenar",
+      "rpe_max": 9,
+      "volume": "100 %",
+      "text": "Haz la clase como venga. Puedes apretar si el calentamiento responde bien."
     },
     "crossfit": [
-      "Hasta tener los datos de hoy: como en rojo.",
-      "Olímpicos: solo técnica con barra ligera, sin subir la carga.",
-      "Fuerza: la mitad de las series y carga ligera; nada pesado ni al fallo.",
-      "WOD: no a tope: la mitad de las rondas o del tiempo, con carga ligera y pudiendo hablar. Si no, 30–40 min de bici suave.",
-      "Gimnásticos: la variante fácil (ring row, dominada con goma) en series cortas, lejos del fallo.",
-      "Técnica y bici suave: sí, sin acabar cansado."
+      "Olímpicos: lo que marque la pizarra; si la barra va lenta en las aproximaciones, quédate en el 80 % de tu carga habitual.",
+      "Fuerza: las cargas de la pizarra, con al menos 1 repetición en reserva.",
+      "WOD: Rx si lo tienes; puedes apretar si el calentamiento responde.",
+      "Gimnásticos: tu variante habitual; parte las series antes del fallo.",
+      "Técnica y bici suave: sin límite especial."
     ],
     "official_model": "recovery_assessment_v2",
     "rule": "Zona operativa = la más conservadora entre el modelo oficial y el experimental. El híbrido (Garmin + local) es solo informativo desde V9.59. Si tu HRV de 7 días está bajo tu rango o tu FC en reposo alta, sale un aviso sin cambiar la zona. Si algún modelo está pendiente, sin datos o es de otro día, queda pendiente. Un rojo de otro día sigue limitando hasta que llegue el dato de hoy.",
-    "base_zone": "unavailable",
+    "base_zone": "green",
     "decided_by": [
+      "recovery_assessment_v2",
       "readiness_v3"
     ],
     "missing_models": [],
-    "agreement": "parcial",
+    "agreement": "total",
     "divergence": [],
     "registry": [
       {
@@ -64,10 +64,10 @@
         "version": "readiness-v3.2",
         "role": "experimental (limita)",
         "used_in_decision": true,
-        "score": null,
-        "zone": "unavailable",
-        "state": "pending",
-        "confidence": "baja",
+        "score": 82.0,
+        "zone": "green",
+        "state": "assessed",
+        "confidence": "media",
         "rule": "Componentes continuos: HRV 7 días vs. rango normal, FC, sueño, estrés, carga y sensaciones."
       },
       {
@@ -99,39 +99,35 @@
   "readiness": {
     "model_version": "readiness-v3.2",
     "date": "2026-12-27",
-    "state": "pending",
-    "zone": "unavailable",
-    "score": null,
-    "confidence": "baja",
+    "state": "assessed",
+    "zone": "green",
+    "score": 82.0,
+    "confidence": "media",
     "data_confidence": {
-      "level": "baja",
+      "level": "alta",
       "coverage_7d": {
         "hrv_ms": 7,
         "sleep_hours": 7,
         "resting_hr": 7
       },
-      "why": [
-        "sueño de hoy sin confirmar"
-      ]
+      "why": []
     },
     "recommendation_confidence": {
-      "level": "baja",
+      "level": "media",
       "baseline_nights": 60,
       "rolling_nights": 7,
       "model_validated": false,
       "why": [
-        "sin evaluación completa hoy"
+        "modelo experimental: limita la zona del día junto al oficial, pero aún no lo sustituye"
       ]
     },
-    "reasons": [
-      "sueno_no_confirmado:confirmed_wait_30m"
-    ],
+    "reasons": [],
     "safety_caps": [],
     "guidance": {
-      "label": "Pendiente de datos",
-      "rpe_max": 6,
-      "volume": "según sensaciones",
-      "text": "Faltan datos de hoy: no se autoriza intensidad alta. Reevaluar tras sincronizar el sueño."
+      "label": "Listo para entrenar",
+      "rpe_max": 9,
+      "volume": "100 %",
+      "text": "Haz la clase como venga. Puedes apretar si el calentamiento responde bien."
     },
     "notes": [
       "Hoy turno de noche: si entrenas, que sea antes del turno, corto y sin máximos.",
@@ -284,34 +280,34 @@
     "notes": []
   },
   "certificate": {
-    "generated_at": "2026-12-27T09:43:11.126175+01:00",
+    "generated_at": "2026-12-27T10:03:29.795490+01:00",
     "cycle": {
-      "cycle_id": "2026-12-27-0830",
+      "cycle_id": "2026-12-27-0830-post-sleep",
       "slot_at": "2026-12-27T08:30:00+01:00",
       "status": "ready",
-      "verified_at": "2026-12-27T08:35:36.645767+01:00",
+      "verified_at": "2026-12-27T10:03:28.981872+01:00",
       "scheduled_cycle_today": true,
-      "data_newer_than_certified_cycle": true,
-      "data_synced_at": "2026-12-27T09:42:26.891187+01:00",
-      "note": "Datos de un Sync posterior al último ciclo programado (p. ej. manual): válidos, sin certificado de franja propio.",
+      "data_newer_than_certified_cycle": false,
+      "data_synced_at": "2026-12-27T10:02:34.963272+01:00",
+      "note": null,
       "chain": {
         "sync": {
-          "run_id": 52075752877,
+          "run_id": 52085141617,
           "event": "workflow_dispatch",
           "conclusion": "success"
         },
         "heart": {
-          "run_id": 52075795232,
+          "run_id": 52085174032,
           "event": "workflow_run",
           "conclusion": "success"
         },
         "advanced": {
-          "run_id": 52075839074,
+          "run_id": 52085248418,
           "event": "workflow_run",
           "conclusion": "success"
         },
         "crossfit": {
-          "run_id": 52075874444,
+          "run_id": 52085290121,
           "event": "workflow_run",
           "conclusion": "publishing_in_same_job"
         }
@@ -320,53 +316,53 @@
     "data_age": {
       "confirmed_sleep": {
         "measured_at": "2026-12-27T09:30:48+01:00",
-        "age_minutes": 12.0,
+        "age_minutes": 33.0,
         "state": "reciente",
         "basis": "fuente"
       },
       "sleep_hrv": {
         "measured_at": "2026-12-27T09:26:35+01:00",
-        "age_minutes": 17.0,
+        "age_minutes": 37.0,
         "state": "reciente",
         "basis": "fuente"
       },
       "heart_rate_live": {
-        "measured_at": "2026-12-27T09:40:00+01:00",
-        "age_minutes": 3.0,
+        "measured_at": "2026-12-27T09:54:00+01:00",
+        "age_minutes": 9.0,
         "state": "reciente",
         "basis": "fuente"
       },
       "body_battery_live": {
         "measured_at": "2026-12-27T09:00:00+01:00",
-        "age_minutes": 43.0,
+        "age_minutes": 63.0,
         "state": "reciente",
         "basis": "fuente"
       }
     },
     "rpe_source": {
-      "fetched_at": "2026-12-27T08:42:51.386263+00:00",
+      "fetched_at": "2026-12-27T09:03:10.625437+00:00",
       "latest_date": "2026-12-24",
       "rows_sha256": "35fba415d7029515",
-      "advanced_run_id": "52083055555"
+      "advanced_run_id": "52085248418"
     },
     "source_sha256": {
-      "wellness.json": "3448978660e7a0e5",
-      "garmin_hrv_timeline.json": "d02cbcf85c98a83d",
-      "garmin_sleep_history.json": "252092b8facfbf2d",
-      "garmin_extended.json": "05d8a3693f56884f",
-      "garmin_heart_rate.json": "13f873d1f50de1bc",
-      "garmin_stress.json": "dbb02286d5947e49",
-      "garmin_body_battery.json": "0a40e729317d977c",
+      "wellness.json": "0bb8a91bca1563ea",
+      "garmin_hrv_timeline.json": "776fabf523941b46",
+      "garmin_sleep_history.json": "ff49299421edbb89",
+      "garmin_extended.json": "61b3cdf08f796165",
+      "garmin_heart_rate.json": "0c68820187166449",
+      "garmin_stress.json": "010a55ca0a085e4b",
+      "garmin_body_battery.json": "13c097640194aaad",
       "activities.json": "33fb99c6ca1269b7",
-      "training_feedback.json": "f8e425a20ca95147",
+      "training_feedback.json": "1639f71ee966ef47",
       "shift_calendar.json": "6b41614655c4830d",
-      "morning_sleep_status.json": "be4f8cf8acc013e4",
-      "recovery_assessment.json": "602d5eff8e00e01d",
-      "report_ready.json": "e4d346993041d198",
-      "garmin_hr_timeline.json": "c7ac353dececa865",
-      "daily_summary.json": "e80a8e1429a3525d",
-      "workflow_health.json": "a8f1edef8ee58520",
-      "recovery.csv": "190822113e885534"
+      "morning_sleep_status.json": "a611bfdf55930fc7",
+      "recovery_assessment.json": "41682a9374338fc7",
+      "report_ready.json": "6cba96346c3bc492",
+      "garmin_hr_timeline.json": "d8edb0c37af4fab2",
+      "daily_summary.json": "4f653d0733176405",
+      "workflow_health.json": "5b20a4154e57d366",
+      "recovery.csv": "9b9348fb6bcb5ca7"
     },
     "consistency_v3_v2": {
       "status": "ok",
@@ -390,7 +386,7 @@
     },
     "execution_health": {
       "status": "ok",
-      "checked_at": "2026-12-27T08:35:53.428857+01:00",
+      "checked_at": "2026-12-27T09:43:25.455142+01:00",
       "alerts": [
         {
           "code": "no_recent_successful_scheduled_run",
@@ -1334,7 +1330,7 @@
       "atl": 20.3,
       "v2_score": 88,
       "hybrid_score": 88,
-      "decision_zone": "unavailable",
+      "decision_zone": "green",
       "deep_min": 63.0,
       "rem_min": 91.0,
       "stages_flag": null,
