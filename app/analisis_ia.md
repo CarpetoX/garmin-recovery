@@ -1,26 +1,24 @@
-<!-- cycle_id: 2026-12-26-2245 -->
-**En breve:** buena recuperación tras un día de descanso.
-🟢 Recuperación oficial: 88/100, confianza alta (23 puntos más que ayer).
-🌙 Sueño: 7 h 31 min, puntuación 89.
-🏋️ Carga 7 días: sRPE 1.363 en 11 sesiones; hoy sin sesiones.
-❤️ A favor: HRV 70 ms esta noche, base 53.
-Orientación: mañana turno TN (15–08); esta noche apunta a 8,5 h de sueño y siesta corta antes del turno.
+<!-- cycle_id: 2026-12-27-0830 -->
+**En breve:** hoy falta el sueño de anoche y no hay puntuación.
+🟢 Recuperación oficial: pendiente, confianza baja (ayer 88/100).
+🏋️ Carga 7 días: sRPE 1.363 en 11 sesiones; 25 y 26, descanso.
+❤️ Alerta: FC en reposo 58 lpm, mediana 55.
+Orientación: turno TN (15–08): nada de intensidad alta (RPE máx. 6) y siesta corta antes del turno.
 
-**Qué explica la puntuación.** Oficial (88) y experimental (78) dan verde. La HRV media de 7 días (62,3 ms) está sobre tu rango normal (47,7–58,8) y la FC en reposo es 52 lpm, mediana 55,5. Resta la forma (−32 %, riesgo alto) y hay 3,0 h de deuda de sueño en 3 noches. El híbrido (74, ámbar) solo informa; Garmin daba 39 al despertar, con 50,1 h de recuperación pendiente.
+**Qué pasa con la puntuación.** Oficial y experimental están pendientes: faltan la HRV y el sueño, y los avisos de FC y Body Battery son de medidas de las 00:06–00:08. El híbrido (74, ámbar) solo informa. A favor, el estrés de ayer (25, mediana 33). La media de HRV de 7 días disponible (63 ms, mediana 56) sigue siendo buena señal, pero no evalúa hoy.
 
-**Carga.** 176 frente a 194 la semana previa (−9,3 %); monotonía 1,02. Ayer y hoy, descanso.
+**Carga.** 176 frente a 156 la semana previa (+12,8 %); monotonía 1,02. Última sesión registrada: 24/12.
 
 **Prioridades**
-1. **Sueño:** adelanta la hora de acostarte 30–45 min, sobre todo antes de un turno.
-2. **Intensidad:** si el día anterior fue a RPE 8 o más, RPE 7 como mucho; controla carga y ritmo.
-3. **Antebrazo izquierdo:** hoy no marcaste molestias; sigue vigilándolo (aviso activo hasta el 30/12).
+1. **Sueño:** 6,6 h de deuda en 7 noches. Suma 30–45 min por noche; necesidad estimada ahora, 8,5 h.
+2. **Intensidad:** 38 % de las sesiones con RPE fueron de 8 o más. Si el día anterior fue así, RPE 7 como mucho.
+3. **Antebrazo izquierdo** (dolor el 23/12, aviso hasta el 30/12): adapta desde la primera serie.
 
 **Tu margen** (manda la decisión de cada día)
-- Sáb 26 (MT): descanso.
-- Dom 27 (TN): con control; si entrenas, por la mañana.
-- Lun 28 (tras TN): suave; primero duerme (previsión floja).
+- Dom 27 (TN): suave.
+- Lun 28 (tras TN): suave; primero duerme (previsión 53, floja).
 - Mar 29 y mié 30: con control; aprieta solo donde no moleste.
-- Jue 31 y vie 1: puedes apretar.
+- Jue 31, vie 1 y sáb 2: puedes apretar.
 
 **Si el antebrazo duele:** series cortas en lo que exija agarre, menos carga en olímpicos, straps en tirones; para si aparece o sube. Van dos episodios en 28 días: si vuelve o no mejora en una semana, fisio.
 
