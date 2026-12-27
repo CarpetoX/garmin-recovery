@@ -2,7 +2,7 @@
   "schema_version": 1,
   "app_version": "6.1.0",
   "model_version": "readiness-v3.2",
-  "generated_at": "2026-12-27T09:08:29.864214+01:00",
+  "generated_at": "2026-12-27T09:43:11.126175+01:00",
   "timezone": "Europe/Madrid",
   "date": "2026-12-27",
   "decision": {
@@ -26,11 +26,10 @@
     "rule": "Zona operativa = la más conservadora entre el modelo oficial y el experimental. El híbrido (Garmin + local) es solo informativo desde V9.59. Si tu HRV de 7 días está bajo tu rango o tu FC en reposo alta, sale un aviso sin cambiar la zona. Si algún modelo está pendiente, sin datos o es de otro día, queda pendiente. Un rojo de otro día sigue limitando hasta que llegue el dato de hoy.",
     "base_zone": "unavailable",
     "decided_by": [
-      "recovery_assessment_v2",
       "readiness_v3"
     ],
     "missing_models": [],
-    "agreement": "total",
+    "agreement": "parcial",
     "divergence": [],
     "registry": [
       {
@@ -39,10 +38,10 @@
         "version": "recovery-reliability-v2.3.1",
         "role": "oficial",
         "used_in_decision": true,
-        "score": null,
-        "zone": "unavailable",
-        "state": "pending",
-        "confidence": "low",
+        "score": 88,
+        "zone": "green",
+        "state": "assessed",
+        "confidence": "high",
         "rule": "85 menos penalizaciones por HRV, FC reposo, sueño (con < 6 h, solo las horas) y FC nocturna; salvaguardas de frescura."
       },
       {
@@ -51,15 +50,13 @@
         "version": "V2.2",
         "role": "informativo",
         "used_in_decision": false,
-        "score": 74,
-        "zone": "yellow",
+        "score": 88,
+        "zone": "green",
         "state": null,
-        "confidence": "low",
+        "confidence": "high",
         "rule": "55 % Garmin Training Readiness + 45 % local; Garmin < 35 fuerza rojo.",
-        "corroborated": true,
-        "corroboration": [
-          "FC en reposo o nocturna alta frente a tu mediana"
-        ]
+        "corroborated": false,
+        "corroboration": []
       },
       {
         "id": "readiness_v3",
@@ -79,10 +76,10 @@
         "version": "V2.2",
         "role": "compatibilidad",
         "used_in_decision": false,
-        "score": 74,
-        "zone": "yellow",
+        "score": 100,
+        "zone": "green",
         "state": null,
-        "confidence": "low",
+        "confidence": "high",
         "rule": "Puntuación heredada; el propio repo indica no usarla para decidir."
       },
       {
@@ -91,7 +88,7 @@
         "version": "Garmin",
         "role": "contexto",
         "used_in_decision": false,
-        "score": null,
+        "score": 69.0,
         "zone": null,
         "state": null,
         "confidence": null,
@@ -109,27 +106,25 @@
     "data_confidence": {
       "level": "baja",
       "coverage_7d": {
-        "hrv_ms": 6,
-        "sleep_hours": 6,
+        "hrv_ms": 7,
+        "sleep_hours": 7,
         "resting_hr": 7
       },
       "why": [
-        "faltan datos de hoy: hrv_ms, sleep_hours",
         "sueño de hoy sin confirmar"
       ]
     },
     "recommendation_confidence": {
       "level": "baja",
       "baseline_nights": 60,
-      "rolling_nights": 6,
+      "rolling_nights": 7,
       "model_validated": false,
       "why": [
         "sin evaluación completa hoy"
       ]
     },
     "reasons": [
-      "faltan_datos_hoy:hrv_ms,sleep_hours",
-      "sueno_no_confirmado:sleep_or_sync_pending"
+      "sueno_no_confirmado:confirmed_wait_30m"
     ],
     "safety_caps": [],
     "guidance": {
@@ -149,48 +144,66 @@
         "text": "Forma -17 % (optimo)"
       },
       {
+        "component": "sleep",
+        "z": 0.13000000000000003,
+        "text": "Sueño 8,2 h, puntuación 88, deuda 2,2 h en 3 noches"
+      },
+      {
         "component": "cardiac",
-        "z": -1.011736139214893,
-        "text": "FC en reposo 58 lpm (+3 vs. tu mediana)"
+        "z": 0.8195847019221387,
+        "text": "FC en reposo 54 lpm (-1 vs. tu mediana)"
       },
       {
         "component": "stress",
         "z": 1.0,
         "text": "Estrés Garmin ayer 25 de media (tu mediana 33)"
+      },
+      {
+        "component": "hrv",
+        "z": 1.131536954197828,
+        "text": "HRV 72 ms hoy; media 7 días +18 % vs. tu base (por encima de tu rango normal)"
       }
     ],
     "components": {
       "hrv": {
         "n_baseline": 60,
-        "n_rolling": 6,
-        "today_ms": null,
-        "z": null,
-        "score": null,
+        "n_rolling": 7,
+        "today_ms": 72.0,
+        "z": 1.131536954197828,
+        "baseline_ms": 53.0,
+        "rolling_ms": 62.6,
+        "normal_low_ms": 47.7,
+        "normal_high_ms": 58.8,
+        "today_vs_baseline_pct": 35.8,
+        "rolling_vs_baseline_pct": 18.2,
+        "band": "elevada",
+        "cv_7d_pct": 3.3,
+        "score": 89.1,
         "weight": 0.3,
         "label": "Variabilidad cardiaca (HRV)"
       },
       "cardiac": {
-        "z": -1.011736139214893,
-        "resting_hr": 58.0,
-        "night_hr": null,
+        "z": 0.8195847019221387,
+        "resting_hr": 54.0,
+        "night_hr": 57.7,
         "baseline_resting_hr": 55.0,
         "baseline_night_hr": 61.8,
-        "resting_delta_bpm": 3.0,
-        "night_delta_bpm": null,
+        "resting_delta_bpm": -1.0,
+        "night_delta_bpm": -4.1,
         "n_baseline": 60,
-        "score": 62.4,
+        "score": 85.2,
         "weight": 0.15,
         "label": "FC en reposo y nocturna"
       },
       "sleep": {
-        "z": null,
-        "hours": null,
-        "sleep_score": null,
+        "z": 0.13000000000000003,
+        "hours": 8.23,
+        "sleep_score": 88.0,
         "need_hours": 7.5,
         "debt_hours": 2.22,
-        "debt_nights": 2,
-        "context": null,
-        "score": null,
+        "debt_nights": 3,
+        "context": "night_sleep",
+        "score": 76.6,
         "weight": 0.25,
         "label": "Sueño"
       },
@@ -241,10 +254,7 @@
         "label": "Sensaciones (Intervals)"
       }
     },
-    "missing_today": [
-      "hrv_ms",
-      "sleep_hours"
-    ],
+    "missing_today": [],
     "disclaimer": "Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico."
   },
   "load": {
@@ -274,7 +284,7 @@
     "notes": []
   },
   "certificate": {
-    "generated_at": "2026-12-27T09:08:29.864214+01:00",
+    "generated_at": "2026-12-27T09:43:11.126175+01:00",
     "cycle": {
       "cycle_id": "2026-12-27-0830",
       "slot_at": "2026-12-27T08:30:00+01:00",
@@ -282,7 +292,7 @@
       "verified_at": "2026-12-27T08:35:36.645767+01:00",
       "scheduled_cycle_today": true,
       "data_newer_than_certified_cycle": true,
-      "data_synced_at": "2026-12-27T09:07:30.553972+01:00",
+      "data_synced_at": "2026-12-27T09:42:26.891187+01:00",
       "note": "Datos de un Sync posterior al último ciclo programado (p. ej. manual): válidos, sin certificado de franja propio.",
       "chain": {
         "sync": {
@@ -309,71 +319,71 @@
     },
     "data_age": {
       "confirmed_sleep": {
-        "measured_at": null,
-        "age_minutes": null,
-        "state": "sin_marca_temporal",
-        "basis": null
+        "measured_at": "2026-12-27T09:30:48+01:00",
+        "age_minutes": 12.0,
+        "state": "reciente",
+        "basis": "fuente"
       },
       "sleep_hrv": {
-        "measured_at": null,
-        "age_minutes": null,
-        "state": "sin_marca_temporal",
-        "basis": null
+        "measured_at": "2026-12-27T09:26:35+01:00",
+        "age_minutes": 17.0,
+        "state": "reciente",
+        "basis": "fuente"
       },
       "heart_rate_live": {
-        "measured_at": "2026-12-27T00:08:00+01:00",
-        "age_minutes": 540.0,
-        "state": "antigua",
+        "measured_at": "2026-12-27T09:40:00+01:00",
+        "age_minutes": 3.0,
+        "state": "reciente",
         "basis": "fuente"
       },
       "body_battery_live": {
-        "measured_at": "2026-12-27T00:06:00.001000+01:00",
-        "age_minutes": 542.0,
-        "state": "antigua",
+        "measured_at": "2026-12-27T09:00:00+01:00",
+        "age_minutes": 43.0,
+        "state": "reciente",
         "basis": "fuente"
       }
     },
     "rpe_source": {
-      "fetched_at": "2026-12-27T08:07:59.448569+00:00",
+      "fetched_at": "2026-12-27T08:42:51.386263+00:00",
       "latest_date": "2026-12-24",
       "rows_sha256": "35fba415d7029515",
-      "advanced_run_id": "52079233858"
+      "advanced_run_id": "52083055555"
     },
     "source_sha256": {
-      "wellness.json": "a8b7a2e6fd6432de",
-      "garmin_hrv_timeline.json": "6bed46f1b165f304",
-      "garmin_sleep_history.json": "02d98806c8718451",
-      "garmin_extended.json": "820742ca2c78e220",
-      "garmin_heart_rate.json": "4dfb661686490bdb",
-      "garmin_stress.json": "bbf61a5ab09a5832",
-      "garmin_body_battery.json": "ada93dcbfd34da38",
+      "wellness.json": "3448978660e7a0e5",
+      "garmin_hrv_timeline.json": "d02cbcf85c98a83d",
+      "garmin_sleep_history.json": "252092b8facfbf2d",
+      "garmin_extended.json": "05d8a3693f56884f",
+      "garmin_heart_rate.json": "13f873d1f50de1bc",
+      "garmin_stress.json": "dbb02286d5947e49",
+      "garmin_body_battery.json": "0a40e729317d977c",
       "activities.json": "33fb99c6ca1269b7",
-      "training_feedback.json": "3c45d310eb179c89",
+      "training_feedback.json": "f8e425a20ca95147",
       "shift_calendar.json": "6b41614655c4830d",
-      "morning_sleep_status.json": "5a907403a7690ce2",
-      "recovery_assessment.json": "c041e358be5448a6",
+      "morning_sleep_status.json": "be4f8cf8acc013e4",
+      "recovery_assessment.json": "602d5eff8e00e01d",
       "report_ready.json": "e4d346993041d198",
-      "garmin_hr_timeline.json": "5b94dc1f5cb2f0c7",
-      "daily_summary.json": "8f79f91521e7ebd7",
+      "garmin_hr_timeline.json": "c7ac353dececa865",
+      "daily_summary.json": "e80a8e1429a3525d",
       "workflow_health.json": "a8f1edef8ee58520",
-      "recovery.csv": "d234b480ec39cf4f"
+      "recovery.csv": "190822113e885534"
     },
     "consistency_v3_v2": {
       "status": "ok",
       "checks": {
         "hrv_ms": {
-          "v3": null,
-          "v2": null,
+          "v3": 72.0,
+          "v2": 72.0,
           "ok": true
         },
         "resting_hr": {
-          "v3": 58.0,
-          "v2": 58.0,
+          "v3": 54.0,
+          "v2": 54.0,
           "ok": true
         },
         "sleep_hours": {
-          "v3": null,
-          "v2": null,
+          "v3": 8.23,
+          "v2": 8.23,
           "ok": true
         }
       }
@@ -408,10 +418,8 @@
       "status": "no_verificable_en_etapa_de_datos",
       "detail": "Este certificado acredita datos preparados, no la recepción del informe. ChatGPT no devuelve acuse; la rutina de Claude registra el ID de sesión en el paso V5.1."
     },
-    "status": "con_avisos",
-    "issues": [
-      "mediciones no recientes: heart_rate_live, body_battery_live"
-    ]
+    "status": "ok",
+    "issues": []
   },
   "training_integrity": {
     "window_days": 14,
@@ -454,9 +462,9 @@
     "rule": "Emparejado por ID exacto de actividad; las sesiones sin RPE no se rellenan ni se estiman."
   },
   "legacy_v2": {
-    "score": null,
-    "status": "unavailable",
-    "state": "pending",
+    "score": 88,
+    "status": "green",
+    "state": "assessed",
     "date": "2026-12-27"
   },
   "history": {
@@ -1305,33 +1313,33 @@
     },
     {
       "date": "2026-12-27",
-      "score": null,
-      "zone": "unavailable",
-      "state": "pending",
-      "hrv_ms": null,
-      "hrv_rolling_ms": null,
-      "hrv_low_ms": null,
-      "hrv_high_ms": null,
-      "resting_hr": 58.0,
-      "night_hr": null,
-      "sleep_hours": null,
-      "sleep_score": null,
+      "score": 82.0,
+      "zone": "green",
+      "state": "assessed",
+      "hrv_ms": 72.0,
+      "hrv_rolling_ms": 62.6,
+      "hrv_low_ms": 47.7,
+      "hrv_high_ms": 58.8,
+      "resting_hr": 54.0,
+      "night_hr": 57.7,
+      "sleep_hours": 8.23,
+      "sleep_score": 88.0,
       "load": 0.0,
       "srpe": null,
       "sessions": 0,
-      "stress_avg": 18.0,
-      "garmin_readiness": null,
+      "stress_avg": 14.0,
+      "garmin_readiness": 69.0,
       "shift": "TN",
       "ctl": 17.4,
       "atl": 20.3,
-      "v2_score": null,
-      "hybrid_score": 74,
+      "v2_score": 88,
+      "hybrid_score": 88,
       "decision_zone": "unavailable",
-      "deep_min": null,
-      "rem_min": null,
+      "deep_min": 63.0,
+      "rem_min": 91.0,
       "stages_flag": null,
-      "sleep_context": null,
-      "stress_avg_full": 18.0,
+      "sleep_context": "night_sleep",
+      "stress_avg_full": 14.0,
       "rest_confirmed": false
     }
   ],
@@ -2317,7 +2325,11 @@
     }
   ],
   "today_sources": {
-    "resting_hr": "garmin_heart_rate"
+    "hrv_ms": "garmin_hrv_timeline",
+    "night_hr": "garmin_heart_rate",
+    "resting_hr": "garmin_heart_rate",
+    "sleep_hours": "garmin_sleep_history",
+    "sleep_score": "garmin_sleep_history"
   },
   "mode": "shadow",
   "mode_note": "Modelo experimental en paralelo: no sustituye recovery_assessment.json. La recomendación del día es decision.guidance (oficial/experimental, con el híbrido como salvaguarda de un nivel), no readiness.guidance.",
@@ -2726,162 +2738,162 @@
           "id": "v2",
           "label": "Oficial v2",
           "h24": {
-            "rho": 0.05,
+            "rho": 0.13,
             "ci90": [
-              -0.18,
-              0.28
+              -0.11,
+              0.35
             ],
             "n": 52
           },
           "h24_parcial": {
-            "rho": -0.09,
+            "rho": -0.03,
             "ci90": [
-              -0.36,
-              0.2
+              -0.31,
+              0.25
             ],
             "n": 38,
-            "p_bloques": 0.571,
-            "p_holm": 1.0
+            "p_bloques": 0.844,
+            "p_holm": 0.844
           },
           "h48": {
-            "rho": -0.14,
+            "rho": -0.18,
             "ci90": [
-              -0.36,
-              0.1
+              -0.4,
+              0.06
             ],
             "n": 50
           },
           "h48_parcial": {
-            "rho": -0.37,
+            "rho": -0.49,
             "ci90": [
-              -0.6,
-              -0.09
+              -0.68,
+              -0.22
             ],
             "n": 38,
-            "p_bloques": 0.036,
-            "p_holm": 0.216
+            "p_bloques": 0.003,
+            "p_holm": 0.018
           }
         },
         {
           "id": "hybrid",
           "label": "Híbrido",
           "h24": {
-            "rho": -0.14,
+            "rho": -0.1,
             "ci90": [
-              -0.36,
-              0.09
+              -0.32,
+              0.13
             ],
             "n": 53
           },
           "h24_parcial": {
             "rho": -0.33,
             "ci90": [
-              -0.57,
-              -0.05
+              -0.56,
+              -0.04
             ],
             "n": 38,
             "p_bloques": 0.039,
-            "p_holm": 0.216
+            "p_holm": 0.195
           },
           "h48": {
-            "rho": -0.17,
+            "rho": -0.21,
             "ci90": [
-              -0.38,
-              0.07
+              -0.42,
+              0.03
             ],
             "n": 51
           },
           "h48_parcial": {
-            "rho": -0.29,
+            "rho": -0.39,
             "ci90": [
-              -0.53,
-              -0.0
+              -0.61,
+              -0.11
             ],
             "n": 38,
-            "p_bloques": 0.133,
-            "p_holm": 0.399
+            "p_bloques": 0.055,
+            "p_holm": 0.22
           }
         },
         {
           "id": "v3",
           "label": "v3 (en pruebas)",
           "h24": {
-            "rho": 0.04,
+            "rho": 0.11,
             "ci90": [
-              -0.2,
-              0.26
+              -0.12,
+              0.33
             ],
             "n": 53
           },
           "h24_parcial": {
-            "rho": -0.32,
+            "rho": -0.3,
             "ci90": [
-              -0.55,
-              -0.03
+              -0.53,
+              -0.01
             ],
             "n": 38,
-            "p_bloques": 0.084,
-            "p_holm": 0.336
+            "p_bloques": 0.089,
+            "p_holm": 0.267
           },
           "h48": {
-            "rho": -0.01,
+            "rho": -0.05,
             "ci90": [
-              -0.24,
-              0.23
+              -0.28,
+              0.18
             ],
             "n": 51
           },
           "h48_parcial": {
-            "rho": -0.04,
+            "rho": -0.21,
             "ci90": [
-              -0.32,
-              0.25
+              -0.47,
+              0.08
             ],
             "n": 38,
-            "p_bloques": 0.787,
-            "p_holm": 1.0
+            "p_bloques": 0.17,
+            "p_holm": 0.34
           }
         },
         {
           "id": "decision",
           "label": "Decisión operativa",
           "h24": {
-            "rho": -0.11,
+            "rho": -0.04,
             "ci90": [
-              -0.33,
-              0.12
+              -0.26,
+              0.19
             ],
             "n": 53
           },
           "h24_parcial": {
-            "rho": -0.2,
+            "rho": -0.13,
             "ci90": [
-              -0.46,
-              0.09
+              -0.39,
+              0.16
             ],
             "n": 38,
-            "p_bloques": 0.201
+            "p_bloques": 0.4
           },
           "h48": {
             "rho": -0.3,
             "ci90": [
               -0.5,
-              -0.07
+              -0.06
             ],
             "n": 51
           },
           "h48_parcial": {
-            "rho": -0.43,
+            "rho": -0.45,
             "ci90": [
-              -0.65,
-              -0.16
+              -0.66,
+              -0.18
             ],
             "n": 38,
-            "p_bloques": 0.038
+            "p_bloques": 0.03
           }
         }
       ],
-      "verdict": "Respuesta fisiológica: ningún modelo anticipa todavía la VFC y la FC de la mañana siguiente más allá de cómo amaneciste y de lo que entrenaste (el más cercano, Oficial v2: ρ parcial -0.09, IC90 -0.36 a +0.20, n 38). A 48 h, la parte de la puntuación del Oficial v2 que no viene de tu VFC y FC de esa mañana va en contra (ρ parcial -0.37), pero sin descontar no hay relación clara (ρ -0.14): no indica que tras un día bueno encadenes carga.",
+      "verdict": "Respuesta fisiológica: ningún modelo anticipa todavía la VFC y la FC de la mañana siguiente más allá de cómo amaneciste y de lo que entrenaste (el más cercano, Oficial v2: ρ parcial -0.03, IC90 -0.31 a +0.25, n 38). A 48 h, la parte de la puntuación del Oficial v2 que no viene de tu VFC y FC de esa mañana va en contra (ρ parcial -0.49), pero sin descontar no hay relación clara (ρ -0.18): no indica que tras un día bueno encadenes carga.",
       "outcome": "VFC (z) − FC en reposo (z) frente a los 28 días previos; sin mañanas tras sueño de día",
       "expected_sign": "positivo",
       "min_days": 20
