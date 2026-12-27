@@ -1,6 +1,6 @@
 # Resumen semanal · 21/12–27/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-27-0835-c6f63f`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-27-0908-96ffe5`)._
 
 ## En una frase
 
