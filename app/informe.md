@@ -1,30 +1,30 @@
-# Cierre diario · 26/12/2026
+# Informe matutino · 27/12/2026
 
-`GR-2026-12-26-2250-9e4d74` · cita este identificador al reenviar el informe.
+`GR-2026-12-27-0835-c6f63f` · cita este identificador al reenviar el informe.
 
-> ⚠️ Certificado con avisos: mediciones no recientes: body_battery_live.
+> ⚠️ Certificado con avisos: mediciones no recientes: heart_rate_live, body_battery_live.
 
-> **Hoy: 🟢 verde — Listo para entrenar.** RPE ≤ 9 · volumen 100 %.
+> **Hoy: ⚪ pendiente — Pendiente de datos.** RPE ≤ 6 · volumen según sensaciones.
 >
-> **Por qué:** lo marcan Recuperación oficial (88) y Modelo experimental (78); señales: Forma -32 % (riesgo_alto) · Sueño 7,5 h, puntuación 89, deuda 3,0 h en 3 noches.
+> **Por qué:** faltan datos de hoy (hrv_ms, sleep_hours).
 >
-> **Qué hacer:** Haz la clase como venga. Puedes apretar si el calentamiento responde bien.
+> **Qué hacer:** Faltan datos de hoy: no se autoriza intensidad alta. Reevaluar tras sincronizar el sueño.
 
-## 🟢 Decisión: verde — Listo para entrenar
+## ⚪ Decisión: pendiente — Pendiente de datos
 
 | RPE máximo | Volumen | HRV | FC reposo | Sueño | Garmin Readiness |
 |--:|--:|--:|--:|--:|--:|
-| 9 | 100 % | 70 ms | 52 lpm | 7,52 h | 39/100 |
+| 6 | según sensaciones | — ms | 58 lpm | — h | —/100 |
 
 <details><summary>Cómo se decide (modelos)</summary>
 
 | Modelo | Puntuación | Zona | Papel |
 |---|--:|---|---|
-| Recuperación oficial | 88 | verde | oficial |
+| Recuperación oficial | — | pendiente | oficial |
 | Híbrido Garmin + local | 74 | ámbar | informativo |
-| Modelo experimental | 78 | verde | experimental (limita) |
-| Modelo de compatibilidad | 100 | verde | compatibilidad |
-| Garmin Training Readiness | 39 | — | contexto |
+| Modelo experimental | — | pendiente | experimental (limita) |
+| Modelo de compatibilidad | 74 | ámbar | compatibilidad |
+| Garmin Training Readiness | — | — | contexto |
 
 _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conservadora entre el modelo oficial y el experimental. El híbrido (Garmin + local) es solo informativo desde V9.59. Si tu HRV de 7 días está bajo tu rango o tu FC en reposo alta, sale un aviso sin cambiar la zona. Si algún modelo está pendiente, sin datos o es de otro día, queda pendiente. Un rojo de otro día sigue limitando hasta que llegue el dato de hoy._
 
@@ -42,15 +42,17 @@ _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conser
 
 _Se quita cuando entrenes la zona sin dolor o, como tarde, después del 30/12. Orientativo._
 
-<details open><summary>Por partes de la clase · RPE ≤ 9</summary>
+<details open><summary>Por partes de la clase · RPE ≤ 6</summary>
+
+Hasta tener los datos de hoy: como en rojo.
 
 | Parte | Hoy |
 |---|---|
-| Olímpicos | Lo que marque la pizarra; si la barra va lenta en las aproximaciones, quédate en el 80 % de tu carga habitual. |
-| Fuerza | Las cargas de la pizarra, con al menos 1 repetición en reserva. |
-| WOD | Rx si lo tienes; puedes apretar si el calentamiento responde. |
-| Gimnásticos | Tu variante habitual; parte las series antes del fallo. |
-| Técnica y bici suave | Sin límite especial. |
+| Olímpicos | Solo técnica con barra ligera, sin subir la carga. |
+| Fuerza | La mitad de las series y carga ligera; nada pesado ni al fallo. |
+| WOD | No a tope: la mitad de las rondas o del tiempo, con carga ligera y pudiendo hablar. Si no, 30–40 min de bici suave. |
+| Gimnásticos | La variante fácil (ring row, dominada con goma) en series cortas, lejos del fallo. |
+| Técnica y bici suave | Sí, sin acabar cansado. |
 
 _Las cargas y las series son sobre lo que marque la pizarra. Para una clase concreta, manda la foto al chat._
 
@@ -58,79 +60,35 @@ _Las cargas y las series son sobre lo que marque la pizarra. Para una clase conc
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-26-1650-ce896c (26/12 16:50):
-- Sin cambios en los datos.
+Frente al informe GR-2026-12-26-2250-9e4d74 (26/12 22:50):
+- **Decisión:** verde → **pendiente**.
+- Nueva noche registrada: HRV 70 → — ms, sueño 7,52 → — h, FC reposo 52 → 58 lpm.
+- Sesiones con RPE: 19 → 18.
 
-## Balance del día
+## Qué ha cambiado respecto a tu línea base
 
-_Sin sesiones registradas._
+- **FC:** reposo 58 lpm (+3 vs. mediana 55); nocturna — lpm (—).
+- **Estrés Garmin ayer:** 25 de media (tu mediana 33).
 
-## Balance de la semana
+**Señales coincidentes:** 2 de 3 señales en contra (FC en reposo y nocturna, Carga de entrenamiento); a favor: Estrés del día anterior (Garmin). Sin datos: Variabilidad cardiaca (HRV), Sueño, Sensaciones (Intervals).
 
-- Carga 7 días: **176** en 11 sesiones (-9 % vs. semana previa).
-- sRPE 7 días 1.363 · monotonía 1,02 · strain 1.397.
-- Fatiga acumulada: ATL 23,5, CTL 17,8, TSB -5,7.
+## Incertidumbre
 
-## Previsión orientativa para mañana
+- Confianza de los datos: **baja** (faltan datos de hoy: hrv_ms, sleep_hours; sueño de hoy sin confirmar)
+- Confianza de la recomendación: **baja** (sin evaluación completa hoy)
 
-- Objetivo de sueño esta noche: **8,5 h** (necesidad + parte de la deuda de 3,0 h).
-- Mañana turno **TN**: si entrenas, antes del turno, corto y sin máximos.
-- Recuperación prevista mañana (día de TN): **84 (53–98)**. Sale de tus turnos; es orientativa.
-- La decisión de mañana la marcarán el sueño y la HRV de esta noche.
+## Tu día
 
-## Gráficas
+- Faltan datos de hoy: no se autoriza intensidad alta. Reevaluar tras sincronizar el sueño. RPE ≤ 6, volumen según sensaciones.
+- Hoy turno de noche: si entrenas, que sea antes del turno, corto y sin máximos.
 
-![RPE frente al máximo del día](charts/rpe.svg)
-
-_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 6, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
-
-![Carga](charts/load.svg)
+## Tendencias
 
 ![Disponibilidad](charts/readiness.svg)
 
-## Validación de modelos
-
-_¿La puntuación de la mañana anticipa cuánto te cuesta entrenar? Se compara con tu esfuerzo relativo (RPE × duración frente a la carga cardiaca, dentro de cada tipo de sesión). Un modelo útil tiene correlación negativa: puntuación baja → el mismo trabajo te cuesta más._
-
-**El v3 parece relacionarse con el esfuerzo (ρ -0.27), pero no resiste la prueba por bloques con corrección por comparaciones múltiples (p 0.46): los días seguidos se parecen y hay cuatro modelos comparados. El v2 sigue como oficial; el v3 solo puede hacer más prudente la zona del día.**
-
-| Modelo | ρ esfuerzo | IC 90 % | p bloques | p Holm | Días |
-|---|--:|---|--:|--:|--:|
-| Oficial v2 | -0,21 | -0,44 a 0,06 | 0,18 | 0,54 | 41 |
-| Híbrido | 0,02 | -0,24 a 0,28 | 0,91 | 1,00 | 41 |
-| v3 (en pruebas) | -0,27 | -0,50 a -0,01 | 0,12 | 0,46 | 41 |
-| Decisión operativa | 0,08 | -0,19 a 0,33 | 0,62 | 1,00 | 41 |
-
-_p bloques: permutando semanas enteras (los días seguidos se parecen), con semilla fija. p Holm: ajustada porque se comparan cuatro modelos a la vez. Un modelo solo cuenta como útil con p Holm < 0,10._
-
-- Encuesta: acumulando datos (10/15 días con predicción y encuesta al día siguiente). Solo cuentan las encuestas de antes de entrenar: 31 de 49 son de después y mezclan el entreno de ese día. Hazla por la mañana, antes de entrenar.
-
-- Encuesta al despertar: acumulando datos (0/15 mañanas con puntuación y tu recuperación de 0 a 10, antes de entrenar).
-
-- Respuesta fisiológica: ningún modelo anticipa todavía la VFC y la FC de la mañana siguiente más allá de cómo amaneciste y de lo que entrenaste (el más cercano, Oficial v2: ρ parcial -0.03, IC90 -0.31 a +0.26, n 37). A 48 h, la parte de la puntuación del Oficial v2 que no viene de tu VFC y FC de esa mañana va en contra (ρ parcial -0.48), pero sin descontar no hay relación clara (ρ -0.17): no indica que tras un día bueno encadenes carga.
-
-| Modelo | ρ parcial 24 h | ρ parcial 48 h |
-|---|--:|--:|
-| Oficial v2 | -0,03 (n 37, p Holm 0,90) | -0,48 (n 37, p Holm 0,05) |
-| Híbrido | -0,33 (n 37, p Holm 0,28) | -0,37 (n 37, p Holm 0,28) |
-| v3 (en pruebas) | -0,30 (n 37, p Holm 0,28) | -0,18 (n 37, p Holm 0,51) |
-| Decisión operativa | -0,15 (n 37, p Holm —) | -0,46 (n 37, p Holm —) |
-
-- Tu app frente a Garmin: acumulando datos (4/15 mañanas con tu recuperación de 0 a 10, antes de entrenar). De momento, tu app refleja mejor cómo sientes que has dormido (0,66 frente a 0,26, 40 días); en lo demás no hay diferencia clara.
-
-| Tu app frente a Garmin | Tu app | Garmin | Acierta más |
-|---|--:|--:|---|
-| Cómo te levantas, de 0 a 10 (4 días) | — | — | faltan días |
-| Cómo sientes que has dormido (40 días) | 0,66 | 0,26 | tu app |
-| Cansancio (40 días) | 0,31 | 0,24 | empate |
-| Lo que te cuesta la sesión (39 días) | 0,20 | -0,08 | empate |
-| Rendir en el WOD frente a lo estimado (21 días) | 0,06 | 0,30 | empate |
-
-- Días entrenados con predicción: 42; por encima del RPE máximo del día: 23.
-
 ## Recuperación: tendencias de 28 días
 
-<details><summary>HRV, FC y sueño</summary>
+<details open><summary>HRV, FC y sueño</summary>
 
 ![HRV](charts/hrv.svg)
 
@@ -139,6 +97,10 @@ _p bloques: permutando semanas enteras (los días seguidos se parecen), con semi
 ![Sueño](charts/sleep.svg)
 
 </details>
+
+## Acciones pendientes
+
+- Falta la encuesta de sensaciones de hoy: respóndela en el chat.
 
 ## Fuerza (últimos 28 días)
 
@@ -166,16 +128,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-26-2250-9e4d74`
+- **Identificador del informe:** `GR-2026-12-27-0835-c6f63f`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-26-2245 · datos sincronizados a las 22:49
-- **Antigüedad:** fin del sueño hace 15,3 h ✓ · última HRV hace 15,3 h ✓ · última FC hace 2,7 h ✓ · último Body Battery hace 3,7 h !
-- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 19/19 (+5 sin RPE por diseño: calentamiento/técnica)
+- **Ciclo:** 2026-12-27-0830 · datos sincronizados a las 08:34
+- **Antigüedad:** fin del sueño sin marca ! · última HRV sin marca ! · última FC hace 8,5 h ! · último Body Battery hace 8,5 h !
+- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 18/18 (+5 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-26 22:50 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-27 08:35 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
