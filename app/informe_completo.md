@@ -1,6 +1,6 @@
-# Garmin Recovery · Informe de tarde
+# Garmin Recovery · Cierre nocturno
 
-Domingo, 27 de diciembre de 2026 · 16:50 · `GR-2026-12-27-1650-90c8cc`
+Domingo, 27 de diciembre de 2026 · 22:50 · `GR-2026-12-27-2250-980251`
 
 ```cards
 Decisión|Listo para entrenar|RPE máx. 9|green
@@ -13,7 +13,7 @@ Carga 7 días|12 sesiones|sRPE 1838|unavailable
 
 ## Resumen ejecutivo
 
-- 🟢 **Certificación:** ciclo 2026-12-27-1645 validado; 4 de 4 procesos finalizados correctamente.
+- 🟢 **Certificación:** ciclo 2026-12-27-2245 validado; 4 de 4 procesos finalizados correctamente.
 - 🟢 **Recuperación:** 88/100 (oficial, confianza high). Híbrido: 88/100. **Decisión: Listo para entrenar**, RPE máx. 9.
 - 🌙 **Sueño:** 8 h 14 min, puntuación 88/100.
 - ❤️ **Principal alerta:** HRV 72 ms, 29,7 % por encima de tu mediana de 28 días.
@@ -23,13 +23,13 @@ Carga 7 días|12 sesiones|sRPE 1838|unavailable
 
 | Comprobación | Resultado |
 |---|---|
-| Ciclo | 2026-12-27-1645 |
+| Ciclo | 2026-12-27-2245 |
 | Estado del certificado | READY |
 | Sync | Correcto |
 | Heart Rate | Correcto |
 | Advanced Analytics | Correcto |
 | CrossFit Insights | Correcto (publicando en este mismo ciclo) |
-| Certificado generado | 16:50:27 |
+| Certificado generado | 22:50:23 |
 | Instantánea inmutable (SHA-256) | Disponible |
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
@@ -78,7 +78,7 @@ La HRV está 30 % por encima de su mediana; la FC en reposo está 1 lpm por deba
 | Modelo de compatibilidad | 🟢 100/100 | compatibilidad |
 | Garmin Training Readiness | ⚪ 69/100 | contexto |
 | Tiempo de recuperación Garmin | 23,5 h | contexto |
-| Índice personal experimental | 96/100 | provisional |
+| Índice personal experimental | 95/100 | provisional |
 
 **Qué ha cambiado desde ayer**
 
@@ -128,7 +128,7 @@ No se incorporan siestas no confirmadas.
 
 | Ventana | FC diurna | FC nocturna |
 |---|---|---|
-| Hoy* | 81,0 lpm | 57,7 lpm |
+| Hoy* | 80,9 lpm | 57,7 lpm |
 | 3 días | 68,5 lpm | 59,5 lpm |
 | 7 días | 75,1 lpm | 59,9 lpm |
 | 28 días | 76,5 lpm | 61,4 lpm |
@@ -148,8 +148,8 @@ Cobertura histórica fusionada (días con dato de 28):
 
 ### Estrés y Body Battery
 
-- Estrés medio: 18, máximo 83.
-- Body Battery: último valor 63/100, medido a las 14:03 (hace 2 h 47 min: no es una medición nueva).
+- Estrés medio: 28, máximo 96.
+- Body Battery: último valor 35/100, medido a las 19:21 (hace 3 h 29 min: no es una medición nueva).
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 24,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -341,7 +341,7 @@ Turno: hoy TN (15–08), mañana libre tras la noche.
 
 1. **Listo para entrenar** — Haz la clase como venga. Puedes apretar si el calentamiento responde bien.
 2. **Antebrazo izquierdo, dolor moderado el 23/12 (complex clean pull + hang power clean + power clean).** Adapta desde la primera serie. Dominadas, C2B, T2B y muscle-ups: menos repeticiones y series cortas; si duele, algo sin agarre (V-sit, flexiones). Olímpicos: menos carga, sin buscar la serie pesada; straps en los tirones, no en las cargadas. Mancuerna, kettlebell y peso muerto: menos peso, straps en el peso muerto y más trabajo con el otro brazo. Pierna, empuje, carrera y bici: normal si sujetar no molesta. Para si el dolor aparece en las aproximaciones o sube de una serie a otra. Es la 2.ª vez en 28 días: si vuelve o no mejora en una semana, consúltalo con un fisio.
-3. Adapta la pizarra parte por parte con «Cómo adaptar la pizarra» del informe del ciclo (`app/informe.md`).
+3. Prioriza el próximo sueño y comprueba al despertar si HRV, FC en reposo y puntuación de sueño se acercan a tus referencias.
 
 ## 8. Análisis de mejora física y recuperación
 
@@ -426,4 +426,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟢 L
 
 ---
 
-Traza: informe de tarde · ciclo 2026-12-27-1645 · generado 27/12/2026 16:50 Europe/Madrid · certificado READY · sync_run_id 52132823777.
+Traza: cierre nocturno · ciclo 2026-12-27-2245 · generado 27/12/2026 22:50 Europe/Madrid · certificado READY · sync_run_id 52176592833.
