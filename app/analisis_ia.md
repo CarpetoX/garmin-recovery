@@ -1,22 +1,22 @@
 <!-- cycle_id: 2026-12-27-0830-post-sleep -->
-**En breve:** recuperación en verde, con el sueño ya confirmado.
+**En breve:** recuperación en verde y entreno de hoy ya hecho.
 🟢 Recuperación oficial: 88/100, confianza alta, igual que ayer.
 🌙 Sueño: 8 h 14 min, puntuación 88.
-🏋️ Carga 7 días: sRPE 1.363 en 11 sesiones.
-❤️ Favorable: HRV 72 ms (tu mediana, 55,5).
-Orientación: turno TN (15–08): si entrenas, antes del turno, corto y sin máximos (RPE máx. 9).
+🏋️ Carga 7 días: 12 sesiones, sRPE 1.363 (falta el RPE de hoy).
+❤️ Favorable: HRV 72 ms (tu mediana, 56).
+Orientación: turno TN (15–08): si haces algo más, suave; mejor una siesta corta antes.
 
-**Qué explica la puntuación.** HRV media de 7 días 62,6 ms, sobre tu rango normal (47,7–58,8); FC en reposo 54 (mediana 55) y nocturna 57,7 (61,8); estrés de ayer 25 (mediana 33). La experimental (82) también es verde; lo que más le resta es la carga.
+**Qué explica la puntuación.** HRV media de 7 días 62,6 ms, sobre tu rango normal (47,7–58,8); FC en reposo 54 (mediana 55) y nocturna 57,7 (61,8); estrés de ayer 25 (mediana 33). La experimental (80) también es verde; lo que más le resta es la carga.
 
-**Carga.** 176 frente a 156 la semana previa (+12,8 %); monotonía 1,02. Última sesión: 24/12, RPE 8.
+**Carga.** 201 frente a 156 la semana previa (+28,8 %); monotonía 1,02. Hoy, fuerza de 68 min sin RPE todavía. Última con RPE: 24/12, 8.
 
 **Prioridades**
-1. **Sueño:** media de 7,2 h y 6,0 h de deuda en 7 noches. Acuéstate 30–45 min antes; hoy, siesta corta antes del turno.
+1. **Sueño:** media de 7,2 h y 6,0 h de deuda en 7 noches. Acuéstate 30–45 min antes.
 2. **Intensidad:** 38 % de las sesiones con RPE fueron de 8 o más. Si el día anterior fue así, RPE 7 como mucho.
-3. **Antebrazo izquierdo** (dolor el 23/12, aviso hasta el 30/12): adapta desde la primera serie.
+3. **Antebrazo izquierdo** (aviso hasta el 30/12): adapta desde la primera serie.
 
 **Tu margen** (manda la decisión de cada día)
-- Dom 27 (TN): con control.
+- Dom 27 (TN): suave, ya has entrenado.
 - Lun 28 (tras TN): suave; primero duerme (previsión 53, floja).
 - Mar 29 y mié 30: con control; aprieta solo donde no moleste.
 - Jue 31, vie 1 y sáb 2: puedes apretar.
