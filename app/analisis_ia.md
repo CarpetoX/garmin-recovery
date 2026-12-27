@@ -1,10 +1,10 @@
-<!-- cycle_id: 2026-12-27-1645 -->
+<!-- cycle_id: 2026-12-27-2245 -->
 **En breve:** recuperación en verde y entreno de hoy ya hecho.
 🟢 Recuperación oficial: 88/100, confianza alta, igual que ayer.
 🌙 Sueño: 8 h 14 min, puntuación 88.
 🏋️ Carga 7 días: 12 sesiones, sRPE 1.838.
 ❤️ Favorable: HRV 72 ms (tu mediana, 56).
-Orientación: turno de noche (15–08): no hace falta añadir nada; si lo haces, suave.
+Orientación: turno de noche (15–08): no añadas entreno; al salir, prioriza dormir.
 
 **Qué explica la puntuación.** HRV media de 7 días 62,6 ms, sobre tu rango normal (47,7–58,8); FC en reposo 54 (mediana 55) y nocturna 57,7 (61,8); estrés de ayer 25 (mediana 33). La experimental (80) también es verde; lo que más le resta es la carga (forma -36 %).
 
@@ -23,6 +23,6 @@ Orientación: turno de noche (15–08): no hace falta añadir nada; si lo haces,
 
 **Si el antebrazo duele:** series cortas en lo que exija agarre, menos carga en olímpicos, straps en tirones; para si aparece o sube. Van dos episodios en 28 días: si vuelve o no mejora en una semana, fisio.
 
-**Sueño:** necesidad estimada para la próxima noche, 8,2 h.
+**Sueño:** necesidad estimada para el próximo descanso, 8,2 h.
 
 No es un diagnóstico médico.
