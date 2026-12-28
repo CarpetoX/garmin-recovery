@@ -1,12 +1,12 @@
-<!-- cycle_id: 2026-12-28-1645 -->
-**En breve:** ámbar tras el turno de noche; el entreno de hoy ya está hecho.
+<!-- cycle_id: 2026-12-28-2245 -->
+**En breve:** día ámbar tras el turno de noche, con entreno ya hecho; toca dormir.
 🟡 Recuperación oficial: 60/100, confianza alta (ayer 88).
 🌙 Sueño: 3 h 55 min, puntuación 57.
 🏋️ Carga 7 días: 11 sesiones, sRPE 1.857.
 ❤️ Alerta: sueño corto; 3,6 h de deuda en 3 noches.
-Orientación: hoy libre tras la noche; nada más de intensidad y a dormir.
+Orientación: balance cerrado; acuéstate ya y alarga el sueño, mañana libre.
 
-**Qué explica la puntuación.** Pesa el sueño diurno corto; en el experimental (63, ámbar) también la forma (-48 %). HRV de hoy 54 ms; la media de 7 días (59,9) está sobre tu rango (47,4–59,2). FC en reposo 56 (mediana 55). El híbrido (45, rojo) solo informa.
+**Qué explica la puntuación.** Pesa el sueño diurno corto; en la experimental (63, ámbar) también la forma (-48 %). HRV de hoy 54 ms; la media de 7 días (59,9) está sobre tu rango (47,4–59,2). FC en reposo 56 (mediana 55). La híbrida (45, roja) solo informa.
 
 **Carga reciente.** 185 frente a 181 la semana anterior, monotonía 1,36. Hoy: halterofilia (RPE 7,5; power clean 110 kg), WOD (RPE 9, sobre el máximo orientativo de 7) y técnica de muscle-up.
 
