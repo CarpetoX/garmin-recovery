@@ -1,6 +1,8 @@
 # Informe de seguimiento · 28/12/2026
 
-`GR-2026-12-28-1437-509b81` · cita este identificador al reenviar el informe.
+`GR-2026-12-28-1525-ce6949` · cita este identificador al reenviar el informe.
+
+> ⚠️ Certificado con avisos: mediciones no recientes: body_battery_live.
 
 > **Hoy: 🟠 ámbar — Has amanecido algo por debajo de tu normal.** El color solo informa.
 >
@@ -56,7 +58,7 @@ _Las cargas y las series son sobre lo que marque la pizarra. Para una clase conc
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-28-1422-8bb3dc (28/12 14:22):
+Frente al informe GR-2026-12-28-1437-509b81 (28/12 14:37):
 - Sin cambios en los datos.
 
 ## Actividad de hoy
@@ -117,16 +119,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-28-1437-509b81`
+- **Identificador del informe:** `GR-2026-12-28-1525-ce6949`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-28-0830-post-sleep · datos sincronizados a las 14:36 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 2,8 h ✓ · última HRV hace 2,9 h ✓ · última FC hace 70 min ✓ · último Body Battery hace 2,9 h ✓
+- **Ciclo:** 2026-12-28-0830-post-sleep · datos sincronizados a las 15:24 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 3,6 h ✓ · última HRV hace 3,6 h ✓ · última FC hace 32 min ✓ · último Body Battery hace 3,7 h !
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 16/16 (+5 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
-- **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
+- **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-28 14:37 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-28 15:25 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
