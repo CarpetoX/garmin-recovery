@@ -33,7 +33,8 @@ SCOPES = {"chain": ("chain_failed", "validation", "stale", "missed:", "garmin", 
           "watchdog": ("stale", "missed:", "garmin", "garmin_token", "intervals", "token_save", "writer_expiry"),
           # V9.15: el propio Heart Rate avisa al fallar. «garmin_fail» lo cierra la cadena cuando Garmin vuelve a
           # funcionar; la vigilancia no lo toca porque no ve el estado del fallo (no se publica).
-          "heart": ("garmin_fail",)}
+          "heart": ("garmin_fail", "chain_failed"),
+          "stage": ("chain_failed",)}  # V9.75: Sync y Advanced avisan al fallar; lo cierra la cadena al ir bien
 AUTH_WORDS = ("token", "auth", "401", "403", "login", "garmin_tokens")
 TOKEN_WARN_DAYS = 14
 
@@ -61,9 +62,13 @@ def _dt(v):
 def problems(root: Path, now: datetime, scope: str = "chain", job_status: str = "success",
              stale_hours: float = 11, missed_hours: float = 12) -> list[dict]:
     root, now = Path(root), now.astimezone(TZ)
-    if scope == "heart":
-        return garmin_failure(root)
     ok_job = job_status in ("", "success")
+    stage = {"key": "chain_failed", "text": "Una etapa de la cadena falló en este ciclo: sigue visible el informe anterior. "
+             "Revisa la ejecución enlazada."}
+    if scope == "heart":
+        return garmin_failure(root) or ([] if ok_job else [stage])
+    if scope == "stage":
+        return [] if ok_job else [stage]
     out: list[dict] = []
     if scope == "chain" and not ok_job:
         out.append({"key": "chain_failed", "text": "La cadena *CrossFit Insights* falló en este ciclo antes de publicar: "
@@ -127,7 +132,8 @@ def source_problems(root: Path, now: datetime) -> list[dict]:
     out = []
     limit = (now - timedelta(days=1)).date().isoformat()
     gs = _read(root / "garmin_status.json")
-    last = max((str(gs.get(k) or "") for k in ("latest_heart_rate_date", "latest_stress_date", "latest_extended_date")), default="")
+    # V9.75: manda la fuente más atrasada; que una avance no tapa que otra se haya parado
+    last = min((str(gs[k]) for k in ("latest_heart_rate_date", "latest_stress_date", "latest_extended_date") if gs.get(k)), default="")
     # un error aislado (p. ej. 429) vale solo si los datos publicados ya están atrasados
     if gs and last and last < limit:
         err = str(gs.get("error") or "")[:160]
@@ -289,7 +295,7 @@ def main(root: str = ".", scope: str = "chain") -> int:
             return 0
         topic = (os.environ.get("NTFY_TOPIC") or "").strip()
         on_new = (_phone_sender(topic, os.environ.get("NTFY_SERVER") or "https://ntfy.sh")
-                  if scope in ("watchdog", "heart") and topic else None)
+                  if scope in ("watchdog", "heart", "stage") and topic else None)
         action = sync_issue(found, repo, token, owner, scope=scope, run_url=run_url, on_new=on_new)
     except Exception as exc:  # noqa: BLE001 — un aviso nunca bloquea la cadena
         print(json.dumps({"alert": "error", "detail": f"{type(exc).__name__}: {exc}"[:200]}))

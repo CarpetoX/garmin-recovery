@@ -121,9 +121,11 @@ def analyze(health, certificate, origin_report, lineage, now=None):
     ready = parsed(cert.get('verified_at'))
     target = target_at(slot, cert.get('target_report_at'))
     sync_start = parsed(obj(obj(cert.get('chain')).get('sync')).get('started_at'))
-    available = bool(view['chain_verified'] and slot and ready and target
+    # V9.75: el suplemento post-sueño no tiene hora objetivo: se verifica igual, sin medir puntualidad
+    supplement = cert.get('certificate_kind') == 'post_sleep_supplement'
+    available = bool(view['chain_verified'] and slot and ready and (target or supplement)
                      and ready >= slot and ready <= now.astimezone(TZ) + timedelta(minutes=2))
-    margin = round((target-ready).total_seconds()/60, 2) if available else None
+    margin = round((target-ready).total_seconds()/60, 2) if available and target else None
     lag = round((sync_start-slot).total_seconds()/60, 2) if available and sync_start else None
     punctuality = ('not_assessable' if margin is None else
                    'late' if margin < 0 else

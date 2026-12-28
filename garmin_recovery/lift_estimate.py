@@ -346,6 +346,9 @@ def planned(e: dict) -> list[int]:
     """Repeticiones de cada serie: «5x3», «5/4/3/2/1», «2x3, 2x2, 2x1», reps_scheme [5, 4, 3] o sets y reps."""
     v = e.get("scheme") or e.get("reps_scheme") or ""
     if isinstance(v, str):
+        v = re.sub(r"(?:\d{2,3}(?:[.,]\d+)?\s*-\s*)?\d+(?:[.,]\d+)?\s*%", " ", v.lower())      # «5x3 70%»: el porcentaje no son reps
+        v = re.sub(r"([x×]\s*)\(?\s*(\d+(?:\s*\+\s*\d+)+)(?!\d|\s*[x×+])\s*\)?",       # «5x(2+1)»: complejo de 3 reps
+                   lambda m: m.group(1) + str(sum(map(int, re.findall(r"\d+", m.group(2))))), v)
         v = re.match(r"[\d\sx×/,+-]*", v.lower()).group(0)        # solo el esquema: «6x1 cada 1'15"» → «6x1»
         got = [(int(a), int(b)) if b else (1, int(a)) for a, b in re.findall(r"(\d+)(?:\s*[x×]\s*(\d+))?", v)]
         v = [r for n, r in got for _ in range(min(n, 30))]

@@ -6,6 +6,9 @@
     const v = parseFloat(String(t ?? '').replace(',', '.'));
     return Number.isFinite(v) && v > 0 ? v : null;
   };
+  // «1.000 m» y «5.000 m» son miles, no decimales (los kilos y los km sí pueden llevar decimales)
+  const miles = t =>
+    String(t ?? '').replace(/(?<![\d.,])([1-9]\d{0,2})\.(\d{3})(?![\d.,])(?!\s*(?:km|kg|kilos?|lbs?|libras)\b)/gi, '$1$2');
   const txt = v => (v === null || v === undefined ? '' : String(v).replace('.', ','));
   const serie = t => {
     const a = String(t ?? '')
@@ -125,7 +128,7 @@
       dudas = [];
     let t =
         '\n' +
-        String(texto || '')
+        miles(texto)
           .replace(/[’‘´`′]/g, "'")
           .replace(/[×✕]/g, 'x')
           .replace(/[–—]/g, '-') +
@@ -482,5 +485,5 @@ Responde solo con un objeto JSON con esta forma:
     return out;
   }
 
-  root.LEER = { wod, halterofilia, leer, instrucciones, deClaude, serie, dec, txt, nuevo };
+  root.LEER = { wod, halterofilia, leer, instrucciones, deClaude, serie, dec, txt, miles, nuevo };
 })(typeof window === 'undefined' ? globalThis : window);

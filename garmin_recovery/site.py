@@ -76,14 +76,18 @@ MANIFEST = {
 }
 
 SERVICE_WORKER = """// Red primero (siempre el último informe, sin usar la caché HTTP de 10 min de GitHub Pages); sin red, la última copia guardada.
-const CACHE = 'garmin-recovery-v4';
+const CACHE = 'garmin-recovery-v5';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('garmin-recovery-') && k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(fetch(e.request, {cache: 'no-cache'}).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r; })
-    .catch(() => caches.match(e.request).then(r => r || caches.match('index.html'))));
+  const path = new URL(e.request.url).pathname, home = path.endsWith('/') || path.endsWith('/index.html');
+  const saved = () => caches.match(e.request).then(r => r || (home ? caches.match('index.html') : undefined));
+  e.respondWith(fetch(e.request, {cache: 'no-cache'}).then(r => {
+    if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r; }
+    return r.status >= 500 ? saved().then(c => c || r) : r;  // un error del servidor nunca pisa la copia buena
+  }).catch(() => saved().then(r => r || Response.error())));
 });
 """
 

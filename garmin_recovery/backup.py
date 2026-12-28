@@ -22,7 +22,12 @@ INCLUDE = (
     "garmin_sleep_history.json", "garmin_heart_rate.json", "garmin_hr_timeline.json", "garmin_hrv_timeline.json",
     "garmin_extended.json", "garmin_stress.json", "garmin_body_battery.json",
     "garmin_full.json", "garmin_records.json",
+    # V9.75: registros dictados por el atleta e históricos que no se pueden regenerar
+    "sensaciones_registro.json", "peso_registro.json", "descansos_registro.json", "tests_registro.json",
+    "clasificacion_movimientos.json", "manual_sleep_overrides.json", "manual_run_overrides.json",
+    "exercise_history.json", "running_history.json", "history/daily_longterm.csv",
 )
+GLOBS = ("archive/report_cycles/*.json",)  # V9.44: los ciclos de más de 21 días viven aquí
 
 
 def _sha(data: bytes) -> str:
@@ -35,7 +40,8 @@ def build(root, out_dir, now: datetime) -> dict:
     name = f"garmin-recovery-backup-{now:%Y-%m}.tar.gz"
     manifest = {"created_at": now.isoformat(), "files": {}, "missing": []}
     with tarfile.open(out_dir / name, "w:gz") as tar:
-        for rel in INCLUDE:
+        archived = sorted(p.relative_to(root).as_posix() for pattern in GLOBS for p in root.glob(pattern))
+        for rel in (*INCLUDE, *archived):
             p = root / rel
             if not p.is_file():
                 manifest["missing"].append(rel)

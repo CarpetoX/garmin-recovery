@@ -7,7 +7,7 @@
     id: '1vbxls-yyBOs8_gAmp9ld2WI_Ss9jvXNMFbxV5TKWX_k',
     rango: 'RPE!A:H',
   };
-  const { serie, dec, txt, nuevo } = LEER,
+  const { serie, dec, txt, miles, nuevo } = LEER,
     { sum, g, mmss } = WOD,
     $ = id => document.getElementById(id);
 
@@ -291,12 +291,12 @@
       for (let i = 0; i < n; i++)
         w.items.forEach((x, row) => {
           const own = serie(x.qty),
-            q = own ? own[i] : dec(x.qty) || (comun && comun[i]);
+            q = own ? own[i] : dec(miles(x.qty)) || (comun && comun[i]);
           if (q) out.push(una(x, q, i, row));
         });
       return { type: 'metcon', format: 'For time', time_cap_minutes: dec(w.cap) || undefined, prescribed_round: out };
     }
-    const filas = w.items.map((x, row) => una(x, dec(x.qty), null, row));
+    const filas = w.items.map((x, row) => una(x, dec(miles(x.qty)), null, row));
     if (w.format === 'amrap')
       return { type: 'metcon', format: 'AMRAP', duration_minutes: dec(w.min) || undefined, prescribed_round: filas };
     const cap = { time_cap_minutes: dec(w.cap) || undefined, prescribed_round: filas };
@@ -312,7 +312,7 @@
     if (w.format === 'rondas' && !dec(w.rounds)) return 'Falta cuántas rondas son.';
     const raro = w.items.find(x => !x.key && !x.sec);
     if (raro) return `No reconozco «${raro.name || 'un movimiento'}»: tócalo y elige uno parecido.`;
-    const sin = w.items.find(x => !dec(x.qty) && !serie(x.qty) && !(w.format === 'series' && serie(w.scheme)));
+    const sin = w.items.find(x => !dec(miles(x.qty)) && !serie(x.qty) && !(w.format === 'series' && serie(w.scheme)));
     if (sin)
       return w.format === 'series'
         ? 'Falta el esquema de repeticiones, por ejemplo 21-15-9.'
@@ -737,6 +737,10 @@
       let reps = dec(m.b) || 0,
         f = 0;
       for (let i = 0; i < p.round.length && reps > 0; i++) {
+        if (p.round[i].unit !== 'reps') {
+          f += s[i]; // una carrera o unas calorías ya pasadas cuentan enteras y no gastan reps sueltas
+          continue;
+        }
         const q = Math.min(reps, p.round[i].qty);
         f += (s[i] * q) / p.round[i].qty;
         reps -= q;
@@ -776,7 +780,7 @@
       const mal =
         !x.key && !x.sec
           ? 'Tócalo y elige uno parecido'
-          : !dec(x.qty) && !serie(x.qty) && !(w.format === 'series' && serie(w.scheme))
+          : !dec(miles(x.qty)) && !serie(x.qty) && !(w.format === 'series' && serie(w.scheme))
             ? 'Falta la cantidad'
             : null;
       f.info.className = mal ? 'mal' : '';

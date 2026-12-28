@@ -61,7 +61,7 @@ def report(lineage, ready, now=None):
     identity = origin(lineage) if linked else {
         'source': 'unknown', 'verified': False,
         'evidence': 'lineage_certificate_unmatched', 'event': None}
-    if identity.get('cycle_id') and identity['cycle_id'] != ready.get('cycle_id'):
+    if identity.get('cycle_id') and identity['cycle_id'] != str(ready.get('cycle_id')).removesuffix('-post-sleep'):
         identity = {'source': 'unknown', 'verified': False,
                     'evidence': 'signed_cycle_mismatch', 'event': identity['event']}
     slot = _date(ready.get('slot_at'))
