@@ -228,6 +228,18 @@ class LeerLaPizarra(unittest.TestCase):
         self.assertEqual((len(fuerza["wod"][5]), fuerza["otras"]), (2, ["BACK SQUAT 5 x 5"]))
         self.assertEqual(emom["hal"], [["power clean", "8x1", ""]])
 
+    def test_pesos_sin_unidad(self):
+        """V9.79: sin «kg» el peso se perdía sin avisar. Ahora se lee y se dice qué se ha entendido."""
+        casos = {"10 thrusters 43/30": ["thruster", "10", "reps", "43", 1], "10 thrusters 43 / 30": ["thruster", "10", "reps", "43", 1],
+                 "10 thrusters 43 / 30 kg": ["thruster", "10", "reps", "43", 1], "10 thrusters (43/30)": ["thruster", "10", "reps", "43", 1],
+                 "10 thrusters @ 43": ["thruster", "10", "reps", "43", 1], "15 wall ball 9/6": ["wall_ball", "15", "reps", "9", 1],
+                 "15 wall ball 9": ["wall_ball", "15", "reps", "9", 1], "8 db thruster 2x22.5": ["db_thruster", "8", "reps", "22,5", 2]}
+        for caso, r in zip(casos, self.lee(*([f"AMRAP 10\n{c}", "wod"] for c in casos))):
+            self.assertEqual(r["wod"][5], [casos[caso]], caso)
+            self.assertEqual(len(r["dudas"]), 0 if caso.endswith("kg") else 1, caso)
+        # lo que no lleva peso no se toca
+        self.assertEqual(self.lee(["AMRAP 10\n20 box jump 60/50", "wod"])[0]["wod"][5], [["box_jump", "20", "reps", "", 1]])
+
     def test_dice_lo_que_no_vale(self):
         intervalos, a_la_vez = "lleva intervalos marcados", "es por parejas y no es todo a repartir"
         casos = {"EMOM 10: 5 burpees": intervalos, "Cada 3' x 5: 10 burpees, 200 m run": intervalos, "EMOM 10 por parejas: 5 burpees": intervalos,

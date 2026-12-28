@@ -96,19 +96,29 @@
         ? (movement(name + (imp === 2 || /mancuerna|\bdb\b/i.test(c) ? ' mancuerna' : '')) ||
             movement(name) || [null])[0]
         : cardio(name || (unit === 'cal' ? 'calorias' : ''), unit);
-    // «9 power clean 70»: el número del final son los kilos
-    const cola = kg === null && unit === 'reps' && /^(.*\D)\s+(\d{2,3}(?:[.,]\d+)?)$/.exec(name);
-    if (cola && key && (root.WOD.MOVES.find(x => x[0] === key) || [])[4]) {
-      name = cola[1].trim();
-      kg = dec(cola[2]);
+    // Sin «kg», el peso va al final: «70», «@ 43», «43/30», «(9/6)» o «2x22,5». Con dos, el mayor, y se dice lo leído.
+    const cola =
+      kg === null &&
+      unit === 'reps' &&
+      key &&
+      (root.WOD.MOVES.find(x => x[0] === key) || [])[4] &&
+      /^(.*?[^\s\d@(])(?:\s+|\s*[@(]\s*)(?:([12])\s*x\s*(\d+(?:[.,]\d+)?)|(\d+(?:[.,]\d+)?)(?:\s*\/\s*(\d+(?:[.,]\d+)?))?)\s*\)?$/i.exec(name);
+    // un número suelto de una cifra solo es un peso en el balón
+    if (cola && (cola[3] || cola[5] || cola[4].length > 1 || key === 'wall_ball')) {
+      name = cola[1].replace(/[\s:.,;\-–@(]+$/, '');
+      kg = cola[3] ? dec(cola[3]) : Math.max(dec(cola[4]), dec(cola[5]) || 0);
+      if (cola[2] === '2') imp = 2;
+      dudas.push(`«${suave(name)}» no pone la unidad del peso: cuento ${txt(kg)} kg${imp === 2 ? ' por mancuerna' : ''}.`);
     }
     return { key, name: suave(name) || (key ? NAMES[key] : ''), qty, unit, kg: txt(kg), imp, sec: null };
   }
 
   /** «A + B» son dos movimientos, salvo «clean + S2OH» y parecidos, que son uno. */
   function parte(c) {
-    const p = c.split(/\s+(?:\+|\/|y)\s+/);
-    if (p.length < 2) return [c];
+    // «43 / 30» es un peso escrito con espacios, no dos movimientos
+    const junto = c.replace(/(\d)\s+\/\s+(?=\d+(?:[.,]\d+)?\s*(?:kg|kgs|kilos?|lbs?|libras|\)|$))/gi, '$1/');
+    const p = junto.split(/\s+(?:\+|\/|y)\s+/);
+    if (p.length < 2) return [junto];
     const out = [p[0]];
     for (const q of p.slice(1)) {
       const last = out[out.length - 1],
