@@ -1,6 +1,6 @@
-# Garmin Recovery · Informe de tarde
+# Garmin Recovery · Cierre nocturno
 
-Lunes, 28 de diciembre de 2026 · 20:07 · `GR-2026-12-28-2007-4d91f9`
+Lunes, 28 de diciembre de 2026 · 22:50 · `GR-2026-12-28-2250-43951f`
 
 ```cards
 Decisión|Has amanecido algo por debajo de tu normal|solo informa|yellow
@@ -13,7 +13,7 @@ Carga 7 días|11 sesiones|sRPE 1857|unavailable
 
 ## Resumen ejecutivo
 
-- 🟢 **Certificación:** ciclo 2026-12-28-1645 validado; 4 de 4 procesos finalizados correctamente.
+- 🟢 **Certificación:** ciclo 2026-12-28-2245 validado; 4 de 4 procesos finalizados correctamente.
 - 🟡 **Recuperación:** 60/100 (oficial, confianza high). Híbrido: 45/100. **Has amanecido algo por debajo de tu normal** (el color solo informa).
 - 🌙 **Sueño:** 3 h 55 min, puntuación 57/100.
 - ❤️ **Principal alerta:** HRV 54 ms, 2,7 % por debajo de tu mediana de 28 días.
@@ -23,18 +23,18 @@ Carga 7 días|11 sesiones|sRPE 1857|unavailable
 
 | Comprobación | Resultado |
 |---|---|
-| Ciclo | 2026-12-28-1645 |
+| Ciclo | 2026-12-28-2245 |
 | Estado del certificado | READY |
 | Sync | Correcto |
 | Heart Rate | Correcto |
 | Advanced Analytics | Correcto |
 | CrossFit Insights | Correcto (publicando en este mismo ciclo) |
-| Certificado generado | 16:50:35 |
+| Certificado generado | 22:50:52 |
 | Instantánea inmutable (SHA-256) | Disponible |
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (20:07), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
+La calidad describe los datos disponibles, no el software. No se han incorporado mediciones posteriores al ciclo.
 
 ### Fuentes de datos
 
@@ -78,7 +78,7 @@ La HRV está 3 % por debajo de su mediana; la FC en reposo está 1 lpm por encim
 | Modelo de compatibilidad | 🔴 40/100 | compatibilidad |
 | Garmin Training Readiness | ⚪ 53/100 | contexto |
 | Tiempo de recuperación Garmin | 0,7 h | contexto |
-| Índice personal experimental | 31/100 | provisional |
+| Índice personal experimental | 28/100 | provisional |
 
 _Divergencia entre modelos:_ El híbrido (Garmin + local) marca rojo; es solo informativo y no cambia la zona.
 
@@ -130,7 +130,7 @@ No se incorporan siestas no confirmadas.
 
 | Ventana | FC diurna | FC nocturna |
 |---|---|---|
-| Hoy* | 76,5 lpm | 63,2 lpm |
+| Hoy* | 76,6 lpm | 63,2 lpm |
 | 3 días | 73,9 lpm | 59,0 lpm |
 | 7 días | 74,5 lpm | 60,6 lpm |
 | 28 días | 76,3 lpm | 61,6 lpm |
@@ -150,8 +150,8 @@ Cobertura histórica fusionada (días con dato de 28):
 
 ### Estrés y Body Battery
 
-- Estrés medio: 32, máximo 86.
-- Body Battery: último valor 17/100, medido a las 19:33.
+- Estrés medio: 34, máximo 90.
+- Body Battery: último valor 13/100, medido a las 20:36 (hace 2 h 15 min: no es una medición nueva).
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 24,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -336,7 +336,7 @@ No se atribuyen desgloses no confirmados ni se comparan récords no equivalentes
 ## 7. Balance y orientación
 
 Turno: hoy libre tras la noche, mañana libre.
-- Señales adversas: Body Battery bajo (17/100).
+- Señales adversas: Body Battery bajo (13/100).
 
 ### Recomendaciones
 
@@ -427,4 +427,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟡 H
 
 ---
 
-Traza: informe de tarde · ciclo 2026-12-28-1645 · generado 28/12/2026 20:07 Europe/Madrid · certificado READY · sync_run_id 52329872173.
+Traza: cierre nocturno · ciclo 2026-12-28-2245 · generado 28/12/2026 22:50 Europe/Madrid · certificado READY · sync_run_id 52392803032.
