@@ -12,6 +12,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from .muscle_load import analyze as analyze_muscle_load
+from .tonnage import extra_kg
 from .data_quality import analyze as analyze_data_quality
 from .report_audit import provenance, update_history
 from .training_extensions import analyze as analyze_training_extensions
@@ -142,8 +143,8 @@ def sets_volume(obj):
         sets = exercise.get('sets', [])
         if not isinstance(sets, list):
             continue
+        total_volume += extra_kg(exercise)  # V9.80: la aproximación y la barra vacía suman kilos, pero no son series efectivas
         for item in sets:
-            # V8.7: la barra vacía de calentamiento no cuenta, igual que en la app (antes el informe daba otra cifra)
             if not isinstance(item, dict) or item.get('bar_empty'):
                 continue
             count = number(item.get('count'))

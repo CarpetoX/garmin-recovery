@@ -14,6 +14,7 @@ import unicodedata
 from pathlib import Path
 
 from .exercise_catalog import canonical, canonical_unit
+from .tonnage import extra_kg
 
 SCHEMA_VERSION = 1
 HISTORY = Path("exercise_history.json")
@@ -84,19 +85,19 @@ def _rir(s: dict):
 
 
 def _containers(detail: dict):
-    """Rinde (nombre, unidad, series_crudas, rpe) de cada ejercicio de fuerza que aparezca en el detalle."""
+    """Rinde (nombre, unidad, series_crudas, rpe, kg de aproximación y barra vacía) de cada ejercicio de fuerza que aparezca en el detalle."""
     if not isinstance(detail, dict) or detail.get("type") in SKIP_TYPES:
         return
     for ex in detail.get("exercises") or []:
         if isinstance(ex, dict):
-            yield ex.get("name"), ex.get("load_unit"), _with_top_rir(ex), ex.get("rpe")
+            yield ex.get("name"), ex.get("load_unit"), _with_top_rir(ex), ex.get("rpe"), extra_kg(ex)
     if isinstance(detail.get("exercise"), str) and isinstance(detail.get("sets"), list) and detail.get("type") != "skill":
-        yield detail["exercise"], detail.get("load_unit"), _with_top_rir(detail), detail.get("rpe")
+        yield detail["exercise"], detail.get("load_unit"), _with_top_rir(detail), detail.get("rpe"), extra_kg(detail)
     for block in detail.get("blocks") or []:
         if isinstance(block, dict):
             for ex in block.get("exercises") or []:
                 if isinstance(ex, dict):
-                    yield ex.get("name"), ex.get("load_unit"), _with_top_rir(ex), ex.get("rpe", block.get("rpe"))
+                    yield ex.get("name"), ex.get("load_unit"), _with_top_rir(ex), ex.get("rpe", block.get("rpe")), extra_kg(ex)
 
 
 def _with_top_rir(ex: dict):
@@ -125,7 +126,7 @@ def extract_entries(crossfit: dict) -> tuple[dict[str, dict], set[str]]:
         seen.add(aid)
         for bi, block in enumerate(act.get("manual_blocks") or []):
             detail = block.get("detail_json") if isinstance(block, dict) else None
-            for raw_name, raw_unit, raw, rpe in _containers(detail):
+            for raw_name, raw_unit, raw, rpe, extra in _containers(detail):
                 if not raw_name or raw_unit in SKIP_UNITS or "calentamiento" in norm(raw_name):
                     continue
                 name, unit = canonical(raw_name), canonical_unit(raw_unit)  # V9.8: catálogo de ejercicios
@@ -136,6 +137,7 @@ def extract_entries(crossfit: dict) -> tuple[dict[str, dict], set[str]]:
                 prev = entries.get(key)
                 if prev:  # mismo ejercicio dos veces en el mismo bloque: se suman las series
                     sets = prev["sets"] + sets
+                    extra += prev.get("warmup_volume") or 0
                     complete = complete and prev["volume_complete"]
                 top = max(sets, key=lambda s: (s["load"], s["reps"]))
                 entries[key] = {
@@ -143,7 +145,8 @@ def extract_entries(crossfit: dict) -> tuple[dict[str, dict], set[str]]:
                     "exercise": str(name), "key": norm(name), "unit": unit or "", "unit_label": UNITS.get(unit or "", unit or "sin unidad"),
                     **({"exercise_raw": str(raw_name)} if str(raw_name) != str(name) else {}),
                     "top_load": top["load"], "top_reps": top["reps"],
-                    "volume": round(sum(s["load"] * s["reps"] * s["count"] for s in sets), 1),
+                    "volume": round(sum(s["load"] * s["reps"] * s["count"] for s in sets) + extra, 1),  # V9.80
+                    **({"warmup_volume": round(extra, 1)} if extra else {}),
                     "volume_complete": complete, "work_sets": int(sum(s["count"] for s in sets)),
                     "sets": sets, "rpe": _num(rpe),
                 }

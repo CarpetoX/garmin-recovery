@@ -290,7 +290,7 @@ Medido el 26/10/2026: ~4.250 min/mes, sobre todo porque tras el sueño hay ~10 c
 - **Entrenos no parte sesiones:** Fuerza y Halterofilia (tarjetas, recuentos de 7 días y volumen semanal) se deciden por sesión. Si el detalle trae `complexes`, la tarjeta los muestra como se entrenaron (repeticiones por serie, intervalo y cargas) y el desglose por movimiento queda plegado.
 - **Metcons:** EMOM/E3MO3M por rondas muestran «8 de 8 rondas completas»; un AMRAP con distancia y repeticiones extra, las dos («6 rondas + 200 m + 10 reps»); los totales declarados salen en una línea.
 - **Web:** un despliegue de Pages cancelado porque llegó otro más nuevo ya no cuenta como fallo del ciclo (`cycle_delivery.find_pages_run`).
-- **Cifras iguales en todas partes:** la HRV de 7 días del análisis de mejora usa la media de ln(rMSSD) y la base de la puntuación; el informe completo toma la monotonía y el strain de `readiness_v3.json`; la barra vacía de calentamiento no suma volumen en ningún sitio; la tabla de patrones cuenta las series declaradas (también las de peso corporal) y reconoce tirones, bíceps, aperturas y levantamientos olímpicos.
+- **Cifras iguales en todas partes:** la HRV de 7 días del análisis de mejora usa la media de ln(rMSSD) y la base de la puntuación; el informe completo toma la monotonía y el strain de `readiness_v3.json`; la barra vacía de calentamiento no suma volumen en ningún sitio (desde la V9.80 suma en todos); la tabla de patrones cuenta las series declaradas (también las de peso corporal) y reconoce tirones, bíceps, aperturas y levantamientos olímpicos.
 - **Textos:** el informe completo dice cuándo incluye datos de un Sync posterior al ciclo; en los meses confirmados un día sin turno es «libre» y el plan va en español; los nombres largos se recortan con «…» en una palabra.
 
 ## V8.8 — Carrera aparte, con todos los datos de Garmin
@@ -671,3 +671,11 @@ Decisión 4 del 25/12, aplicada: el color ya no pone RPE ni volumen máximos, no
 
 - En el móvil, al cambiar de pestaña se aparecía a la altura de la anterior (a veces en blanco): ahora cada una empieza arriba.
 - La prueba del aviso usaba un informe sin fecha y dejaba dos bloques caídos sin que nada lo notara.
+
+## V9.80 — La aproximación y la barra vacía suman kilos
+
+- **Fallo:** las series de aproximación apuntadas en `warmup_sets` no sumaban kilos en ningún sitio, y las dictadas entre las series normales, sí. En 13 sesiones de halterofilia faltaban unos 8.700 kg. El 13/10 y el 14/10 sumaban 0 kg en el total semanal por estar apuntados con otro formato.
+- **Regla (decisión del atleta, 28/12/2026):** suma todo lo que levanta, también la barra vacía, en fuerza y en halterofilia. Sustituye a la de la V8.7. Recordada la decisión 2 del 25/12 (solo arreglos hasta el 31/01), eligió hacerlo ya para que los kilos cambien una sola vez.
+- **Cálculo:** `garmin_recovery/tonnage.py`, que usan el total semanal (`rendimiento`), el informe (`crossfit`, `muscle_load`) y el historial (`progression`, con `warmup_volume` aparte). Solo cambian los kilos: ni series, ni repeticiones, ni marcas, ni 1RM, ni estimaciones, ni la decisión del día.
+- **La hoja no se reescribe:** `verified_volume_kg` sigue siendo lo efectivo y la app le suma lo demás. No añadir la aproximación a mano: se contaría dos veces.
+- Sin desglose no se suma nada: 26/10, 02/11 y 04/11. En `exercise_history.json`, las sesiones que ya han salido de `crossfit_insights.json` (antes del 03/11) conservan su volumen anterior; el total semanal sí las corrige, porque lee la hoja entera.

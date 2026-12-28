@@ -1010,7 +1010,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
     kg_card = card("¿Cuánto muevo cada semana?",
                    (f'<div class="wks">{k_rows}</div><p class="legend"><span><i class="sw s1b"></i>fuerza y halterofilia</span>'
                     '<span><i class="sw estb"></i>WOD</span></p><p class="muted">Kilos con peso libre (barra, mancuernas, kettlebell, balón, lastre): '
-                    'repeticiones × carga. Sin máquinas ni peso corporal. En los WOD solo cuentan los kg apuntados en la hoja.</p>')
+                    'repeticiones × carga, con las series de aproximación y la barra vacía. Sin máquinas ni peso corporal. En los WOD solo cuentan los kg apuntados en la hoja.</p>')
                    if k_rows else '<p class="muted">Aún no hay semanas con entrenos.</p>', "kg con peso libre por semana")
     fis = [w for w in rd.get("weeks") or [] if w.get("fc_reposo") is not None or w.get("vfc_ms") is not None]
     pj = rd.get("projection") or {}

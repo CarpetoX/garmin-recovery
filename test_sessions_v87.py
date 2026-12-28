@@ -158,10 +158,10 @@ class ReportWording(unittest.TestCase):
 
 
 class StrengthFigures(unittest.TestCase):
-    def test_empty_bar_left_out_like_the_app(self):
+    def test_empty_bar_adds_kilos_but_not_sets(self):
         detail = {"exercises": [{"name": "press banca", "load_unit": "kg_total_barra",
                                  "sets": [{"reps": 30, "load_kg": 20, "bar_empty": True}, {"reps": 6, "load_kg": 90}]}]}
-        self.assertEqual(sets_volume(detail)[0], 540.0)
+        self.assertEqual(sets_volume(detail), (1140.0, True, 1, 1))  # V9.80: suma kilos, no series
 
     def test_patterns(self):
         self.assertEqual(muscle_load.classify("ring row feet elevated"), "horizontal_pull")

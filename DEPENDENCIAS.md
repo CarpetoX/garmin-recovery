@@ -2,7 +2,7 @@
 
 Generado por `python -m garmin_recovery.deps_map` (V9.48). No lo edites a mano: regenéralo al añadir o quitar módulos.
 
-138 módulos · 45 lanzados directamente por los workflows · 0 sin uso en la cadena.
+139 módulos · 45 lanzados directamente por los workflows · 0 sin uso en la cadena.
 
 ## Módulos de los que más dependen otros
 
@@ -92,7 +92,7 @@ Solo los usan las pruebas; candidatos a retirar con su prueba.
 | `activity_crosscheck` | — | — |
 | `athlete_progress` | — | — |
 | `coaching` | — | — |
-| `crossfit` | crossfit-insights.yml | data_quality, muscle_load, report_audit, rpe_cycle_snapshot, segments, shift_calendar, training_extensions |
+| `crossfit` | crossfit-insights.yml | data_quality, muscle_load, report_audit, rpe_cycle_snapshot, segments, shift_calendar, tonnage, training_extensions |
 | `discomfort` | — | optional_blocks, sensations |
 | `exercise_catalog` | — | — |
 | `heavy_streak` | — | exercise_catalog, muscle_load |
@@ -100,13 +100,13 @@ Solo los usan las pruebas; candidatos a retirar con su prueba.
 | `improvement` | — | config, discomfort, muscle_recovery, optional_blocks, recovery_forecast, sensations, shift_calendar, sleep_need, week_plan, weekly_checks, weekly_compare |
 | `lift_estimate` | — | wod_compare, wod_estimate |
 | `longitudinal` | — | athlete_progress, coaching, optional_blocks, shift_calendar |
-| `muscle_load` | — | exercise_catalog |
+| `muscle_load` | — | exercise_catalog, tonnage |
 | `performance_enhancements` | crossfit-insights.yml | — |
 | `pr_records` | — | — |
-| `progression` | crossfit-insights.yml | exercise_catalog |
+| `progression` | crossfit-insights.yml | exercise_catalog, tonnage |
 | `records` | — | quality, reliability, segments, stats |
 | `registros_hoja` | advanced-analytics-rpe.yml, sync.yml | coaching, sensations, weekly_checks |
-| `rendimiento` | — | records |
+| `rendimiento` | — | records, tonnage |
 | `rest_days` | — | — |
 | `rpe_cycle_snapshot` | — | — |
 | `rpe_enrichment` | advanced-analytics-rpe.yml | advanced, records, rpe_cycle_snapshot, segments |
@@ -119,6 +119,7 @@ Solo los usan las pruebas; candidatos a retirar con su prueba.
 | `split_detect` | — | — |
 | `strength_patterns` | — | — |
 | `strength_progress` | — | — |
+| `tonnage` | — | — |
 | `training_blocks` | — | progression, segments, session_kind, wod_compare |
 | `training_extensions` | — | — |
 | `training_trends` | crossfit-insights.yml | performance_enhancements, performance_report |

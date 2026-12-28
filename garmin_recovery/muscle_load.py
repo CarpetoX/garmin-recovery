@@ -8,6 +8,7 @@ from datetime import date, timedelta
 import math
 
 from .exercise_catalog import canonical
+from .tonnage import extra_kg
 
 PATTERNS = {
     # V8.7: los olímpicos primero (un squat clean es halterofilia, no sentadilla) y los tirones con sus nombres habituales
@@ -144,13 +145,13 @@ def analyze(activities, as_of):
                 pattern = classify(name)
                 equipment = equipment_for(exercise)
                 external_expected = equipment != 'bodyweight'
-                known_volume = 0.0
+                known_volume = extra_kg(exercise)  # V9.80: aproximación y barra vacía; no cuentan como series ni para el 1RM
                 known_sets = total_sets = 0
                 best_e1rm, estimate_status = strength_estimate(exercise.get('sets', []), equipment)
                 e1rm_min, top_kg, top_reps = epley_lower_bound(exercise.get('sets', []), equipment)
                 peak_load = None
                 for item in exercise.get('sets', []):
-                    if not isinstance(item, dict) or item.get('bar_empty'): continue  # V8.7: barra vacía fuera, como en la app
+                    if not isinstance(item, dict) or item.get('bar_empty'): continue  # V8.7: la barra vacía no es una serie efectiva
                     count = num(item.get('count'))
                     count = int(count) if count is not None and count >= 1 and count.is_integer() else 1
                     total_sets += count

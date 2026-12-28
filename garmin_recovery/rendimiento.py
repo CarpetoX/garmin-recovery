@@ -3,7 +3,7 @@
 Todo sale de los datos del repositorio en cada Sync:
 
 * Sesiones, días y sRPE: ``records.build_sessions`` (activities.json + training_feedback.json).
-* Kg con peso libre: series de fuerza de la hoja (barra, mancuernas, kettlebell, balón, lastre; sin máquinas ni peso
+* Kg con peso libre: series de fuerza de la hoja, con la aproximación y la barra vacía desde la V9.80 (barra, mancuernas, kettlebell, balón, lastre; sin máquinas ni peso
   corporal) y, en los WOD, solo los kg que constan en el Detalle JSON: ``wod_volume_kg`` (total del WOD) o, si no está,
   la suma de las claves ``*_volume_kg``. Un WOD sin ese dato no suma.
 * FC en reposo, VFC y sueño: medias semanales de garmin_heart_rate.json y garmin_sleep_history.json.
@@ -16,6 +16,8 @@ import json
 import math
 from datetime import date, timedelta
 from pathlib import Path
+
+from . import tonnage
 
 FREE_UNITS = {"kg_total_barra", "kg_total_dos_mancuernas", "kg_mancuerna", "kg_kettlebell", "kg_balon", "lastre_kg"}
 COMPARE_WEEKS = 4
@@ -38,23 +40,10 @@ def _monday(d: str) -> str:
 
 
 def strength_kg(detail: dict) -> float:
-    """Kg de las series de fuerza con peso libre (verified_volume_kg si consta; si no, reps × carga × series)."""
+    """Kg de una sesión de fuerza con peso libre; V9.80: con la aproximación y la barra vacía (``tonnage``)."""
     if not isinstance(detail, dict) or detail.get("type") == "metcon":
         return 0.0
-    total = 0.0
-    for ex in detail.get("exercises") or []:
-        if not isinstance(ex, dict) or ex.get("load_unit") not in FREE_UNITS:
-            continue
-        v = _num(ex.get("verified_volume_kg"))
-        if v is not None:
-            total += v
-            continue
-        for s in ex.get("sets") or []:
-            if isinstance(s, dict) and not s.get("bar_empty"):
-                load, reps = _num(s.get("load_kg")), _num(s.get("reps"))
-                if load and reps:
-                    total += load * reps * (_num(s.get("count")) or 1)
-    return total
+    return sum(tonnage.exercise_kg(ex) for ex in tonnage.exercises(detail) if ex.get("load_unit") in FREE_UNITS)
 
 
 def wod_kg(detail: dict) -> float | None:
