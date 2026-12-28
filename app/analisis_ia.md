@@ -1,14 +1,13 @@
-<!-- cycle_id: 2026-12-27-2245 -->
-**En breve:** recuperación en verde y entreno de hoy ya hecho.
-🟢 Recuperación oficial: 88/100, confianza alta, igual que ayer.
-🌙 Sueño: 8 h 14 min, puntuación 88.
-🏋️ Carga 7 días: 12 sesiones, sRPE 1.838.
-❤️ Favorable: HRV 72 ms (tu mediana, 56).
-Orientación: turno de noche (15–08): no añadas entreno; al salir, prioriza dormir.
+<!-- cycle_id: 2026-12-28-0830 -->
+**En breve:** faltan los datos de esta noche; hoy, sin intensidad alta.
+⚪ Recuperación oficial: pendiente, sin nota; confianza baja.
+🏋️ Carga 7 días: 8 sesiones, sRPE 1.476.
+❤️ Alerta: Body Battery 16/100 a las 06:48.
+Orientación: sales de turno de noche; duerme primero y, si vas a clase, suave (RPE 6 como mucho).
 
-**Qué explica la puntuación.** HRV media de 7 días 62,6 ms, sobre tu rango normal (47,7–58,8); FC en reposo 54 (mediana 55) y nocturna 57,7 (61,8); estrés de ayer 25 (mediana 33). La experimental (80) también es verde; lo que más le resta es la carga (forma -36 %).
+**Qué explica la puntuación.** No hay nota: faltan la HRV y el sueño de hoy. La FC en reposo, 56, está 1 lpm sobre tu mediana. Estrés de ayer 33, igual que tu mediana. El híbrido (74, amarillo) solo informa.
 
-**Carga.** 201 frente a 156 la semana previa (+28,8 %); monotonía 1,36. Hoy, fuerza de 68 min a RPE 7 (sRPE 475), dentro del máximo de 9.
+**Carga.** 138 frente a 181 la semana previa (-23,8 %), monotonía 1,00. Última sesión (27/12): fuerza a RPE 7, sRPE 475. Forma -21 %, en zona óptima.
 
 **Prioridades**
 1. **Sueño:** media de 7,2 h y 6,0 h de deuda en 7 noches. Acuéstate 30–45 min antes esta semana.
@@ -16,13 +15,12 @@ Orientación: turno de noche (15–08): no añadas entreno; al salir, prioriza d
 3. **Antebrazo izquierdo** (aviso hasta el 30/12): adapta desde la primera serie.
 
 **Tu margen** (manda la decisión de cada día)
-- Dom 27 (turno de noche): suave, ya has entrenado.
-- Lun 28 (tras la noche): suave; primero duerme (previsión 53, floja).
+- Lun 28 (tras la noche): suave; primero duerme.
 - Mar 29 y mié 30: con control; aprieta solo donde no moleste.
-- Jue 31, vie 1 y sáb 2: puedes apretar.
+- Jue 31 a dom 3: puedes apretar.
 
 **Si el antebrazo duele:** series cortas en lo que exija agarre, menos carga en olímpicos, straps en tirones; para si aparece o sube. Van dos episodios en 28 días: si vuelve o no mejora en una semana, fisio.
 
-**Sueño:** necesidad estimada para el próximo descanso, 8,2 h.
+**Sueño:** necesidad estimada esta noche, 8,5 h.
 
 No es un diagnóstico médico.
