@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-28T19:41:00.546982+01:00",
+  "generated_at": "2026-12-28T20:07:45.762713+01:00",
   "source_measurement_note": "La generación del JSON no es hora de medición",
   "sheet_source": "cycle_snapshot",
   "sheet_error": null,
-  "sheet_rows_loaded": 136,
+  "sheet_rows_loaded": 139,
   "sheet_fetch_policy": "same_advanced_run_sha256_snapshot",
-  "sheet_latest_date": "2026-12-27",
+  "sheet_latest_date": "2026-12-28",
   "latest_activity_date": "2026-12-28",
   "sheet_has_detail_json": true,
   "manual_source_rule": "Advanced RPE snapshot para workflow encadenado; CSV en vivo para ejecución manual.",
@@ -1397,7 +1397,7 @@
         "intervals_training_load": 47.0,
         "garmin_activity_load": 214.8,
         "trimp": 75.5,
-        "session_rpe_load": 0
+        "session_rpe_load": 381.0
       },
       "baseline_previous_3d": {
         "hrv": 69.41,
@@ -1454,7 +1454,7 @@
     "recovery_assessment_state": "assessed"
   },
   "recovery_assessment_v2": {
-    "generated_at": "2026-12-28T19:40:43.910802+01:00",
+    "generated_at": "2026-12-28T20:07:30.983826+01:00",
     "methodology_version": "recovery-reliability-v2.3.1",
     "state": "assessed",
     "status": "yellow",
@@ -1576,26 +1576,26 @@
           "confirmed_sleep": {
             "state": "recent",
             "measured_at": "2026-12-28T11:49:11+01:00",
-            "age_minutes": 471.5,
+            "age_minutes": 498.3,
             "basis": "confirmed_sleep_end",
             "garmin_episode_confirmed": true
           },
           "sleep_hrv": {
             "state": "recent",
             "measured_at": "2026-12-28T11:46:36+01:00",
-            "age_minutes": 474.1,
+            "age_minutes": 500.9,
             "basis": "actual_sleep_hrv_sample"
           },
           "heart_rate_live": {
             "state": "recent",
             "measured_at": "2026-12-28T19:34:00+01:00",
-            "age_minutes": 6.7,
+            "age_minutes": 33.5,
             "basis": "actual_hr_sample"
           },
           "body_battery_live": {
             "state": "recent",
             "measured_at": "2026-12-28T19:33:00+01:00",
-            "age_minutes": 7.7,
+            "age_minutes": 34.5,
             "basis": "actual_body_battery_sample"
           },
           "resting_hr_summary": {
@@ -1627,8 +1627,8 @@
           "easy_aerobic": "optional_easy_only_if_alert_and_symptoms_allow",
           "mobility": "optional_light_mobility"
         },
-        "recent_sessions_with_declared_rpe": 1,
-        "recent_high_rpe_sessions": 0,
+        "recent_sessions_with_declared_rpe": 3,
+        "recent_high_rpe_sessions": 1,
         "note": "Guidance only; no direct measure of neuromuscular readiness, and sleepiness can affect coordination independently of muscle fatigue."
       }
     },
@@ -1645,8 +1645,60 @@
       "start_local": "2026-12-28T18:21:33",
       "context": "post-TN",
       "name": "HIIT",
-      "manual_match": "unmatched",
-      "manual_blocks": [],
+      "manual_match": "sheet_id",
+      "manual_blocks": [
+        {
+          "activity": "Técnica - bar muscle-up",
+          "rpe": null,
+          "notes": "Calentamiento, ejercicios específicos y bar muscle-up: 3x1, 2x2, 4x5, 1x4 y 1x2 (33 en total), cada serie sin soltarse. 5 seguidos: nuevo máximo (antes 4). Sin RPE: técnica no puntuada. Sin dolor. Garmin 50,8 min.",
+          "sensations": "",
+          "detail_json": {
+            "schema_version": 1,
+            "source": "user_in_chat",
+            "type": "skill",
+            "garmin_activity_id": "i229037326",
+            "exercise": "técnica de bar muscle-up",
+            "rpe": null,
+            "recorded_garmin_minutes": 50.82,
+            "skills": [
+              {
+                "name": "bar muscle-up",
+                "total_reps": 33,
+                "sets": [
+                  {
+                    "count": 3,
+                    "reps": 1
+                  },
+                  {
+                    "count": 2,
+                    "reps": 2
+                  },
+                  {
+                    "count": 4,
+                    "reps": 5
+                  },
+                  {
+                    "count": 1,
+                    "reps": 4
+                  },
+                  {
+                    "count": 1,
+                    "reps": 2
+                  }
+                ],
+                "unbroken": true,
+                "max_linked_reps": 5
+              }
+            ],
+            "milestone": "5 bar muscle-ups seguidos, en 4 series (antes, máximo 4)",
+            "notes": "Calentamiento, ejercicios específicos (sin detallar) y bar muscle-up: 3x1, 2x2, 4x5, 1x4 y 1x2, 33 en total, cada serie sin soltarse (confirmado por el atleta). Sin RPE: técnica no puntuada. Sin dolor."
+          },
+          "minimum_verified_volume_kg": null,
+          "volume_complete": false,
+          "structured_sets_known": 0,
+          "structured_sets_total": 0
+        }
+      ],
       "manual_rpe_conflict": false,
       "rpe_used": null,
       "rpe_interval": null,
@@ -1677,14 +1729,76 @@
       "start_local": "2026-12-28T17:55:11",
       "context": "post-TN",
       "name": "HIIT",
-      "manual_match": "unmatched",
-      "manual_blocks": [],
+      "manual_match": "sheet_id",
+      "manual_blocks": [
+        {
+          "activity": "WOD AMRAP 10' - peso muerto / wall ball / burpee over the bar",
+          "rpe": 9.0,
+          "notes": "AMRAP 10': 10 peso muerto a 100 kg + 20 wall balls de 9 kg + 10 burpees over the bar (Rx). Resultado: 4 rondas + 9 pesos muertos = 169 repeticiones. Totales: 49 peso muerto (4.900 kg), 80 wall balls (720 kg), 40 burpees. RPE 9. Le frenó la respiración. Sin dolor. Garmin 10,5 min (FC media 144, máx. 178).",
+          "sensations": "",
+          "detail_json": {
+            "wod_volume_kg": 5620,
+            "schema_version": 1,
+            "source": "user_in_chat",
+            "type": "metcon",
+            "format": "AMRAP",
+            "duration_minutes": 10,
+            "garmin_activity_id": "i229008463",
+            "rpe": 9,
+            "recorded_garmin_minutes": 10.53,
+            "prescribed_round": [
+              {
+                "name": "peso muerto",
+                "reps": 10,
+                "load_kg": 100,
+                "load_unit": "kg_total_barra"
+              },
+              {
+                "name": "wall ball",
+                "reps": 20,
+                "load_kg": 9,
+                "load_unit": "kg_balon"
+              },
+              {
+                "name": "burpee over the barbell",
+                "reps": 10
+              }
+            ],
+            "performed": {
+              "rounds_complete": 4,
+              "extra_reps": 9,
+              "partial_round": [
+                {
+                  "name": "peso muerto",
+                  "reps": 9
+                }
+              ],
+              "score": "4 rondas + 9 reps",
+              "rx": true,
+              "total_reps": 169,
+              "totals": {
+                "deadlift_reps": 49,
+                "wall_ball_reps": 80,
+                "burpee_over_barbell_reps": 40
+              },
+              "deadlift_volume_kg": 4900,
+              "wall_ball_volume_kg": 720
+            },
+            "limiting_factor": "respiración",
+            "notes": "Como en la pizarra (Rx): peso muerto 100 kg y wall ball 9 kg. Las 9 repeticiones extra son de peso muerto, según el orden de la pizarra. Hecho después de la halterofilia. Sin dolor."
+          },
+          "minimum_verified_volume_kg": null,
+          "volume_complete": false,
+          "structured_sets_known": 0,
+          "structured_sets_total": 0
+        }
+      ],
       "manual_rpe_conflict": false,
-      "rpe_used": null,
+      "rpe_used": 9.0,
       "rpe_interval": null,
       "rpe_disagreement": false,
       "recorded_minutes": 10.53,
-      "srpe_using_recorded_minutes": null,
+      "srpe_using_recorded_minutes": 94.8,
       "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
       "external_work": {
         "distance_m": null,
@@ -1709,14 +1823,134 @@
       "start_local": "2026-12-28T17:15:19",
       "context": "post-TN",
       "name": "HIIT",
-      "manual_match": "unmatched",
-      "manual_blocks": [],
+      "manual_match": "sheet_id",
+      "manual_blocks": [
+        {
+          "activity": "Halterofilia - complex clean pull + hang power clean + power clean 4x1, power clean 4x1 hasta 110 kg",
+          "rpe": 7.5,
+          "notes": "Calentamiento + complex 4x1 cada 1'15\", un complejo por serie: aproximación con barra vacía (2 series), 40, 50, 60 y 70 kg; efectivas 75, 82, 87 y 90 kg (1.002 kg). Power clean 4x1, EMOM 4': 95, 100, 105 y 110 kg (410 kg), muy fáciles, con al menos 7 kg de margen según el atleta. Power clean más pesado registrado: 110 kg (antes 105). RPE 7,5 la sesión y el single de 110. Sin dolor. Garmin 38,2 min.",
+          "sensations": "",
+          "detail_json": {
+            "schema_version": 1,
+            "source": "user_in_chat",
+            "type": "strength",
+            "garmin_activity_id": "i228993727",
+            "rpe": 7.5,
+            "rpe_scope": "sesión completa (calentamiento + complex + power clean), confirmado por el atleta",
+            "recorded_garmin_minutes": 38.17,
+            "exercises": [
+              {
+                "name": "clean pull + hang power clean + power clean",
+                "load_unit": "kg_total_barra",
+                "bar_empty_load_kg": 20,
+                "board": "4x1 complex cada 1'15\"",
+                "interval_seconds": 75,
+                "rep_definition": "1 repetición = 1 complejo (clean pull + hang power clean + power clean)",
+                "complex": [
+                  {
+                    "name": "clean pull",
+                    "reps": 1
+                  },
+                  {
+                    "name": "hang power clean",
+                    "reps": 1
+                  },
+                  {
+                    "name": "power clean",
+                    "reps": 1
+                  }
+                ],
+                "warmup_sets": [
+                  {
+                    "reps": 3,
+                    "load_kg": 20,
+                    "bar_empty": true,
+                    "count": 2
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 40
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 50
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 60
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 70
+                  }
+                ],
+                "warmup_note": "1 complejo por serie, también en la aproximación (confirmado por el atleta)",
+                "sets": [
+                  {
+                    "reps": 3,
+                    "load_kg": 75
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 82
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 87
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 90
+                  }
+                ],
+                "verified_volume_kg": 1002,
+                "top_set_kg": 90
+              },
+              {
+                "name": "power clean",
+                "load_unit": "kg_total_barra",
+                "board": "4x1, EMOM 4'",
+                "interval_seconds": 60,
+                "sets": [
+                  {
+                    "reps": 1,
+                    "load_kg": 95
+                  },
+                  {
+                    "reps": 1,
+                    "load_kg": 100
+                  },
+                  {
+                    "reps": 1,
+                    "load_kg": 105
+                  },
+                  {
+                    "reps": 1,
+                    "load_kg": 110
+                  }
+                ],
+                "verified_volume_kg": 410,
+                "top_set_kg": 110,
+                "top_set_rpe": 7.5,
+                "note": "Subieron muy fáciles; el atleta cree que le quedaban al menos 7 kg"
+              }
+            ],
+            "verified_volume_kg": 1412,
+            "milestone": "Power clean más pesado registrado: 110 kg (antes 105 kg, 09/12)",
+            "notes": "Calentamiento, complex y power clean en la misma actividad. RPE 7,5 para la sesión y para el single de 110 kg, confirmado por el atleta. Volumen sin las series de aproximación. Sin dolor."
+          },
+          "minimum_verified_volume_kg": 2192.0,
+          "volume_complete": true,
+          "structured_sets_known": 8,
+          "structured_sets_total": 8
+        }
+      ],
       "manual_rpe_conflict": false,
-      "rpe_used": null,
+      "rpe_used": 7.5,
       "rpe_interval": null,
       "rpe_disagreement": false,
       "recorded_minutes": 38.17,
-      "srpe_using_recorded_minutes": null,
+      "srpe_using_recorded_minutes": 286.3,
       "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
       "external_work": {
         "distance_m": null,
@@ -1887,7 +2121,7 @@
             "verified_volume_kg": 14670,
             "notes": "Las 3 repeticiones en reserva, dictadas para «sentadilla», se asignan a la serie más pesada de sentadilla trasera (3x3x150). RPE 7 para todo."
           },
-          "minimum_verified_volume_kg": 7250.0,
+          "minimum_verified_volume_kg": 7550.0,
           "volume_complete": true,
           "structured_sets_known": 11,
           "structured_sets_total": 11
@@ -2144,7 +2378,7 @@
         {
           "activity": "Halterofilia - complex clean pull + hang power clean + power clean 3x1, power clean 3x3, push press 3x5",
           "rpe": 6.5,
-          "notes": "Complex 3x1 cada 1'30\": aproximación con barra vacía, 40, 60 y 70 kg; efectivas 80, 90 y 95 kg (795 kg). Power clean 3x3 cada 2': 3x95, 2x100 (fallo en la 3.ª) y 3x80 kg, bajando por dolor en el antebrazo izquierdo (725 kg). RPE 7. Push press 3x5 sin forzar: aproximación 3x40, 3x50, 3x60; efectivas 5x60, 5x60 y 5x65 kg (925 kg). RPE 6. RPE de sesión 6,5. Garmin 50,1 min.",
+          "notes": "Complex 3x1 cada 1'30\", un complejo por serie: aproximación con barra vacía, 40, 60 y 70 kg; efectivas 80, 90 y 95 kg (795 kg). Power clean 3x3 cada 2': 3x95, 2x100 (fallo en la 3.ª) y 3x80 kg, bajando por dolor en el antebrazo izquierdo (725 kg). RPE 7. Push press 3x5 sin forzar: aproximación 3x40, 3x50, 3x60; efectivas 5x60, 5x60 y 5x65 kg (925 kg). RPE 6. RPE de sesión 6,5. Garmin 50,1 min.",
           "sensations": "",
           "detail_json": {
             "schema_version": 1,
@@ -2175,13 +2409,26 @@
                     "reps": 1
                   }
                 ],
-                "warmup_loads_kg": [
-                  20,
-                  40,
-                  60,
-                  70
+                "warmup_sets": [
+                  {
+                    "reps": 3,
+                    "load_kg": 20,
+                    "bar_empty": true
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 40
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 60
+                  },
+                  {
+                    "reps": 3,
+                    "load_kg": 70
+                  }
                 ],
-                "warmup_note": "repeticiones de aproximación no indicadas",
+                "warmup_note": "1 complejo por serie, también en la aproximación (confirmado por el atleta el 28/12)",
                 "sets": [
                   {
                     "reps": 3,
@@ -2263,7 +2510,7 @@
             "verified_volume_kg": 2445,
             "notes": "La sesión no fue bien: dolor en el antebrazo izquierdo desde el complex; en el power clean bajó a 80 kg y no forzó el push press. Hecha después del WOD."
           },
-          "minimum_verified_volume_kg": 2445.0,
+          "minimum_verified_volume_kg": 3465.0,
           "volume_complete": true,
           "structured_sets_known": 9,
           "structured_sets_total": 9
@@ -2961,7 +3208,7 @@
             "milestone": "Power snatch más pesado registrado: 73 kg (antes 70 kg, 07/12)",
             "notes": "Calentamiento + power snatch (pizarra 2x3, 2x2, 2x1). Aproximación de 3 reps: barra vacía (20), 40, 45, 50, 55 kg. Efectivas: 3x58, 3x60, 2x65, 2x68, 1x70, 1x73 kg (763 kg). RPE 7."
           },
-          "minimum_verified_volume_kg": 763.0,
+          "minimum_verified_volume_kg": 1393.0,
           "volume_complete": true,
           "structured_sets_known": 6,
           "structured_sets_total": 6
@@ -3159,7 +3406,7 @@
             "verified_volume_kg": 15248,
             "notes": "Peso muerto: 20x20 (barra vacía), 12x50, 10x70, 10x90, 10x110, 8x130, 6x150, 4x170, 2x180, 1x190 kg (6.870 kg), RPE 8,5; nuevo máximo levantado (antes 3x180). Jalón al pecho agarre ancho 15x50, 10x65, 8x75. Extensión de cuádriceps unilateral (piernas alternas) 15x30, 15x35, 15x40, 10x45 kg por pierna, cada serie + 60\" de sentadilla isométrica en pared. Curl femoral tumbado 12x60, 3x8x67. Resto de la sesión RPE 5."
           },
-          "minimum_verified_volume_kg": 6470.0,
+          "minimum_verified_volume_kg": 6870.0,
           "volume_complete": true,
           "structured_sets_known": 9,
           "structured_sets_total": 9
@@ -3371,7 +3618,7 @@
             ],
             "notes": "Calentamiento + front squat. Calentamiento en series de 2: barra vacía (20), 40, 60, 80 kg. Efectivas 5x2: 100, 110, 120, 130, 135 kg (1.190 kg). RPE 7,5. Día post-TN."
           },
-          "minimum_verified_volume_kg": 1190.0,
+          "minimum_verified_volume_kg": 1590.0,
           "volume_complete": true,
           "structured_sets_known": 5,
           "structured_sets_total": 5
@@ -3725,7 +3972,7 @@
             "verified_volume_kg": 1353,
             "notes": "Calentamiento de halterofilia. 3 position squat snatch cada 1:15: calentamiento 20, 30, 40 kg; 5x1 efectivas 45, 50, 53, 56, 58 kg (786 kg). Squat snatch cada 1:30, 3 reps con al menos 10\" entre reps: 60, 63, 66 kg (567 kg). RPE 7."
           },
-          "minimum_verified_volume_kg": 1353.0,
+          "minimum_verified_volume_kg": 1623.0,
           "volume_complete": true,
           "structured_sets_known": 8,
           "structured_sets_total": 8
@@ -4351,7 +4598,7 @@
             ],
             "notes": "Calentamiento + complex 6x1 cada 1'15\" (clean pull + hang power clean + power clean), como el 09/12 pero 6 series. Calentamiento 1 complex con barra vacía (20), 40, 60, 70, 75 kg; efectivas 80, 85, 90, 95, 100, 105 kg (1.665 kg). Complex completo con 105 kg (el 09/12 el máximo del complex fue 90 kg). RPE 9."
           },
-          "minimum_verified_volume_kg": 1665.0,
+          "minimum_verified_volume_kg": 2460.0,
           "volume_complete": true,
           "structured_sets_known": 6,
           "structured_sets_total": 6
@@ -4566,7 +4813,7 @@
             ],
             "notes": "Pierna. Safety bar (barra 23 kg) hasta 6x143 y 3x3x150, back-off 10x80 (9.149 kg). RPE 7,5 con 2 en recámara (quizá 3 forzando). Péndulo 12x40, 12x50, 8x60, 8x65. Extensión unilateral 15x30, 15x35 (+45\" isométrica en pared), 12x40 kg por pierna. Curl tumbado 12x67, 3x8x74. Curl de pie 3x8x50 por pierna. Calentamiento: extensión bilateral 4x12x15 y 3x45\" isométrica en pared."
           },
-          "minimum_verified_volume_kg": 8689.0,
+          "minimum_verified_volume_kg": 9149.0,
           "volume_complete": true,
           "structured_sets_known": 11,
           "structured_sets_total": 11
@@ -4946,7 +5193,7 @@
             ],
             "notes": "Pierna. Sentadilla trasera hasta 4x140 y back-off 10x80 (6.780 kg); RPE 7 con 3-4 repeticiones en reserva. Péndulo 12x40, 2x8x60. Extensión unilateral 20x25, 15x30, 15x35 kg por pierna. Curl femoral de pie 10x45, 2x10x50 kg con cada pierna (confirmado). RPE 7."
           },
-          "minimum_verified_volume_kg": 6380.0,
+          "minimum_verified_volume_kg": 6780.0,
           "volume_complete": true,
           "structured_sets_known": 8,
           "structured_sets_total": 8
@@ -5119,7 +5366,7 @@
             "verified_volume_kg": 2675,
             "notes": "Complex 3x1 cada 1'30\" (como la semana pasada): calentamiento 1 complex con 40, 50, 60, 70 kg; efectivas 80, 85, 90 kg. Power clean 3x3 cada 2' (10\" entre reps): 90, 95 y última serie 2x100 + 1x105 kg. Nuevo máximo de power clean: 105 kg (antes 3x90). Push press 3x5 cada 2': calentamiento 3 con 40, 50, 60; efectivas 65, 70, 75 kg. RPE 7,5."
           },
-          "minimum_verified_volume_kg": 2675.0,
+          "minimum_verified_volume_kg": 3785.0,
           "volume_complete": true,
           "structured_sets_known": 10,
           "structured_sets_total": 10
@@ -5558,7 +5805,7 @@
             ],
             "notes": "Calentamiento + power snatch EMOM 90\" 5/4/3/2/1. Aproximación 3x barra vacía, 30, 40, 45, 50 kg. Trabajo: 5x55, 4x58, 3x60, 2x65, 1x70 kg (887 kg). Power snatch más pesado registrado: 70 kg (antes 60 kg). RPE 7."
           },
-          "minimum_verified_volume_kg": 887.0,
+          "minimum_verified_volume_kg": 1442.0,
           "volume_complete": true,
           "structured_sets_known": 5,
           "structured_sets_total": 5
@@ -5775,7 +6022,7 @@
             ],
             "notes": "Pierna. Sentadilla trasera hasta 3x160 kg y back-off 12x80 (8.420 kg). Péndulo 12x40, 10x60, 10x70, 8x80. Extensión unilateral 15x25/30/35 kg por pierna, cada serie seguida de 60 s de sentadilla isométrica en pared. Curl femoral tumbado 12x60, 12x67, 2x8x74. Curl femoral de pie 4x12x40 con cada pierna (confirmado). Curl femoral sentado 3x12x30. RPE 7 toda la sesión."
           },
-          "minimum_verified_volume_kg": 8020.0,
+          "minimum_verified_volume_kg": 8420.0,
           "volume_complete": true,
           "structured_sets_known": 10,
           "structured_sets_total": 10
@@ -5975,7 +6222,7 @@
             "verified_volume_kg": 12046,
             "notes": "Sesión de pecho y bíceps por la tarde. Press banca: 50 barra vacía, 30x40, 20x60, 12x70, 8x80, 10x60. Press inclinado mancuernas 26, 28,5 y 2x31 kg por mancuerna. Superinclinado isolateral 12x20 y 3x8x25 kg por lado. Aperturas máquina 2x10x45 y 2x10x50. Curl a 45° 1x8x16 y 3x8x13,5 kg por mancuerna, 3 s de bajada. RPE 6."
           },
-          "minimum_verified_volume_kg": 4480.0,
+          "minimum_verified_volume_kg": 5480.0,
           "volume_complete": true,
           "structured_sets_known": 5,
           "structured_sets_total": 5
@@ -6175,7 +6422,7 @@
             ],
             "notes": "Calentamiento + front squat 5x3 (pizarra). Aproximación de 3 reps: barra vacía, 60, 80, 90, 95 kg. Series efectivas de 3: 95, 105, 115, 125, 130 kg (confirmado). Nuevo mejor 3x de front squat: 130 kg (antes 3x125, 27/11). RPE 8."
           },
-          "minimum_verified_volume_kg": 1710.0,
+          "minimum_verified_volume_kg": 2745.0,
           "volume_complete": true,
           "structured_sets_known": 5,
           "structured_sets_total": 5
@@ -6602,7 +6849,7 @@
             ],
             "notes": "Clase de halterofilia, semana 2. 3-position 5x1 cada 1'30\": calentamiento 3 complexes con barra vacía y 1 con 30, 35 y 40 kg (confirmado). Squat snatch 5x3 cada 2' con 10\" entre reps: 61, 65, 68, 70; la 5.ª serie 2 reps a 73 kg + 1 a 76 kg. Nuevo máximo en squat snatch 76 kg (antes 75, 26/10). Barra vacía 20 kg. Volumen de trabajo 1.785 kg. RPE 7."
           },
-          "minimum_verified_volume_kg": 1785.0,
+          "minimum_verified_volume_kg": 2280.0,
           "volume_complete": true,
           "structured_sets_known": 11,
           "structured_sets_total": 11
@@ -7274,7 +7521,7 @@
             ],
             "notes": "Incluye el calentamiento general. Complex 6x1 cada 1'15\" (pizarra). Calentamiento: 2 complexes con barra vacía (20 kg), 1 con 40, 50 y 60 kg. RPE 7. Iguala su mejor complex (90 kg, 02/11)."
           },
-          "minimum_verified_volume_kg": 1464.0,
+          "minimum_verified_volume_kg": 2034.0,
           "volume_complete": true,
           "structured_sets_known": 6,
           "structured_sets_total": 6
@@ -7446,7 +7693,7 @@
             ],
             "notes": "Barra safety bar vacía 23 kg (dicho por el atleta). Volumen de sentadilla 6.626 kg sin barra vacía (6.971 con ella). Extensión unilateral: reps y kg por pierna, ambas piernas. Cargas de máquina no comparables con barra. RPE 6 de toda la sesión."
           },
-          "minimum_verified_volume_kg": 6626.0,
+          "minimum_verified_volume_kg": 6971.0,
           "volume_complete": true,
           "structured_sets_known": 8,
           "structured_sets_total": 8
@@ -7559,7 +7806,7 @@
             ],
             "notes": "Bloque corto de pecho después del WOD. Barra vacía 20 kg. Mancuernas: kg por mancuerna. RPE 5 de todo el bloque."
           },
-          "minimum_verified_volume_kg": 3840.0,
+          "minimum_verified_volume_kg": 4240.0,
           "volume_complete": true,
           "structured_sets_known": 5,
           "structured_sets_total": 5
@@ -7755,7 +8002,7 @@
             ],
             "notes": "Incluye el calentamiento general. Pizarra: 2x5, 2x4, 2x3 cada 1'30\". Series previas 3 reps con barra vacía, 40, 60 y 80 kg. Barra vacía 20 kg (como en sesiones anteriores). RPE 7."
           },
-          "minimum_verified_volume_kg": 2585.0,
+          "minimum_verified_volume_kg": 3185.0,
           "volume_complete": true,
           "structured_sets_known": 6,
           "structured_sets_total": 6
@@ -7954,7 +8201,7 @@
             ],
             "notes": "Barra vacía 20 kg. Volumen de sentadilla trasera 6.290 kg sin barra vacía (6.530 con ella). Unilaterales: reps y kg por pierna, ambas piernas. Cargas de máquina no comparables con barra. RPE 6 de toda la sesión."
           },
-          "minimum_verified_volume_kg": 6290.0,
+          "minimum_verified_volume_kg": 6530.0,
           "volume_complete": true,
           "structured_sets_known": 8,
           "structured_sets_total": 8
@@ -8139,7 +8386,7 @@
             ],
             "notes": "Complex 3x1 cada 1'30\" (cada repetición = clean pull + hang power clean + power clean), calentado con barra vacía, 40, 50 y 60 kg. Power clean 3x3 cada 2' con 10\" entre repeticiones. Push press 3x5 cada 2' tras series de 3 de calentamiento. RPE por bloque: complex 6, power clean 6,5, push press 7,5; RPE 7 de sesión elegido por el atleta. Barra vacía 20 kg (como en sesiones anteriores). Volumen de trabajo 2.480 kg."
           },
-          "minimum_verified_volume_kg": 2480.0,
+          "minimum_verified_volume_kg": 3695.0,
           "volume_complete": true,
           "structured_sets_known": 9,
           "structured_sets_total": 9
@@ -8726,7 +8973,7 @@
             ],
             "notes": "Incluye el calentamiento general. Series previas 4x3 (barra vacía, 30, 35, 40 kg) sin RPE. Barra vacía 20 kg (como en sesiones anteriores). RPE 7 del 5x5."
           },
-          "minimum_verified_volume_kg": 1340.0,
+          "minimum_verified_volume_kg": 1715.0,
           "volume_complete": true,
           "structured_sets_known": 5,
           "structured_sets_total": 5
@@ -9476,7 +9723,7 @@
             ],
             "notes": "Clase de halterofilia, semana 1. Calentamiento previo sin RPE. 3-position: 5 series de 1 complejo seguido (cadera + hang + suelo = 3 snatch). Volumen de trabajo 1.500 kg, sin calentamiento. Barra vacía 20 kg y RPE 7 de toda la sesión (confirmado por el atleta 18/11)."
           },
-          "minimum_verified_volume_kg": 1500.0,
+          "minimum_verified_volume_kg": 2109.0,
           "volume_complete": true,
           "structured_sets_known": 10,
           "structured_sets_total": 10
@@ -9800,7 +10047,7 @@
             ],
             "notes": "Barra vacía 20 kg (como en sesiones anteriores). Mancuernas: kg por mancuerna. Curl femoral 1x10 con 60 kg confirmado por el atleta el 14/11. Cargas de máquina no comparables con barra."
           },
-          "minimum_verified_volume_kg": 8800.0,
+          "minimum_verified_volume_kg": 9040.0,
           "volume_complete": true,
           "structured_sets_known": 10,
           "structured_sets_total": 10
@@ -10421,7 +10668,7 @@
             "garmin_activity_id": "i208336297",
             "recorded_garmin_minutes": 69.73
           },
-          "minimum_verified_volume_kg": 6030.0,
+          "minimum_verified_volume_kg": 7030.0,
           "volume_complete": true,
           "structured_sets_known": 8,
           "structured_sets_total": 8
@@ -10563,7 +10810,7 @@
             ],
             "notes": "Barra vacía 20 kg (como en sesiones anteriores). Búlgara: 12 repeticiones por pierna, ambas piernas. Mancuernas: kg por mancuerna."
           },
-          "minimum_verified_volume_kg": 5720.0,
+          "minimum_verified_volume_kg": 5960.0,
           "volume_complete": true,
           "structured_sets_known": 7,
           "structured_sets_total": 7
@@ -10993,7 +11240,7 @@
             "garmin_activity_id": "i207696610",
             "recorded_garmin_minutes": 39.2
           },
-          "minimum_verified_volume_kg": 1250.0,
+          "minimum_verified_volume_kg": 1500.0,
           "volume_complete": true,
           "structured_sets_known": 5,
           "structured_sets_total": 5
@@ -11202,7 +11449,7 @@
             "garmin_activity_id": "i206907688",
             "recorded_garmin_minutes": 60.15
           },
-          "minimum_verified_volume_kg": 6462.0,
+          "minimum_verified_volume_kg": 6807.0,
           "volume_complete": true,
           "structured_sets_known": 8,
           "structured_sets_total": 8
@@ -11377,7 +11624,7 @@
             "total_reps": 382,
             "notes": "RPE 4 para toda la sesión. Mancuernas: kg por mancuerna; isolateral y curl: kg por lado. Isolateral y curl con ambos brazos y repeticiones por brazo, como el 26/10 (confirmado entonces, no reconfirmado en esta sesión). Volumen de barra sin la serie de barra vacía. Cargas de máquina no comparables con la barra."
           },
-          "minimum_verified_volume_kg": 5770.0,
+          "minimum_verified_volume_kg": 6570.0,
           "volume_complete": true,
           "structured_sets_known": 7,
           "structured_sets_total": 7
@@ -11944,6 +12191,56 @@
     "source": "explicit manual strength sets only",
     "strength_exercises": [
       {
+        "date": "2026-12-28",
+        "activity_id": "i228993727",
+        "exercise": "clean pull + hang power clean + power clean",
+        "movement_pattern": "olympic_lift",
+        "equipment": "barbell",
+        "load_unit": "kg_total_barra",
+        "external_load_applicable": true,
+        "verified_volume_kg": 1782.0,
+        "known_sets": 4,
+        "total_sets": 4,
+        "volume_complete": true,
+        "volume_status": "complete",
+        "peak_declared_load_kg": 90.0,
+        "laterality_unconfirmed": false,
+        "estimated_1rm_kg": null,
+        "estimated_1rm_status": "set_effort_not_reported",
+        "estimated_1rm_method": null,
+        "top_set_kg": 90.0,
+        "top_set_reps": 3,
+        "e1rm_min_kg": 99.0,
+        "e1rm_min_method": "Epley sin RIR: limite inferior",
+        "rpe": 7.5,
+        "pain": null
+      },
+      {
+        "date": "2026-12-28",
+        "activity_id": "i228993727",
+        "exercise": "power clean",
+        "movement_pattern": "olympic_lift",
+        "equipment": "barbell",
+        "load_unit": "kg_total_barra",
+        "external_load_applicable": true,
+        "verified_volume_kg": 410.0,
+        "known_sets": 4,
+        "total_sets": 4,
+        "volume_complete": true,
+        "volume_status": "complete",
+        "peak_declared_load_kg": 110.0,
+        "laterality_unconfirmed": false,
+        "estimated_1rm_kg": null,
+        "estimated_1rm_status": "set_effort_not_reported",
+        "estimated_1rm_method": null,
+        "top_set_kg": 110.0,
+        "top_set_reps": 1,
+        "e1rm_min_kg": 110.0,
+        "e1rm_min_method": "Epley sin RIR: limite inferior",
+        "rpe": 7.5,
+        "pain": null
+      },
+      {
         "date": "2026-12-27",
         "activity_id": "i228350744",
         "exercise": "sentadilla trasera",
@@ -11951,7 +12248,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 7250.0,
+        "verified_volume_kg": 7550.0,
         "known_sets": 11,
         "total_sets": 11,
         "volume_complete": true,
@@ -12051,7 +12348,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 795.0,
+        "verified_volume_kg": 1365.0,
         "known_sets": 3,
         "total_sets": 3,
         "volume_complete": true,
@@ -12101,7 +12398,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 925.0,
+        "verified_volume_kg": 1375.0,
         "known_sets": 3,
         "total_sets": 3,
         "volume_complete": true,
@@ -12126,7 +12423,7 @@
         "equipment": "unspecified",
         "load_unit": "kg_mancuerna",
         "external_load_applicable": true,
-        "verified_volume_kg": 1950.0,
+        "verified_volume_kg": 2400.0,
         "known_sets": 3,
         "total_sets": 3,
         "volume_complete": true,
@@ -12151,7 +12448,7 @@
         "equipment": "unspecified",
         "load_unit": "kg_mancuerna",
         "external_load_applicable": true,
-        "verified_volume_kg": 975.0,
+        "verified_volume_kg": 1200.0,
         "known_sets": 3,
         "total_sets": 3,
         "volume_complete": true,
@@ -12176,7 +12473,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 763.0,
+        "verified_volume_kg": 1393.0,
         "known_sets": 6,
         "total_sets": 6,
         "volume_complete": true,
@@ -12201,7 +12498,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 6470.0,
+        "verified_volume_kg": 6870.0,
         "known_sets": 9,
         "total_sets": 9,
         "volume_complete": true,
@@ -12326,7 +12623,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 1190.0,
+        "verified_volume_kg": 1590.0,
         "known_sets": 5,
         "total_sets": 5,
         "volume_complete": true,
@@ -12351,7 +12648,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 786.0,
+        "verified_volume_kg": 1056.0,
         "known_sets": 5,
         "total_sets": 5,
         "volume_complete": true,
@@ -12626,7 +12923,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 1665.0,
+        "verified_volume_kg": 2460.0,
         "known_sets": 6,
         "total_sets": 6,
         "volume_complete": true,
@@ -12701,7 +12998,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 8689.0,
+        "verified_volume_kg": 9149.0,
         "known_sets": 11,
         "total_sets": 11,
         "volume_complete": true,
@@ -12901,7 +13198,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 6380.0,
+        "verified_volume_kg": 6780.0,
         "known_sets": 8,
         "total_sets": 8,
         "volume_complete": true,
@@ -13001,7 +13298,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 765.0,
+        "verified_volume_kg": 1425.0,
         "known_sets": 3,
         "total_sets": 3,
         "volume_complete": true,
@@ -13051,7 +13348,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 1050.0,
+        "verified_volume_kg": 1500.0,
         "known_sets": 3,
         "total_sets": 3,
         "volume_complete": true,
@@ -13076,7 +13373,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 887.0,
+        "verified_volume_kg": 1442.0,
         "known_sets": 5,
         "total_sets": 5,
         "volume_complete": true,
@@ -13101,7 +13398,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 8020.0,
+        "verified_volume_kg": 8420.0,
         "known_sets": 10,
         "total_sets": 10,
         "volume_complete": true,
@@ -13276,7 +13573,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 4480.0,
+        "verified_volume_kg": 5480.0,
         "known_sets": 5,
         "total_sets": 5,
         "volume_complete": true,
@@ -13401,7 +13698,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 1710.0,
+        "verified_volume_kg": 2745.0,
         "known_sets": 5,
         "total_sets": 5,
         "volume_complete": true,
@@ -13501,7 +13798,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 771.0,
+        "verified_volume_kg": 1266.0,
         "known_sets": 5,
         "total_sets": 5,
         "volume_complete": true,
@@ -13726,7 +14023,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 1464.0,
+        "verified_volume_kg": 2034.0,
         "known_sets": 6,
         "total_sets": 6,
         "volume_complete": true,
@@ -13751,7 +14048,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 6626.0,
+        "verified_volume_kg": 6971.0,
         "known_sets": 8,
         "total_sets": 8,
         "volume_complete": true,
@@ -13851,7 +14148,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 3840.0,
+        "verified_volume_kg": 4240.0,
         "known_sets": 5,
         "total_sets": 5,
         "volume_complete": true,
@@ -13901,7 +14198,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 2585.0,
+        "verified_volume_kg": 3185.0,
         "known_sets": 6,
         "total_sets": 6,
         "volume_complete": true,
@@ -13926,7 +14223,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 6290.0,
+        "verified_volume_kg": 6530.0,
         "known_sets": 8,
         "total_sets": 8,
         "volume_complete": true,
@@ -14076,7 +14373,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 630.0,
+        "verified_volume_kg": 1140.0,
         "known_sets": 3,
         "total_sets": 3,
         "volume_complete": true,
@@ -14126,7 +14423,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 1115.0,
+        "verified_volume_kg": 1820.0,
         "known_sets": 3,
         "total_sets": 3,
         "volume_complete": true,
@@ -14151,7 +14448,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 1340.0,
+        "verified_volume_kg": 1715.0,
         "known_sets": 5,
         "total_sets": 5,
         "volume_complete": true,
@@ -14176,7 +14473,7 @@
         "equipment": "unspecified",
         "load_unit": "lastre_kg",
         "external_load_applicable": true,
-        "verified_volume_kg": 335.0,
+        "verified_volume_kg": 365.0,
         "known_sets": 8,
         "total_sets": 8,
         "volume_complete": true,
@@ -14251,7 +14548,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 642.0,
+        "verified_volume_kg": 1251.0,
         "known_sets": 5,
         "total_sets": 5,
         "volume_complete": true,
@@ -14301,7 +14598,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 8800.0,
+        "verified_volume_kg": 9040.0,
         "known_sets": 10,
         "total_sets": 10,
         "volume_complete": true,
@@ -14401,7 +14698,7 @@
         "equipment": "unspecified",
         "load_unit": "kg_lastre",
         "external_load_applicable": true,
-        "verified_volume_kg": 345.0,
+        "verified_volume_kg": 355.0,
         "known_sets": 7,
         "total_sets": 7,
         "volume_complete": true,
@@ -14476,7 +14773,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 6030.0,
+        "verified_volume_kg": 7030.0,
         "known_sets": 8,
         "total_sets": 8,
         "volume_complete": true,
@@ -14626,7 +14923,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 5720.0,
+        "verified_volume_kg": 5960.0,
         "known_sets": 7,
         "total_sets": 7,
         "volume_complete": true,
@@ -14701,7 +14998,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 1250.0,
+        "verified_volume_kg": 1500.0,
         "known_sets": 5,
         "total_sets": 5,
         "volume_complete": true,
@@ -14751,7 +15048,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 6462.0,
+        "verified_volume_kg": 6807.0,
         "known_sets": 8,
         "total_sets": 8,
         "volume_complete": true,
@@ -14876,7 +15173,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 5770.0,
+        "verified_volume_kg": 6570.0,
         "known_sets": 7,
         "total_sets": 7,
         "volume_complete": true,
@@ -15151,7 +15448,7 @@
         "equipment": "unspecified",
         "load_unit": "lastre_kg",
         "external_load_applicable": true,
-        "verified_volume_kg": 220.0,
+        "verified_volume_kg": 320.0,
         "known_sets": 5,
         "total_sets": 5,
         "volume_complete": true,
@@ -15326,7 +15623,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 4620.0,
+        "verified_volume_kg": 5220.0,
         "known_sets": 7,
         "total_sets": 7,
         "volume_complete": true,
@@ -15676,7 +15973,7 @@
         "equipment": "barbell",
         "load_unit": "kg_total_barra",
         "external_load_applicable": true,
-        "verified_volume_kg": 5015.0,
+        "verified_volume_kg": 5415.0,
         "known_sets": 13,
         "total_sets": 13,
         "volume_complete": true,
@@ -16121,8 +16418,16 @@
     ],
     "movement_pattern_load": {
       "7d": {
+        "olympic_lift": {
+          "verified_volume_kg": 4282.0,
+          "known_sets": 14,
+          "total_sets": 14,
+          "sessions": 4,
+          "volume_complete": true,
+          "mixed_equipment_caution": true
+        },
         "squat": {
-          "verified_volume_kg": 9090.0,
+          "verified_volume_kg": 9390.0,
           "known_sets": 15,
           "total_sets": 15,
           "sessions": 2,
@@ -16145,16 +16450,8 @@
           "volume_complete": true,
           "mixed_equipment_caution": true
         },
-        "olympic_lift": {
-          "verified_volume_kg": 1520.0,
-          "known_sets": 6,
-          "total_sets": 6,
-          "sessions": 2,
-          "volume_complete": true,
-          "mixed_equipment_caution": true
-        },
         "vertical_push": {
-          "verified_volume_kg": 925.0,
+          "verified_volume_kg": 1375.0,
           "known_sets": 3,
           "total_sets": 3,
           "sessions": 1,
@@ -16162,7 +16459,7 @@
           "mixed_equipment_caution": true
         },
         "single_leg": {
-          "verified_volume_kg": 1950.0,
+          "verified_volume_kg": 2400.0,
           "known_sets": 3,
           "total_sets": 3,
           "sessions": 1,
@@ -16170,7 +16467,7 @@
           "mixed_equipment_caution": true
         },
         "horizontal_pull": {
-          "verified_volume_kg": 975.0,
+          "verified_volume_kg": 1200.0,
           "known_sets": 3,
           "total_sets": 3,
           "sessions": 1,
@@ -16179,8 +16476,16 @@
         }
       },
       "28d": {
+        "olympic_lift": {
+          "verified_volume_kg": 15765.0,
+          "known_sets": 57,
+          "total_sets": 57,
+          "sessions": 13,
+          "volume_complete": true,
+          "mixed_equipment_caution": true
+        },
         "squat": {
-          "verified_volume_kg": 41019.0,
+          "verified_volume_kg": 44014.0,
           "known_sets": 65,
           "total_sets": 75,
           "sessions": 13,
@@ -16203,16 +16508,8 @@
           "volume_complete": true,
           "mixed_equipment_caution": true
         },
-        "olympic_lift": {
-          "verified_volume_kg": 9598.0,
-          "known_sets": 49,
-          "total_sets": 49,
-          "sessions": 11,
-          "volume_complete": true,
-          "mixed_equipment_caution": true
-        },
         "vertical_push": {
-          "verified_volume_kg": 7375.0,
+          "verified_volume_kg": 8275.0,
           "known_sets": 30,
           "total_sets": 30,
           "sessions": 8,
@@ -16220,7 +16517,7 @@
           "mixed_equipment_caution": true
         },
         "single_leg": {
-          "verified_volume_kg": 1950.0,
+          "verified_volume_kg": 2400.0,
           "known_sets": 3,
           "total_sets": 3,
           "sessions": 1,
@@ -16228,7 +16525,7 @@
           "mixed_equipment_caution": true
         },
         "horizontal_pull": {
-          "verified_volume_kg": 975.0,
+          "verified_volume_kg": 1200.0,
           "known_sets": 3,
           "total_sets": 3,
           "sessions": 1,
@@ -16236,7 +16533,7 @@
           "mixed_equipment_caution": true
         },
         "hinge": {
-          "verified_volume_kg": 6470.0,
+          "verified_volume_kg": 6870.0,
           "known_sets": 9,
           "total_sets": 9,
           "sessions": 1,
@@ -16260,7 +16557,7 @@
           "mixed_equipment_caution": true
         },
         "horizontal_push": {
-          "verified_volume_kg": 17450.0,
+          "verified_volume_kg": 18450.0,
           "known_sets": 28,
           "total_sets": 28,
           "sessions": 6,
@@ -16295,8 +16592,16 @@
     },
     "movement_pattern_load_by_equipment": {
       "7d": {
+        "olympic_lift:barbell": {
+          "verified_volume_kg": 4282.0,
+          "known_sets": 14,
+          "external_sets_expected": 14,
+          "total_sets": 14,
+          "sessions": 4,
+          "volume_complete": true
+        },
         "squat:barbell": {
-          "verified_volume_kg": 7250.0,
+          "verified_volume_kg": 7550.0,
           "known_sets": 11,
           "external_sets_expected": 11,
           "total_sets": 11,
@@ -16327,16 +16632,8 @@
           "sessions": 1,
           "volume_complete": true
         },
-        "olympic_lift:barbell": {
-          "verified_volume_kg": 1520.0,
-          "known_sets": 6,
-          "external_sets_expected": 6,
-          "total_sets": 6,
-          "sessions": 2,
-          "volume_complete": true
-        },
         "vertical_push:barbell": {
-          "verified_volume_kg": 925.0,
+          "verified_volume_kg": 1375.0,
           "known_sets": 3,
           "external_sets_expected": 3,
           "total_sets": 3,
@@ -16344,7 +16641,7 @@
           "volume_complete": true
         },
         "single_leg:unspecified": {
-          "verified_volume_kg": 1950.0,
+          "verified_volume_kg": 2400.0,
           "known_sets": 3,
           "external_sets_expected": 3,
           "total_sets": 3,
@@ -16352,7 +16649,7 @@
           "volume_complete": true
         },
         "horizontal_pull:unspecified": {
-          "verified_volume_kg": 975.0,
+          "verified_volume_kg": 1200.0,
           "known_sets": 3,
           "external_sets_expected": 3,
           "total_sets": 3,
@@ -16361,8 +16658,16 @@
         }
       },
       "28d": {
+        "olympic_lift:barbell": {
+          "verified_volume_kg": 15765.0,
+          "known_sets": 57,
+          "external_sets_expected": 57,
+          "total_sets": 57,
+          "sessions": 13,
+          "volume_complete": true
+        },
         "squat:barbell": {
-          "verified_volume_kg": 33239.0,
+          "verified_volume_kg": 36234.0,
           "known_sets": 50,
           "external_sets_expected": 50,
           "total_sets": 50,
@@ -16393,16 +16698,8 @@
           "sessions": 8,
           "volume_complete": true
         },
-        "olympic_lift:barbell": {
-          "verified_volume_kg": 9598.0,
-          "known_sets": 49,
-          "external_sets_expected": 49,
-          "total_sets": 49,
-          "sessions": 11,
-          "volume_complete": true
-        },
         "vertical_push:barbell": {
-          "verified_volume_kg": 1975.0,
+          "verified_volume_kg": 2875.0,
           "known_sets": 6,
           "external_sets_expected": 6,
           "total_sets": 6,
@@ -16410,7 +16707,7 @@
           "volume_complete": true
         },
         "single_leg:unspecified": {
-          "verified_volume_kg": 1950.0,
+          "verified_volume_kg": 2400.0,
           "known_sets": 3,
           "external_sets_expected": 3,
           "total_sets": 3,
@@ -16418,7 +16715,7 @@
           "volume_complete": true
         },
         "horizontal_pull:unspecified": {
-          "verified_volume_kg": 975.0,
+          "verified_volume_kg": 1200.0,
           "known_sets": 3,
           "external_sets_expected": 3,
           "total_sets": 3,
@@ -16426,7 +16723,7 @@
           "volume_complete": true
         },
         "hinge:barbell": {
-          "verified_volume_kg": 6470.0,
+          "verified_volume_kg": 6870.0,
           "known_sets": 9,
           "external_sets_expected": 9,
           "total_sets": 9,
@@ -16482,7 +16779,7 @@
           "volume_complete": true
         },
         "horizontal_push:barbell": {
-          "verified_volume_kg": 7640.0,
+          "verified_volume_kg": 8640.0,
           "known_sets": 10,
           "external_sets_expected": 10,
           "total_sets": 10,
@@ -16541,6 +16838,17 @@
   "training_extensions": {
     "metcon_exposure": {
       "entries": [
+        {
+          "date": "2026-12-28",
+          "activity_id": "i229008463",
+          "movement": "wall ball",
+          "verified_reps": 80,
+          "verified_distance_m": null,
+          "declared_load_kg": null,
+          "evidence": "performed.totals",
+          "time_cap_minutes": null,
+          "recorded_garmin_minutes": 10.53
+        },
         {
           "date": "2026-12-24",
           "activity_id": "i227215211",
@@ -17380,6 +17688,11 @@
       ],
       "movement_work": {
         "7d": {
+          "wall ball": {
+            "reps": 80,
+            "distance_m": 0.0,
+            "entries": 1
+          },
           "db thruster": {
             "reps": 100,
             "distance_m": 0.0,
@@ -17422,6 +17735,11 @@
           }
         },
         "28d": {
+          "wall ball": {
+            "reps": 200,
+            "distance_m": 0.0,
+            "entries": 2
+          },
           "db thruster": {
             "reps": 100,
             "distance_m": 0.0,
@@ -17491,11 +17809,6 @@
             "reps": 36,
             "distance_m": 0.0,
             "entries": 2
-          },
-          "wall ball": {
-            "reps": 120,
-            "distance_m": 0.0,
-            "entries": 1
           },
           "swing americano": {
             "reps": 120,
@@ -18899,7 +19212,7 @@
             "intervals_training_load": 47.0,
             "garmin_activity_load": 214.8,
             "trimp": 75.5,
-            "session_rpe_load": 0
+            "session_rpe_load": 381.0
           },
           "baseline_previous_3d": {
             "hrv": 69.41,
@@ -18956,20 +19269,20 @@
       "window_summaries": {
         "recent_7d": {
           "sessions": 11,
-          "sessions_with_rpe": 6,
-          "high_rpe_sessions": 3,
+          "sessions_with_rpe": 8,
+          "high_rpe_sessions": 4,
           "recorded_duration_minutes": 354.9,
           "sessions_with_duration": 11,
-          "srpe_from_recorded_duration": 1475.1,
-          "srpe_sessions": 6,
-          "minimum_recorded_external_volume_kg": 9695.0,
-          "strength_blocks_with_quantified_weight": 2,
-          "strength_blocks_missing_quantified_weight": 6,
+          "srpe_from_recorded_duration": 1856.2,
+          "srpe_sessions": 8,
+          "minimum_recorded_external_volume_kg": 13207.0,
+          "strength_blocks_with_quantified_weight": 3,
+          "strength_blocks_missing_quantified_weight": 8,
           "garmin_intervals_load_separate": 185.0,
           "intervals_load_sessions": 11,
           "trimp_separate": 302.2,
           "trimp_sessions": 11,
-          "mean_recorded_rpe": 7.25
+          "mean_recorded_rpe": 7.5
         },
         "previous_7d": {
           "sessions": 13,
@@ -18979,7 +19292,7 @@
           "sessions_with_duration": 13,
           "srpe_from_recorded_duration": 1873.8,
           "srpe_sessions": 10,
-          "minimum_recorded_external_volume_kg": 9776.0,
+          "minimum_recorded_external_volume_kg": 11476.0,
           "strength_blocks_with_quantified_weight": 4,
           "strength_blocks_missing_quantified_weight": 9,
           "garmin_intervals_load_separate": 181.0,
@@ -18990,20 +19303,20 @@
         },
         "recent_28d": {
           "sessions": 47,
-          "sessions_with_rpe": 35,
-          "high_rpe_sessions": 13,
+          "sessions_with_rpe": 37,
+          "high_rpe_sessions": 14,
           "recorded_duration_minutes": 1515.4,
           "sessions_with_duration": 47,
-          "srpe_from_recorded_duration": 8462.5,
-          "srpe_sessions": 35,
-          "minimum_recorded_external_volume_kg": 58922.0,
-          "strength_blocks_with_quantified_weight": 16,
-          "strength_blocks_missing_quantified_weight": 28,
+          "srpe_from_recorded_duration": 8843.6,
+          "srpe_sessions": 37,
+          "minimum_recorded_external_volume_kg": 70384.0,
+          "strength_blocks_with_quantified_weight": 17,
+          "strength_blocks_missing_quantified_weight": 30,
           "garmin_intervals_load_separate": 758.0,
           "intervals_load_sessions": 47,
           "trimp_separate": 1262.0,
           "trimp_sessions": 47,
-          "mean_recorded_rpe": 7.3
+          "mean_recorded_rpe": 7.35
         }
       },
       "daily_chart_7d": [
@@ -19052,9 +19365,9 @@
         {
           "date": "2026-12-28",
           "sessions": 3,
-          "mean_recorded_rpe": null,
+          "mean_recorded_rpe": 8.25,
           "recorded_minutes": 99.5,
-          "srpe_from_recorded_duration": 0.0
+          "srpe_from_recorded_duration": 381.1
         }
       ],
       "latest_session": {
@@ -19067,12 +19380,12 @@
           "average": 124.0,
           "max": 154.0
         },
-        "manual_blocks_recorded": 0
+        "manual_blocks_recorded": 1
       },
       "previous_week_context": {
         "sufficient_for_descriptive_comparison": true,
         "session_count_change": -2,
-        "mean_rpe_change": 0.25,
+        "mean_rpe_change": 0.5,
         "note": "El cambio de número de sesiones o RPE no demuestra mejora física ni equivalencia de entrenamiento."
       },
       "benchmark_comparisons": [],
@@ -19109,36 +19422,25 @@
   },
   "data_quality": {
     "status": "ok",
-    "checked_at": "2026-12-28T19:41:00.546982+01:00",
+    "checked_at": "2026-12-28T20:07:45.762713+01:00",
     "advanced_age_hours": 0.0,
     "latest_activity_date": "2026-12-28",
     "latest_activity_age_days": 0,
-    "sheet_rows": 136,
-    "manual_coverage_7d_pct": 72.7,
-    "flags": [
-      {
-        "severity": "info",
-        "code": "activities_without_manual_rpe",
-        "count": 3,
-        "ids": [
-          "i229037326",
-          "i229008463",
-          "i228993727"
-        ]
-      }
-    ],
+    "sheet_rows": 139,
+    "manual_coverage_7d_pct": 100.0,
+    "flags": [],
     "scope_note": "No activity for 3+ days may reflect rest; freshness of Garmin raw measurements is not verified from this summary alone."
   },
   "weekly_report": {
     "window_start": "2026-12-22",
     "window_end": "2026-12-28",
     "activities": 11,
-    "activities_with_manual_sheet_match": 8,
-    "activities_missing_manual_match": 3,
-    "mean_rpe": 7.25,
-    "recorded_srpe_sum": 1475.1,
+    "activities_with_manual_sheet_match": 11,
+    "activities_missing_manual_match": 0,
+    "mean_rpe": 7.5,
+    "recorded_srpe_sum": 1856.2,
     "recorded_srpe_note": "Only recorded duration x RPE; not equivalent to effective WOD duration, and not comparable with TRIMP.",
-    "minimum_verified_strength_volume_kg": 9695.0,
+    "minimum_verified_strength_volume_kg": 13207.0,
     "strength_blocks_with_missing_weights": 0,
     "readiness_latest": {
       "score": 45,
@@ -19170,19 +19472,19 @@
     "not_a_diagnosis": true
   },
   "report_audit": {
-    "checked_at": "2026-12-28T19:41:00.546982+01:00",
+    "checked_at": "2026-12-28T20:07:45.762713+01:00",
     "status": "ok",
     "sources": {
       "daily_summary.json": {
         "state": "ok",
-        "generated_at": "2026-12-28T19:39:56.128188+01:00",
+        "generated_at": "2026-12-28T20:06:31.157257+01:00",
         "age_hours": 0.02,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "garmin_status.json": {
         "state": "ok",
-        "generated_at": "2026-12-28T19:40:15.447365+01:00",
+        "generated_at": "2026-12-28T20:07:03.867326+01:00",
         "age_hours": 0.01,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit",
@@ -19196,28 +19498,28 @@
       },
       "data_quality.json": {
         "state": "ok",
-        "generated_at": "2026-12-28T19:40:41.810790+01:00",
-        "age_hours": 0.01,
+        "generated_at": "2026-12-28T20:07:29.573989+01:00",
+        "age_hours": 0.0,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "advanced_analytics.json": {
         "state": "ok",
-        "generated_at": "2026-12-28T19:40:41.810790+01:00",
-        "age_hours": 0.01,
+        "generated_at": "2026-12-28T20:07:29.573989+01:00",
+        "age_hours": 0.0,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "weekly_summary.json": {
         "state": "ok",
-        "generated_at": "2026-12-28T19:39:56.128188+01:00",
+        "generated_at": "2026-12-28T20:06:31.157257+01:00",
         "age_hours": 0.02,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "garmin_heart_rate.json": {
         "state": "ok",
-        "generated_at": "2026-12-28T19:40:15.447365+01:00",
+        "generated_at": "2026-12-28T20:07:03.867326+01:00",
         "age_hours": 0.01,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
@@ -19237,7 +19539,7 @@
         "measurement_note": "No verified per-sample timestamp in this audit"
       }
     },
-    "generation_skew_minutes": 0.8,
+    "generation_skew_minutes": 1.0,
     "flags": [],
     "chain_verification": "timestamps_only; GitHub Actions run conclusions not checked",
     "measurement_timestamp_verified": false

@@ -1,6 +1,6 @@
 # Resumen semanal · 22/12–28/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-28-1941-60e475`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-28-2007-4d91f9`)._
 
 ## En una frase
 
@@ -28,9 +28,9 @@ _Barras: RPE de la sesión más dura de cada día; la franja superior es el colo
 | Sesiones | 11 | 13 |
 | Minutos | 355 | 361 |
 | Carga (Intervals) | 185 | 181 |
-| sRPE (RPE × min) | 1476 | 1874 |
+| sRPE (RPE × min) | 1857 | 1874 |
 
-Monotonía — · strain — · ACWR 0,70 · RPE registrado en 6/11 sesiones.
+Monotonía 1,36 · strain 2521 · ACWR 0,84 · RPE registrado en 8/11 sesiones.
 
 ## Recuperación
 
@@ -55,6 +55,8 @@ HRV de 7 días hoy: 59,9 ms (rango normal 47,4–59,2 ms). Turnos: M, MT, TN.
 | 27/12 | sentadilla péndulo | 80,0 kg | — | — | 4/4 |
 | 27/12 | extensión de cuádriceps sentado unilateral | 35,0 kg | — | — | 3/3 |
 | 27/12 | curl femoral tumbado | 74,0 kg | — | — | 4/4 |
+| 28/12 | clean pull + hang power clean + power clean | 90,0 kg | 90 × 3 | 99,0 kg | 4/4 |
+| 28/12 | power clean | 110,0 kg | 110 × 1 | 110,0 kg | 4/4 |
 
 _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es igual o mayor. Solo es comparable con el mismo ejercicio e implemento._
 
@@ -88,7 +90,7 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 ## Calidad de los datos
 
 - Noches con HRV: 7/7 · con sueño: 7/7.
-- Sesiones con RPE: 6/11.
+- Sesiones con RPE: 8/11.
 
 ## Validación de modelos
 
