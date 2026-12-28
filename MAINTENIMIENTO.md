@@ -2,7 +2,7 @@
 
 Revisión: 17/10/2026 · Europe/Madrid. Complementa `README.md` (qué hace la app) y `OPERACION_Y_VALIDACION.md` (operación y trazabilidad).
 
-## Workflows permanentes (ocho)
+## Workflows permanentes (nueve)
 
 | Workflow | Disparo | Función |
 |---|---|---|
@@ -12,6 +12,9 @@ Revisión: 17/10/2026 · Europe/Madrid. Complementa `README.md` (qué hace la ap
 | `crossfit-insights.yml` | tras Advanced | Fuerza/WOD, certificado del ciclo, **app V5** (`garmin_recovery`), validación y publicación |
 | `monitor-monthly.yml` | watchdog 11:05/19:20/01:20 y dispatch | Salud de la cadena, origen, resumen mensual |
 | `garmin-ci.yml` | push/PR | Tests, compilación y validación de topología de workflows |
+| `pages.yml` | push a `main`, tras el monitor y manual | Genera y publica la web (GitHub Pages) |
+| `backup-monthly.yml` | día 1 de cada mes y manual | Copia verificada de registros e históricos como Release |
+| `longterm-history.yml` | programado y manual | Historial largo de Garmin |
 
 Los cron usan `timezone: Europe/Madrid`. GitHub los retrasa 2–5 h: Apps Script es el disparador de las tres franjas (código en `apps_script/`) y el cron de Sync queda como un único respaldo diario.
 
@@ -322,7 +325,7 @@ Antes, si el sueño de hoy era de día (después de un TN), el bloque «Cambios 
 ## V9.15 — Aviso inmediato si Garmin falla
 - **Fallo de Garmin al momento:** si la descarga de Garmin del *Heart Rate Enrichment* falla, ese mismo run abre o actualiza el issue de aviso (clave `garmin_fail`) y manda un ntfy al móvil. Si el error es de acceso, el texto pide renovar `GARMIN_TOKENS_B64`. Antes no avisaba nadie: el estado del fallo no se publicaba y la cadena se detenía. Lo cierra la cadena en cuanto Garmin vuelve a funcionar; la vigilancia programada no lo toca.
 - **Sin falsa alarma tras renovar el token:** con `garminconnect` 0.3 el secreto solo trae la caducidad del token de acceso (~1 día), que se renueva solo. Si la descarga funciona y esa fecha está a menos de 2 días, se marca `access_token_only` y no abre el aviso `garmin_token`.
-- **Renovar el token:** en un ordenador, `garminconnect==0.3.17` (la misma versión que usan los workflows y `requirements.txt`), iniciar sesión con `Garmin(email, contraseña, prompt_mfa=…)` y `login(<carpeta>)`, y guardar en `GARMIN_TOKENS_B64` el base64 de `<carpeta>/garmin_tokens.json`. El token anterior duró unos dos meses (08/10 → 14/12/2026).
+- **Renovar el token:** en un ordenador, la versión de `garminconnect` que fija `requirements.txt` (pasos en `GUIA_TOKEN_GARMIN.md`), iniciar sesión con `Garmin(email, contraseña, prompt_mfa=…)` y `login(<carpeta>)`, y guardar en `GARMIN_TOKENS_B64` el base64 de `<carpeta>/garmin_tokens.json`. El token anterior duró unos dos meses (08/10 → 14/12/2026).
 
 ## V9.16 — El token de Garmin renovado se guarda solo
 - **Por qué:** Garmin entrega un *refresh token* nuevo cada vez que renueva la sesión (una vez al día) y poco después deja de aceptar el anterior. La app releía siempre el secreto original y Garmin lo rechazó: el 14/12 y otra vez el 16/12/2026, a los dos días de renovarlo.
@@ -659,3 +662,7 @@ Una página de Claude (privada, «Registro Garmin Recovery») para registrar sin
 ## V9.76 — El color del día solo informa
 
 Decisión 4 del 25/12, aplicada: el color ya no pone RPE ni volumen máximos, no rebaja el margen semanal ni cambia las pautas por partes; se quita la tarjeta «¿Respeto el tope del día?». El dolor y los turnos limitan como antes. La decisión (con `rpe_max` y `volume`) se sigue calculando y guardando para el veredicto del 31/01.
+
+## V9.77 — Actualizaciones y prueba frágil
+
+`garminconnect` 0.3.23 (una caída de Garmin ya no parece contraseña errónea y un token rechazado no rompe el resto de llamadas), `pynacl` 1.6.2 (libsodium, CVE-2025-69277) y `PyYAML` 6.0.5. La prueba de la pestaña Hoy ya no falla cuando faltan los datos del día.

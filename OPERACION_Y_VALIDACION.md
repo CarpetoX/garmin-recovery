@@ -5,7 +5,7 @@
 
 ## 1. Arquitectura vigente
 
-Workflows permanentes (ocho; detalle en `MAINTENIMIENTO.md`):
+Workflows permanentes (nueve; detalle en `MAINTENIMIENTO.md`):
 
 1. `.github/workflows/sync.yml`: recibe `repository_dispatch` (`garmin-sync`, Apps Script firmado), `schedule` de respaldo y `workflow_dispatch`; procesa Intervals.icu.
 2. `.github/workflows/garmin-heart-rate.yml`: obtiene Garmin FC, HRV y sueño después de Sync.
@@ -13,8 +13,9 @@ Workflows permanentes (ocho; detalle en `MAINTENIMIENTO.md`):
 4. `.github/workflows/crossfit-insights.yml`: fuerza, WODs, certificado de datos preparados y app V5 (informe validado).
 5. `.github/workflows/monitor-monthly.yml`: salud de cadena, diagnóstico y resumen mensual.
 6. `.github/workflows/garmin-ci.yml`: pruebas de código y workflows, independiente de la cadena de datos.
-7. `.github/workflows/garmin-shadow-publish-v296.yml`: copia verificada en la rama espejo, lanzada por el monitor.
-8. `.github/workflows/garmin-certified-reports.yml`: verificación manual de informes certificados.
+7. `.github/workflows/pages.yml`: publica la web en GitHub Pages.
+8. `.github/workflows/backup-monthly.yml`: copia mensual verificada de registros e históricos.
+9. `.github/workflows/longterm-history.yml`: historial largo de Garmin.
 
 Conservar scripts históricos (`monitor_v231.py`, `recovery_v231.py`, `test_quality_v248.py`, etc.) mientras estén importados; el número de versión del nombre no implica que sobren.
 
@@ -62,7 +63,7 @@ Para certificar el respaldo comparar la hora de ejecución en Apps Script y GitH
 2. Esperar la CI verde antes de fusionar.
 3. Después de los cambios de analítica, ejecutar un único Sync manual y verificar toda la cadena.
 4. Contrastar JSON publicados, fechas de muestras, RPE y ausencia de duplicados.
-5. Borrar solo workflows temporales ya ejecutados y certificados. No borrar los ocho permanentes.
+5. Borrar solo workflows temporales ya ejecutados y certificados. No borrar los nueve permanentes.
 6. Medir al menos 3 ciclos automáticos consecutivos antes de certificar un comportamiento autónomo; medir 30 días para evaluar la fiabilidad sostenida.
 
 ## 7. Criterios objetivos de aceptación sugeridos
