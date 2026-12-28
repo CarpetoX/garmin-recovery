@@ -50,6 +50,10 @@ class Page(unittest.TestCase):
         self.assertLess(h.index("Tu semana"), h.index("Tu margen"))
         self.assertGreater(h.index("de tu semana media") if "de tu semana media" in h else h.index("Tu semana") + 1, h.index("Tu semana"))
 
+    def test_changing_tab_starts_at_the_top(self):
+        """V9.78: al cambiar de pestaña no se hereda el desplazamiento de la anterior."""
+        self.assertIn("show(location.hash.slice(1));window.scrollTo(0,0);", self.html)
+
     def test_no_class_clash_with_weekly_bars(self):
         self.assertNotIn(".wk{display:grid;grid-template-columns:repeat(7", self.html)
 
