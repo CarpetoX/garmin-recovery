@@ -1,18 +1,18 @@
 # Informe de seguimiento · 28/12/2026
 
-`GR-2026-12-28-1415-6fb2e2` · cita este identificador al reenviar el informe.
+`GR-2026-12-28-1422-8bb3dc` · cita este identificador al reenviar el informe.
 
-> **Hoy: 🟠 ámbar — Entrenar con control.** RPE ≤ 7 · volumen 70–80 %.
+> **Hoy: 🟠 ámbar — Has amanecido algo por debajo de tu normal.** El color solo informa.
 >
 > **Por qué:** lo marcan Recuperación oficial (60) y Modelo experimental (66); señales: Sueño 3,9 h, puntuación 57, deuda 3,6 h en 3 noches · Forma -21 % (optimo).
 >
-> **Qué hacer:** Haz la clase con control: un 20–30 % menos de volumen, sin series al fallo ni WOD a tope.
+> **Qué hacer:** El color solo informa: entrena según la pizarra y cómo te notes. Si algo duele, para o adapta ese movimiento.
 
-## 🟠 Decisión: ámbar — Entrenar con control
+## 🟠 Decisión: ámbar — Has amanecido algo por debajo de tu normal
 
-| RPE máximo | Volumen | HRV | FC reposo | Sueño | Garmin Readiness |
-|--:|--:|--:|--:|--:|--:|
-| 7 | 70–80 % | 54 ms | 56 lpm | 3,92 h | 53/100 |
+| HRV | FC reposo | Sueño | Garmin Readiness |
+|--:|--:|--:|--:|
+| 54 ms | 56 lpm | 3,92 h | 53/100 |
 
 <details><summary>Cómo se decide (modelos)</summary>
 
@@ -40,15 +40,15 @@ _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conser
 
 _Se quita cuando entrenes la zona sin dolor o, como tarde, después del 30/12. Orientativo._
 
-<details open><summary>Por partes de la clase · RPE ≤ 7</summary>
+<details open><summary>Por partes de la clase</summary>
 
 | Parte | Hoy |
 |---|---|
-| Olímpicos | Una serie menos y hasta el 80 % de tu carga habitual, sin singles pesados. |
-| Fuerza | Una serie menos y un 10 % menos de carga; 2–3 repeticiones en reserva, nada al fallo. |
-| WOD | Un 20–30 % menos de repeticiones o de tiempo y un 10–20 % menos de carga; ritmo controlado, sin luchar contra el cap. |
-| Gimnásticos | Series de la mitad de tu máximo seguido; pasa a la variante fácil antes del fallo. |
-| Técnica y bici suave | Sí, sin buscar intensidad. |
+| Olímpicos | Lo que marque la pizarra; si la barra va lenta en las aproximaciones, quédate en el 80 % de tu carga habitual. |
+| Fuerza | Las cargas de la pizarra, con al menos 1 repetición en reserva. |
+| WOD | Rx si lo tienes; puedes apretar si el calentamiento responde. |
+| Gimnásticos | Tu variante habitual; parte las series antes del fallo. |
+| Técnica y bici suave | Sin límite especial. |
 
 _Las cargas y las series son sobre lo que marque la pizarra. Para una clase concreta, manda la foto al chat._
 
@@ -56,26 +56,24 @@ _Las cargas y las series son sobre lo que marque la pizarra. Para una clase conc
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-28-1253-ea986f (28/12 12:53):
+Frente al informe GR-2026-12-28-1415-6fb2e2 (28/12 14:15):
 - Sin cambios en los datos.
 
 ## Actividad de hoy
 
 _Sin sesiones registradas._
 
-**¿Encaja con la decisión?** Sin sesiones registradas todavía hoy.
-
 **Carga 7 días:** 138 en 8 sesiones (-24 % vs. semana previa) · sRPE 1.476 · monotonía 1,00.
 
 ## Gráficas
 
-![RPE frente al máximo del día](charts/rpe.svg)
+![RPE más alto de cada día](charts/rpe.svg)
 
 ![Carga](charts/load.svg)
 
 ![Sesiones](charts/sessions.svg)
 
-_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día (verde 9, ámbar 7, rojo 6, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima del máximo. Franja superior: decisión del día._
+_Barras: RPE de la sesión más dura de cada día, por tipo. Franja superior: color de ese día (solo informa)._
 
 ## Recuperación: tendencias de 28 días
 
@@ -119,16 +117,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-28-1415-6fb2e2`
+- **Identificador del informe:** `GR-2026-12-28-1422-8bb3dc`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-28-0830-post-sleep · datos sincronizados a las 14:14 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 2,4 h ✓ · última HRV hace 2,5 h ✓ · última FC hace 47 min ✓ · último Body Battery hace 2,5 h ✓
+- **Ciclo:** 2026-12-28-0830-post-sleep · datos sincronizados a las 14:21 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 2,5 h ✓ · última HRV hace 2,6 h ✓ · última FC hace 54 min ✓ · último Body Battery hace 2,7 h ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 16/16 (+5 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-28 14:15 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-28 14:22 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._

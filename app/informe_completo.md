@@ -1,9 +1,9 @@
 # Garmin Recovery · Informe de tarde
 
-Lunes, 28 de diciembre de 2026 · 14:15 · `GR-2026-12-28-1415-6fb2e2`
+Lunes, 28 de diciembre de 2026 · 14:22 · `GR-2026-12-28-1422-8bb3dc`
 
 ```cards
-Decisión|Entrenar con control|RPE máx. 7|yellow
+Decisión|Has amanecido algo por debajo de tu normal|solo informa|yellow
 Recuperación oficial|60/100|confianza high|yellow
 HRV|54 ms|-3 % vs mediana|green
 Sueño|3 h 55 min|puntuación 57|unavailable
@@ -14,10 +14,10 @@ Carga 7 días|8 sesiones|sRPE 1476|unavailable
 ## Resumen ejecutivo
 
 - 🟢 **Certificación:** ciclo 2026-12-28-0830-post-sleep validado; 4 de 4 procesos finalizados correctamente.
-- 🟡 **Recuperación:** 60/100 (oficial, confianza high). Híbrido: 45/100. **Decisión: Entrenar con control**, RPE máx. 7.
+- 🟡 **Recuperación:** 60/100 (oficial, confianza high). Híbrido: 45/100. **Has amanecido algo por debajo de tu normal** (el color solo informa).
 - 🌙 **Sueño:** 3 h 55 min, puntuación 57/100.
 - ❤️ **Principal alerta:** HRV 54 ms, 2,7 % por debajo de tu mediana de 28 días.
-- 🏋️ **Qué hacer:** Haz la clase con control: un 20–30 % menos de volumen, sin series al fallo ni WOD a tope.
+- 🏋️ **Qué hacer:** El color solo informa: entrena según la pizarra y cómo te notes. Si algo duele, para o adapta ese movimiento.
 
 ## 1. Certificación y calidad
 
@@ -34,7 +34,7 @@ Carga 7 días|8 sesiones|sRPE 1476|unavailable
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (14:14), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (14:21), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
@@ -151,7 +151,7 @@ Cobertura histórica fusionada (días con dato de 28):
 ### Estrés y Body Battery
 
 - Estrés medio: 31, máximo 85.
-- Body Battery: último valor 40/100, medido a las 11:42 (hace 2 h 33 min: no es una medición nueva).
+- Body Battery: último valor 40/100, medido a las 11:42 (hace 2 h 40 min: no es una medición nueva).
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 24,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -329,7 +329,7 @@ Turno: hoy libre tras la noche, mañana libre.
 
 ### Recomendaciones
 
-1. **Entrenar con control** — Haz la clase con control: un 20–30 % menos de volumen, sin series al fallo ni WOD a tope.
+1. **Has amanecido algo por debajo de tu normal** — El color solo informa: entrena según la pizarra y cómo te notes. Si algo duele, para o adapta ese movimiento.
 2. **Antebrazo izquierdo, dolor moderado el 23/12 (complex clean pull + hang power clean + power clean).** Adapta desde la primera serie. Dominadas, C2B, T2B y muscle-ups: menos repeticiones y series cortas; si duele, algo sin agarre (V-sit, flexiones). Olímpicos: menos carga, sin buscar la serie pesada; straps en los tirones, no en las cargadas. Mancuerna, kettlebell y peso muerto: menos peso, straps en el peso muerto y más trabajo con el otro brazo. Pierna, empuje, carrera y bici: normal si sujetar no molesta. Para si el dolor aparece en las aproximaciones o sube de una serie a otra. Es la 2.ª vez en 28 días: si vuelve o no mejora en una semana, consúltalo con un fisio.
 3. Adapta la pizarra parte por parte con «Cómo adaptar la pizarra» del informe del ciclo (`app/informe.md`).
 4. Falta la encuesta de sensaciones de hoy: respóndela en el chat.
@@ -404,7 +404,7 @@ La previsión falla 12,8 puntos de media; tu media fallaría 16,9 y «mañana co
 
 ### Reglas para los próximos 7 días
 
-1. **Hoy:** respeta la decisión del día (Entrenar con control, RPE máx. 7).
+1. **Hoy:** Has amanecido algo por debajo de tu normal. El color solo informa; si algo duele, para.
 2. **Días duros seguidos:** si ayer fue a RPE ≥ 8, hoy controla la carga y el ritmo, venga lo que venga en la pizarra.
 3. **Sueño:** suma 30–45 min cada noche en lugar de una sola noche larga; antes de un turno de noche, siesta corta.
 4. **Registro:** el mismo día, el RPE de cada sesión, la encuesta de sensaciones y si algo te ha dolido en el entreno.
@@ -414,8 +414,8 @@ _Los puntos 2 y 3 son criterios generales de entrenamiento y descanso, no una pr
 
 ## Conclusión
 
-Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟡 Entrenar con control**. No es un diagnóstico médico. Que el informe esté publicado no prueba que se haya leído una notificación.
+Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟡 Has amanecido algo por debajo de tu normal**. No es un diagnóstico médico. Que el informe esté publicado no prueba que se haya leído una notificación.
 
 ---
 
-Traza: informe de tarde · ciclo 2026-12-28-0830-post-sleep · generado 28/12/2026 14:15 Europe/Madrid · certificado READY · sync_run_id 52289160653.
+Traza: informe de tarde · ciclo 2026-12-28-0830-post-sleep · generado 28/12/2026 14:22 Europe/Madrid · certificado READY · sync_run_id 52289160653.
