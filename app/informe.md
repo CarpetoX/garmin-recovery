@@ -1,6 +1,6 @@
 # Informe de seguimiento · 28/12/2026
 
-`GR-2026-12-28-1253-ea986f` · cita este identificador al reenviar el informe.
+`GR-2026-12-28-1415-6fb2e2` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟠 ámbar — Entrenar con control.** RPE ≤ 7 · volumen 70–80 %.
 >
@@ -56,10 +56,8 @@ _Las cargas y las series son sobre lo que marque la pizarra. Para una clase conc
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-28-1148-d96289 (28/12 11:48):
-- **Decisión:** pendiente → **ámbar**.
-- Híbrido: 74 → 45 (-29).
-- Nueva noche registrada: HRV — → 54 ms, sueño — → 3,92 h, FC reposo 56 → 56 lpm.
+Frente al informe GR-2026-12-28-1253-ea986f (28/12 12:53):
+- Sin cambios en los datos.
 
 ## Actividad de hoy
 
@@ -121,16 +119,16 @@ _Volumen = kg × repeticiones de las series con carga conocida. No se comparan i
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-28-1253-ea986f`
+- **Identificador del informe:** `GR-2026-12-28-1415-6fb2e2`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-28-0830-post-sleep · datos sincronizados a las 12:52
-- **Antigüedad:** fin del sueño hace 64 min ✓ · última HRV hace 67 min ✓ · última FC hace 9 min ✓ · último Body Battery hace 71 min ✓
+- **Ciclo:** 2026-12-28-0830-post-sleep · datos sincronizados a las 14:14 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 2,4 h ✓ · última HRV hace 2,5 h ✓ · última FC hace 47 min ✓ · último Body Battery hace 2,5 h ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 16/16 (+5 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-28 12:53 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-28 14:15 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._

@@ -1,6 +1,6 @@
 # Garmin Recovery · Informe de tarde
 
-Lunes, 28 de diciembre de 2026 · 12:53 · `GR-2026-12-28-1253-ea986f`
+Lunes, 28 de diciembre de 2026 · 14:15 · `GR-2026-12-28-1415-6fb2e2`
 
 ```cards
 Decisión|Entrenar con control|RPE máx. 7|yellow
@@ -34,7 +34,7 @@ Carga 7 días|8 sesiones|sRPE 1476|unavailable
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-La calidad describe los datos disponibles, no el software. No se han incorporado mediciones posteriores al ciclo.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (14:14), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
@@ -78,7 +78,7 @@ La HRV está 3 % por debajo de su mediana; la FC en reposo está 1 lpm por encim
 | Modelo de compatibilidad | 🔴 40/100 | compatibilidad |
 | Garmin Training Readiness | ⚪ 53/100 | contexto |
 | Tiempo de recuperación Garmin | 0,7 h | contexto |
-| Índice personal experimental | 39/100 | provisional |
+| Índice personal experimental | 38/100 | provisional |
 
 _Divergencia entre modelos:_ El híbrido (Garmin + local) marca rojo; es solo informativo y no cambia la zona.
 
@@ -130,7 +130,7 @@ No se incorporan siestas no confirmadas.
 
 | Ventana | FC diurna | FC nocturna |
 |---|---|---|
-| Hoy* | 68,8 lpm | 63,2 lpm |
+| Hoy* | 69,1 lpm | 63,2 lpm |
 | 3 días | 73,9 lpm | 59,0 lpm |
 | 7 días | 74,5 lpm | 60,6 lpm |
 | 28 días | 76,3 lpm | 61,6 lpm |
@@ -150,8 +150,8 @@ Cobertura histórica fusionada (días con dato de 28):
 
 ### Estrés y Body Battery
 
-- Estrés medio: 30, máximo 85.
-- Body Battery: último valor 40/100, medido a las 11:42.
+- Estrés medio: 31, máximo 85.
+- Body Battery: último valor 40/100, medido a las 11:42 (hace 2 h 33 min: no es una medición nueva).
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 24,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -418,4 +418,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟡 E
 
 ---
 
-Traza: informe de tarde · ciclo 2026-12-28-0830-post-sleep · generado 28/12/2026 12:53 Europe/Madrid · certificado READY · sync_run_id 52289160653.
+Traza: informe de tarde · ciclo 2026-12-28-0830-post-sleep · generado 28/12/2026 14:15 Europe/Madrid · certificado READY · sync_run_id 52289160653.
