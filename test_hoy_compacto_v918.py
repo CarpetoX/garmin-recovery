@@ -37,7 +37,10 @@ class Page(unittest.TestCase):
     def test_essentials_first_detail_kept(self):
         """V9.40: Hoy sin «Ver todo el detalle»; cada dato una sola vez y en su sitio."""
         h = self.hoy
-        self.assertIn('class="ring"', h)
+        if "card hero z-na" in h:  # V9.77: sin los datos del día no hay puntuación ni anillo
+            self.assertIn("Pendiente de datos", h)
+        else:
+            self.assertIn('class="ring"', h)
         self.assertIn("Tu semana", h)
         self.assertEqual(h.count('class="wkx-d'), 7)
         self.assertNotIn('<details class="more">', h)

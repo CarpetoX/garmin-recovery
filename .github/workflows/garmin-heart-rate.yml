@@ -47,7 +47,7 @@ jobs:
         run: python -m py_compile garmin_recovery/garmin_metrics.py garmin_recovery/garmin_activity_metrics.py garmin_recovery/garmin_runs.py garmin_recovery/garmin_hr_timeline.py garmin_recovery/garmin_hrv_timeline.py garmin_recovery/garmin_sleep_history.py garmin_recovery/garmin_full.py
 
       - name: Instalar Garmin Connect
-        run: python -m pip install --disable-pip-version-check 'garminconnect==0.3.22'
+        run: python -m pip install --disable-pip-version-check 'garminconnect==0.3.23'
 
       - name: Actualizar FC, VFC y sueño de Garmin
         env:
@@ -69,7 +69,7 @@ jobs:
           GARMIN_TOKENS_B64: ${{ secrets.GARMIN_TOKENS_B64 }}
           GARMIN_SECRET_WRITER: ${{ secrets.GARMIN_SECRET_WRITER }}
         run: |
-          python -m pip install --disable-pip-version-check -q 'pynacl==1.5.0'
+          python -m pip install --disable-pip-version-check -q 'pynacl==1.6.2'
           python -m garmin_recovery.token_writeback
 
       - name: Guardar métricas Garmin con reintentos
