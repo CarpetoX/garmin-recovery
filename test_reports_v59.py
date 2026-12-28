@@ -35,7 +35,7 @@ class SummaryAndDecision(unittest.TestCase):
         r = fake_result()
         lines = [x for x in summary_block(r, r["decision"], r["decision"]["guidance"], "red") if x.startswith("> **")]
         self.assertEqual(len(lines), 3)
-        self.assertIn("RPE ≤ 6", lines[0])
+        self.assertNotIn("RPE ≤", lines[0])
         self.assertIn("FC en reposo +5 · HRV −11 %", lines[1])
         self.assertNotIn("bien", lines[1])
         self.assertIn(GUIDANCE["red"]["text"], lines[2])
@@ -85,7 +85,7 @@ class Weekly(unittest.TestCase):
         self.assertTrue(md.startswith("# Resumen semanal · 11/10–17/10"))
         self.assertIn("GR-2026-10-17-2250-abcdef", md)
         self.assertIn("| 16/10 | Sentadilla | 150,0 kg | — | — | 5/5 |", md)
-        self.assertIn("1 de 2 días comprobados por encima del RPE máximo", md)
+        self.assertNotIn("RPE máximo", md)
         self.assertNotIn("None", md)
 
 
@@ -96,7 +96,7 @@ class WeeklyReview(unittest.TestCase):
             row["decision_zone"] = None
             row["sleep_hours"] = None
         md = build_weekly(r, [], "GR-2026-10-17-2250-abcdef")
-        self.assertIn("RPE máximo aún sin comprobar", md)
+        self.assertNotIn("RPE máximo", md)
         self.assertIn("sin datos de sueño esta semana", md)
         self.assertNotIn("ningún día por encima", md)
 
@@ -129,12 +129,12 @@ class RpeChart(unittest.TestCase):
         self.assertEqual((rows["2026-10-16"]["rpe"], rows["2026-10-16"]["over"]), (8, True))   # 8 en ámbar (máx. 7)
         self.assertEqual((rows["2026-10-17"]["rpe"], rows["2026-10-17"]["cap"]), (9, None))    # sin decisión: no se juzga
 
-    def test_chart_marks_cap_and_over(self):
+    def test_chart_shows_no_cap(self):
         from garmin_recovery.report import chart_rpe
         svg = chart_rpe([{"date": "2026-10-16", "rpe": 8, "name": "WOD"}],
                         [{"date": "2026-10-16", "decision_zone": "yellow"}], "2026-10-17", 3)
-        self.assertIn("Máximo del día", svg)
-        self.assertIn("Por encima", svg)
+        self.assertNotIn("Máximo del día", svg)
+        self.assertNotIn("Por encima", svg)
         self.assertTrue(svg.startswith("<svg"))
 
     def test_reports_link_rpe_chart(self):

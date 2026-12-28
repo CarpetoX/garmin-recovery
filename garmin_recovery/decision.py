@@ -34,38 +34,17 @@ ORDER = {"red": 0, "unavailable": 1, "yellow": 2, "green": 3}
 ZONE_ES = {"unavailable": "pendiente", "red": "rojo", "yellow": "ámbar", "green": "verde"}
 
 
-# V9.69: qué hacer con cada parte de la clase según el color del día. El atleta no elige la sesión: la programa el box y la
-# conoce esa mañana, así que «sin WOD» no le servía. Cambia solo el texto: el RPE máximo y el volumen siguen en
-# ``readiness.GUIDANCE`` y la regla del rojo no se toca (se revisa a final de enero de 2027). Sustituye además a las reglas
-# por tipo de sesión del informe, que en rojo decían RPE 4 cuando la decisión permite 6.
+# V9.69: qué hacer con cada parte de la clase. El atleta no elige la sesión: la programa el box.
+# V9.76: el color del día ya no cambia estas pautas (solo informa); lo que duela se adapta aparte (``discomfort``).
 PARTS = ("Olímpicos", "Fuerza", "WOD", "Gimnásticos", "Técnica y bici suave")
-_EASY = {
-    "Olímpicos": "solo técnica con barra ligera, sin subir la carga.",
-    "Fuerza": "la mitad de las series y carga ligera; nada pesado ni al fallo.",
-    "WOD": "no a tope: la mitad de las rondas o del tiempo, con carga ligera y pudiendo hablar. Si no, 30–40 min de bici suave.",
-    "Gimnásticos": "la variante fácil (ring row, dominada con goma) en series cortas, lejos del fallo.",
-    "Técnica y bici suave": "sí, sin acabar cansado.",
-}
 BOARD = {
-    "green": {
-        "Olímpicos": "lo que marque la pizarra; si la barra va lenta en las aproximaciones, quédate en el 80 % de tu carga habitual.",
-        "Fuerza": "las cargas de la pizarra, con al menos 1 repetición en reserva.",
-        "WOD": "Rx si lo tienes; puedes apretar si el calentamiento responde.",
-        "Gimnásticos": "tu variante habitual; parte las series antes del fallo.",
-        "Técnica y bici suave": "sin límite especial.",
-    },
-    "yellow": {
-        "Olímpicos": "una serie menos y hasta el 80 % de tu carga habitual, sin singles pesados.",
-        "Fuerza": "una serie menos y un 10 % menos de carga; 2–3 repeticiones en reserva, nada al fallo.",
-        "WOD": "un 20–30 % menos de repeticiones o de tiempo y un 10–20 % menos de carga; ritmo controlado, sin luchar contra el cap.",
-        "Gimnásticos": "series de la mitad de tu máximo seguido; pasa a la variante fácil antes del fallo.",
-        "Técnica y bici suave": "sí, sin buscar intensidad.",
-    },
-    "red": _EASY,
-    "unavailable": _EASY,
+    "Olímpicos": "lo que marque la pizarra; si la barra va lenta en las aproximaciones, quédate en el 80 % de tu carga habitual.",
+    "Fuerza": "las cargas de la pizarra, con al menos 1 repetición en reserva.",
+    "WOD": "Rx si lo tienes; puedes apretar si el calentamiento responde.",
+    "Gimnásticos": "tu variante habitual; parte las series antes del fallo.",
+    "Técnica y bici suave": "sin límite especial.",
 }
-CROSSFIT = {z: [f"{part}: {rows[part]}" for part in PARTS] for z, rows in BOARD.items()}
-CROSSFIT["unavailable"] = ["Hasta tener los datos de hoy: como en rojo.", *CROSSFIT["unavailable"]]
+CROSSFIT = {z: [f"{part}: {BOARD[part]}" for part in PARTS] for z in ORDER}
 
 
 def split_part(line) -> tuple[str | None, str]:
@@ -193,7 +172,7 @@ def operative_decision(readiness_v3: dict, legacy: dict, daily_summary: dict,
     if hyb.get("zone") in ORDER and hyb.get("zone") != "unavailable" and zone in ORDER and ORDER[hyb["zone"]] < ORDER[zone]:
         divergence.append(f"El híbrido (Garmin + local) marca {ZONE_ES[hyb['zone']]}; es solo informativo y no cambia la zona.")
     if signals and zone in ("green", "yellow"):
-        divergence.append(f"Aviso, sin cambiar la zona: {'; '.join(signals)}. Si además te notas cansado, ve a lo bajo de la pauta.")
+        divergence.append(f"Aviso, sin cambiar la zona: {'; '.join(signals)}.")
     spread = [m["zone"] for m in voting if m["zone"] in ORDER]
     agreement = "total" if len(set(spread)) == 1 and not missing else "parcial"
     guidance = dict(guidance_table[zone])

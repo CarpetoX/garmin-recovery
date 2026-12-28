@@ -424,9 +424,8 @@ def to_markdown(a: dict) -> str:
         L.append(week_plan.to_markdown(a["plan"]))
         if a.get("forecast_text"):
             L.append(f"\n{a['forecast_text']} Orientativa: sale de tus turnos y de cómo has recuperado antes; no cambia la decisión de cada día.")
-    rpe = a.get("rpe_max")
     L.append("\n### Reglas para los próximos 7 días\n")
-    L.append(f"1. **Hoy:** respeta la decisión del día ({a.get('label') or '—'}, RPE máx. {_f(rpe)}).")
+    L.append(f"1. **Hoy:** {a.get('label') or 'sin datos'}. El color solo informa; si algo duele, para.")
     L.append("2. **Días duros seguidos:** si ayer fue a RPE ≥ 8, hoy controla la carga y el ritmo, venga lo que venga en la pizarra.")
     L.append("3. **Sueño:** suma 30–45 min cada noche en lugar de una sola noche larga; antes de un turno de noche, siesta corta.")
     L.append("4. **Registro:** el mismo día, el RPE de cada sesión, la encuesta de sensaciones y si algo te ha dolido en el entreno.")

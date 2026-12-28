@@ -44,29 +44,30 @@ class Pizarra(unittest.TestCase):
             self.assertEqual([p for p in parts if p], list(dec.PARTS), zone)
         self.assertIsNone(dec.split_part("Alternativa: zona 2 en remo")[0])  # una pauta antigua se queda entera
 
-    def test_the_red_rule_does_not_change_only_its_words(self):
+    def test_the_colour_only_informs(self):
+        """V9.76: se sigue guardando lo que habría marcado, pero las pautas son iguales para todos los colores."""
         self.assertEqual({z: (g["rpe_max"], g["volume"]) for z, g in GUIDANCE.items()},
                          {"green": (9, "100 %"), "yellow": (7, "70–80 %"), "red": (6, "40–60 %"), "unavailable": (6, "según sensaciones")})
-        red = " ".join([GUIDANCE["red"]["text"], *dec.CROSSFIT["red"]])
-        self.assertNotIn("Sin WOD", red)  # la clase puede ser un WOD: dice cómo hacerlo suave
-        self.assertIn("la mitad de las rondas o del tiempo", red)
+        self.assertEqual(len({tuple(v) for v in dec.CROSSFIT.values()}), 1)
+        for g in GUIDANCE.values():
+            self.assertIn("El color solo informa", g["text"])
+            self.assertNotIn("RPE", g["text"])
 
     def test_report_block(self):
         pains = dsc.open_pain([entry("2026-12-23", [FOREARM])], "2026-12-24")
         md = "\n".join(rp.board_block({"crossfit": dec.CROSSFIT["yellow"]}, GUIDANCE["yellow"], "yellow", pains, "tarde"))
         self.assertIn("**📍 Antebrazo izquierdo, dolor moderado el 23/12 (complex de cargada).**", md)
-        self.assertIn("| WOD | Un 20–30 % menos", md)
-        self.assertIn("RPE ≤ 7", md)
+        self.assertIn("| WOD | Rx si lo tienes", md)
+        self.assertNotIn("RPE ≤", md)
         self.assertNotIn("None", md)
         pending = "\n".join(rp.board_block({"crossfit": dec.CROSSFIT["unavailable"]}, GUIDANCE["unavailable"], "unavailable", [], "mañana"))
-        self.assertIn("\nHasta tener los datos de hoy: como en rojo.\n", pending)
+        self.assertNotIn("como en rojo", pending)
         self.assertEqual(rp.board_block({}, GUIDANCE["green"], "green", [], "tarde"), [])
 
-    def test_web_opens_it_only_when_the_day_is_not_green(self):
+    def test_web_never_opens_it_by_colour(self):
         html = pv.board_html({"zone": "red", "crossfit": dec.CROSSFIT["red"]}, GUIDANCE["red"])
-        self.assertIn("<details open>", html)
-        self.assertIn("<b>WOD:</b> no a tope", html)
-        self.assertIn("<details><summary>", pv.board_html({"zone": "green", "crossfit": dec.CROSSFIT["green"]}, GUIDANCE["green"]))
+        self.assertIn("<details><summary>", html)
+        self.assertNotIn("RPE ≤", html)
         self.assertIn("&lt;b&gt;", pv.board_html({"zone": "red", "crossfit": ["<b>x</b>"]}, {}))
         self.assertEqual(pv.board_html({"zone": "red"}, {}), "")
 
@@ -203,7 +204,7 @@ class Margen(unittest.TestCase):
         r = wp.plan("2026-12-26", shifts("2026-12-26", ["free", "TN", "free", "free", "free", "free", "TN", "free"]), [], "green", 9)
         by = {x["date"]: x for x in r}
         self.assertEqual((by["2026-12-28"]["kind"], by["2026-12-28"]["shift"]), ("light", "post-TN"))  # TN en domingo
-        self.assertIn("ese día manda el color", by["2026-12-28"]["why"])
+        self.assertIn("decide según cómo te notes", by["2026-12-28"]["why"])
 
     def test_no_class_the_day_after_a_friday_or_saturday_night_shift(self):
         for day, name in (("2026-12-19", "viernes"), ("2026-12-20", "sábado")):
@@ -211,11 +212,11 @@ class Margen(unittest.TestCase):
             self.assertEqual(r["kind"], "rest")
             self.assertIn(f"TN el {name}", r["why"])
 
-    def test_today_follows_the_colour(self):
+    def test_today_ignores_the_colour(self):
         sh = shifts(self.MON, ["free"] * 8, tn_before=True)
         got = {z: wp.plan(self.MON, sh, [], z, cap)[0] for z, cap in (("green", 9), ("yellow", 7), ("red", 6), ("unavailable", 6))}
         self.assertEqual({z: r["kind"] for z, r in got.items()},
-                         {"green": "hard", "yellow": "moderate", "red": "light", "unavailable": "light"})
+                         {"green": "hard", "yellow": "hard", "red": "hard", "unavailable": "hard"})
         self.assertTrue(all("primero duerme" in r["why"] for r in got.values()))
         trained = wp.plan(self.MON, sh, [{"date": self.MON, "rpe": 6}], "green", 9)[0]
         self.assertEqual((trained["kind"], "ya has entrenado" in trained["why"]), ("light", True))

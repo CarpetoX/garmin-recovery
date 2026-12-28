@@ -84,11 +84,11 @@ class DayTypes(unittest.TestCase):
         self.assertTrue(libre["enough"])
         self.assertFalse(next(r for r in out["rows"] if r["type"] == "tn")["enough"])
 
-    def test_today_flags_post_tn_and_over_max_yesterday(self):
+    def test_today_flags_post_tn_without_judging_yesterday(self):
         t = rc.today_context({"date": "2026-10-30"}, [{"date": "2026-10-29", "decision_zone": "red"}],
                              [{"date": "2026-10-29", "rpe": "8"}], {"2026-10-29": "TN"})
         self.assertEqual(t["type"], "post_tn")
-        self.assertEqual(t["over_yesterday"], {"rpe": 8.0, "max": 6})
+        self.assertNotIn("máximo", " ".join(t["lines"]))
 
 
 class Splits(unittest.TestCase):

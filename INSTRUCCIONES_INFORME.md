@@ -44,7 +44,7 @@ Opcional: `python -m garmin_recovery run --dry-run` recalcula sin escribir.
 
 ## Formato
 
-Título: **Garmin Recovery · <Cierre matinal | Informe de tarde | Cierre nocturno>**, día y hora de la consulta. Según la hora: 09:05 cómo afrontar la clase de hoy (RPE máx., volumen, qué adaptar de cada parte y de lo que duela, turno); 17:10 sesiones de hoy y si encajan; 23:10 balance del día y de la semana, consejo de sueño (sobre todo antes de un TN).
+Título: **Garmin Recovery · <Cierre matinal | Informe de tarde | Cierre nocturno>**, día y hora de la consulta. Según la hora: 09:05 cómo afrontar la clase de hoy (sin RPE máximo por color; qué adaptar de cada parte y de lo que duela, turno); 17:10 sesiones de hoy y si encajan; 23:10 balance del día y de la semana, consejo de sueño (sobre todo antes de un TN).
 
 **Resumen ejecutivo** (5–6 líneas con emoji): certificación del ciclo; recuperación v2 y híbrido con confianza; sueño (duración y puntuación); principal alerta con su cifra; decisión práctica.
 
@@ -67,14 +67,14 @@ Título: **Garmin Recovery · <Cierre matinal | Informe de tarde | Cierre noctur
 El informe no es un volcado de cifras. Cada bloque responde a tres preguntas: qué dicen los datos, qué significa y qué hacer.
 
 - **Lectura en cada sección.** Tras cada tabla, 2–3 líneas de «Lectura» que expliquen la lógica: qué señal pesa más, si las señales coinciden o se contradicen y por qué. Ejemplo: «duermes más que tu mediana, pero la VFC sigue un 17 % por debajo y la FC nocturna por encima: el descanso todavía no se ha traducido en recuperación».
-- **Decisión explicada.** Di la zona y el RPE máximo de `decision.guidance` y cómo se llegó a ella: qué decían el oficial y el experimental. El híbrido es solo informativo (V9.59): menciónalo si discrepa, sin presentarlo como decisión. Si `divergence` trae «Aviso, sin cambiar la zona» (VFC de 7 días bajo tu rango o FC en reposo alta), dilo como aviso.
+- **Decisión explicada.** Di la zona (solo informa: no pongas RPE ni volumen máximos por el color, V9.76) y cómo se llegó a ella: qué decían el oficial y el experimental. El híbrido es solo informativo (V9.59): menciónalo si discrepa, sin presentarlo como decisión. Si `divergence` trae «Aviso, sin cambiar la zona» (VFC de 7 días bajo tu rango o FC en reposo alta), dilo como aviso.
 - **Evolución real, solo con comparaciones válidas.**
   - Recuperación: hoy frente a la ventana de 7 días y la referencia de 28; di si la tendencia mejora, se mantiene o empeora y desde cuándo (`trend_28d`).
   - Fuerza y halterofilia: compara con la mejor ejecución anterior del mismo ejercicio en `app/panel_claude.json → progreso` y di la fecha. Si las repeticiones o la estructura difieren, dilo y compara el 1RM estimado mínimo (Epley ≤ 10 repeticiones) solo como orientación. «Récord» solo si supera la mejor marca registrada del mismo ejercicio; un objetivo no es una marca.
   - Metcons y gimnasia: solo hay evolución si se repite un benchmark (`tests_registro.json`, `benchmark`) con la misma variante; si no, dilo en una línea.
   - Índice por dominio (V9.49): fuerza, halterofilia, gimnasia, motor aeróbico y metcon se juzgan solo con la batería de tests frente a la propia línea base. «Mejora» o «retrocede» solo si el cambio supera el cambio mínimo detectable del test; dentro de ese margen es «se mantiene», aunque el número suba. Un test hecho tras un TN o con la app en rojo no cuenta. Usa el veredicto y su porqué tal cual (`indice.dominios`); la progresión de los entrenos es orientativa y no cambia el veredicto. Hasta la primera batería, di que el índice arranca tras la descarga de enero.
   - Al menos una vez por informe, una frase de balance: «mejorando / manteniendo / retrocediendo en <capacidad>, porque <cifras>», o «sin datos comparables».
-- **Recomendaciones con criterio.** Tres, y cada una con la estructura dato → por qué → qué hacer (ejercicio, RPE, volumen o duración concretos), dentro de `decision.guidance`. Ten en cuenta:
+- **Recomendaciones con criterio.** Tres, y cada una con la estructura dato → por qué → qué hacer (ejercicio, RPE, volumen o duración concretos), sin limitar por el color (V9.76: solo informa; el dolor sí hace parar). Ten en cuenta:
   - el turno de hoy y de mañana;
   - lo que sigue doliendo (`dolor`: zona, fecha y qué adaptar) y las molestias de la encuesta;
   - la carga de agarre (`semana.agarre`);

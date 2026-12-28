@@ -325,11 +325,10 @@ def build(root: str | Path = ".", parts: bool = False, rv3: dict | None = None):
     zone = dec.get("zone")
     decision = (f'<section class="card hero z-{ZONE.get(zone or "", ("", "na"))[1]}"><div class="hero-top">'
                 f'<div><p class="eyebrow">Decisión del día</p><h2>{esc(gd.get("label") or "—")}</h2></div>{zone_pill(zone)}</div>'
-                f'<div class="kv"><span>RPE máximo <b>{num(gd.get("rpe_max"))}</b></span><span>Volumen <b>{esc(gd.get("volume") or "—")}</b></span>'
-                f'<span>Acuerdo entre modelos <b>{esc(dec.get("agreement") or "—")}</b></span></div>'
+                f'<div class="kv"><span>Acuerdo entre modelos <b>{esc(dec.get("agreement") or "—")}</b></span></div>'
                 f'<p>{esc(gd.get("text") or "")}</p>'
                 + ("<ul>" + "".join(f"<li>{esc(t)}</li>" for t in dec.get("crossfit") or []) + "</ul>" if dec.get("crossfit") else "")
-                + '<p class="muted">La decisión es la más prudente entre el modelo oficial y el experimental. No es un diagnóstico médico.</p></section>')
+                + '<p class="muted">El color solo informa. Es el más prudente entre el modelo oficial y el experimental. No es un diagnóstico médico.</p></section>')
 
     # ---------- tiles
     hrv, hrv_med = _fnum(cur.get("hrv_ms")), _fnum((base.get("hrv_ms") or {}).get("median"))

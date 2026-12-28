@@ -209,15 +209,15 @@ def zone_for(score: float | None, cfg: dict) -> str:
     return "yellow" if score >= cfg["zones"]["red"] else "red"
 
 
+# V9.76 (decisión del atleta, 25/12): el color solo informa, no pone tope. ``rpe_max`` y ``volume`` no se muestran;
+# se siguen guardando porque el veredicto del 31/01 compara lo que habrían marcado con lo que pasó.
+COLOR_INFO = "El color solo informa: entrena según la pizarra y cómo te notes. Si algo duele, para o adapta ese movimiento."
 GUIDANCE = {
-    "green": {"label": "Listo para entrenar", "rpe_max": 9, "volume": "100 %",
-              "text": "Haz la clase como venga. Puedes apretar si el calentamiento responde bien."},
-    "yellow": {"label": "Entrenar con control", "rpe_max": 7, "volume": "70–80 %",
-               "text": "Haz la clase con control: un 20–30 % menos de volumen, sin series al fallo ni WOD a tope."},
-    "red": {"label": "Prioriza recuperar", "rpe_max": 6, "volume": "40–60 %",
-            "text": "Si vas a clase, adáptala: carga ligera, la mitad de volumen y un ritmo que te deje hablar (RPE ≤ 6). Nada pesado, al fallo ni a tope."},
+    "green": {"label": "Has amanecido en tu normal", "rpe_max": 9, "volume": "100 %", "text": COLOR_INFO},
+    "yellow": {"label": "Has amanecido algo por debajo de tu normal", "rpe_max": 7, "volume": "70–80 %", "text": COLOR_INFO},
+    "red": {"label": "Has amanecido bastante por debajo de tu normal", "rpe_max": 6, "volume": "40–60 %", "text": COLOR_INFO},
     "unavailable": {"label": "Pendiente de datos", "rpe_max": 6, "volume": "según sensaciones",
-                    "text": "Faltan datos de hoy: no se autoriza intensidad alta. Reevaluar tras sincronizar el sueño."},
+                    "text": "Faltan datos de hoy: se actualizará al sincronizar el sueño. " + COLOR_INFO},
 }
 
 

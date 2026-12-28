@@ -28,7 +28,7 @@ class Notify(unittest.TestCase):
         self.assertEqual(m["priority"], 4)
         self.assertEqual(m["tags"], ["red_circle"])
         self.assertIn("Prioriza recuperar", m["message"])
-        self.assertIn("RPE máx. 4", m["message"])
+        self.assertNotIn("RPE máx.", m["message"])
         self.assertTrue(m["click"].startswith("https://carpetox.github.io/"))
 
     def test_no_message_when_report_old_failed_or_missing(self):

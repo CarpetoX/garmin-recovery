@@ -173,7 +173,6 @@ def build_weekly(result: dict, strength: list | None = None, report_id: str | No
           "_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json`"
           + (f" (informe `{report_id}`)" if report_id else "") + "._", "",
           "## En una frase", ""]
-    hard = len(w["over_cap"])
     sentence = [f"{w['sessions']} sesiones" + (f" ({'+' if w['sessions'] >= w['sessions_prev'] else '−'}{abs(w['sessions'] - w['sessions_prev'])})" if w['sessions_prev'] else "")]
     if w["hrv_rolling_end"] is not None and None not in w["hrv_range"]:
         lo, hi = w["hrv_range"]
@@ -183,17 +182,11 @@ def build_weekly(result: dict, strength: list | None = None, report_id: str | No
         sentence.append(f"{w['short_nights']} de {w['nights_sleep']} noches con datos por debajo de {_f(w['need'])} h de sueño")
     else:
         sentence.append("sin datos de sueño esta semana")
-    if not w["cap_checked_days"]:
-        sentence.append("RPE máximo aún sin comprobar (no hay decisiones registradas en días entrenados)")
-    elif hard:
-        sentence.append(f"{hard} de {w['cap_checked_days']} días comprobados por encima del RPE máximo")
-    else:
-        sentence.append(f"ningún día por encima del RPE máximo ({w['cap_checked_days']} de {w['trained_days']} días entrenados comprobados)")
     md += ["- " + "; ".join(sentence) + ".", f"- Decisión registrada en {w['days_with_decision']}/7 días: {zones_txt}.", ""]
 
     md += ["## Gráficas de la semana", "",
-           "![RPE frente al máximo del día](charts/rpe.svg)", "",
-           "_Barras: RPE de la sesión más dura de cada día; raya gris: máximo que permitía la decisión; punto rojo: por encima._", "",
+           "![RPE más alto de cada día](charts/rpe.svg)", "",
+           "_Barras: RPE de la sesión más dura de cada día; la franja superior es el color de ese día (solo informa)._", "",
            "![Carga por sesión y tipo](charts/sessions.svg)", "", "![Disponibilidad](charts/readiness.svg)", "",
            "![HRV](charts/hrv.svg)", "", "![Sueño](charts/sleep.svg)", ""]
     md += ["## Entrenamiento", "", "| | Esta semana | Semana previa |", "|---|--:|--:|",
@@ -203,9 +196,6 @@ def build_weekly(result: dict, strength: list | None = None, report_id: str | No
            f"| sRPE (RPE × min) | {_f(w['srpe'], 0)} | {_f(w['srpe_prev'], 0)} |", "",
            f"Monotonía {_f(load.get('monotony'), 2)} · strain {_f(load.get('strain'), 0)} · ACWR {_f(load.get('acwr'), 2)}"
            f" · RPE registrado en {rk}/{rn} sesiones.", ""]
-    if w["over_cap"]:
-        md += ["**Días por encima del RPE máximo de la decisión:** "
-               + ", ".join(f"{d(o['date'])} (RPE {_f(o['rpe'])} > {o['cap']})" for o in w["over_cap"]) + ".", ""]
 
     md += ["## Recuperación", "", "| | Esta semana | Semana previa |", "|---|--:|--:|",
            f"| HRV media | {_f(w['hrv'], 1, ' ms')} | {_f(w['hrv_prev'], 1, ' ms')} |",

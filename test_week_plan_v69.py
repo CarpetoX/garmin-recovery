@@ -22,8 +22,7 @@ class Plan(unittest.TestCase):
     def test_trained_today_and_restricted(self):
         sess = [{"date": "2026-10-18", "rpe": 5}]
         self.assertEqual(w.plan("2026-10-18", FREE7, sess, "green", 9)[0]["kind"], "light")
-        self.assertEqual(w.plan("2026-10-18", FREE7, [], "red", 9)[0]["kind"], "light")
-        self.assertEqual(w.plan("2026-10-18", FREE7, [], "green", 6)[0]["kind"], "light")
+        self.assertEqual(w.plan("2026-10-18", FREE7, [], "red", 6)[0]["kind"], "hard")  # V9.76: el color no rebaja
         self.assertEqual(w.plan("2026-10-18", FREE7, [], "green", 9)[0]["kind"], "hard")
 
     def test_only_real_hard_days_limit_the_margin(self):

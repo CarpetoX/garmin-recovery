@@ -382,8 +382,7 @@ def build(root: str | Path = ".", rv3: dict | None = None) -> str:
                                   f'<h1>{vr.DIA[dd.weekday()]} {dd.day} {vr.MES[dd.month - 1]}</h1></header>')
     hero = (f'<section class="card hero z-{zcls} nh"><div class="nh-g">{ring((reg.get("recovery_assessment_v2") or {}).get("score"), zone, "oficial")}'
             f'<div><p class="eyebrow">Decisión del día</p><h2>{esc(gd.get("label") or "—")}</h2>'
-            f'<p class="kv"><span>{vr.zone_pill(zone)}</span><span>RPE máx. <b>{num(gd.get("rpe_max"))}</b></span>'
-            f'<span>Volumen <b>{esc(gd.get("volume") or "—")}</b></span></p>'
+            f'<p class="kv"><span>{vr.zone_pill(zone)}</span></p>'
             f'<p class="sub">{esc(gd.get("text") or "")}</p></div></div>'
             + board_html(dec, gd)
             + "".join(f'<p>📍 {esc(pain_line(p))}. {esc(p["intro"])}'

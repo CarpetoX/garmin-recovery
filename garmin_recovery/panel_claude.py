@@ -56,7 +56,7 @@ def _hoy(result: dict) -> dict:
     return {
         "fecha": result.get("date"), "generado": result.get("generated_at"),
         "zona": dec.get("zone"), "zona_es": dec.get("zone_es"), "zona_base": dec.get("base_zone"),
-        "etiqueta": g.get("label"), "rpe_max": g.get("rpe_max"), "volumen": g.get("volume"), "pauta": g.get("text"),
+        "etiqueta": g.get("label"), "rpe_max": None, "volumen": None, "pauta": g.get("text"),  # V9.76: sin tope por color
         "crossfit": dec.get("crossfit") or [], "divergencias": dec.get("divergence") or [],
         "modelos": [{"nombre": labels[m["id"]], "puntuacion": _num(m.get("score")), "zona": m.get("zone"),
                      "decide": m["id"] in (dec.get("decided_by") or [])}
