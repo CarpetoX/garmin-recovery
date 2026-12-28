@@ -666,3 +666,8 @@ Decisión 4 del 25/12, aplicada: el color ya no pone RPE ni volumen máximos, no
 ## V9.77 — Actualizaciones y prueba frágil
 
 `garminconnect` 0.3.23 (una caída de Garmin ya no parece contraseña errónea y un token rechazado no rompe el resto de llamadas), `pynacl` 1.6.2 (libsodium, CVE-2025-69277) y `PyYAML` 6.0.5. La prueba de la pestaña Hoy ya no falla cuando faltan los datos del día.
+
+## V9.78 — Cambio de pestaña y prueba del aviso
+
+- En el móvil, al cambiar de pestaña se aparecía a la altura de la anterior (a veces en blanco): ahora cada una empieza arriba.
+- La prueba del aviso usaba un informe sin fecha y dejaba dos bloques caídos sin que nada lo notara.

@@ -1607,7 +1607,7 @@ PAGE = """<!doctype html><html lang="es"><head><meta charset="utf-8">
 (function(){var tabs=[].slice.call(document.querySelectorAll('.tabs a')),panes=[].slice.call(document.querySelectorAll('.pane'));
 function show(k){var ok=panes.some(function(p){return p.dataset.p===k});if(!ok)k='hoy';
 panes.forEach(function(p){p.hidden=p.dataset.p!==k});tabs.forEach(function(a){var on=a.dataset.t===k;a.classList.toggle('on',on);a.setAttribute('aria-selected',on)});}
-window.addEventListener('hashchange',function(){show(location.hash.slice(1));});show(location.hash.slice(1));
+window.addEventListener('hashchange',function(){show(location.hash.slice(1));window.scrollTo(0,0);});show(location.hash.slice(1));
 var old=document.querySelector('.old-data');
 function age(){if(old)old.hidden=old.dataset.day===new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date());}
 age();document.addEventListener('visibilitychange',age);

@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest import mock
 from zoneinfo import ZoneInfo
 
-from garmin_recovery import notify
+from garmin_recovery import notify, optional_blocks
 
 NOW = datetime(2026, 10, 18, 9, 0, tzinfo=ZoneInfo("Europe/Madrid"))
 
@@ -16,7 +16,7 @@ def ws(zone="red", gen="2026-10-18T08:55:00+02:00", val=None):
     tmp = Path(tempfile.mkdtemp())
     (tmp / "app").mkdir()
     (tmp / "app" / "readiness_v3.json").write_text(json.dumps({
-        "generated_at": gen, "decision": {"zone": zone, "guidance": {"label": "Prioriza recuperar", "rpe_max": 4}}}))
+        "generated_at": gen, "date": "2026-10-17", "decision": {"zone": zone, "guidance": {"label": "Prioriza recuperar", "rpe_max": 4}}}))
     if val:
         (tmp / "app" / "validation.json").write_text(json.dumps({"status": val}))
     return tmp
@@ -35,6 +35,11 @@ class Notify(unittest.TestCase):
         self.assertIsNone(notify.build_message(ws(gen="2026-10-18T05:00:00+02:00"), NOW))
         self.assertIsNone(notify.build_message(ws(val="failed"), NOW))
         self.assertIsNone(notify.build_message(Path(tempfile.mkdtemp()), NOW))
+
+    def test_complete_report_drops_no_optional_block(self):
+        optional_blocks.reset()
+        notify.build_message(ws(), NOW)
+        self.assertEqual(optional_blocks.failures(), [])
 
     def test_message_has_no_physiological_numbers(self):
         m = notify.build_message(ws(), NOW)
