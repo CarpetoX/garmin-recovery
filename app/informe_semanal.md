@@ -1,11 +1,11 @@
-# Resumen semanal · 21/12–27/12
+# Resumen semanal · 22/12–28/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-27-2250-980251`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-28-0835-059bec`)._
 
 ## En una frase
 
-- 12 sesiones (+0); HRV de 7 días por encima de tu rango normal; 3 de 7 noches con datos por debajo de 7,5 h de sueño; 2 de 5 días comprobados por encima del RPE máximo.
-- Decisión registrada en 7/7 días: verde 4 · ámbar 3.
+- 8 sesiones (−5); 3 de 6 noches con datos por debajo de 7,5 h de sueño; 2 de 4 días comprobados por encima del RPE máximo.
+- Decisión registrada en 7/7 días: verde 3 · ámbar 3 · pendiente 1.
 
 ## Gráficas de la semana
 
@@ -25,12 +25,12 @@ _Barras: RPE de la sesión más dura de cada día; raya gris: máximo que permit
 
 | | Esta semana | Semana previa |
 |---|--:|--:|
-| Sesiones | 12 | 12 |
-| Minutos | 374 | 368 |
-| Carga (Intervals) | 201 | 156 |
-| sRPE (RPE × min) | 1838 | 2377 |
+| Sesiones | 8 | 13 |
+| Minutos | 255 | 361 |
+| Carga (Intervals) | 138 | 181 |
+| sRPE (RPE × min) | 1476 | 1874 |
 
-Monotonía 1,36 · strain 2492 · ACWR 0,81 · RPE registrado en 9/12 sesiones.
+Monotonía 1,00 · strain 1480 · ACWR 0,70 · RPE registrado en 6/8 sesiones.
 
 **Días por encima del RPE máximo de la decisión:** 22/12 (RPE 8,0 > 7), 24/12 (RPE 8,0 > 7).
 
@@ -38,17 +38,14 @@ Monotonía 1,36 · strain 2492 · ACWR 0,81 · RPE registrado en 9/12 sesiones.
 
 | | Esta semana | Semana previa |
 |---|--:|--:|
-| HRV media | 63,1 ms | 56,1 ms |
-| FC en reposo media | 54,3 lpm | 56,0 lpm |
-| Sueño medio | 6,77 h | 7,00 h |
-
-HRV de 7 días hoy: 62,6 ms (rango normal 47,7–58,8 ms). Turnos: TN, M, MT, TN.
+| HRV media | 61,3 ms | 56,6 ms |
+| FC en reposo media | 54,7 lpm | 55,9 lpm |
+| Sueño medio | 6,60 h | 7,11 h |
 
 ## Fuerza de la semana
 
 | Fecha | Ejercicio | Carga máx. declarada | Mejor serie | 1RM mín. | Series |
 |---|---|--:|--:|--:|--:|
-| 21/12 | power snatch | 73,0 kg | 73 × 1 | 73,0 kg | 6/6 |
 | 22/12 | goblet reverse lunge | 32,5 kg | — | — | 3/3 |
 | 22/12 | remo con mancuerna | 32,5 kg | — | — | 3/3 |
 | 23/12 | clean pull + hang power clean + power clean | 95,0 kg | 95 × 3 | 104,5 kg | 3/3 |
@@ -63,13 +60,10 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 
 ## Puntualidad de los informes
 
-**21 de 21** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
+**19 de 19** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
 
 | Fecha | Franja | Sync | Informe listo | Margen |
 |---|---|--:|--:|--:|
-| 21/12 | 08:30 | 08:34 | 08:35 | 29 min ✓ |
-| 21/12 | 16:45 | 16:49 | 16:50 | 19 min ✓ |
-| 21/12 | 22:45 | 22:49 | 22:50 | 19 min ✓ |
 | 22/12 | 08:30 | 08:34 | 08:35 | 29 min ✓ |
 | 22/12 | 16:45 | 16:49 | 16:50 | 19 min ✓ |
 | 22/12 | 22:45 | 22:49 | 22:50 | 19 min ✓ |
@@ -88,11 +82,12 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 | 27/12 | 08:30 | 08:34 | 08:35 | 29 min ✓ |
 | 27/12 | 16:45 | 16:49 | 16:50 | 20 min ✓ |
 | 27/12 | 22:45 | 22:49 | 22:50 | 20 min ✓ |
+| 28/12 | 08:30 | 08:34 | 08:35 | 29 min ✓ |
 
 ## Calidad de los datos
 
-- Noches con HRV: 7/7 · con sueño: 7/7.
-- Sesiones con RPE: 9/12.
+- Noches con HRV: 6/7 · con sueño: 6/7.
+- Sesiones con RPE: 6/8.
 
 ## Validación de modelos
 
