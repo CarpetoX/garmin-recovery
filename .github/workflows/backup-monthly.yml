@@ -25,6 +25,7 @@ jobs:
           python-version: '3.12'
 
       - name: Crear y verificar la copia
+        shell: bash  # con pipefail: un fallo no queda tapado por tee
         run: python -m garmin_recovery.backup --out dist | tee backup.json
 
       - name: Publicar como Release y conservar las últimas 12

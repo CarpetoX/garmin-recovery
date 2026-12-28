@@ -1082,7 +1082,9 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
     foot = ('<footer class="trace"><p><a href="informe_visual.html">Informe visual</a> · <a href="informe_completo.html">Informe completo</a> · '
             '<a href="#sistema">Sistema</a></p>'
             f'<p>Ciclo {esc(ready.get("cycle_id") or "—")} · comparaciones con tu propia serie de 28 días · no es un diagnóstico médico.</p></footer>')
-    body = head + nav + panes + foot
+    old = (f'<p class="old-data" role="status" data-day="{esc(str(today)[:10])}" hidden>'
+           f'Estos datos son del {ddmm(today)}, no de hoy.</p>')  # V9.75: una copia guardada no pasa por la de hoy
+    body = head + old + nav + panes + foot
     css = re.search(r"<style>(.*?)</style>", _VR_PAGE, re.S).group(1) + CSS + CSS_THEME + _lx_css() + _patterns_css()
     return PAGE.replace("{{CSS}}", css).replace("{{TITLE}}", esc(f"Garmin Recovery · {ddmm(today)}")).replace("{{BODY}}", body)
 
@@ -1625,6 +1627,8 @@ border-radius:16px;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .more{margin:4px 0 0}.more>summary{display:block;text-align:center;padding:12px;border-radius:14px;background:var(--surface);border:1px solid var(--line);margin-bottom:14px}
 """
 
+CSS += ".old-data{margin:8px 0;padding:10px 12px;border-radius:12px;border:2px solid #d98c00;font-weight:650}\n"
+
 PAGE = """<!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0c11" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#f3f4f7" media="(prefers-color-scheme: light)"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
@@ -1634,5 +1638,8 @@ PAGE = """<!doctype html><html lang="es"><head><meta charset="utf-8">
 function show(k){var ok=panes.some(function(p){return p.dataset.p===k});if(!ok)k='hoy';
 panes.forEach(function(p){p.hidden=p.dataset.p!==k});tabs.forEach(function(a){var on=a.dataset.t===k;a.classList.toggle('on',on);a.setAttribute('aria-selected',on)});}
 window.addEventListener('hashchange',function(){show(location.hash.slice(1));});show(location.hash.slice(1));
+var old=document.querySelector('.old-data');
+function age(){if(old)old.hidden=old.dataset.day===new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid'}).format(new Date());}
+age();document.addEventListener('visibilitychange',age);
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}})();
 </script></body></html>"""

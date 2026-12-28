@@ -129,4 +129,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          CHAIN_STATUS: failure
         run: python -m garmin_recovery alert --scope heart

@@ -533,6 +533,57 @@ def call_optional(label, func, errors):
         return None
 
 
+DAY_FIELDS = ("training_readiness", "recovery_time", "hrv_status", "sleep_detail", "training_status",
+              "daily_training_status", "four_week_load_balance", "body_battery_events")
+
+
+def useful(value):
+    """¿Trae algún dato? Un resumen con todo vacío o a cero es una respuesta sin datos."""
+    if isinstance(value, dict):
+        return any(useful(v) for v in value.values())
+    if isinstance(value, list):
+        return any(useful(v) for v in value)
+    return value not in (None, "", 0)
+
+
+def drop_empty(entry):
+    """Deja en ``None`` lo que vino vacío y ajusta ``availability``."""
+    for key in DAY_FIELDS:
+        if not useful(entry.get(key)):
+            entry[key] = None
+    perf = {k: (v if useful(v) else None) for k, v in (entry.get("performance") or {}).items()}
+    entry["performance"] = perf
+    av = entry.get("availability") or {}
+    for k in av:
+        name = k.removeprefix("performance_")
+        if k.startswith("performance_"):
+            av[k] = perf.get(name) is not None
+        elif k == "training_status":
+            av[k] = entry["training_status"] is not None or entry["daily_training_status"] is not None
+        elif k in DAY_FIELDS:
+            av[k] = av[k] and entry[k] is not None
+    return entry
+
+
+def merge_day(previous, current):
+    """V9.75: lo que no llega en esta ejecución conserva lo que ya había del mismo día."""
+    if not isinstance(previous, dict):
+        return current
+    merged = {**previous, **current}
+    for key in DAY_FIELDS:
+        if current.get(key) is None:
+            merged[key] = previous.get(key)
+    old_perf, new_perf = previous.get("performance") or {}, current.get("performance") or {}
+    merged["performance"] = {**old_perf, **{k: v for k, v in new_perf.items() if v is not None or k not in old_perf}}
+    old_av, new_av = previous.get("availability") or {}, current.get("availability") or {}
+    merged["availability"] = {k: bool(old_av.get(k) or new_av.get(k)) for k in {**old_av, **new_av}}
+    return merged
+
+
+def has_data(entry):
+    return isinstance(entry, dict) and any((entry.get("availability") or {}).values())
+
+
 def main():
     """Descarga métricas de Garmin y escribe los JSON (solo al ejecutarse como script, no al importarlo)."""
     status = {
@@ -780,7 +831,17 @@ def main():
             "fetch_errors": extended_errors,
         }
 
-        extended_store["days"][today_str] = extended_today
+        extended_today = merge_day(extended_store["days"].get(today_str), drop_empty(extended_today))
+        if has_data(extended_today):  # un día sin ningún dato no se guarda: no debe parecer que Garmin sigue al día
+            extended_store["days"][today_str] = extended_today
+        readiness_summary = extended_today["training_readiness"]
+        recovery_time = extended_today["recovery_time"]
+        hrv_summary = extended_today["hrv_status"]
+        sleep_summary = extended_today["sleep_detail"]
+        training_status_summary = extended_today["training_status"]
+        daily_training_status_summary = extended_today["daily_training_status"]
+        load_balance_summary = extended_today["four_week_load_balance"]
+        bb_events_summary = extended_today["body_battery_events"]
 
         stress_store["generated_at"] = NOW.isoformat()
         bb_store["generated_at"] = NOW.isoformat()
@@ -890,7 +951,7 @@ def main():
         status["status"] = "success" if core_ok else "partial"
         status["latest_stress_date"] = max(stress_store["days"].keys(), default=None)
         status["latest_body_battery_date"] = max(bb_store["days"].keys(), default=None)
-        status["latest_extended_date"] = max(extended_store["days"].keys(), default=None)
+        status["latest_extended_date"] = max((k for k, v in extended_store["days"].items() if has_data(v)), default=None)
         status["latest_heart_rate_date"] = max(heart_store["days"].keys(), default=None)
         status["stress_fetch_errors"] = stress_errors
         status["body_battery_fetch_error"] = body_battery_error

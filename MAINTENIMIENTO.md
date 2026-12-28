@@ -646,3 +646,12 @@ Una página de Claude (privada, «Registro Garmin Recovery») para registrar sin
 
 ## V9.74 — La tabla de levantamientos no desborda el móvil
 - En pantallas de 320 px la pestaña Progreso se salía 64 px por la derecha por la tabla «Halterofilia: ¿voy según lo previsto?». Ahora la tabla se desplaza dentro de su tarjeta (`.tbl-x`, enfocable con teclado).
+
+## V9.75 — Arreglos de la revisión del 28/12
+
+- **Garmin:** un Sync con la API caída ya no pisa los datos del día; un día sin ningún dato no cuenta como «al día», y el aviso salta si cualquiera de las fuentes (FC, estrés o extendidas) se atrasa.
+- **Copia mensual:** entran los registros del atleta, los históricos y `archive/report_cycles/`.
+- **Calculadora:** «1.000 m» son mil metros; las series «5x(2+1)» y «5x3 70%» se leen bien; las sentadillas con mancuerna no se toman por barra; las reps sueltas de un AMRAP no se descuentan de metros o calorías.
+- **Web:** el service worker no guarda páginas de error y el panel avisa si sus datos no son de hoy.
+- **Avisos:** Sync y Advanced avisan al fallar; el post-sueño deja de salir «con avisos» por su hora objetivo.
+- **Otros:** turnos resueltos desde el inicio del historial, tope de rojo tomado de `readiness.GUIDANCE` y `pipefail` en la copia y el histórico largo.

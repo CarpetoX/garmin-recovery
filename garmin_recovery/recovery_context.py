@@ -14,11 +14,13 @@ from datetime import date, timedelta
 from pathlib import Path
 from statistics import mean
 
+from .readiness import GUIDANCE
+
 HARD_RPE = 8
 EASY_RPE = 5
 WEEKS = 6
 MIN_DAYS = 3
-RPE_MAX = {"green": 9, "yellow": 7, "red": 4, "unavailable": 6}
+RPE_MAX = {zone: g["rpe_max"] for zone, g in GUIDANCE.items()}
 TYPES = [("post_tn", "Post-TN"), ("tn", "Día de TN"), ("mt", "Día de MT"), ("libre", "Libre")]
 
 
@@ -142,11 +144,14 @@ def build(root: str | Path, result: dict) -> dict:
     from . import shift_calendar
     cal = shift_calendar.load_calendar(str(root / "shift_calendar.json"))
     shifts = {}
-    for k in range(-90, 2):
+    daily = _csv(root / "history" / "daily.csv")
+    now = date.fromisoformat(today)
+    first = min((str(x.get("date"))[:10] for x in daily if str(x.get("date"))[:4].isdigit()), default=today)
+    # V9.75: el calendario se resuelve desde el primer día del historial, no solo 90 días atrás
+    for k in range(min(-90, (date.fromisoformat(first) - now).days), 2):
         d = date.fromisoformat(today) + timedelta(days=k)
         label = shift_calendar.resolve_day(d, cal)["label"]
         shifts[d.isoformat()] = label if label in ("TN", "MT") else None
-    daily = _csv(root / "history" / "daily.csv")
     sessions = _csv(root / "history" / "sessions.csv")
     if not sessions:
         sessions = [s for s in result.get("sessions_28d") or [] if isinstance(s, dict)]

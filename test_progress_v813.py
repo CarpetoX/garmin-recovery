@@ -88,7 +88,7 @@ class DayTypes(unittest.TestCase):
         t = rc.today_context({"date": "2026-10-30"}, [{"date": "2026-10-29", "decision_zone": "red"}],
                              [{"date": "2026-10-29", "rpe": "8"}], {"2026-10-29": "TN"})
         self.assertEqual(t["type"], "post_tn")
-        self.assertEqual(t["over_yesterday"], {"rpe": 8.0, "max": 4})
+        self.assertEqual(t["over_yesterday"], {"rpe": 8.0, "max": 6})
 
 
 class Splits(unittest.TestCase):

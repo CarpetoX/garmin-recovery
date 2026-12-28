@@ -49,7 +49,7 @@
     [
       'db_push_press',
       'push press con mancuerna',
-      rx(`${DB}.*(press|jerk|s2oh|overhead)|(press|jerk|s2oh).*${DB}`),
+      rx(`${DB}.*(press|jerk|s2oh|overhead(?!\\s*squat))|(press|jerk|s2oh).*${DB}`),
       1.8,
       22.5,
     ],
@@ -84,7 +84,7 @@
     [
       'bar_squat',
       'sentadilla con barra',
-      rx('(front|back|overhead) ?squat|\\bohs\\b|sentadilla (frontal|trasera|con barra)'),
+      rx(`^(?!.*${DB}).*?((front|back|overhead) ?squat|\\bohs\\b|sentadilla (frontal|trasera|con barra))`),
       3.0,
       60,
     ],

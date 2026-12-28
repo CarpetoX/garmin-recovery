@@ -40,6 +40,7 @@ on:
 permissions:
   contents: write
   actions: write  # V8.6: para que el Sync de respaldo pueda cancelarse a sí mismo si ya no hace falta
+  issues: write   # V9.75: abrir el aviso si falla la etapa
 
 concurrency:
   group: garmin-pipeline-main
@@ -144,3 +145,13 @@ jobs:
           path: .lineage_current/pipeline_lineage_v29.json
           retention-days: 14
           if-no-files-found: error
+
+      - name: V9.75 - Aviso en GitHub y al móvil si falla esta etapa
+        if: failure()
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          CHAIN_STATUS: failure
+        run: python -m garmin_recovery alert --scope stage

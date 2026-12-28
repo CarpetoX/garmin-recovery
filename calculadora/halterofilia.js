@@ -431,7 +431,14 @@
   function planned(e) {
     let v = e.scheme || e.reps_scheme || '';
     if (typeof v === 'string') {
-      v = /^[\d\sx×/,+-]*/.exec(v.toLowerCase())[0];
+      v = v
+        .toLowerCase()
+        .replace(/(?:\d{2,3}(?:[.,]\d+)?\s*-\s*)?\d+(?:[.,]\d+)?\s*%/g, ' ') // «5x3 70%»: el porcentaje no son reps
+        .replace(
+          /([x×]\s*)\(?\s*(\d+(?:\s*\+\s*\d+)+)(?!\d|\s*[x×+])\s*\)?/g, // «5x(2+1)»: complejo de 3 reps
+          (_, x, sum) => x + sum.match(/\d+/g).reduce((a, b) => a + Number(b), 0),
+        );
+      v = /^[\d\sx×/,+-]*/.exec(v)[0];
       v = [...v.matchAll(/(\d+)(?:\s*[x×]\s*(\d+))?/g)].flatMap(([, a, b]) =>
         b ? Array(Math.min(Number(a), 30)).fill(Number(b)) : [Number(a)],
       );

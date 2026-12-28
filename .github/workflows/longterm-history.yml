@@ -42,6 +42,7 @@ jobs:
         run: python -m pip install --disable-pip-version-check 'garminconnect==0.3.22'
 
       - name: Descargar el historial que falta
+        shell: bash  # con pipefail: un fallo no queda tapado por tee
         env:
           GARMIN_TOKENS_B64: ${{ secrets.GARMIN_TOKENS_B64 }}
           START: ${{ inputs.start }}
