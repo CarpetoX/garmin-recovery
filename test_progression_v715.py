@@ -21,13 +21,13 @@ CF = {"activities": [
 
 
 class Extract(unittest.TestCase):
-    def test_names_are_normalised_and_bar_is_skipped(self):
+    def test_names_are_normalised_and_bar_only_adds_kilos(self):
         entries, seen = pg.extract_entries(CF)
         self.assertEqual(seen, {"a1", "a2"})
         sq = [e for e in entries.values() if e["key"] == "sentadilla trasera"]
         self.assertEqual(len(sq), 2)
         last = max(sq, key=lambda e: e["date"])
-        self.assertEqual((last["top_load"], last["top_reps"], last["volume"], last["work_sets"]), (185.0, 1.0, 185.0, 1))
+        self.assertEqual((last["top_load"], last["top_reps"], last["volume"], last["work_sets"]), (185.0, 1.0, 385.0, 1))  # V9.80: 10 × 20 de barra vacía
 
     def test_unknown_load_marks_volume_incomplete(self):
         entries, _ = pg.extract_entries(CF)

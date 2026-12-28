@@ -13,7 +13,7 @@ class Kg(unittest.TestCase):
             {"name": "sentadilla", "load_unit": "kg_total_barra", "verified_volume_kg": 1000},
             {"name": "press", "load_unit": "kg_total_dos_mancuernas", "sets": [{"reps": 5, "load_kg": 40, "count": 2}, {"reps": 10, "load_kg": 20, "bar_empty": True}]},
             {"name": "péndulo", "load_unit": "kg_indicado_maquina", "sets": [{"reps": 10, "load_kg": 80}]}]}
-        self.assertEqual(rd.strength_kg(d), 1400)
+        self.assertEqual(rd.strength_kg(d), 1600)  # V9.80: la barra vacía (200 kg) también suma
         self.assertEqual(rd.strength_kg({"type": "metcon", "exercises": [{"load_unit": "kg_total_barra", "verified_volume_kg": 9}]}), 0)
 
     def test_wod_kg_only_when_declared(self):

@@ -649,7 +649,7 @@ def strength_table(rows) -> str:
     out.append("")
     out.append("_1RM mín. = Epley con tu mejor serie (kg × repeticiones, hasta 10). Si la serie no fue al fallo, tu 1RM real "
                "es igual o mayor: es un mínimo, no un máximo. No usa el RPE de la sesión._")
-    out.append("_Volumen = kg × repeticiones de las series con carga conocida. No se comparan implementos distintos "
+    out.append("_Volumen = kg × repeticiones de las series con carga conocida, con la aproximación y la barra vacía. No se comparan implementos distintos "
                "(barra, mancuernas, máquinas); las máquinas no son comparables con peso libre; el RPE es de la sesión, no de cada serie._")
     return "\n".join(out) + "\n"
 
