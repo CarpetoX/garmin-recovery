@@ -15,7 +15,7 @@ class Panel(unittest.TestCase):
             self.assertIn(key, d)
         r = json.loads(Path("app/readiness_v3.json").read_text(encoding="utf-8"))
         self.assertEqual(d["hoy"]["zona"], r["decision"]["zone"])
-        self.assertEqual(d["hoy"]["rpe_max"], r["decision"]["guidance"]["rpe_max"])
+        self.assertIsNone(d["hoy"]["rpe_max"])  # V9.76: el color no pone tope
         self.assertEqual(len(d["tendencia"]), len(r["trend_28d"]))
         self.assertLess(len(json.dumps(d, ensure_ascii=False, separators=(",", ":"))), 120000)
 

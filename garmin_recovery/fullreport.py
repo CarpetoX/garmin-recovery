@@ -148,7 +148,7 @@ def build_full_report(root, result: dict, report_id: str = "", charts_dir=None) 
     slot_id = (_read(root, "report_ready.json").get("cycle_id") or cert.get("cycle_id") or "")
     add(f"# Garmin Recovery · {slot_title(now, slot_id)}")
     add(f"\n{long_date(today)} · {now.strftime('%H:%M')}" + (f" · `{report_id}`" if report_id else ""))
-    cards = [("Decisión", guidance.get("label") or dec.get("zone_es") or "—", f"RPE máx. {n(guidance.get('rpe_max'))}", zone),
+    cards = [("Decisión", guidance.get("label") or dec.get("zone_es") or "—", "solo informa", zone),
              ("Recuperación oficial", f"{n(v2.get('score'))}/100", f"confianza {v2.get('confidence') or '—'}", v2.get("zone") or "unavailable"),
              ("HRV", f"{n(cur.get('hrv_ms'))} ms", (f"{'+' if hrv_pct > 0 else ''}{n(hrv_pct)} % vs mediana" if hrv_pct is not None else "sin dato hoy"),
               "red" if hrv_pct is not None and hrv_pct <= -10 else "yellow" if hrv_pct is not None and hrv_pct <= -5 else "green" if hrv_pct is not None else "unavailable"),
@@ -163,7 +163,7 @@ def build_full_report(root, result: dict, report_id: str = "", charts_dir=None) 
     add(f"- {'🟢' if cert_ok else '🟠'} **Certificación:** ciclo {cert.get('cycle_id') or '—'} "
         f"{'validado' if cert_ok else 'sin certificar'}; {ok_stages} de {len(chain) or 4} procesos finalizados correctamente.")
     add(f"- {ZONE_ICON.get(zone, '⚪')} **Recuperación:** {n(v2.get('score'))}/100 (oficial, confianza {v2.get('confidence') or '—'}). "
-        f"Híbrido: {n(hyb.get('score'))}/100. **Decisión: {guidance.get('label') or dec.get('zone_es') or '—'}**, RPE máx. {n(guidance.get('rpe_max'))}.")
+        f"Híbrido: {n(hyb.get('score'))}/100. **{guidance.get('label') or dec.get('zone_es') or '—'}** (el color solo informa).")
     add(f"- 🌙 **Sueño:** {hm(_num(cur.get('sleep_hours')) * 60 if _num(cur.get('sleep_hours')) is not None else None)}, "
         f"puntuación {n(cur.get('sleep_score'))}/100.")
     alert = []

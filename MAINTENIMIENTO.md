@@ -655,3 +655,7 @@ Una página de Claude (privada, «Registro Garmin Recovery») para registrar sin
 - **Web:** el service worker no guarda páginas de error y el panel avisa si sus datos no son de hoy.
 - **Avisos:** Sync y Advanced avisan al fallar; el post-sueño deja de salir «con avisos» por su hora objetivo.
 - **Otros:** turnos resueltos desde el inicio del historial, tope de rojo tomado de `readiness.GUIDANCE` y `pipefail` en la copia y el histórico largo.
+
+## V9.76 — El color del día solo informa
+
+Decisión 4 del 25/12, aplicada: el color ya no pone RPE ni volumen máximos, no rebaja el margen semanal ni cambia las pautas por partes; se quita la tarjeta «¿Respeto el tope del día?». El dolor y los turnos limitan como antes. La decisión (con `rpe_max` y `volume`) se sigue calculando y guardando para el veredicto del 31/01.

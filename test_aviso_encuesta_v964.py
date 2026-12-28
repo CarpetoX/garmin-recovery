@@ -72,7 +72,7 @@ class AvisoEncuesta(unittest.TestCase):
         self.assertTrue(self.asks(self.msg("2026-12-29", "09:08")))  # sin la recuperación de 0 a 10 no está contestada
         sn.record(self.root, "2026-12-29", ANSWER, time="08:45", moment=sn.MORNING)
         m = self.msg("2026-12-29", "09:08")
-        self.assertIn("Prioriza recuperar · RPE máx. 6", m["message"])
+        self.assertIn("Prioriza recuperar", m["message"])
         self.assertEqual([a["label"] for a in m["actions"]], ["Panel", "Informe"])
 
     def test_not_after_training(self):

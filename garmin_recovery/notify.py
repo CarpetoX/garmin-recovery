@@ -88,8 +88,7 @@ def build_message(root: Path, now: datetime | None = None, max_age_min: float = 
     zone = dec.get("zone") or "unavailable"
     priority, tag = LOOK.get(zone, (2, "white_circle"))
     label = (dec.get("guidance") or {}).get("label") or dec.get("zone_es") or "Informe disponible"
-    rpe = (dec.get("guidance") or {}).get("rpe_max")
-    body = label + (f" · RPE máx. {rpe}" if rpe is not None else "")
+    body = label
     title = "Informe nuevo · " + now.strftime("%H:%M")
     try:  # V9.64
         survey = survey_state(root, result, now)

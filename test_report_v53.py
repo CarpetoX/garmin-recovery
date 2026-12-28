@@ -74,7 +74,7 @@ class RealDataTests(unittest.TestCase):
     def test_no_contradiction_with_decision(self):
         g = self.result["decision"]["guidance"]
         self.assertIn(g["text"], self.md)
-        self.assertIn(f"| {g['rpe_max']} |", self.md)
+        self.assertNotIn("RPE máximo |", self.md)
         # La recomendación del v3 no aparece como recomendación si es distinta de la decisión
         v3 = self.result["readiness"]["guidance"]
         if v3["text"] != g["text"]:
@@ -143,10 +143,9 @@ class V54Tests(unittest.TestCase):
         self.assertTrue(any("i1" in a and "No se estima" in a for a in acts))
         self.assertTrue(any("**X**" in a for a in acts))
 
-    def test_crossfit_guidance_matches_zone(self):
+    def test_crossfit_guidance_does_not_depend_on_colour(self):
         from garmin_recovery.decision import CROSSFIT
-        self.assertIn("no a tope", next(t for t in CROSSFIT["red"] if t.startswith("WOD")))  # V9.69: por partes de la clase
-        self.assertFalse(any("puedes apretar" in t for t in CROSSFIT["red"] + CROSSFIT["yellow"]))
+        self.assertEqual(CROSSFIT["red"], CROSSFIT["green"])  # V9.76: el color solo informa
 
     def test_report_id_in_header_and_certificate(self):
         res = minimal_result()

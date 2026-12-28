@@ -54,7 +54,7 @@ Formato del informe en la sesión (español, conciso, en este orden):
 **Informe de recuperación · <día y fecha> · Sync de las <HH:MM>**
 1. Decisión del día: usa SIEMPRE decision.zone y decision.guidance (la más conservadora entre v2 oficial y v3 experimental; el híbrido solo informa), nunca readiness.guidance. Muestra la puntuación oficial (v2) y, en una línea, v3 / híbrido / Garmin con su rol (decision.registry). Si hay decision.divergence, explícala.
 2. Recomendación (de decision.guidance), según la hora del ciclo:
-   - 08:30 → cómo afrontar la clase de hoy: RPE máx., volumen, qué adaptar; tener en cuenta el turno.
+   - 08:30 → cómo afrontar la clase de hoy: qué adaptar (el color solo informa, sin RPE ni volumen máximos); tener en cuenta el turno.
    - 16:45 → sesiones de hoy (RPE, carga) y si encajan con la disponibilidad.
    - 22:45 → balance del día y semana; consejo de sueño, sobre todo antes de un TN.
 3. Qué explica la puntuación: 3–4 viñetas (↓/→/↑) con HRV 7 días vs. rango normal, FC reposo/nocturna vs. mediana, sueño y deuda, estrés de Garmin.

@@ -19,9 +19,9 @@ Un cambio en estos afecta a más partes: pruébalos con más cuidado.
 | `sleep_stages` | 6: fullreport, garmin_sleep_history, panel_v9, pipeline, report, visual_report |
 | `weekly_checks` | 6: improvement, muscle_recovery, notify, panel_claude, registros_hoja, site |
 | `progression` | 5: muscle_recovery, panel_claude, session_kind, site, training_blocks |
-| `readiness` | 5: pipeline, recovery_context, report, validate, weekly |
 | `records` | 5: history, pipeline, rendimiento, rpe_enrichment, session_effort |
 | `segments` | 5: crossfit, data_quality, records, rpe_enrichment, training_blocks |
+| `stats` | 5: backtest, load, quality, readiness, records |
 
 ## No alcanzables desde la cadena
 
@@ -74,7 +74,7 @@ Solo los usan las pruebas; candidatos a retirar con su prueba.
 | `muscle_recovery` | — | muscle_load, progression, weekly_checks |
 | `quality` | — | sources, stats |
 | `readiness` | — | stats |
-| `recovery_context` | — | readiness, shift_calendar |
+| `recovery_context` | — | shift_calendar |
 | `recovery_forecast` | — | shift_calendar |
 | `recovery_v23` | — | — |
 | `recovery_v231` | — | recovery_v23 |

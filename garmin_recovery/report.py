@@ -56,9 +56,7 @@ def slot_for(result: dict) -> str:
     return "mañana" if hour < 12.5 else "tarde" if hour < 20 else "noche"
 
 
-RPE_NOTE = ("_Barras: RPE de la sesión más dura de cada día, por tipo. Raya gris: máximo que permitía la decisión de ese día "
-            "(verde 9, ámbar 7, rojo 6, pendiente 6); en días verdes un WOD a RPE 8–9 está dentro. Punto rojo: por encima "
-            "del máximo. Franja superior: decisión del día._")
+RPE_NOTE = "_Barras: RPE de la sesión más dura de cada día, por tipo. Franja superior: color de ese día (solo informa)._"
 
 
 def _open(expanded: bool, summary: str) -> list[str]:
@@ -70,7 +68,7 @@ def summary_block(result: dict, dec: dict, g: dict, zone: str) -> list[str]:
     """Tres líneas arriba del todo: qué, por qué y qué hacer."""
     reg = {m["id"]: m for m in dec.get("registry") or []}
     head = (f"> **Hoy: {ZONE_ICON.get(zone, '')} {ZONE_ES.get(zone, zone)} — {g.get('label', '')}.** "
-            f"RPE ≤ {g.get('rpe_max', '—')} · volumen {g.get('volume', '—')}.")
+            "El color solo informa.")
     if zone == "unavailable":
         missing = dec.get("missing_models") or []
         reasons = (result.get("readiness") or {}).get("missing_today") or []
@@ -92,7 +90,7 @@ def board_block(dec: dict, g: dict, zone: str, pains: list[dict], slot: str) -> 
     out = ["## Cómo adaptar la pizarra", ""] + pain_markdown(pains)
     if not lines:
         return out if pains else []
-    out += _open(slot == "mañana" or zone != "green" or bool(pains), f"Por partes de la clase · RPE ≤ {g.get('rpe_max', '—')}")
+    out += _open(slot == "mañana" or zone != "green" or bool(pains), "Por partes de la clase")
     out += [x for part, text in lines if part is None for x in (text, "")]
     out += ["| Parte | Hoy |", "|---|---|"] + [f"| {part} | {text[:1].upper() + text[1:]} |" for part, text in lines if part]
     return out + ["", "_Las cargas y las series son sobre lo que marque la pizarra. Para una clase concreta, manda la foto al chat._", "", "</details>", ""]
@@ -461,28 +459,17 @@ def rpe_by_day(sessions, trend, end: str, days=14):
 def chart_rpe(sessions, trend, end: str, days=14):
     """RPE de la sesión más dura de cada día frente al máximo que marcaba la decisión de ese día."""
     rows = rpe_by_day(sessions, trend, end, days)
-    c = Chart([r["date"] for r in rows], [0, 10], lo=0, hi=10, label="RPE frente al máximo del día")
+    c = Chart([r["date"] for r in rows], [0, 10], lo=0, hi=10, label="RPE más alto de cada día")
     c.axes()
     c.strip([r["zone"] for r in rows])
     used = []
     c.stacked_bars([[(r["rpe"], CATEGORY_COLORS[r["type"]])] if r["rpe"] else [] for r in rows])
-    for i, r in enumerate(rows):
+    for r in rows:
         if r["type"] and r["type"] not in used:
             used.append(r["type"])
-        if r["cap"] is not None:
-            w = min(24, c.bw * 0.62) + 10
-            yy = c.y(r["cap"])
-            c.parts.append(f'<line x1="{c.x(i) - w / 2:.1f}" x2="{c.x(i) + w / 2:.1f}" y1="{yy:.1f}" y2="{yy:.1f}" '
-                           f'stroke="{INK}" stroke-width="3" stroke-linecap="round"/>')
-        if r["over"]:
-            c.parts.append(f'<circle cx="{c.x(i):.1f}" cy="{c.y(r["rpe"]) - 9:.1f}" r="5" fill="{STATUS_HEX["red"]}"/>')
     for cat in CATEGORY_COLORS:
         if cat in used:
             c.legend.append(("bar", CATEGORY_COLORS[cat], cat))
-    if any(r["cap"] is not None for r in rows):
-        c.legend.append(("line", INK, "Máximo del día"))
-    if any(r["over"] for r in rows):
-        c.legend.append(("dot", STATUS_HEX["red"], "Por encima"))
     return c.render()
 
 
@@ -848,10 +835,9 @@ def build_report(result: dict, crossfit: dict | None = None, previous: dict | No
     md += [
         f"## {ZONE_ICON.get(zone, '')} Decisión: {ZONE_ES.get(zone, zone)} — {g.get('label', '')}",
         "",
-        "| RPE máximo | Volumen | HRV | FC reposo | Sueño | Garmin Readiness |",
-        "|--:|--:|--:|--:|--:|--:|",
-        f"| {g.get('rpe_max', '—')} | {g.get('volume', '—')} | "
-        f"{fmt(_component(result, 'hrv').get('today_ms'))} ms | {fmt(card.get('resting_hr'))} lpm | {fmt(slp.get('hours'), 2)} h | "
+        "| HRV | FC reposo | Sueño | Garmin Readiness |",
+        "|--:|--:|--:|--:|",
+        f"| {fmt(_component(result, 'hrv').get('today_ms'))} ms | {fmt(card.get('resting_hr'))} lpm | {fmt(slp.get('hours'), 2)} h | "
         f"{fmt((reg.get('garmin_training_readiness') or {}).get('score'))}/100 |",
         "",
     ]
@@ -865,26 +851,17 @@ def build_report(result: dict, crossfit: dict | None = None, previous: dict | No
         md += [f"**Señales coincidentes:** {coincident_signals(result)}", ""]
         md += ["## Incertidumbre", ""] + [f"- {x}" for x in uncertainty(result) + fallback_notes(result)] + [""]
         plan = shift_notes(result, trend)
-        md += ["## Tu día", "", f"- {g.get('text', '')} RPE ≤ {g.get('rpe_max', '—')}, volumen {g.get('volume', '—')}."]
+        md += ["## Tu día", "", f"- {g.get('text', '')}"]
         md += [f"- {n}" for n in plan] + [""]
         md += ["## Tendencias", "", "![Disponibilidad](charts/readiness.svg)", ""]
     elif slot == "tarde":
-        today_sessions = [s for s in sessions if s.get("date") == today]
         md += ["## Actividad de hoy", "", sessions_table(sessions, day=today, effort=(crossfit or {}).get("_effort"))]
-        load_today = sum(s.get("load") or 0 for s in today_sessions)
-        max_rpe = max([s.get("rpe") or 0 for s in today_sessions] or [0])
-        fit = ("Sin sesiones registradas todavía hoy." if not today_sessions else
-               f"⚠️ RPE {fmt(max_rpe, 1)} supera el máximo recomendado ({g.get('rpe_max')}): si te queda otra parte, hazla suave."
-               if g.get("rpe_max") is not None and max_rpe > g["rpe_max"] else
-               f"La actividad de hoy (carga {fmt(load_today)}, RPE máx. {fmt(max_rpe, 1)}) encaja con la decisión.")
-        md += [f"**¿Encaja con la decisión?** {fit}", ""]
         md += [f"**Carga 7 días:** {fmt(load.get('week_load'))} en {load.get('week_sessions', '—')} sesiones"
                + (f" ({signed(load.get('week_change_pct'))} % vs. semana previa)" if load.get('week_change_pct') is not None else "")
                + f" · sRPE {fmt(load.get('week_srpe'))} · monotonía {fmt(load.get('monotony'), 2)}.", ""]
-        md += ["## Gráficas", "", "![RPE frente al máximo del día](charts/rpe.svg)", "", "![Carga](charts/load.svg)", "",
+        md += ["## Gráficas", "", "![RPE más alto de cada día](charts/rpe.svg)", "", "![Carga](charts/load.svg)", "",
                "![Sesiones](charts/sessions.svg)", "", RPE_NOTE, ""]
     else:
-        today_sessions = [s for s in sessions if s.get("date") == today]
         md += ["## Balance del día", "", sessions_table(sessions, day=today, effort=(crossfit or {}).get("_effort"))]
         md += ["## Balance de la semana", "",
                f"- Carga 7 días: **{fmt(load.get('week_load'))}** en {load.get('week_sessions', '—')} sesiones"
@@ -904,7 +881,7 @@ def build_report(result: dict, crossfit: dict | None = None, previous: dict | No
             from .week_plan import forecast_text
             md += [f"- Recuperación prevista mañana ({fc['position_label']}): **{forecast_text(fc)}**. Sale de tus turnos; es orientativa."]
         md += ["- La decisión de mañana la marcarán el sueño y la HRV de esta noche.", ""]
-        md += ["## Gráficas", "", "![RPE frente al máximo del día](charts/rpe.svg)", "", RPE_NOTE, "",
+        md += ["## Gráficas", "", "![RPE más alto de cada día](charts/rpe.svg)", "", RPE_NOTE, "",
                "![Carga](charts/load.svg)", "", "![Disponibilidad](charts/readiness.svg)", ""]
         md += validation_block(result.get("model_validation"))
 

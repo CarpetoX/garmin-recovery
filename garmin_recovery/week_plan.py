@@ -4,7 +4,7 @@ El atleta no elige sus entrenamientos: los programa el box, salen a las 6:00 y n
 no propone sesiones ni reparte la semana; solo dice cuánto apretar, con reglas simples (no es una prescripción):
 - libre, puedes apretar; TN (por la mañana) y M (por la tarde), con control; MT, descanso (V9.31);
 - el día después de una TN entrena por la tarde (10 de 11 veces hasta el 23/12/2026), salvo si la TN fue en viernes o
-  sábado (0 de 4): entonces, descanso. La app no decide si va: para los días que vienen pone «suave» y ese día manda el color;
+  sábado (0 de 4): entonces, descanso. La app no decide si va: para los días que vienen pone «suave» y ese día decide él;
 - con control el día después de una sesión a RPE ≥ 8, con 3 días duros en los últimos 7, tras una serie dura de piernas y con
   una zona que duela al entrenar (``discomfort.open_pain``);
 - hoy nunca da más margen que la decisión del día; un turno sin confirmar se trata con prudencia.
@@ -95,7 +95,7 @@ def plan(today: str, shifts: dict, sessions: list, zone: str | None, rpe_max, le
         elif post_tn and (d - timedelta(days=1)).weekday() in NO_CLASS_AFTER_TN:
             kind, why = "rest", f"TN el {NO_CLASS_AFTER_TN[(d - timedelta(days=1)).weekday()]}: al día siguiente no entrenas"
         elif post_tn:  # entrena por la tarde, al despertar: la app no decide si va, solo cuánto apretar
-            kind, why = ("hard", "primero duerme") if i == 0 else ("light", "primero duerme; ese día manda el color")
+            kind, why = ("hard", "primero duerme") if i == 0 else ("light", "primero duerme; decide según cómo te notes")
         elif shift == "TN":
             kind, why = "moderate", "TN por la tarde: si entrenas, por la mañana y con control"
         elif shift == "M":
@@ -119,15 +119,10 @@ def plan(today: str, shifts: dict, sessions: list, zone: str | None, rpe_max, le
         for p in pains or []:
             if p["level"] >= 2 and day <= p["until"]:
                 kind, why = _cap(kind, why, "moderate", f"{p['zone'].lower()} con dolor: aprieta solo donde no moleste")
-        # 3) hoy manda la decisión del día
+        # 3) hoy: solo cuenta si ya ha entrenado (V9.76: el color no rebaja)
         if i == 0:
-            first = "primero duerme · " if post_tn else ""
             if trained_today:
                 kind, why = _cap(kind, why, "light", "ya has entrenado; si haces algo más, suave")
-            elif zone in ("red", "unavailable") or (_num(rpe_max) is not None and rpe_max <= 6):
-                kind, why = _cap(kind, why, "light", first + "la decisión de hoy limita la intensidad")
-            elif zone == "yellow":
-                kind, why = _cap(kind, why, "moderate", first + "la decisión de hoy pide control")
         if kind == "hard" and (shifts.get((d + timedelta(days=1)).isoformat()) or {}).get("shift") == "TN":
             why += " (mañana TN: acuéstate pronto)"
         if kind != "rest" and legs and day < legs["until"] and "piernas cargadas" not in why:

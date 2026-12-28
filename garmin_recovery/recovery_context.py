@@ -4,7 +4,7 @@
 - Tipo de día: post-TN (el día siguiente a un turno de noche), día de TN, día de MT o libre, según
   ``shift_calendar.json``. Se comparan medias de recuperación (puntuación, VFC, sueño) y de RPE por tipo,
   solo con al menos ``MIN_DAYS`` días por grupo.
-- Hoy: tipo de día, turno de mañana y si ayer la sesión más dura superó el máximo que permitía la decisión.
+- Hoy: tipo de día y turno de mañana.
 Es descriptivo: no atribuye causas.
 """
 from __future__ import annotations
@@ -14,13 +14,10 @@ from datetime import date, timedelta
 from pathlib import Path
 from statistics import mean
 
-from .readiness import GUIDANCE
-
 HARD_RPE = 8
 EASY_RPE = 5
 WEEKS = 6
 MIN_DAYS = 3
-RPE_MAX = {zone: g["rpe_max"] for zone, g in GUIDANCE.items()}
 TYPES = [("post_tn", "Post-TN"), ("tn", "Día de TN"), ("mt", "Día de MT"), ("libre", "Libre")]
 
 
@@ -128,14 +125,7 @@ def today_context(result: dict, daily: list[dict], sessions: list[dict], shifts:
         lines.append("Hoy tienes turno de noche: si entrenas, que sea pronto y sin agotarte antes del turno.")
     if tomorrow == "TN":
         lines.append("Mañana tienes turno de noche: evita acabar hoy muy cargado.")
-    yday = (date.fromisoformat(today) - timedelta(days=1)).isoformat()
-    zone = next((r.get("decision_zone") for r in daily if str(r.get("date"))[:10] == yday), None)
-    rpes = [r for s in sessions if str(s.get("date"))[:10] == yday and (r := _f(s.get("rpe"))) is not None]
-    over = None
-    if zone in RPE_MAX and rpes and max(rpes) > RPE_MAX[zone]:
-        over = {"rpe": max(rpes), "max": RPE_MAX[zone]}
-        lines.append(f"Ayer la sesión más dura fue RPE {max(rpes):g} con un máximo recomendado de {RPE_MAX[zone]}.")
-    return {"type": t, "type_label": dict(TYPES)[t], "tomorrow": tomorrow, "lines": lines, "over_yesterday": over}
+    return {"type": t, "type_label": dict(TYPES)[t], "tomorrow": tomorrow, "lines": lines}
 
 
 def build(root: str | Path, result: dict) -> dict:

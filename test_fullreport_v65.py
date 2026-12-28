@@ -37,7 +37,7 @@ class FullReport(unittest.TestCase):
         if cur.get("sleep_hours") is not None:
             self.assertIn(hm(cur["sleep_hours"] * 60), self.md)
         self.assertIn(dec["guidance"]["label"], self.md)
-        self.assertIn(f"RPE máx. {n(dec['guidance']['rpe_max'])}", self.md)
+        self.assertNotIn("RPE máx. " + n(dec["guidance"]["rpe_max"]), self.md)
 
     def test_no_invented_sleep_phases(self):
         self.assertNotIn("ligero", self.md.lower())

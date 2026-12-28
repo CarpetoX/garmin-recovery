@@ -503,13 +503,13 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
         alerts += ('<div class="alert warn"><b>Hoy es día post-TN.</b> '
                    + (f'En tus días post-TN la recuperación media es {num(ptn["score"])} ({ptn["days"]} días; el resto, {num(ptn["rest_score"])}) '
                       f'y entrenas a RPE {num(ptn["rpe"], 1)} ({ptn["rpe_sessions"]} sesiones). ' if ptn else "")
-                   + 'Primero duerme. Si entrenas, manda el color de hoy: adapta la carga y el ritmo.</div>')
+                   + 'Primero duerme. Si entrenas, ajusta la carga y el ritmo según cómo te notes.</div>')
 
     # =================== HOY
     agree = {"total": "modelos de acuerdo", "partial": "modelos en parte de acuerdo"}.get(dec.get("agreement"), "")
     hero = (f'<section class="card hero z-{zc[1]}"><div class="hero-r">{ring(ra.get("score"), zc[1])}<div class="hero-m">'
-            f'<span class="pill {zc[1]}">{esc(zc[0])}</span><p class="eyebrow">Qué hacer hoy</p><h2>{esc(gd.get("label") or "—")}</h2>'
-            f'<p class="hero-l">RPE máx. <b>{num(gd.get("rpe_max"))}</b> · volumen <b>{esc(gd.get("volume") or "—")}</b>'
+            f'<span class="pill {zc[1]}">{esc(zc[0])}</span><p class="eyebrow">Cómo has amanecido</p><h2>{esc(gd.get("label") or "—")}</h2>'
+            f'<p class="hero-l">El color solo informa'
             + (f' · {esc(agree)}' if agree else "") + '</p></div></div>'
             f'<p>{esc(gd.get("text") or "")}</p>'
             + "".join(f'<p class="muted">{esc(x)}</p>' for x in dec.get("divergence") or [] if "híbrido" in str(x) or str(x).startswith("Aviso"))
@@ -813,35 +813,6 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
     metcons = card("¿Cómo me fueron los WODs?", met_html or '<p class="muted">Sin metcons registrados.</p>',
                    "cada WOD con lo estimado y el más parecido que hayas hecho · orientativo")
     # V9.7: ¿respeto la decisión del día? y qué marca el día siguiente
-    adh = (result.get("model_validation") or {}).get("adherence") or {}
-    adh_days = [x for x in adh.get("days") or [] if isinstance(x, dict)]
-    if adh_days:
-        ZES = {"green": "verde", "yellow": "ámbar", "red": "rojo"}
-        rows_a = "".join(
-            f'<tr><th>{ddmm(x["date"])}</th><td><span class="pill {ZONE.get(x.get("zone") or "", ("", "na"))[1]}">{esc(ZES.get(x.get("zone"), "—"))}</span></td>'
-            f'<td>{num(x.get("rpe_cap"))}</td><td{" class=bad" if x.get("over") else ""}>{num(x.get("max_rpe"), 1)}</td>'
-            f'<td>{num(x.get("next_v2"))}</td><td>{num(x.get("next_hrv"))}</td></tr>' for x in reversed(adh_days[-14:]))
-        cmp_txt = ""
-        if adh.get("next_v2_after_over") is not None and adh.get("next_v2_after_within") is not None:
-            cmp_txt = (f' Al día siguiente, la recuperación oficial media fue <b>{num(adh["next_v2_after_over"])}</b> tras pasarte y '
-                       f'<b>{num(adh["next_v2_after_within"])}</b> tras respetarlo; la HRV, {num(adh.get("next_hrv_after_over"))} y '
-                       f'{num(adh.get("next_hrv_after_within"))} ms.')
-        else:
-            cmp_txt = f' Para comparar el día siguiente hacen falta al menos {adh.get("min_group", 3)} días en cada grupo.'
-        adh_card = card("¿Respeto el tope del día?",
-                        takeaway(f'En {adh.get("window_days")} días entrenaste <b>{adh.get("trained_days")}</b> días con RPE; en '
-                                 f'<b>{adh.get("over")}</b> superaste el RPE máximo recomendado ({num(adh.get("over_pct"))} %), '
-                                 f'{adh.get("over_red")} de ellos en rojo.' + cmp_txt,
-                                 "warn" if (adh.get("over_pct") or 0) >= 40 else "ok")
-                        + '<table class="tbl"><thead><tr><th>Día</th><th>Decisión</th><th>RPE máx.</th><th>RPE real</th>'
-                          '<th>Recup. día sig.</th><th>HRV día sig.</th></tr></thead>'
-                        f'<tbody>{rows_a}</tbody></table>'
-                        + '<p class="muted">Solo días con la decisión registrada antes de entrenar. Si pasarte no empeora el día siguiente, '
-                          'quizá el rojo es demasiado prudente contigo; si lo empeora, acierta. Son coincidencias, no prueban causa: '
-                          'los días en rojo suelen ser tras un turno de noche y el siguiente suele ser de descanso.</p>',
-                        "RPE más alto del día frente al máximo recomendado")
-    else:
-        adh_card = card("¿Respeto el tope del día?", '<p class="muted">Aún no hay días con decisión previa al entreno y RPE.</p>')
     # V9.12: grupo muscular con sesiones pesadas seguidas
     from . import heavy_streak as hs
     try:
@@ -866,7 +837,7 @@ def render(root: str | Path, result: dict, extras: dict | None = None) -> str:
     if "Carreras</h2>" in runs:  # V9.40: el detalle de cada carrera, plegado dentro de la tarjeta de carrera
         runs = runs.replace('</section><section class="card old"><h2>Carreras</h2>', '<details class="det"><summary>Detalle de cada carrera</summary>', 1)
         runs = runs[:-len("</section>")] + "</details></section>"
-    tab_ent = train_load + (heavy_card if hv else "") + adh_card + '<div class="grid">' + sessions + metcons + "</div>" + lift_estimate_card(ex.get("lift_estimate")) + balance_card(ex.get("weekly_checks")) + runs
+    tab_ent = train_load + (heavy_card if hv else "") + '<div class="grid">' + sessions + metcons + "</div>" + lift_estimate_card(ex.get("lift_estimate")) + balance_card(ex.get("weekly_checks")) + runs
 
     # =================== PROGRESO
     # V8.19: récords con cargas reales (no estimadas) por repeticiones
@@ -1173,8 +1144,7 @@ def board_html(dec: dict, gd: dict) -> str:
     if not lines:
         return ""
     rows = "".join(f"<li><b>{esc(part)}:</b> {esc(text)}</li>" if part else f"<li>{esc(text)}</li>" for part, text in lines)
-    return (f'<details{"" if dec.get("zone") == "green" else " open"}><summary>Cómo adaptar la pizarra'
-            + (f' · RPE ≤ {num(gd.get("rpe_max"))}' if _fnum(gd.get("rpe_max")) is not None else "") + f'</summary><ul class="adp">{rows}</ul></details>')
+    return f'<details><summary>Cómo adaptar la pizarra</summary><ul class="adp">{rows}</ul></details>'
 
 
 def pain_html(pains: list[dict]) -> str:
