@@ -1,11 +1,11 @@
 # Resumen semanal · 23/12–29/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-29-0943-5c83f7`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-29-1003-39fbc4`)._
 
 ## En una frase
 
 - 9 sesiones (−3); HRV de 7 días por encima de tu rango normal; 3 de 7 noches con datos por debajo de 7,5 h de sueño.
-- Decisión registrada en 7/7 días: verde 3 · ámbar 3 · pendiente 1.
+- Decisión registrada en 7/7 días: verde 4 · ámbar 3.
 
 ## Gráficas de la semana
 

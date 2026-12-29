@@ -1,14 +1,14 @@
 # Informe matutino · 29/12/2026
 
-`GR-2026-12-29-0943-5c83f7` · cita este identificador al reenviar el informe.
+`GR-2026-12-29-1003-39fbc4` · cita este identificador al reenviar el informe.
 
-> **Hoy: ⚪ pendiente — Pendiente de datos.** El color solo informa.
+> **Hoy: 🟢 verde — Has amanecido en tu normal.** El color solo informa.
 >
-> **Por qué:** faltan datos de hoy.
+> **Por qué:** lo marcan Recuperación oficial (85) y Modelo experimental (75); señales: Forma -31 % (riesgo_alto) · Sueño 9,1 h, puntuación 85, deuda 3,6 h en 3 noches.
 >
-> **Qué hacer:** Faltan datos de hoy: se actualizará al sincronizar el sueño. El color solo informa: entrena según la pizarra y cómo te notes. Si algo duele, para o adapta ese movimiento.
+> **Qué hacer:** El color solo informa: entrena según la pizarra y cómo te notes. Si algo duele, para o adapta ese movimiento.
 
-## ⚪ Decisión: pendiente — Pendiente de datos
+## 🟢 Decisión: verde — Has amanecido en tu normal
 
 | HRV | FC reposo | Sueño | Garmin Readiness |
 |--:|--:|--:|--:|
@@ -20,7 +20,7 @@
 |---|--:|---|---|
 | Recuperación oficial | 85 | verde | oficial |
 | Híbrido Garmin + local | 74 | ámbar | informativo |
-| Modelo experimental | — | pendiente | experimental (limita) |
+| Modelo experimental | 75 | verde | experimental (limita) |
 | Modelo de compatibilidad | 100 | verde | compatibilidad |
 | Garmin Training Readiness | 39 | — | contexto |
 
@@ -46,8 +46,8 @@ _Las cargas y las series son sobre lo que marque la pizarra. Para una clase conc
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-29-0908-694db0 (29/12 09:08):
-- Nueva noche registrada: HRV — → 60 ms, sueño — → 9,10 h, FC reposo 59 → 54 lpm.
+Frente al informe GR-2026-12-29-0943-5c83f7 (29/12 09:43):
+- **Decisión:** pendiente → **verde**.
 
 ## Qué ha cambiado respecto a tu línea base
 
@@ -60,12 +60,13 @@ Frente al informe GR-2026-12-29-0908-694db0 (29/12 09:08):
 
 ## Incertidumbre
 
-- Confianza de los datos: **baja** (sueño de hoy sin confirmar)
-- Confianza de la recomendación: **baja** (sin evaluación completa hoy)
+- Confianza de los datos: **alta**
+- Confianza de la recomendación: **media** (modelo experimental: limita la zona del día junto al oficial, pero aún no lo sustituye)
+- El híbrido (Garmin + local) marca ámbar; es solo informativo y no cambia la zona.
 
 ## Tu día
 
-- Faltan datos de hoy: se actualizará al sincronizar el sueño. El color solo informa: entrena según la pizarra y cómo te notes. Si algo duele, para o adapta ese movimiento.
+- El color solo informa: entrena según la pizarra y cómo te notes. Si algo duele, para o adapta ese movimiento.
 
 ## Tendencias
 
@@ -82,10 +83,6 @@ Frente al informe GR-2026-12-29-0908-694db0 (29/12 09:08):
 ![Sueño](charts/sleep.svg)
 
 </details>
-
-## Acciones pendientes
-
-- Falta la encuesta de sensaciones de hoy: respóndela en el chat.
 
 ## Fuerza (últimos 28 días)
 
@@ -113,16 +110,16 @@ _Volumen = kg × repeticiones de las series con carga conocida, con la aproximac
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-29-0943-5c83f7`
+- **Identificador del informe:** `GR-2026-12-29-1003-39fbc4`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-29-0830 · datos sincronizados a las 09:42 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 13 min ✓ · última HRV hace 17 min ✓ · última FC hace 15 min ✓ · último Body Battery hace 22 min ✓
+- **Ciclo:** 2026-12-29-0830-post-sleep · datos sincronizados a las 10:02
+- **Antigüedad:** fin del sueño hace 33 min ✓ · última HRV hace 37 min ✓ · última FC hace 23 min ✓ · último Body Battery hace 42 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 15/15 (+6 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-29 09:43 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-29 10:03 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
