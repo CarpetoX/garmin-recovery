@@ -41,7 +41,7 @@
     "sleep_hours": 9.1,
     "sleep_score": 85.0,
     "sleep_quality": 2,
-    "avg_sleeping_hr": null,
+    "avg_sleeping_hr": 59.7,
     "spo2": 94.0,
     "garmin_or_source_readiness": null,
     "respiration": 14.883572,
@@ -54,7 +54,53 @@
     "acute_chronic_ratio": 1.31,
     "ctl_load": 0.0,
     "atl_load": 0.0,
-    "ramp_rate": 0.07136917
+    "ramp_rate": 0.07136917,
+    "avg_daytime_hr": 71.2,
+    "daytime_min_hr": 64.0,
+    "daytime_max_hr": 83.0,
+    "nighttime_min_hr": 52.0,
+    "nighttime_max_hr": 72.0,
+    "day_minus_night_bpm": 11.5,
+    "heart_rate_partial_day": true,
+    "heart_rate_3d": {
+      "daytime_avg_hr": 77.0,
+      "nighttime_avg_hr": 59.5,
+      "day_minus_night_bpm": 17.5,
+      "daytime_days_present": 2,
+      "nighttime_days_present": 3,
+      "daytime_sample_count": 1049,
+      "nighttime_sample_count": 655,
+      "daytime_partial_days_excluded": 1,
+      "from": "2026-12-27",
+      "to": "2026-12-29",
+      "note": "Daytime rolling excludes partial days; nighttime rolling may include the current completed sleep window."
+    },
+    "heart_rate_7d": {
+      "daytime_avg_hr": 74.8,
+      "nighttime_avg_hr": 60.4,
+      "day_minus_night_bpm": 14.4,
+      "daytime_days_present": 6,
+      "nighttime_days_present": 7,
+      "daytime_sample_count": 3053,
+      "nighttime_sample_count": 1507,
+      "daytime_partial_days_excluded": 1,
+      "from": "2026-12-23",
+      "to": "2026-12-29",
+      "note": "Daytime rolling excludes partial days; nighttime rolling may include the current completed sleep window."
+    },
+    "heart_rate_28d": {
+      "daytime_avg_hr": 76.2,
+      "nighttime_avg_hr": 61.6,
+      "day_minus_night_bpm": 14.6,
+      "daytime_days_present": 27,
+      "nighttime_days_present": 28,
+      "daytime_sample_count": 13242,
+      "nighttime_sample_count": 6114,
+      "daytime_partial_days_excluded": 1,
+      "from": "2026-12-02",
+      "to": "2026-12-29",
+      "note": "Daytime rolling excludes partial days; nighttime rolling may include the current completed sleep window."
+    }
   },
   "baselines": {
     "hrv_7d": 57.88,
@@ -89,5 +135,309 @@
     "hr_zone_times_minutes": [],
     "session_type_distribution": {},
     "activities": []
+  },
+  "garmin_metrics": {
+    "source": "Garmin Connect",
+    "generated_at": "2026-12-29T10:02:37.000004+01:00",
+    "stress": {
+      "average_stress": 18,
+      "max_stress": 79,
+      "stress_duration_secs": null,
+      "rest_stress_duration_secs": null,
+      "sample_count": 191,
+      "sample_mean": 18.2,
+      "sample_p90": 26
+    },
+    "body_battery": {
+      "charged": 68,
+      "drained": 1,
+      "latest": 80,
+      "highest": 80,
+      "lowest": 12,
+      "sample_count": 6,
+      "latest_sample_timestamp": 1798532460000,
+      "start_local": "2026-12-29T00:00:00.0",
+      "end_local": "2026-12-29T09:41:00.0"
+    },
+    "training_readiness": {
+      "score": 39,
+      "level": "LOW",
+      "timestamp_local": "2026-12-29T09:30:44.0",
+      "input_context": "AFTER_WAKEUP_RESET",
+      "feedback_short": "HIGH_RECOVERY_NEEDS",
+      "feedback_long": "LOW_RT_HIGH_SS_GOOD_OR_MOD",
+      "sleep_score": 85,
+      "sleep_factor_percent": 80,
+      "sleep_factor_feedback": "GOOD",
+      "recovery_time_minutes": 2598,
+      "recovery_time_hours": 43.3,
+      "recovery_time_factor_percent": 34,
+      "recovery_time_feedback": "POOR",
+      "recovery_time_change_phrase": "NO_CHANGE_SLEEP",
+      "acwr_factor_percent": 99,
+      "acwr_factor_feedback": "GOOD",
+      "hrv_factor_percent": 100,
+      "hrv_factor_feedback": "VERY_GOOD",
+      "stress_history_factor_percent": 80,
+      "stress_history_factor_feedback": "GOOD"
+    },
+    "recovery_time": {
+      "minutes": 2598,
+      "hours": 43.3,
+      "factor_percent": 34,
+      "feedback": "POOR",
+      "change_phrase": "NO_CHANGE_SLEEP"
+    },
+    "hrv_status": {
+      "last_night_avg": 60,
+      "weekly_avg": 61,
+      "last_night_5_min_high": 84,
+      "status": "BALANCED",
+      "feedback": "HRV_BALANCED_5",
+      "baseline": {
+        "low_upper": 42,
+        "balanced_low": 47,
+        "balanced_upper": 79,
+        "marker_value": 0.46875
+      },
+      "sleep_start_local": "2026-12-29T00:10:32.0",
+      "sleep_end_local": "2026-12-29T09:30:32.0",
+      "reading_count": 112
+    },
+    "sleep_detail": {
+      "sleep_hours": 9.1,
+      "nap_minutes": 0.0,
+      "deep_minutes": 55.0,
+      "light_minutes": 392.0,
+      "rem_minutes": 99.0,
+      "awake_minutes": 14.0,
+      "sleep_start_local": 1798503032000,
+      "sleep_end_local": 1798536632000,
+      "sleep_window_confirmed": true,
+      "avg_sleep_hrv": null,
+      "avg_spo2": null,
+      "avg_respiration": 14.0,
+      "lowest_respiration": 9.0,
+      "highest_respiration": 19.0,
+      "score_components": {
+        "overall": {
+          "value": 85,
+          "qualifier": "GOOD"
+        },
+        "total_duration": {
+          "value": null,
+          "qualifier": "EXCELLENT"
+        },
+        "stress": {
+          "value": null,
+          "qualifier": "GOOD"
+        },
+        "awake_count": {
+          "value": null,
+          "qualifier": "GOOD"
+        },
+        "rem_percentage": {
+          "value": 18,
+          "qualifier": "FAIR"
+        },
+        "restlessness": {
+          "value": null,
+          "qualifier": "GOOD"
+        },
+        "light_percentage": {
+          "value": 72,
+          "qualifier": "FAIR"
+        },
+        "deep_percentage": {
+          "value": 10,
+          "qualifier": "FAIR"
+        }
+      }
+    },
+    "heart_rate": {
+      "resting_hr": 54,
+      "overall_min_hr": 52,
+      "overall_max_hr": 83,
+      "daytime_avg_hr": 71.2,
+      "daytime_min_hr": 64.0,
+      "daytime_max_hr": 83.0,
+      "daytime_sample_count": 11,
+      "nighttime_avg_hr": 59.7,
+      "nighttime_min_hr": 52.0,
+      "nighttime_max_hr": 72.0,
+      "nighttime_sample_count": 280,
+      "day_minus_night_bpm": 11.5,
+      "sleep_start_local": "2026-12-29T00:10:32+01:00",
+      "sleep_end_local": "2026-12-29T09:30:32+01:00",
+      "sleep_window_available": true,
+      "partial_day": true,
+      "date": "2026-12-29",
+      "generated_at": "2026-12-29T10:02:37.000004+01:00"
+    },
+    "heart_rate_rolling": {
+      "3d": {
+        "daytime_avg_hr": 77.0,
+        "nighttime_avg_hr": 59.5,
+        "day_minus_night_bpm": 17.5,
+        "daytime_days_present": 2,
+        "nighttime_days_present": 3,
+        "daytime_sample_count": 1049,
+        "nighttime_sample_count": 655,
+        "daytime_partial_days_excluded": 1,
+        "from": "2026-12-27",
+        "to": "2026-12-29",
+        "note": "Daytime rolling excludes partial days; nighttime rolling may include the current completed sleep window."
+      },
+      "7d": {
+        "daytime_avg_hr": 74.8,
+        "nighttime_avg_hr": 60.4,
+        "day_minus_night_bpm": 14.4,
+        "daytime_days_present": 6,
+        "nighttime_days_present": 7,
+        "daytime_sample_count": 3053,
+        "nighttime_sample_count": 1507,
+        "daytime_partial_days_excluded": 1,
+        "from": "2026-12-23",
+        "to": "2026-12-29",
+        "note": "Daytime rolling excludes partial days; nighttime rolling may include the current completed sleep window."
+      },
+      "28d": {
+        "daytime_avg_hr": 76.2,
+        "nighttime_avg_hr": 61.6,
+        "day_minus_night_bpm": 14.6,
+        "daytime_days_present": 27,
+        "nighttime_days_present": 28,
+        "daytime_sample_count": 13242,
+        "nighttime_sample_count": 6114,
+        "daytime_partial_days_excluded": 1,
+        "from": "2026-12-02",
+        "to": "2026-12-29",
+        "note": "Daytime rolling excludes partial days; nighttime rolling may include the current completed sleep window."
+      }
+    },
+    "training_status": {
+      "mostRecentTrainingLoadBalance.metricsTrainingLoadBalanceDTOMap.3639504748.monthlyLoadAerobicLow": 1029.6912,
+      "mostRecentTrainingLoadBalance.metricsTrainingLoadBalanceDTOMap.3639504748.monthlyLoadAerobicHigh": 914.6634,
+      "mostRecentTrainingLoadBalance.metricsTrainingLoadBalanceDTOMap.3639504748.monthlyLoadAnaerobic": 1175.8213,
+      "mostRecentTrainingLoadBalance.metricsTrainingLoadBalanceDTOMap.3639504748.monthlyLoadAerobicLowTargetMin": 619,
+      "mostRecentTrainingLoadBalance.metricsTrainingLoadBalanceDTOMap.3639504748.monthlyLoadAerobicLowTargetMax": 1457,
+      "mostRecentTrainingLoadBalance.metricsTrainingLoadBalanceDTOMap.3639504748.monthlyLoadAerobicHighTargetMin": 915,
+      "mostRecentTrainingLoadBalance.metricsTrainingLoadBalanceDTOMap.3639504748.monthlyLoadAerobicHighTargetMax": 1753,
+      "mostRecentTrainingLoadBalance.metricsTrainingLoadBalanceDTOMap.3639504748.monthlyLoadAnaerobicTargetMin": 0,
+      "mostRecentTrainingLoadBalance.metricsTrainingLoadBalanceDTOMap.3639504748.monthlyLoadAnaerobicTargetMax": 837,
+      "mostRecentTrainingLoadBalance.metricsTrainingLoadBalanceDTOMap.3639504748.trainingBalanceFeedbackPhrase": "ANAEROBIC_FOCUS",
+      "mostRecentTrainingStatus.latestTrainingStatusData.3639504748.weeklyTrainingLoad": null,
+      "mostRecentTrainingStatus.latestTrainingStatusData.3639504748.trainingStatus": 4,
+      "mostRecentTrainingStatus.latestTrainingStatusData.3639504748.loadTunnelMin": null,
+      "mostRecentTrainingStatus.latestTrainingStatusData.3639504748.loadTunnelMax": null,
+      "mostRecentTrainingStatus.latestTrainingStatusData.3639504748.loadLevelTrend": null,
+      "mostRecentTrainingStatus.latestTrainingStatusData.3639504748.fitnessTrendSport": "NONE",
+      "mostRecentTrainingStatus.latestTrainingStatusData.3639504748.fitnessTrend": 0,
+      "mostRecentTrainingStatus.latestTrainingStatusData.3639504748.trainingStatusFeedbackPhrase": "MAINTAINING_1",
+      "mostRecentTrainingStatus.latestTrainingStatusData.3639504748.acuteTrainingLoadDTO.acwrPercent": 33,
+      "mostRecentTrainingStatus.latestTrainingStatusData.3639504748.acuteTrainingLoadDTO.acwrStatus": "OPTIMAL",
+      "mostRecentTrainingStatus.latestTrainingStatusData.3639504748.acuteTrainingLoadDTO.acwrStatusFeedback": "FEEDBACK_2",
+      "mostRecentTrainingStatus.latestTrainingStatusData.3639504748.acuteTrainingLoadDTO.dailyTrainingLoadAcute": 603,
+      "mostRecentTrainingStatus.latestTrainingStatusData.3639504748.acuteTrainingLoadDTO.maxTrainingLoadChronic": 1129.5,
+      "mostRecentTrainingStatus.latestTrainingStatusData.3639504748.acuteTrainingLoadDTO.minTrainingLoadChronic": 602.4,
+      "mostRecentTrainingStatus.latestTrainingStatusData.3639504748.acuteTrainingLoadDTO.dailyTrainingLoadChronic": 753,
+      "mostRecentTrainingStatus.latestTrainingStatusData.3639504748.acuteTrainingLoadDTO.dailyAcuteChronicWorkloadRatio": 0.8
+    },
+    "daily_training_status": {
+      "latestTrainingStatusData.3639504748.weeklyTrainingLoad": null,
+      "latestTrainingStatusData.3639504748.trainingStatus": 4,
+      "latestTrainingStatusData.3639504748.loadTunnelMin": null,
+      "latestTrainingStatusData.3639504748.loadTunnelMax": null,
+      "latestTrainingStatusData.3639504748.loadLevelTrend": null,
+      "latestTrainingStatusData.3639504748.fitnessTrendSport": "NONE",
+      "latestTrainingStatusData.3639504748.fitnessTrend": 0,
+      "latestTrainingStatusData.3639504748.trainingStatusFeedbackPhrase": "MAINTAINING_1",
+      "latestTrainingStatusData.3639504748.acuteTrainingLoadDTO.acwrPercent": 33,
+      "latestTrainingStatusData.3639504748.acuteTrainingLoadDTO.acwrStatus": "OPTIMAL",
+      "latestTrainingStatusData.3639504748.acuteTrainingLoadDTO.acwrStatusFeedback": "FEEDBACK_2",
+      "latestTrainingStatusData.3639504748.acuteTrainingLoadDTO.dailyTrainingLoadAcute": 603,
+      "latestTrainingStatusData.3639504748.acuteTrainingLoadDTO.maxTrainingLoadChronic": 1129.5,
+      "latestTrainingStatusData.3639504748.acuteTrainingLoadDTO.minTrainingLoadChronic": 602.4,
+      "latestTrainingStatusData.3639504748.acuteTrainingLoadDTO.dailyTrainingLoadChronic": 753,
+      "latestTrainingStatusData.3639504748.acuteTrainingLoadDTO.dailyAcuteChronicWorkloadRatio": 0.8
+    },
+    "four_week_load_balance": {
+      "metricsTrainingLoadBalanceDTOMap.3639504748.monthlyLoadAerobicLow": 1029.6912,
+      "metricsTrainingLoadBalanceDTOMap.3639504748.monthlyLoadAerobicHigh": 914.6634,
+      "metricsTrainingLoadBalanceDTOMap.3639504748.monthlyLoadAnaerobic": 1175.8213,
+      "metricsTrainingLoadBalanceDTOMap.3639504748.monthlyLoadAerobicLowTargetMin": 619,
+      "metricsTrainingLoadBalanceDTOMap.3639504748.monthlyLoadAerobicLowTargetMax": 1457,
+      "metricsTrainingLoadBalanceDTOMap.3639504748.monthlyLoadAerobicHighTargetMin": 915,
+      "metricsTrainingLoadBalanceDTOMap.3639504748.monthlyLoadAerobicHighTargetMax": 1753,
+      "metricsTrainingLoadBalanceDTOMap.3639504748.monthlyLoadAnaerobicTargetMin": 0,
+      "metricsTrainingLoadBalanceDTOMap.3639504748.monthlyLoadAnaerobicTargetMax": 837,
+      "metricsTrainingLoadBalanceDTOMap.3639504748.trainingBalanceFeedbackPhrase": "ANAEROBIC_FOCUS"
+    },
+    "body_battery_events": {
+      "event_count": 1,
+      "event_type_counts": {},
+      "events": [
+        {
+          "event.eventType": "SLEEP",
+          "event.eventStartTimeGmt": "2026-12-28T23:10:32.0",
+          "event.durationInMilliseconds": 33600000,
+          "event.bodyBatteryImpact": 68,
+          "event.feedbackType": "NONE",
+          "activityName": null,
+          "activityType": null,
+          "activityId": null,
+          "stressValuesArray[0][0]": 1798499340000,
+          "stressValuesArray[0][1]": 38,
+          "stressValuesArray[1][0]": 1798499520000,
+          "stressValuesArray[1][1]": 28,
+          "stressValuesArray[2][0]": 1798499700000,
+          "stressValuesArray[2][1]": 26,
+          "stressValuesArray[3][0]": 1798499880000,
+          "stressValuesArray[3][1]": 23,
+          "stressValuesArray[4][0]": 1798500060000,
+          "stressValuesArray[4][1]": 12,
+          "stressValuesArray[5][0]": 1798500240000,
+          "stressValuesArray[5][1]": 15,
+          "stressValuesArray[6][0]": 1798500420000,
+          "stressValuesArray[6][1]": 18,
+          "stressValuesArray[7][0]": 1798500600000,
+          "stressValuesArray[7][1]": 20,
+          "stressValuesArray[8][0]": 1798500780000,
+          "stressValuesArray[8][1]": 23,
+          "stressValuesArray[9][0]": 1798500960000,
+          "stressValuesArray[9][1]": 24,
+          "stressValuesArray[10][0]": 1798501140000,
+          "stressValuesArray[10][1]": 23
+        }
+      ]
+    },
+    "extended_availability": {
+      "training_readiness": true,
+      "recovery_time": true,
+      "hrv_status": true,
+      "sleep_detail": true,
+      "training_status": true,
+      "four_week_load_balance": true,
+      "body_battery_events": true,
+      "performance_endurance_score": false,
+      "performance_hill_score": false,
+      "performance_race_predictions": true,
+      "performance_fitness_age": true,
+      "performance_lactate_threshold": true,
+      "performance_intensity_minutes": true,
+      "activity_metrics": true
+    },
+    "extended_fetch_errors": {},
+    "heart_rate_fetch_errors": {},
+    "note": "Métricas propietarias de Garmin: interpretar como señales contextuales junto con sueño, HRV, FC, carga, RPE y sensaciones; no como diagnóstico.",
+    "activity_metrics": {
+      "activity_count": 0,
+      "total_training_load": null,
+      "max_aerobic_training_effect": null,
+      "max_anaerobic_training_effect": null,
+      "activities": [],
+      "strength_set_fetch_errors": {}
+    },
+    "activity_metrics_generated_at": "2026-12-29T10:02:39.625922+01:00"
   }
 }
