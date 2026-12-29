@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "cycle_id": "2026-12-29-0830-post-sleep",
-  "evaluated_at": "2026-12-29T10:05:03.935544+01:00",
+  "evaluated_at": "2026-12-29T11:59:38.538059+01:00",
   "state": "complete",
   "stages": {
     "sync": {
@@ -23,8 +23,9 @@
     "web": {
       "state": "ok",
       "conclusion": "success",
-      "run_id": 52487354051,
-      "at": "2026-12-29T09:04:48Z"
+      "run_id": 52505963471,
+      "at": "2026-12-29T10:59:24Z",
+      "note": "un despliegue anterior se canceló porque llegó este más nuevo: no es un fallo"
     },
     "notification": {
       "state": "ok",
@@ -36,7 +37,7 @@
   "ciclo": {
     "estado": "con avisos",
     "motivos": [
-      "monitor: ciclo actual ready_sender_unverified"
+      "el monitor no pudo enlazar los datos publicados con el certificado (p. ej., un Sync manual fuera de franja)"
     ],
     "fuentes": "report_ready.json (certificado) + etapas de este archivo (web y aviso) + workflow_health.json (monitor)",
     "nota": "Estado único del ciclo (V9.47): es el que deben leer el panel y el informe de Claude."
