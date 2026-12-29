@@ -1,6 +1,6 @@
 <!-- cycle_id: 2026-12-29-0830 -->
 **En breve:** buena noche, pero la valoración del día aún está pendiente.
-🟢 Recuperación oficial 85/100, confianza alta.
+🟢 Recuperación oficial 85/100, confianza alta (+25 frente a ayer).
 🌙 Sueño 9 h 06 min, puntuación 85.
 🏋️ Carga 7 días: 9 sesiones, sRPE 1.539.
 ❤️ Favorable: variabilidad (HRV) 60 ms, 9 % sobre tu mediana.
