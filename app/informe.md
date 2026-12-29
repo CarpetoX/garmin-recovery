@@ -1,6 +1,8 @@
-# Informe matutino · 29/12/2026
+# Informe de seguimiento · 29/12/2026
 
-`GR-2026-12-29-1157-7fc88f` · cita este identificador al reenviar el informe.
+`GR-2026-12-29-1650-d8ff16` · cita este identificador al reenviar el informe.
+
+> ⚠️ Certificado con avisos: mediciones no recientes: heart_rate_live, body_battery_live.
 
 > **Hoy: 🟢 verde — Has amanecido en tu normal.** El color solo informa.
 >
@@ -30,7 +32,7 @@ _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conser
 
 ## Cómo adaptar la pizarra
 
-<details open><summary>Por partes de la clase</summary>
+<details><summary>Por partes de la clase</summary>
 
 | Parte | Hoy |
 |---|---|
@@ -46,36 +48,32 @@ _Las cargas y las series son sobre lo que marque la pizarra. Para una clase conc
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-29-1003-39fbc4 (29/12 10:03):
-- v3: 75 → 74 (-1).
-- Sesiones nuevas desde entonces: **3** (carga +44).
+Frente al informe GR-2026-12-29-1157-7fc88f (29/12 11:57):
+- Sesiones con RPE: 15 → 17.
 
-## Qué ha cambiado respecto a tu línea base
+## Actividad de hoy
 
-- **HRV:** 60 ms esta noche (+13 % vs. base 53 ms); media de 7 días 60,6 ms, por encima de tu rango normal (48–59 ms).
-- **FC:** reposo 54 lpm (-1 vs. mediana 55); nocturna 59,7 lpm (-2,1).
-- **Sueño:** 9,10 h, puntuación 85; deuda 3,6 h en 3 noches frente a 7,5 h de necesidad.
-- **Estrés Garmin ayer:** 32 de media (tu mediana 33).
+| Fecha | Tipo | Sesión | Min | Carga | FC media / máx. | RPE | sRPE |
+|---|---|---|--:|--:|--:|--:|--:|
+| 29/12 11:15 | Sin detalle | Aeróbico - BikeErg suave 35 min | 36 | 21 | 129 / 150 | 5,0 | 178 |
+| 29/12 10:53 | WOD | WOD 4 Rounds For Time - DB snatch / toes to bar / goblet squat | 10 | 10 | 147 / 175 | 8,0 | 80 |
+| 29/12 10:16 | Técnica | Técnica - rope climb (+ calentamiento del WOD) | 36 | 13 | 112 / 165 | — | — |
 
-**Señales coincidentes:** 1 de 5 señales en contra (Carga de entrenamiento); a favor: Variabilidad cardiaca (HRV). Sin datos: Sensaciones (Intervals).
+**Carga 7 días:** 198 en 12 sesiones (+12 % vs. semana previa) · sRPE 1.797 · monotonía 1,32.
 
-## Incertidumbre
+## Gráficas
 
-- Confianza de los datos: **alta**
-- Confianza de la recomendación: **media** (modelo experimental: limita la zona del día junto al oficial, pero aún no lo sustituye)
-- El híbrido (Garmin + local) marca ámbar; es solo informativo y no cambia la zona.
+![RPE más alto de cada día](charts/rpe.svg)
 
-## Tu día
+![Carga](charts/load.svg)
 
-- El color solo informa: entrena según la pizarra y cómo te notes. Si algo duele, para o adapta ese movimiento.
+![Sesiones](charts/sessions.svg)
 
-## Tendencias
-
-![Disponibilidad](charts/readiness.svg)
+_Barras: RPE de la sesión más dura de cada día, por tipo. Franja superior: color de ese día (solo informa)._
 
 ## Recuperación: tendencias de 28 días
 
-<details open><summary>HRV, FC y sueño</summary>
+<details><summary>HRV, FC y sueño</summary>
 
 ![HRV](charts/hrv.svg)
 
@@ -84,12 +82,6 @@ Frente al informe GR-2026-12-29-1003-39fbc4 (29/12 10:03):
 ![Sueño](charts/sleep.svg)
 
 </details>
-
-## Acciones pendientes
-
-- Añade el RPE de la actividad **i229289504** (29/12 10:16, Sin detalle, 36 min, carga 13) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
-- Añade el RPE de la actividad **i229298180** (29/12 10:53, Sin detalle, 10 min, carga 10) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
-- Añade el RPE de la actividad **i229313810** (29/12 11:15, Sin detalle, 36 min, carga 21) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
 
 ## Fuerza (últimos 28 días)
 
@@ -117,16 +109,16 @@ _Volumen = kg × repeticiones de las series con carga conocida, con la aproximac
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-29-1157-7fc88f`
+- **Identificador del informe:** `GR-2026-12-29-1650-d8ff16`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-29-0830-post-sleep · datos sincronizados a las 11:56 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 2,5 h ✓ · última HRV hace 2,5 h ✓ · última FC hace 2,3 h ✓ · último Body Battery hace 2,6 h ✓
-- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 15/18 (+6 sin RPE por diseño: calentamiento/técnica) (sin RPE: 29/12 10:16, 29/12 10:53, 29/12 11:15)
+- **Ciclo:** 2026-12-29-1645 · datos sincronizados a las 16:49
+- **Antigüedad:** fin del sueño hace 7,3 h ✓ · última HRV hace 7,4 h ✓ · última FC hace 3,2 h ! · último Body Battery hace 3,3 h !
+- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 17/17 (+7 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
-- **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
+- **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-29 11:57 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-29 16:50 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
