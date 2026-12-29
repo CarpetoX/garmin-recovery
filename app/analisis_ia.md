@@ -1,6 +1,6 @@
 <!-- cycle_id: 2026-12-29-0830-post-sleep -->
 **En breve:** buena noche y día en verde; ya has entrenado.
-🟢 Recuperación oficial 85/100, confianza alta.
+🟢 Recuperación oficial 85/100, confianza alta (+25 frente a ayer).
 🌙 Sueño 9 h 06 min, puntuación 85.
 🏋️ Carga 7 días: 12 sesiones, sRPE 1.539 (faltan las 3 de hoy).
 ❤️ Favorable: variabilidad (HRV) 60 ms, 9 % sobre tu mediana.
