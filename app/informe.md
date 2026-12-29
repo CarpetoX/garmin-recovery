@@ -1,10 +1,10 @@
 # Informe matutino · 29/12/2026
 
-`GR-2026-12-29-1003-39fbc4` · cita este identificador al reenviar el informe.
+`GR-2026-12-29-1157-7fc88f` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟢 verde — Has amanecido en tu normal.** El color solo informa.
 >
-> **Por qué:** lo marcan Recuperación oficial (85) y Modelo experimental (75); señales: Forma -31 % (riesgo_alto) · Sueño 9,1 h, puntuación 85, deuda 3,6 h en 3 noches.
+> **Por qué:** lo marcan Recuperación oficial (85) y Modelo experimental (74); señales: Forma -56 % (riesgo_alto) · Sueño 9,1 h, puntuación 85, deuda 3,6 h en 3 noches.
 >
 > **Qué hacer:** El color solo informa: entrena según la pizarra y cómo te notes. Si algo duele, para o adapta ese movimiento.
 
@@ -20,8 +20,8 @@
 |---|--:|---|---|
 | Recuperación oficial | 85 | verde | oficial |
 | Híbrido Garmin + local | 74 | ámbar | informativo |
-| Modelo experimental | 75 | verde | experimental (limita) |
-| Modelo de compatibilidad | 100 | verde | compatibilidad |
+| Modelo experimental | 74 | verde | experimental (limita) |
+| Modelo de compatibilidad | 97 | verde | compatibilidad |
 | Garmin Training Readiness | 39 | — | contexto |
 
 _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conservadora entre el modelo oficial y el experimental. El híbrido (Garmin + local) es solo informativo desde V9.59. Si tu HRV de 7 días está bajo tu rango o tu FC en reposo alta, sale un aviso sin cambiar la zona. Si algún modelo está pendiente, sin datos o es de otro día, queda pendiente. Un rojo de otro día sigue limitando hasta que llegue el dato de hoy._
@@ -46,8 +46,9 @@ _Las cargas y las series son sobre lo que marque la pizarra. Para una clase conc
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-29-0943-5c83f7 (29/12 09:43):
-- **Decisión:** pendiente → **verde**.
+Frente al informe GR-2026-12-29-1003-39fbc4 (29/12 10:03):
+- v3: 75 → 74 (-1).
+- Sesiones nuevas desde entonces: **3** (carga +44).
 
 ## Qué ha cambiado respecto a tu línea base
 
@@ -84,6 +85,12 @@ Frente al informe GR-2026-12-29-0943-5c83f7 (29/12 09:43):
 
 </details>
 
+## Acciones pendientes
+
+- Añade el RPE de la actividad **i229289504** (29/12 10:16, Sin detalle, 36 min, carga 13) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
+- Añade el RPE de la actividad **i229298180** (29/12 10:53, Sin detalle, 10 min, carga 10) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
+- Añade el RPE de la actividad **i229313810** (29/12 11:15, Sin detalle, 36 min, carga 21) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
+
 ## Fuerza (últimos 28 días)
 
 <details><summary>Tabla y progresión</summary>
@@ -110,16 +117,16 @@ _Volumen = kg × repeticiones de las series con carga conocida, con la aproximac
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-29-1003-39fbc4`
+- **Identificador del informe:** `GR-2026-12-29-1157-7fc88f`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-29-0830-post-sleep · datos sincronizados a las 10:02
-- **Antigüedad:** fin del sueño hace 33 min ✓ · última HRV hace 37 min ✓ · última FC hace 23 min ✓ · último Body Battery hace 42 min ✓
-- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 15/15 (+6 sin RPE por diseño: calentamiento/técnica)
+- **Ciclo:** 2026-12-29-0830-post-sleep · datos sincronizados a las 11:56 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 2,5 h ✓ · última HRV hace 2,5 h ✓ · última FC hace 2,3 h ✓ · último Body Battery hace 2,6 h ✓
+- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 15/18 (+6 sin RPE por diseño: calentamiento/técnica) (sin RPE: 29/12 10:16, 29/12 10:53, 29/12 11:15)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-29 10:03 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-29 11:57 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
