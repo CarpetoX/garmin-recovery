@@ -1,6 +1,6 @@
 # Garmin Recovery · Informe de tarde
 
-Miércoles, 30 de diciembre de 2026 · 14:35 · `GR-2026-12-30-1435-00a2d9`
+Miércoles, 30 de diciembre de 2026 · 16:50 · `GR-2026-12-30-1650-f0776e`
 
 ```cards
 Decisión|Has amanecido en tu normal|solo informa|green
@@ -13,7 +13,7 @@ Carga 7 días|12 sesiones|sRPE 1954|unavailable
 
 ## Resumen ejecutivo
 
-- 🟢 **Certificación:** ciclo 2026-12-30-0830-post-sleep validado; 4 de 4 procesos finalizados correctamente.
+- 🟢 **Certificación:** ciclo 2026-12-30-1645 validado; 4 de 4 procesos finalizados correctamente.
 - 🟢 **Recuperación:** 85/100 (oficial, confianza high). Híbrido: 59/100. **Has amanecido en tu normal** (el color solo informa).
 - 🌙 **Sueño:** 8 h 00 min, puntuación 87/100.
 - ❤️ **Principal alerta:** HRV 54 ms, 1,8 % por debajo de tu mediana de 28 días.
@@ -23,18 +23,18 @@ Carga 7 días|12 sesiones|sRPE 1954|unavailable
 
 | Comprobación | Resultado |
 |---|---|
-| Ciclo | 2026-12-30-0830-post-sleep |
+| Ciclo | 2026-12-30-1645 |
 | Estado del certificado | READY |
 | Sync | Correcto |
 | Heart Rate | Correcto |
 | Advanced Analytics | Correcto |
 | CrossFit Insights | Correcto (publicando en este mismo ciclo) |
-| Certificado generado | 09:08:29 |
+| Certificado generado | 16:50:43 |
 | Instantánea inmutable (SHA-256) | Disponible |
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (14:34), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
+La calidad describe los datos disponibles, no el software. No se han incorporado mediciones posteriores al ciclo.
 
 ### Fuentes de datos
 
@@ -78,7 +78,7 @@ La HRV está 2 % por debajo de su mediana; la FC en reposo está 2 lpm por encim
 | Modelo de compatibilidad | 🟢 75/100 | compatibilidad |
 | Garmin Training Readiness | ⚪ 36/100 | contexto |
 | Tiempo de recuperación Garmin | 51,5 h | contexto |
-| Índice personal experimental | 47/100 | provisional |
+| Índice personal experimental | 46/100 | provisional |
 
 _Divergencia entre modelos:_ El híbrido (Garmin + local) marca ámbar; es solo informativo y no cambia la zona.
 
@@ -131,7 +131,7 @@ No se incorporan siestas no confirmadas.
 
 | Ventana | FC diurna | FC nocturna |
 |---|---|---|
-| Hoy* | 90,9 lpm | 61,9 lpm |
+| Hoy* | 84,9 lpm | 61,9 lpm |
 | 3 días | 76,0 lpm | 61,2 lpm |
 | 7 días | 74,2 lpm | 60,3 lpm |
 | 28 días | 75,9 lpm | 61,7 lpm |
@@ -151,8 +151,8 @@ Cobertura histórica fusionada (días con dato de 28):
 
 ### Estrés y Body Battery
 
-- Estrés medio: 26, máximo 86.
-- Body Battery: último valor 50/100, medido a las 13:21.
+- Estrés medio: 27, máximo 86.
+- Body Battery: último valor 46/100, medido a las 15:09 (hace 1 h 42 min: no es una medición nueva).
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 24,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -237,7 +237,7 @@ Metros por latido = velocidad (m/min) ÷ FC media. Comparaciones descriptivas en
 ## 6. Fuerza, halterofilia y metcons
 
 - **30 dic — Halterofilia - 3-position squat snatch 5x1 + squat snatch 5x3 + RM squat snatch 85 kg** · RPE 8 · volumen de barra cuantificado 2163 kg · FC media 121 / máx. 152 lpm · TRIMP 40
-  3-position squat snatch cada 1'30", un complejo por serie: aproximación con barra vacía (2 series) y 30 kg; efectivas 40, 45, 45, 50 y 55 kg (705 kg). Squat snatch 5x3 cada 2' (10" entre reps): 60, 65, 68, 70 y 73 kg (1.008 kg). RM en 6': 75, 80 y 85 kg; 3 fallos con 88 kg. Squat snatch más pesado registrado: 85 kg (antes 76), RPE 8,5. RPE 8 la sesión, salvo el RM. No cuenta como test. Sin dolor. Garmin 54,9 min.
+  3-position squat snatch cada 1'30", un complejo por serie: aproximación con barra vacía (2 series) y 30 kg; efectivas 40, 45, 45, 50 y 55 kg (705 kg). Squat snatch 5x3 cada 2' (10" entre reps): 60, 65, 68, 70 y 73 kg (1.008 kg). RM en 6': 75, 80 y 85 kg; 3 fallos con 88 kg (1.º, codo derecho al bloquear; 2.º, se fue hacia delante; 3.º, codo izquierdo). Squat snatch más pesado registrado: 85 kg (antes 76), RPE 8,5. R…
 - **30 dic — WOD EMOM 8' - thruster / bar muscle-up** · RPE 7 · FC media 129 / máx. 168 lpm · TRIMP 21 · ⚠️ RPE bajo para tu FC: la FC fue alta para el esfuerzo que marcaste
   EMOM 8' (4 rondas de 2 min): M1 thrusters a 40 kg, 12-10-10-10 (42; pizarra 15-10); M2 bar muscle-ups, 3-3-3-1 (10; pizarra 8-6) y 8 butterfly pull-ups en la 4.ª ronda. Escalado en los bar muscle-ups. RPE 7. Le frenó la técnica: falló bar muscle-ups; de respiración, bien. Sin dolor. Tramo 6:30-14:30 de la actividad de Garmin, sacado de la FC (FC media 152, máx. 165).
 - **30 dic — Calentamiento - WOD**
@@ -433,4 +433,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟢 H
 
 ---
 
-Traza: informe de tarde · ciclo 2026-12-30-0830-post-sleep · generado 30/12/2026 14:35 Europe/Madrid · certificado READY · sync_run_id 52708732236.
+Traza: informe de tarde · ciclo 2026-12-30-1645 · generado 30/12/2026 16:50 Europe/Madrid · certificado READY · sync_run_id 52784659029.

@@ -1,6 +1,6 @@
 # Informe de seguimiento · 30/12/2026
 
-`GR-2026-12-30-1435-00a2d9` · cita este identificador al reenviar el informe.
+`GR-2026-12-30-1650-f0776e` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟢 verde — Has amanecido en tu normal.** El color solo informa.
 >
@@ -46,8 +46,8 @@ _Las cargas y las series son sobre lo que marque la pizarra. Para una clase conc
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-30-1416-e1ebcd (30/12 14:16):
-- Sesiones con RPE: 17 → 20.
+Frente al informe GR-2026-12-30-1435-00a2d9 (30/12 14:35):
+- Sin cambios en los datos.
 
 ## Actividad de hoy
 
@@ -111,16 +111,16 @@ _Volumen = kg × repeticiones de las series con carga conocida, con la aproximac
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-30-1435-00a2d9`
+- **Identificador del informe:** `GR-2026-12-30-1650-f0776e`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-30-0830-post-sleep · datos sincronizados a las 14:34 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 6,0 h ✓ · última HRV hace 6,1 h ✓ · última FC hace 51 min ✓ · último Body Battery hace 74 min ✓
+- **Ciclo:** 2026-12-30-1645 · datos sincronizados a las 16:49
+- **Antigüedad:** fin del sueño hace 8,3 h ✓ · última HRV hace 8,3 h ✓ · última FC hace 71 min ✓ · último Body Battery hace 1,7 h ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 20/20 (+7 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-30 14:35 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-30 16:50 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
