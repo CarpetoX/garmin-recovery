@@ -1,30 +1,28 @@
 # Informe matutino · 30/12/2026
 
-`GR-2026-12-30-0835-17b94a` · cita este identificador al reenviar el informe.
+`GR-2026-12-30-0908-d2e7b5` · cita este identificador al reenviar el informe.
 
-> ⚠️ Certificado con avisos: mediciones no recientes: heart_rate_live, body_battery_live.
-
-> **Hoy: ⚪ pendiente — Pendiente de datos.** El color solo informa.
+> **Hoy: 🟢 verde — Has amanecido en tu normal.** El color solo informa.
 >
-> **Por qué:** faltan datos de hoy (hrv_ms, sleep_hours).
+> **Por qué:** lo marcan Recuperación oficial (85) y Modelo experimental (73); señales: Forma -38 % (riesgo_alto) · FC en reposo 57 lpm (+2 vs. tu mediana).
 >
-> **Qué hacer:** Faltan datos de hoy: se actualizará al sincronizar el sueño. El color solo informa: entrena según la pizarra y cómo te notes. Si algo duele, para o adapta ese movimiento.
+> **Qué hacer:** El color solo informa: entrena según la pizarra y cómo te notes. Si algo duele, para o adapta ese movimiento.
 
-## ⚪ Decisión: pendiente — Pendiente de datos
+## 🟢 Decisión: verde — Has amanecido en tu normal
 
 | HRV | FC reposo | Sueño | Garmin Readiness |
 |--:|--:|--:|--:|
-| — ms | 59 lpm | — h | —/100 |
+| 54 ms | 57 lpm | 8,00 h | 36/100 |
 
 <details><summary>Cómo se decide (modelos)</summary>
 
 | Modelo | Puntuación | Zona | Papel |
 |---|--:|---|---|
-| Recuperación oficial | — | pendiente | oficial |
-| Híbrido Garmin + local | 74 | ámbar | informativo |
-| Modelo experimental | — | pendiente | experimental (limita) |
-| Modelo de compatibilidad | 74 | ámbar | compatibilidad |
-| Garmin Training Readiness | — | — | contexto |
+| Recuperación oficial | 85 | verde | oficial |
+| Híbrido Garmin + local | 63 | ámbar | informativo |
+| Modelo experimental | 73 | verde | experimental (limita) |
+| Modelo de compatibilidad | 81 | verde | compatibilidad |
+| Garmin Training Readiness | 36 | — | contexto |
 
 _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conservadora entre el modelo oficial y el experimental. El híbrido (Garmin + local) es solo informativo desde V9.59. Si tu HRV de 7 días está bajo tu rango o tu FC en reposo alta, sale un aviso sin cambiar la zona. Si algún modelo está pendiente, sin datos o es de otro día, queda pendiente. Un rojo de otro día sigue limitando hasta que llegue el dato de hoy._
 
@@ -48,25 +46,29 @@ _Las cargas y las series son sobre lo que marque la pizarra. Para una clase conc
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-29-2250-10aa7e (29/12 22:50):
-- **Decisión:** verde → **pendiente**.
-- Nueva noche registrada: HRV 60 → — ms, sueño 9,10 → — h, FC reposo 54 → 59 lpm.
+Frente al informe GR-2026-12-30-0835-17b94a (30/12 08:35):
+- **Decisión:** pendiente → **verde**.
+- Híbrido: 74 → 63 (-11).
+- Nueva noche registrada: HRV — → 54 ms, sueño — → 8,00 h, FC reposo 59 → 57 lpm.
 
 ## Qué ha cambiado respecto a tu línea base
 
-- **FC:** reposo 59 lpm (+4 vs. mediana 55); nocturna — lpm (—).
+- **HRV:** 54 ms esta noche (+1 % vs. base 54 ms); media de 7 días 60,3 ms, por encima de tu rango normal (48–59 ms).
+- **FC:** reposo 57 lpm (+2 vs. mediana 55); nocturna 61,9 lpm (+0,1).
+- **Sueño:** 8,00 h, puntuación 87; deuda 3,6 h en 3 noches frente a 7,5 h de necesidad.
 - **Estrés Garmin ayer:** 27 de media (tu mediana 33).
 
-**Señales coincidentes:** 2 de 3 señales en contra (FC en reposo y nocturna, Carga de entrenamiento); a favor: Estrés del día anterior (Garmin). Sin datos: Variabilidad cardiaca (HRV), Sueño, Sensaciones (Intervals).
+**Señales coincidentes:** 1 de 5 señales en contra (Carga de entrenamiento); a favor: Estrés del día anterior (Garmin). Sin datos: Sensaciones (Intervals).
 
 ## Incertidumbre
 
-- Confianza de los datos: **baja** (faltan datos de hoy: hrv_ms, sleep_hours; sueño de hoy sin confirmar)
-- Confianza de la recomendación: **baja** (sin evaluación completa hoy)
+- Confianza de los datos: **alta**
+- Confianza de la recomendación: **media** (modelo experimental: limita la zona del día junto al oficial, pero aún no lo sustituye)
+- El híbrido (Garmin + local) marca ámbar; es solo informativo y no cambia la zona.
 
 ## Tu día
 
-- Faltan datos de hoy: se actualizará al sincronizar el sueño. El color solo informa: entrena según la pizarra y cómo te notes. Si algo duele, para o adapta ese movimiento.
+- El color solo informa: entrena según la pizarra y cómo te notes. Si algo duele, para o adapta ese movimiento.
 
 ## Tendencias
 
@@ -114,16 +116,16 @@ _Volumen = kg × repeticiones de las series con carga conocida, con la aproximac
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-30-0835-17b94a`
+- **Identificador del informe:** `GR-2026-12-30-0908-d2e7b5`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-30-0830 · datos sincronizados a las 08:34
-- **Antigüedad:** fin del sueño sin marca ! · última HRV sin marca ! · última FC hace 7,2 h ! · último Body Battery hace 7,5 h !
+- **Ciclo:** 2026-12-30-0830-post-sleep · datos sincronizados a las 09:07
+- **Antigüedad:** fin del sueño hace 34 min ✓ · última HRV hace 37 min ✓ · última FC hace 25 min ✓ · último Body Battery hace 78 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 17/17 (+7 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
-- **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
+- **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-30 08:35 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-30 09:08 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
