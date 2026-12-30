@@ -1,14 +1,14 @@
-<!-- cycle_id: 2026-12-30-1645 -->
-**En breve:** amaneciste en tu normal y ya has completado las sesiones de hoy.
+<!-- cycle_id: 2026-12-30-2245 -->
+**En breve:** amaneciste en tu normal y el día de entreno ya está hecho; toca dormir.
 🟢 Recuperación oficial 85/100, confianza alta; igual que ayer.
 🌙 Sueño 8 h 00 min, puntuación 87.
 🏋️ Carga 7 días: 12 sesiones, sRPE 1.954.
 ❤️ A vigilar: FC en reposo 57 lpm (mediana 55).
-Orientación: día libre; si haces algo más, suave.
+Orientación: nada más hoy; si algo cae, suave. Mañana, libre, controla el ritmo.
 
-**Qué explica la puntuación.** El sueño supera tu mediana (7 h 19 min) y la HRV media de 7 días (60,3 ms) está sobre tu rango normal (48,2–59,4). La HRV de hoy (54 ms; mediana 55) y la FC en reposo quedan algo peor. En el experimental (72, ayer 74) pesa en contra la forma (-62 %). Garmin da 36/100: solo contexto.
+**Qué explica la puntuación.** El sueño de anoche supera tu mediana (7 h 19 min). La HRV media de 7 días (60,3 ms) está por encima de tu rango normal (48,2–59,4), aunque la de hoy (54 ms; mediana 55) queda algo por debajo. En el experimental (72, ayer 74) pesa en contra la forma (-62 %). Garmin da 36/100: solo contexto.
 
-**Carga reciente.** Hoy: fuerza (RPE 6), WOD EMOM (RPE 7) y halterofilia (RPE 8), con 85 kg en squat snatch. Encuesta tras entrenar: sin molestias, agujetas leves. Monotonía 1,24.
+**Carga reciente.** Hoy: fuerza (RPE 6), WOD EMOM (RPE 7) y halterofilia (RPE 8), con 85 kg en squat snatch. Encuesta tras entrenar: sin molestias y agujetas leves. Monotonía 1,24.
 
 **Prioridades**
 1. **Sueño:** deuda de 7 noches, 5,8 h. Acuéstate 30–45 min antes.
@@ -24,6 +24,6 @@ Orientación: día libre; si haces algo más, suave.
 
 **Si algo duele:** para o adapta ese movimiento.
 
-**Sueño esta noche:** necesidad estimada 8,7 h.
+**Sueño esta noche:** objetivo 8,5 h (necesidad estimada 8,7 h).
 
 No es un diagnóstico médico.
