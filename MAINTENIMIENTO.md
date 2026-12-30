@@ -679,3 +679,11 @@ Decisión 4 del 25/12, aplicada: el color ya no pone RPE ni volumen máximos, no
 - **Cálculo:** `garmin_recovery/tonnage.py`, que usan el total semanal (`rendimiento`), el informe (`crossfit`, `muscle_load`) y el historial (`progression`, con `warmup_volume` aparte). Solo cambian los kilos: ni series, ni repeticiones, ni marcas, ni 1RM, ni estimaciones, ni la decisión del día.
 - **La hoja no se reescribe:** `verified_volume_kg` sigue siendo lo efectivo y la app le suma lo demás. No añadir la aproximación a mano: se contaría dos veces.
 - Sin desglose no se suma nada: 26/10, 02/11 y 04/11. En `exercise_history.json`, las sesiones que ya han salido de `crossfit_insights.json` (antes del 03/11) conservan su volumen anterior; el total semanal sí las corrige, porque lee la hoja entera.
+
+## V9.81 — Lo hecho a un lado suma los dos
+
+- **Fallo:** con las repeticiones apuntadas por pierna o por brazo, el historial de cada ejercicio (`progression`) y el informe (`muscle_load`) sumaban los kilos de un solo lado. El curl femoral, que en octubre se apuntaba con los dos lados en el número de series, parecía haber bajado a la mitad.
+- **Regla:** `tonnage.sides`, la misma en toda la app. Se dobla solo si las repeticiones son de un lado y consta que se hicieron los dos. No se dobla lo que ya es el total: 16 zancadas con `reps_per_leg` 8, 8 series con `count_per_leg` 4 o una máquina con `kg_total_dos_lados`.
+- **Comprobado con la hoja entera:** cambian 18 registros, y solo sus kilos. En el total semanal, solo el split squat del 20/10 (1.800 → 3.600 kg).
+- **`exercise_history.json`:** las tres sesiones que la cadena ya no recalcula (20/10, 26/10 y 04/11) se corrigen a mano en este cambio. La del 04/11 sigue la interpretación apuntada ese día: repeticiones por brazo, como el 26/10.
+- Pedido por el atleta el 30/12/2026; es un arreglo, así que cabe en la decisión 2 del 25/12.

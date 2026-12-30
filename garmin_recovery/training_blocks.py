@@ -260,7 +260,7 @@ def _rpe_by_activity(crossfit: dict) -> dict[str, float]:
 def _compress(sets: list[dict]) -> str:
     out = []
     for s in sets:
-        txt = f'{_fmt_n(s["reps"])} @ {_fmt_n(s["load"])}'
+        txt = f'{_fmt_n(s["reps"])} @ {_fmt_n(s["load"])}' + (" por lado" if s.get("sides") else "")
         c = int(s.get("count") or 1)
         out.append(txt if c == 1 else f"{c}× {txt}")
     return " · ".join(out)
