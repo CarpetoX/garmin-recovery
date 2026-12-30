@@ -1,6 +1,6 @@
 # Resumen semanal · 24/12–30/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-30-1416-e1ebcd`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-30-1435-00a2d9`)._
 
 ## En una frase
 
@@ -28,9 +28,9 @@ _Barras: RPE de la sesión más dura de cada día; la franja superior es el colo
 | Sesiones | 12 | 15 |
 | Minutos | 385 | 422 |
 | Carga (Intervals) | 201 | 219 |
-| sRPE (RPE × min) | 1364 | 2005 |
+| sRPE (RPE × min) | 1954 | 2005 |
 
-Monotonía — · strain — · ACWR 0,64 · RPE registrado en 6/12 sesiones.
+Monotonía 1,24 · strain 2430 · ACWR 0,85 · RPE registrado en 9/12 sesiones.
 
 ## Recuperación
 
@@ -52,6 +52,11 @@ HRV de 7 días hoy: 60,3 ms (rango normal 48,2–59,4 ms). Turnos: M, MT, TN.
 | 27/12 | curl femoral tumbado | 74,0 kg | — | — | 4/4 |
 | 28/12 | clean pull + hang power clean + power clean | 90,0 kg | 90 × 3 | 99,0 kg | 4/4 |
 | 28/12 | power clean | 110,0 kg | 110 × 1 | 110,0 kg | 4/4 |
+| 30/12 | 3-position squat snatch | 55,0 kg | 55 × 3 | 60,5 kg | 5/5 |
+| 30/12 | squat snatch | 73,0 kg | 73 × 3 | 80,3 kg | 5/5 |
+| 30/12 | squat snatch | 85,0 kg | 85 × 1 | 85,0 kg | 3/3 |
+| 30/12 | remo con mancuerna | 32,5 kg | — | — | 4/4 |
+| 30/12 | goblet reverse lunge | 40,0 kg | — | — | 4/4 |
 
 _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es igual o mayor. Solo es comparable con el mismo ejercicio e implemento._
 
@@ -84,7 +89,7 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 ## Calidad de los datos
 
 - Noches con HRV: 7/7 · con sueño: 7/7.
-- Sesiones con RPE: 6/12.
+- Sesiones con RPE: 9/12.
 
 ## Validación de modelos
 

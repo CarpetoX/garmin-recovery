@@ -3,10 +3,10 @@
   "version": "2.9",
   "status": "exact_chain_verified",
   "stage": "crossfit",
-  "run_id": 52757830848,
-  "parent_run_id": 52757775369,
+  "run_id": 52760961457,
+  "parent_run_id": 52760903618,
   "root": {
-    "run_id": 52757634135,
+    "run_id": 52760743787,
     "event": "workflow_dispatch",
     "origin_certainty": "dispatch_sender_unverified",
     "origin_v291": {
@@ -19,56 +19,56 @@
       "cycle_id": null,
       "request_id": null,
       "requested_at": null,
-      "checked_at": "2026-12-30T13:15:14.308428+00:00"
+      "checked_at": "2026-12-30T13:33:47.120953+00:00"
     }
   },
   "stages": {
     "sync": {
-      "run_id": 52757634135,
+      "run_id": 52760743787,
       "event": "workflow_dispatch",
       "parent_run_id": null
     },
     "heart": {
-      "run_id": 52757684694,
+      "run_id": 52760798592,
       "event": "workflow_run",
-      "parent_run_id": 52757634135
+      "parent_run_id": 52760743787
     },
     "advanced": {
-      "run_id": 52757775369,
+      "run_id": 52760903618,
       "event": "workflow_run",
-      "parent_run_id": 52757684694
+      "parent_run_id": 52760798592
     },
     "crossfit": {
-      "run_id": 52757830848,
+      "run_id": 52760961457,
       "event": "workflow_run",
-      "parent_run_id": 52757775369
+      "parent_run_id": 52760903618
     }
   },
   "links": [
     {
       "from": "sync",
       "to": "heart",
-      "parent_run_id": 52757634135,
-      "child_run_id": 52757684694,
+      "parent_run_id": 52760743787,
+      "child_run_id": 52760798592,
       "evidence": "github_workflow_run_event"
     },
     {
       "from": "heart",
       "to": "advanced",
-      "parent_run_id": 52757684694,
-      "child_run_id": 52757775369,
+      "parent_run_id": 52760798592,
+      "child_run_id": 52760903618,
       "evidence": "github_workflow_run_event"
     },
     {
       "from": "advanced",
       "to": "crossfit",
-      "parent_run_id": 52757775369,
-      "child_run_id": 52757830848,
+      "parent_run_id": 52760903618,
+      "child_run_id": 52760961457,
       "evidence": "github_workflow_run_event"
     }
   ],
   "exact_link_count": 3,
   "complete_chain_verified": true,
   "note": "Exact parent link is from GITHUB_EVENT_PATH; further ancestors need matching previous-run artifact. No timestamp inference; no ChatGPT delivery acknowledgment.",
-  "generated_at": "2026-12-30T13:16:24.393562+00:00"
+  "generated_at": "2026-12-30T13:35:07.269609+00:00"
 }
