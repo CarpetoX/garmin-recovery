@@ -8,7 +8,7 @@ from datetime import date, timedelta
 import math
 
 from .exercise_catalog import canonical
-from .tonnage import extra_kg
+from .tonnage import extra_kg, sides
 
 PATTERNS = {
     # V8.7: los olímpicos primero (un squat clean es halterofilia, no sentadilla) y los tirones con sus nombres habituales
@@ -160,7 +160,7 @@ def analyze(activities, as_of):
                     if kg is None: kg = num(item.get('weight_kg'))
                     if reps is None or reps <= 0 or kg is None or kg <= 0: continue
                     known_sets += count
-                    known_volume += reps * kg * count
+                    known_volume += reps * kg * count * sides(item, exercise)  # V9.81
                     peak_load = max(peak_load or 0, kg)
                 if total_sets:
                     sessions.append({'date':day.isoformat(), 'activity_id':a.get('activity_id'),
