@@ -1,6 +1,6 @@
-# Informe de seguimiento · 30/12/2026
+# Cierre diario · 30/12/2026
 
-`GR-2026-12-30-1650-f0776e` · cita este identificador al reenviar el informe.
+`GR-2026-12-30-2250-89f4f7` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟢 verde — Has amanecido en tu normal.** El color solo informa.
 >
@@ -46,10 +46,10 @@ _Las cargas y las series son sobre lo que marque la pizarra. Para una clase conc
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-30-1435-00a2d9 (30/12 14:35):
+Frente al informe GR-2026-12-30-1650-f0776e (30/12 16:50):
 - Sin cambios en los datos.
 
-## Actividad de hoy
+## Balance del día
 
 | Fecha | Tipo | Sesión | Min | Carga | FC media / máx. | RPE | sRPE |
 |---|---|---|--:|--:|--:|--:|--:|
@@ -61,17 +61,67 @@ Frente al informe GR-2026-12-30-1435-00a2d9 (30/12 14:35):
 
 _RPE frente a FC: esfuerzo relativo frente a tu historial del mismo tipo de sesión; descriptivo, no cambia la decisión._
 
-**Carga 7 días:** 201 en 12 sesiones (-8 % vs. semana previa) · sRPE 1.954 · monotonía 1,24.
+## Balance de la semana
+
+- Carga 7 días: **201** en 12 sesiones (-8 % vs. semana previa).
+- sRPE 7 días 1.954 · monotonía 1,24 · strain 2.430.
+- Fatiga acumulada: ATL 31,3, CTL 19,3, TSB -12,0.
+
+## Previsión orientativa para mañana
+
+- Objetivo de sueño esta noche: **8,5 h** (necesidad + parte de la deuda de 3,6 h).
+- Recuperación prevista mañana (libre): **80 (49–95)**. Sale de tus turnos; es orientativa.
+- La decisión de mañana la marcarán el sueño y la HRV de esta noche.
 
 ## Gráficas
 
 ![RPE más alto de cada día](charts/rpe.svg)
 
+_Barras: RPE de la sesión más dura de cada día, por tipo. Franja superior: color de ese día (solo informa)._
+
 ![Carga](charts/load.svg)
 
-![Sesiones](charts/sessions.svg)
+![Disponibilidad](charts/readiness.svg)
 
-_Barras: RPE de la sesión más dura de cada día, por tipo. Franja superior: color de ese día (solo informa)._
+## Validación de modelos
+
+_¿La puntuación de la mañana anticipa cuánto te cuesta entrenar? Se compara con tu esfuerzo relativo (RPE × duración frente a la carga cardiaca, dentro de cada tipo de sesión). Un modelo útil tiene correlación negativa: puntuación baja → el mismo trabajo te cuesta más._
+
+**El v3 todavía no muestra relación clara con el esfuerzo: el v2 sigue como oficial. El v3 solo puede hacer más prudente la zona del día, nunca subirla.**
+
+| Modelo | ρ esfuerzo | IC 90 % | p bloques | p Holm | Días |
+|---|--:|---|--:|--:|--:|
+| Oficial v2 | -0,19 | -0,42 a 0,07 | 0,18 | 0,59 | 45 |
+| Híbrido | 0,04 | -0,22 a 0,28 | 0,86 | 1,00 | 45 |
+| v3 (en pruebas) | -0,23 | -0,46 a 0,02 | 0,15 | 0,59 | 45 |
+| Decisión operativa | 0,07 | -0,18 a 0,31 | 0,70 | 1,00 | 45 |
+
+_p bloques: permutando semanas enteras (los días seguidos se parecen), con semilla fija. p Holm: ajustada porque se comparan cuatro modelos a la vez. Un modelo solo cuenta como útil con p Holm < 0,10._
+
+- Encuesta: acumulando datos (10/15 días con predicción y encuesta al día siguiente). Solo cuentan las encuestas de antes de entrenar: 35 de 56 son de después y mezclan el entreno de ese día. Hazla por la mañana, antes de entrenar.
+
+- Encuesta al despertar: acumulando datos (5/15 mañanas con puntuación y tu recuperación de 0 a 10, antes de entrenar).
+
+- Respuesta fisiológica: ningún modelo anticipa todavía la VFC y la FC de la mañana siguiente más allá de cómo amaneciste y de lo que entrenaste (el más cercano, Oficial v2: ρ parcial -0.01, IC90 -0.28 a +0.27, n 39). A 48 h, la parte de la puntuación del Oficial v2 que no viene de tu VFC y FC de esa mañana va en contra (ρ parcial -0.48), pero sin descontar no hay relación clara (ρ -0.13): no indica que tras un día bueno encadenes carga.
+
+| Modelo | ρ parcial 24 h | ρ parcial 48 h |
+|---|--:|--:|
+| Oficial v2 | -0,01 (n 39, p Holm 0,96) | -0,48 (n 39, p Holm 0,02) |
+| Híbrido | -0,32 (n 39, p Holm 0,30) | -0,36 (n 39, p Holm 0,30) |
+| v3 (en pruebas) | -0,28 (n 39, p Holm 0,30) | -0,20 (n 39, p Holm 0,49) |
+| Decisión operativa | -0,16 (n 39, p Holm —) | -0,43 (n 39, p Holm —) |
+
+- Tu app frente a Garmin: acumulando datos (5/15 mañanas con tu recuperación de 0 a 10, antes de entrenar). De momento, tu app refleja mejor cómo sientes que has dormido (0,66 frente a 0,22, 44 días); en lo demás no hay diferencia clara.
+
+| Tu app frente a Garmin | Tu app | Garmin | Acierta más |
+|---|--:|--:|---|
+| Cómo te levantas, de 0 a 10 (5 días) | 0,92 | 0,57 | faltan días |
+| Cómo sientes que has dormido (44 días) | 0,66 | 0,22 | tu app |
+| Cansancio (44 días) | 0,38 | 0,23 | empate |
+| Lo que te cuesta la sesión (43 días) | 0,18 | -0,12 | empate |
+| Rendir en el WOD frente a lo estimado (23 días) | 0,05 | 0,29 | empate |
+
+- Días entrenados con predicción: 46; por encima del RPE máximo del día: 24.
 
 ## Recuperación: tendencias de 28 días
 
@@ -111,16 +161,16 @@ _Volumen = kg × repeticiones de las series con carga conocida, con la aproximac
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-30-1650-f0776e`
+- **Identificador del informe:** `GR-2026-12-30-2250-89f4f7`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-30-1645 · datos sincronizados a las 16:49
-- **Antigüedad:** fin del sueño hace 8,3 h ✓ · última HRV hace 8,3 h ✓ · última FC hace 71 min ✓ · último Body Battery hace 1,7 h ✓
+- **Ciclo:** 2026-12-30-2245 · datos sincronizados a las 22:49
+- **Antigüedad:** fin del sueño hace 14,3 h ✓ · última HRV hace 14,3 h ✓ · última FC hace 63 min ✓ · último Body Battery hace 2,0 h ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 20/20 (+7 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-30 16:50 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-30 22:50 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
