@@ -1,10 +1,10 @@
 # Resumen semanal · 25/12–31/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-31-0909-7cd726`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-31-1650-f21c10`)._
 
 ## En una frase
 
-- 10 sesiones (−4); HRV de 7 días por encima de tu rango normal; 2 de 7 noches con datos por debajo de 7,5 h de sueño.
+- 12 sesiones (−2); HRV de 7 días por encima de tu rango normal; 2 de 7 noches con datos por debajo de 7,5 h de sueño.
 - Decisión registrada en 7/7 días: verde 5 · ámbar 2.
 
 ## Gráficas de la semana
@@ -25,12 +25,12 @@ _Barras: RPE de la sesión más dura de cada día; la franja superior es el colo
 
 | | Esta semana | Semana previa |
 |---|--:|--:|
-| Sesiones | 10 | 14 |
-| Minutos | 343 | 428 |
-| Carga (Intervals) | 162 | 227 |
+| Sesiones | 12 | 14 |
+| Minutos | 382 | 428 |
+| Carga (Intervals) | 187 | 227 |
 | sRPE (RPE × min) | 1704 | 2093 |
 
-Monotonía 0,98 · strain 1669 · ACWR 0,76 · RPE registrado en 8/10 sesiones.
+Monotonía 0,98 · strain 1669 · ACWR 0,76 · RPE registrado en 8/12 sesiones.
 
 ## Recuperación
 
@@ -62,7 +62,7 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 
 ## Puntualidad de los informes
 
-**19 de 19** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
+**20 de 20** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
 
 | Fecha | Franja | Sync | Informe listo | Margen |
 |---|---|--:|--:|--:|
@@ -85,11 +85,12 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 | 30/12 | 16:45 | 16:49 | 16:50 | 19 min ✓ |
 | 30/12 | 22:45 | 22:49 | 22:50 | 19 min ✓ |
 | 31/12 | 08:30 | 08:34 | 08:35 | 29 min ✓ |
+| 31/12 | 16:45 | 16:49 | 16:50 | 19 min ✓ |
 
 ## Calidad de los datos
 
 - Noches con HRV: 7/7 · con sueño: 7/7.
-- Sesiones con RPE: 8/10.
+- Sesiones con RPE: 8/12.
 
 ## Validación de modelos
 

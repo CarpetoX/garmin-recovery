@@ -1,10 +1,12 @@
-# Informe matutino · 31/12/2026
+# Informe de seguimiento · 31/12/2026
 
-`GR-2026-12-31-0909-7cd726` · cita este identificador al reenviar el informe.
+`GR-2026-12-31-1650-f21c10` · cita este identificador al reenviar el informe.
+
+> ⚠️ Certificado con avisos: mediciones no recientes: heart_rate_live, body_battery_live.
 
 > **Hoy: 🟢 verde — Has amanecido en tu normal.** El color solo informa.
 >
-> **Por qué:** lo marcan Recuperación oficial (88) y Modelo experimental (78); señales: Forma -44 % (riesgo_alto).
+> **Por qué:** lo marcan Recuperación oficial (88) y Modelo experimental (78); señales: Forma -56 % (riesgo_alto).
 >
 > **Qué hacer:** El color solo informa: entrena según la pizarra y cómo te notes. Si algo duele, para o adapta ese movimiento.
 
@@ -19,9 +21,9 @@
 | Modelo | Puntuación | Zona | Papel |
 |---|--:|---|---|
 | Recuperación oficial | 88 | verde | oficial |
-| Híbrido Garmin + local | 73 | ámbar | informativo |
+| Híbrido Garmin + local | 69 | ámbar | informativo |
 | Modelo experimental | 78 | verde | experimental (limita) |
-| Modelo de compatibilidad | 96 | verde | compatibilidad |
+| Modelo de compatibilidad | 90 | verde | compatibilidad |
 | Garmin Training Readiness | 38 | — | contexto |
 
 _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conservadora entre el modelo oficial y el experimental. El híbrido (Garmin + local) es solo informativo desde V9.59. Si tu HRV de 7 días está bajo tu rango o tu FC en reposo alta, sale un aviso sin cambiar la zona. Si algún modelo está pendiente, sin datos o es de otro día, queda pendiente. Un rojo de otro día sigue limitando hasta que llegue el dato de hoy._
@@ -30,7 +32,7 @@ _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conser
 
 ## Cómo adaptar la pizarra
 
-<details open><summary>Por partes de la clase</summary>
+<details><summary>Por partes de la clase</summary>
 
 | Parte | Hoy |
 |---|---|
@@ -46,37 +48,32 @@ _Las cargas y las series son sobre lo que marque la pizarra. Para una clase conc
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2026-12-31-0835-62a805 (31/12 08:35):
-- **Decisión:** pendiente → **verde**.
-- Híbrido: 74 → 73 (-1).
-- Nueva noche registrada: HRV — → 67 ms, sueño — → 8,40 h, FC reposo 58 → 55 lpm.
+Frente al informe GR-2026-12-31-0909-7cd726 (31/12 09:09):
+- Híbrido: 73 → 69 (-4).
+- Sesiones nuevas desde entonces: **2** (carga +25).
 
-## Qué ha cambiado respecto a tu línea base
+## Actividad de hoy
 
-- **HRV:** 67 ms esta noche (+24 % vs. base 54 ms); media de 7 días 61,1 ms, por encima de tu rango normal (49–60 ms).
-- **FC:** reposo 55 lpm (0 vs. mediana 55); nocturna 59,3 lpm (-2,2).
-- **Sueño:** 8,40 h, puntuación 83; deuda 0,0 h en 3 noches frente a 7,5 h de necesidad.
-- **Estrés Garmin ayer:** 28 de media (tu mediana 32).
+| Fecha | Tipo | Sesión | Min | Carga | FC media / máx. | RPE | sRPE |
+|---|---|---|--:|--:|--:|--:|--:|
+| 31/12 10:37 | Sin detalle | HIIT | 23 | 21 | 146 / 179 | — | — |
+| 31/12 10:21 | Sin detalle | HIIT | 16 | 4 | 100 / 139 | — | — |
 
-**Señales coincidentes:** 1 de 5 señales en contra (Carga de entrenamiento); a favor: Variabilidad cardiaca (HRV), Estrés del día anterior (Garmin). Sin datos: Sensaciones (Intervals).
+**Carga 7 días:** 187 en 12 sesiones (-18 % vs. semana previa) · sRPE 1.704 · monotonía 0,98.
 
-## Incertidumbre
+## Gráficas
 
-- Confianza de los datos: **alta**
-- Confianza de la recomendación: **media** (modelo experimental: limita la zona del día junto al oficial, pero aún no lo sustituye)
-- El híbrido (Garmin + local) marca ámbar; es solo informativo y no cambia la zona.
+![RPE más alto de cada día](charts/rpe.svg)
 
-## Tu día
+![Carga](charts/load.svg)
 
-- El color solo informa: entrena según la pizarra y cómo te notes. Si algo duele, para o adapta ese movimiento.
+![Sesiones](charts/sessions.svg)
 
-## Tendencias
-
-![Disponibilidad](charts/readiness.svg)
+_Barras: RPE de la sesión más dura de cada día, por tipo. Franja superior: color de ese día (solo informa)._
 
 ## Recuperación: tendencias de 28 días
 
-<details open><summary>HRV, FC y sueño</summary>
+<details><summary>HRV, FC y sueño</summary>
 
 ![HRV](charts/hrv.svg)
 
@@ -88,7 +85,8 @@ Frente al informe GR-2026-12-31-0835-62a805 (31/12 08:35):
 
 ## Acciones pendientes
 
-- Falta la encuesta de sensaciones de hoy: respóndela en el chat.
+- Añade el RPE de la actividad **i230304956** (31/12 10:21, Sin detalle, 16 min, carga 4) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
+- Añade el RPE de la actividad **i230314721** (31/12 10:37, Sin detalle, 23 min, carga 21) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
 
 ## Fuerza (últimos 28 días)
 
@@ -116,16 +114,16 @@ _Volumen = kg × repeticiones de las series con carga conocida, con la aproximac
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2026-12-31-0909-7cd726`
+- **Identificador del informe:** `GR-2026-12-31-1650-f21c10`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2026-12-31-0830 · datos sincronizados a las 09:08 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 31 min ✓ · última HRV hace 33 min ✓ · última FC hace 31 min ✓ · último Body Battery hace 33 min ✓
-- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 19/19 (+5 sin RPE por diseño: calentamiento/técnica)
+- **Ciclo:** 2026-12-31-0830-post-sleep · datos sincronizados a las 16:49
+- **Antigüedad:** fin del sueño hace 8,2 h ✓ · última HRV hace 8,2 h ✓ · última FC hace 3,6 h ! · último Body Battery hace 3,9 h !
+- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 19/21 (+5 sin RPE por diseño: calentamiento/técnica) (sin RPE: 31/12 10:21, 31/12 10:37)
 - **Ejecución:** 0 franja(s) de Sync perdidas
-- **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
+- **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-31 09:09 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2026-12-31 16:50 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
