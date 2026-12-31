@@ -1,18 +1,19 @@
 <!-- cycle_id: 2026-12-31-0830 -->
-**En breve:** falta el sueño de anoche; la recuperación de hoy está pendiente.
-🟢 Recuperación oficial —/100, confianza baja (ayer noche constaba 85).
+**En breve:** ya está el sueño de anoche y amaneces en tu normal (verde).
+🟢 Recuperación oficial 88/100, confianza alta (+3 frente a ayer).
+🌙 Sueño 8 h 24 min, puntuación 83.
 🏋️ Carga 7 días: 10 sesiones, sRPE 1.704.
-❤️ A vigilar: FC en reposo 58 lpm (mediana 55).
-Orientación: día libre de turno; RPE 6 como máximo y sin intensidad alta mientras falten datos.
+❤️ A favor: HRV 67 ms (mediana 54).
+Orientación: día libre de turno; clase según pizarra, controlando ritmo y carga porque ayer hubo RPE 8.
 
-**Qué explica el estado.** No hay HRV ni sueño de hoy; la última FC es de las 01:48. La FC en reposo está 3 lpm sobre tu mediana. A favor: estrés de ayer 28 (mediana 32). La forma (-44 %) pesa en contra en el experimental.
+**Qué explica la puntuación.** Media de HRV de 7 días 61,1 ms, sobre tu rango normal (49–60). FC en reposo 55 lpm, igual a tu mediana. Estrés de ayer 28 (mediana 32). En contra: la forma (-44 %) en el experimental.
 
 **Carga reciente.** Ayer: fuerza (RPE 6), WOD (RPE 7) y halterofilia (RPE 8). Monotonía 0,98.
 
 **Prioridades**
-1. **Sueño:** deuda de 7 noches, 5,8 h. Acuéstate 30–45 min antes.
-2. **Intensidad:** 15 de 38 sesiones con RPE fueron de 8 o más. Ayer fue RPE 8: hoy RPE 6 como tope, deja repeticiones en reserva.
-3. **Datos:** sincroniza el reloj y responde la encuesta antes de entrenar.
+1. **Sueño:** media de 7 noches 7,6 h, deuda 5,0 h. Acuéstate 30–45 min antes.
+2. **Intensidad:** 15 de 38 sesiones con RPE fueron de 8 o más. Hoy, RPE 7 como mucho.
+3. **Fuerza:** al menos 1 repetición en reserva; si la barra va lenta al aproximar, quédate en el 80 % habitual. Parte los gimnásticos antes del fallo.
 
 **Tu margen** (manda la decisión de cada día)
 - Jue 31: con control.
@@ -23,6 +24,6 @@ Orientación: día libre de turno; RPE 6 como máximo y sin intensidad alta mien
 
 **Si algo duele:** para o adapta ese movimiento.
 
-**Sueño esta noche:** necesidad estimada 8,9 h.
+**Sueño esta noche:** necesidad estimada 7,9 h.
 
 No es un diagnóstico médico.
