@@ -1,4 +1,4 @@
-<!-- cycle_id: 2026-12-31-0830-post-sleep -->
+<!-- cycle_id: 2026-12-31-1645 -->
 **En breve:** amaneciste en tu normal (verde) y hoy ya has entrenado.
 🟢 Recuperación oficial 88/100, confianza alta (+3 frente a ayer).
 🌙 Sueño 8 h 24 min, puntuación 83.
@@ -6,7 +6,7 @@
 ❤️ A favor: HRV 67 ms (mediana 54).
 Orientación: turno libre; si haces algo más, suave, y apunta los dos RPE.
 
-**Qué explica la puntuación.** La HRV media de 7 días, 61,1 ms, está sobre tu rango normal (49–59,5). La FC en reposo, 55 lpm, es igual a tu mediana. El estrés de ayer fue 28 (mediana 32,5). En contra, en el experimental (78): la forma, -56 %. Son medidas del sueño, anteriores al entreno.
+**Qué explica la puntuación.** La HRV media de 7 días, 61,1 ms, está sobre tu rango normal (49–59,5). La FC en reposo, 55 lpm, es igual a tu mediana. El estrés de ayer fue 28 (mediana 32,5). En contra, en el experimental (78): la forma, -56 %. Son medidas anteriores al entreno.
 
 **Carga reciente.** Ayer: fuerza (RPE 6), WOD (RPE 7) y halterofilia (RPE 8). Hoy: dos actividades, de 16 min (carga 4) y 23 min (carga 21, FC máx. 179), sin RPE; no se estima su dureza.
 
