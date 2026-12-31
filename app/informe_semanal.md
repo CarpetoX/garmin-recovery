@@ -1,6 +1,6 @@
 # Resumen semanal · 25/12–31/12
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-31-1834-605b0a`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2026-12-31-2250-1ce220`)._
 
 ## En una frase
 
@@ -28,9 +28,9 @@ _Barras: RPE de la sesión más dura de cada día; la franja superior es el colo
 | Sesiones | 12 | 14 |
 | Minutos | 382 | 428 |
 | Carga (Intervals) | 187 | 227 |
-| sRPE (RPE × min) | 1704 | 2093 |
+| sRPE (RPE × min) | 1875 | 2093 |
 
-Monotonía 0,98 · strain 1669 · ACWR 0,76 · RPE registrado en 8/12 sesiones.
+Monotonía 1,17 · strain 2203 · ACWR 0,82 · RPE registrado en 9/12 sesiones.
 
 ## Recuperación
 
@@ -62,7 +62,7 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 
 ## Puntualidad de los informes
 
-**20 de 20** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
+**21 de 21** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
 
 | Fecha | Franja | Sync | Informe listo | Margen |
 |---|---|--:|--:|--:|
@@ -86,11 +86,12 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 | 30/12 | 22:45 | 22:49 | 22:50 | 19 min ✓ |
 | 31/12 | 08:30 | 08:34 | 08:35 | 29 min ✓ |
 | 31/12 | 16:45 | 16:49 | 16:50 | 19 min ✓ |
+| 31/12 | 22:45 | 22:49 | 22:50 | 19 min ✓ |
 
 ## Calidad de los datos
 
 - Noches con HRV: 7/7 · con sueño: 7/7.
-- Sesiones con RPE: 8/12.
+- Sesiones con RPE: 9/12.
 
 ## Validación de modelos
 

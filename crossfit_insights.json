@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-31T18:34:13.841200+01:00",
+  "generated_at": "2026-12-31T22:50:32.181895+01:00",
   "source_measurement_note": "La generación del JSON no es hora de medición",
   "sheet_source": "cycle_snapshot",
   "sheet_error": null,
-  "sheet_rows_loaded": 146,
+  "sheet_rows_loaded": 148,
   "sheet_fetch_policy": "same_advanced_run_sha256_snapshot",
-  "sheet_latest_date": "2026-12-30",
+  "sheet_latest_date": "2026-12-31",
   "latest_activity_date": "2026-12-31",
   "sheet_has_detail_json": true,
   "manual_source_rule": "Advanced RPE snapshot para workflow encadenado; CSV en vivo para ejecución manual.",
@@ -1395,7 +1395,7 @@
         "intervals_training_load": 25.0,
         "garmin_activity_load": 126.7,
         "trimp": 39.9,
-        "session_rpe_load": 0
+        "session_rpe_load": 171.8
       },
       "baseline_previous_3d": {
         "hrv": 54.57,
@@ -1454,7 +1454,7 @@
     "recovery_assessment_state": "assessed"
   },
   "recovery_assessment_v2": {
-    "generated_at": "2026-12-31T18:33:57.540607+01:00",
+    "generated_at": "2026-12-31T22:50:14.134697+01:00",
     "methodology_version": "recovery-reliability-v2.3.1",
     "state": "assessed",
     "status": "green",
@@ -1573,26 +1573,26 @@
           "confirmed_sleep": {
             "state": "recent",
             "measured_at": "2026-12-31T08:38:05+01:00",
-            "age_minutes": 595.9,
+            "age_minutes": 852.2,
             "basis": "confirmed_sleep_end",
             "garmin_episode_confirmed": true
           },
           "sleep_hrv": {
             "state": "recent",
             "measured_at": "2026-12-31T08:36:37+01:00",
-            "age_minutes": 597.3,
+            "age_minutes": 853.6,
             "basis": "actual_sleep_hrv_sample"
           },
           "heart_rate_live": {
-            "state": "old_measurement",
-            "measured_at": "2026-12-31T13:16:00+01:00",
-            "age_minutes": 318.0,
+            "state": "delayed",
+            "measured_at": "2026-12-31T20:54:00+01:00",
+            "age_minutes": 116.2,
             "basis": "actual_hr_sample"
           },
           "body_battery_live": {
             "state": "old_measurement",
-            "measured_at": "2026-12-31T13:00:00+01:00",
-            "age_minutes": 334.0,
+            "measured_at": "2026-12-31T19:12:00+01:00",
+            "age_minutes": 218.2,
             "basis": "actual_body_battery_sample"
           },
           "resting_hr_summary": {
@@ -1627,7 +1627,7 @@
           "easy_aerobic": "usual_program_if_well",
           "mobility": "usual_program_if_well"
         },
-        "recent_sessions_with_declared_rpe": 5,
+        "recent_sessions_with_declared_rpe": 6,
         "recent_high_rpe_sessions": 2,
         "note": "Guidance only; no direct measure of neuromuscular readiness, and sleepiness can affect coordination independently of muscle fatigue."
       }
@@ -1645,14 +1645,118 @@
       "start_local": "2026-12-31T10:37:31",
       "context": "free",
       "name": "HIIT",
-      "manual_match": "unmatched",
-      "manual_blocks": [],
+      "manual_match": "sheet_id",
+      "manual_blocks": [
+        {
+          "activity": "WOD tríos AMRAP 21' - burpee / sit-up / DB snatch / cal remo",
+          "rpe": 7.5,
+          "notes": "Tríos, AMRAP (pizarra 22'; duró 21): 10 burpees los tres + 20 sit-ups de dos en dos sincronizados + 30 DB snatch de dos en dos sincronizados con 22,5 kg + 40 cal de remo de uno en uno (Rx). Resultado del trío: 5 rondas + 30 reps (10 burpees y 20 sit-ups). Su parte: 60 burpees, 90 sit-ups, 100 DB snatch (2.250 kg) y 60 cal de remo. RPE 7,5. No le frenó nada: iba bien. Sin dolor. Garmin 22,9 min (FC media 146, máx. 179).",
+          "sensations": "",
+          "detail_json": {
+            "wod_volume_kg": 2250,
+            "schema_version": 1,
+            "source": "user_in_chat",
+            "type": "metcon",
+            "format": "AMRAP",
+            "team": "tríos",
+            "duration_minutes": 21,
+            "board_duration_minutes": 22,
+            "garmin_activity_id": "i230314721",
+            "rpe": 7.5,
+            "recorded_garmin_minutes": 22.88,
+            "prescribed_round": [
+              {
+                "name": "burpees",
+                "reps": 10,
+                "split": "los tres"
+              },
+              {
+                "name": "sit-ups",
+                "reps": 20,
+                "split": "dos sincronizados"
+              },
+              {
+                "name": "DB snatch",
+                "reps": 30,
+                "load_kg": 22.5,
+                "load_unit": "kg_mancuerna",
+                "implements": 1,
+                "split": "dos sincronizados"
+              },
+              {
+                "name": "remo",
+                "calories": 40,
+                "split": "a repartir"
+              }
+            ],
+            "performed": {
+              "rounds_complete": 5,
+              "extra_reps": 30,
+              "partial_round": [
+                {
+                  "name": "burpees",
+                  "reps": 10
+                },
+                {
+                  "name": "sit-ups",
+                  "reps": 20
+                }
+              ],
+              "score": "5 rondas + 30 repeticiones (resultado del trío)",
+              "rx": true,
+              "totals": {
+                "burpee_reps": 60,
+                "sit_up_reps": 90,
+                "db_snatch_reps": 100,
+                "row_cal": 60
+              },
+              "db_volume_kg": 2250,
+              "team_totals": {
+                "burpee_reps_each": 60,
+                "sit_up_synchronized_reps": 120,
+                "db_snatch_synchronized_reps": 150,
+                "row_cal": 200
+              },
+              "individual_split": {
+                "burpee": [
+                  10,
+                  10,
+                  10,
+                  10,
+                  10,
+                  10
+                ],
+                "db_snatch": [
+                  20,
+                  20,
+                  20,
+                  20,
+                  20
+                ],
+                "row_cal": [
+                  12,
+                  12,
+                  12,
+                  12,
+                  12
+                ],
+                "sit_up_note": "en las 5 rondas completas, 20 en tres, 10 en otra y descanso en otra (orden no indicado); 20 en la sexta"
+              }
+            },
+            "notes": "Tríos: burpees los tres, sit-ups y DB snatch dos sincronizados, y calorías de uno en uno. performed.totals y wod_volume_kg son solo del atleta; rondas y score, del trío. La pizarra ponía 22'; duró 21, según el atleta. Dice que no le frenó nada: iba bien. Sin dolor."
+          },
+          "minimum_verified_volume_kg": null,
+          "volume_complete": false,
+          "structured_sets_known": 0,
+          "structured_sets_total": 0
+        }
+      ],
       "manual_rpe_conflict": false,
-      "rpe_used": null,
+      "rpe_used": 7.5,
       "rpe_interval": null,
       "rpe_disagreement": false,
       "recorded_minutes": 22.88,
-      "srpe_using_recorded_minutes": null,
+      "srpe_using_recorded_minutes": 171.6,
       "srpe_caveat": "Duración grabada; no equivale necesariamente al tiempo efectivo del WOD.",
       "external_work": {
         "distance_m": null,
@@ -1677,8 +1781,29 @@
       "start_local": "2026-12-31T10:21:10",
       "context": "free",
       "name": "HIIT",
-      "manual_match": "unmatched",
-      "manual_blocks": [],
+      "manual_match": "sheet_id",
+      "manual_blocks": [
+        {
+          "activity": "Calentamiento - previo al WOD de tríos",
+          "rpe": null,
+          "notes": "Calentamiento antes del WOD. Sin RPE: calentamiento no puntuado. Garmin 16,0 min (FC media 100, máx. 139).",
+          "sensations": "",
+          "detail_json": {
+            "schema_version": 1,
+            "source": "user_in_chat",
+            "type": "warmup",
+            "garmin_activity_id": "i230304956",
+            "exercise": "calentamiento",
+            "rpe": null,
+            "recorded_garmin_minutes": 16.02,
+            "notes": "Calentamiento previo al WOD de tríos, confirmado por el atleta. Sin RPE: calentamiento no puntuado."
+          },
+          "minimum_verified_volume_kg": null,
+          "volume_complete": false,
+          "structured_sets_known": 0,
+          "structured_sets_total": 0
+        }
+      ],
       "manual_rpe_conflict": false,
       "rpe_used": null,
       "rpe_interval": null,
@@ -16627,6 +16752,17 @@
     "metcon_exposure": {
       "entries": [
         {
+          "date": "2026-12-31",
+          "activity_id": "i230314721",
+          "movement": "DB snatch",
+          "verified_reps": 100,
+          "verified_distance_m": null,
+          "declared_load_kg": null,
+          "evidence": "performed.totals",
+          "time_cap_minutes": null,
+          "recorded_garmin_minutes": 22.88
+        },
+        {
           "date": "2026-12-30",
           "activity_id": "i229792751",
           "movement": "thruster alterno con mancuerna",
@@ -17531,6 +17667,11 @@
       ],
       "movement_work": {
         "7d": {
+          "db snatch": {
+            "reps": 184,
+            "distance_m": 0.0,
+            "entries": 2
+          },
           "thruster alterno con mancuerna": {
             "reps": 42,
             "distance_m": 0.0,
@@ -17538,11 +17679,6 @@
           },
           "bar muscle-up": {
             "reps": 10,
-            "distance_m": 0.0,
-            "entries": 1
-          },
-          "db snatch": {
-            "reps": 84,
             "distance_m": 0.0,
             "entries": 1
           },
@@ -17563,6 +17699,11 @@
           }
         },
         "28d": {
+          "db snatch": {
+            "reps": 234,
+            "distance_m": 0.0,
+            "entries": 3
+          },
           "thruster alterno con mancuerna": {
             "reps": 42,
             "distance_m": 0.0,
@@ -17570,11 +17711,6 @@
           },
           "bar muscle-up": {
             "reps": 16,
-            "distance_m": 0.0,
-            "entries": 2
-          },
-          "db snatch": {
-            "reps": 134,
             "distance_m": 0.0,
             "entries": 2
           },
@@ -19038,7 +19174,7 @@
             "intervals_training_load": 25.0,
             "garmin_activity_load": 126.7,
             "trimp": 39.9,
-            "session_rpe_load": 0
+            "session_rpe_load": 171.8
           },
           "baseline_previous_3d": {
             "hrv": 54.57,
@@ -19095,20 +19231,20 @@
       "window_summaries": {
         "recent_7d": {
           "sessions": 12,
-          "sessions_with_rpe": 8,
+          "sessions_with_rpe": 9,
           "high_rpe_sessions": 3,
           "recorded_duration_minutes": 381.5,
           "sessions_with_duration": 12,
-          "srpe_from_recorded_duration": 1703.5,
-          "srpe_sessions": 8,
+          "srpe_from_recorded_duration": 1875.1,
+          "srpe_sessions": 9,
           "minimum_recorded_external_volume_kg": 11905.0,
           "strength_blocks_with_quantified_weight": 3,
-          "strength_blocks_missing_quantified_weight": 8,
+          "strength_blocks_missing_quantified_weight": 10,
           "garmin_intervals_load_separate": 187.0,
           "intervals_load_sessions": 12,
           "trimp_separate": 305.5,
           "trimp_sessions": 12,
-          "mean_recorded_rpe": 7.19
+          "mean_recorded_rpe": 7.22
         },
         "previous_7d": {
           "sessions": 14,
@@ -19129,20 +19265,20 @@
         },
         "recent_28d": {
           "sessions": 49,
-          "sessions_with_rpe": 38,
+          "sessions_with_rpe": 39,
           "high_rpe_sessions": 15,
           "recorded_duration_minutes": 1599.1,
           "sessions_with_duration": 49,
-          "srpe_from_recorded_duration": 8964.6,
-          "srpe_sessions": 38,
+          "srpe_from_recorded_duration": 9136.2,
+          "srpe_sessions": 39,
           "minimum_recorded_external_volume_kg": 70267.0,
           "strength_blocks_with_quantified_weight": 17,
-          "strength_blocks_missing_quantified_weight": 31,
+          "strength_blocks_missing_quantified_weight": 33,
           "garmin_intervals_load_separate": 788.0,
           "intervals_load_sessions": 49,
           "trimp_separate": 1308.9,
           "trimp_sessions": 49,
-          "mean_recorded_rpe": 7.3
+          "mean_recorded_rpe": 7.31
         }
       },
       "daily_chart_7d": [
@@ -19191,27 +19327,27 @@
         {
           "date": "2026-12-31",
           "sessions": 2,
-          "mean_recorded_rpe": null,
+          "mean_recorded_rpe": 7.5,
           "recorded_minutes": 38.9,
-          "srpe_from_recorded_duration": 0.0
+          "srpe_from_recorded_duration": 171.6
         }
       ],
       "latest_session": {
         "date": "2026-12-31",
         "activity_id": "i230314721",
         "name": "HIIT",
-        "rpe": null,
+        "rpe": 7.5,
         "recorded_minutes": 22.88,
         "heart_rate": {
           "average": 146.0,
           "max": 179.0
         },
-        "manual_blocks_recorded": 0
+        "manual_blocks_recorded": 1
       },
       "previous_week_context": {
         "sufficient_for_descriptive_comparison": true,
         "session_count_change": -2,
-        "mean_rpe_change": 0.37,
+        "mean_rpe_change": 0.4,
         "note": "El cambio de número de sesiones o RPE no demuestra mejora física ni equivalencia de entrenamiento."
       },
       "benchmark_comparisons": [],
@@ -19248,33 +19384,23 @@
   },
   "data_quality": {
     "status": "ok",
-    "checked_at": "2026-12-31T18:34:13.841200+01:00",
+    "checked_at": "2026-12-31T22:50:32.181895+01:00",
     "advanced_age_hours": 0.0,
     "latest_activity_date": "2026-12-31",
     "latest_activity_age_days": 0,
-    "sheet_rows": 146,
-    "manual_coverage_7d_pct": 83.3,
-    "flags": [
-      {
-        "severity": "info",
-        "code": "activities_without_manual_rpe",
-        "count": 2,
-        "ids": [
-          "i230314721",
-          "i230304956"
-        ]
-      }
-    ],
+    "sheet_rows": 148,
+    "manual_coverage_7d_pct": 100.0,
+    "flags": [],
     "scope_note": "No activity for 3+ days may reflect rest; freshness of Garmin raw measurements is not verified from this summary alone."
   },
   "weekly_report": {
     "window_start": "2026-12-25",
     "window_end": "2026-12-31",
     "activities": 12,
-    "activities_with_manual_sheet_match": 10,
-    "activities_missing_manual_match": 2,
-    "mean_rpe": 7.19,
-    "recorded_srpe_sum": 1703.5,
+    "activities_with_manual_sheet_match": 12,
+    "activities_missing_manual_match": 0,
+    "mean_rpe": 7.22,
+    "recorded_srpe_sum": 1875.1,
     "recorded_srpe_note": "Only recorded duration x RPE; not equivalent to effective WOD duration, and not comparable with TRIMP.",
     "minimum_verified_strength_volume_kg": 11905.0,
     "strength_blocks_with_missing_weights": 0,
@@ -19310,19 +19436,19 @@
     "not_a_diagnosis": true
   },
   "report_audit": {
-    "checked_at": "2026-12-31T18:34:13.841200+01:00",
+    "checked_at": "2026-12-31T22:50:32.181895+01:00",
     "status": "ok",
     "sources": {
       "daily_summary.json": {
         "state": "ok",
-        "generated_at": "2026-12-31T18:32:55.089234+01:00",
+        "generated_at": "2026-12-31T22:49:21.695397+01:00",
         "age_hours": 0.02,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "garmin_status.json": {
         "state": "ok",
-        "generated_at": "2026-12-31T18:33:23.770683+01:00",
+        "generated_at": "2026-12-31T22:49:38.337681+01:00",
         "age_hours": 0.01,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit",
@@ -19336,28 +19462,28 @@
       },
       "data_quality.json": {
         "state": "ok",
-        "generated_at": "2026-12-31T18:33:56.017229+01:00",
-        "age_hours": 0.0,
+        "generated_at": "2026-12-31T22:50:12.483570+01:00",
+        "age_hours": 0.01,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "advanced_analytics.json": {
         "state": "ok",
-        "generated_at": "2026-12-31T18:33:56.017229+01:00",
-        "age_hours": 0.0,
+        "generated_at": "2026-12-31T22:50:12.483570+01:00",
+        "age_hours": 0.01,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "weekly_summary.json": {
         "state": "ok",
-        "generated_at": "2026-12-31T18:32:55.089234+01:00",
+        "generated_at": "2026-12-31T22:49:21.695397+01:00",
         "age_hours": 0.02,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
       },
       "garmin_heart_rate.json": {
         "state": "ok",
-        "generated_at": "2026-12-31T18:33:23.770683+01:00",
+        "generated_at": "2026-12-31T22:49:38.337681+01:00",
         "age_hours": 0.01,
         "measurement_at": null,
         "measurement_note": "No verified per-sample timestamp in this audit"
@@ -19377,7 +19503,7 @@
         "measurement_note": "No verified per-sample timestamp in this audit"
       }
     },
-    "generation_skew_minutes": 1.0,
+    "generation_skew_minutes": 0.8,
     "flags": [],
     "chain_verification": "timestamps_only; GitHub Actions run conclusions not checked",
     "measurement_timestamp_verified": false
