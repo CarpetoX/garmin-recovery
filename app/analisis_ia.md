@@ -1,29 +1,28 @@
-<!-- cycle_id: 2026-12-30-2245 -->
-**En breve:** amaneciste en tu normal y el día de entreno ya está hecho; toca dormir.
-🟢 Recuperación oficial 85/100, confianza alta; igual que ayer.
-🌙 Sueño 8 h 00 min, puntuación 87.
-🏋️ Carga 7 días: 12 sesiones, sRPE 1.954.
-❤️ A vigilar: FC en reposo 57 lpm (mediana 55).
-Orientación: nada más hoy; si algo cae, suave. Mañana, libre, controla el ritmo.
+<!-- cycle_id: 2026-12-31-0830 -->
+**En breve:** falta el sueño de anoche; la recuperación de hoy está pendiente.
+🟢 Recuperación oficial —/100, confianza baja (ayer noche constaba 85).
+🏋️ Carga 7 días: 10 sesiones, sRPE 1.704.
+❤️ A vigilar: FC en reposo 58 lpm (mediana 55).
+Orientación: día libre de turno; RPE 6 como máximo y sin intensidad alta mientras falten datos.
 
-**Qué explica la puntuación.** El sueño de anoche supera tu mediana (7 h 19 min). La HRV media de 7 días (60,3 ms) está por encima de tu rango normal (48,2–59,4), aunque la de hoy (54 ms; mediana 55) queda algo por debajo. En el experimental (72, ayer 74) pesa en contra la forma (-62 %). Garmin da 36/100: solo contexto.
+**Qué explica el estado.** No hay HRV ni sueño de hoy; la última FC es de las 01:48. La FC en reposo está 3 lpm sobre tu mediana. A favor: estrés de ayer 28 (mediana 32). La forma (-44 %) pesa en contra en el experimental.
 
-**Carga reciente.** Hoy: fuerza (RPE 6), WOD EMOM (RPE 7) y halterofilia (RPE 8), con 85 kg en squat snatch. Encuesta tras entrenar: sin molestias y agujetas leves. Monotonía 1,24.
+**Carga reciente.** Ayer: fuerza (RPE 6), WOD (RPE 7) y halterofilia (RPE 8). Monotonía 0,98.
 
 **Prioridades**
 1. **Sueño:** deuda de 7 noches, 5,8 h. Acuéstate 30–45 min antes.
-2. **Intensidad:** 16 de 40 sesiones con RPE fueron de 8 o más. Tras un día así, RPE 7 como mucho.
-3. **Piernas:** hasta el 31, si tocan piernas pesadas, baja la carga.
+2. **Intensidad:** 15 de 38 sesiones con RPE fueron de 8 o más. Ayer fue RPE 8: hoy RPE 6 como tope, deja repeticiones en reserva.
+3. **Datos:** sincroniza el reloj y responde la encuesta antes de entrenar.
 
 **Tu margen** (manda la decisión de cada día)
-- Mié 30: suave.
-- Jue 31: con control (hoy fue RPE 8).
+- Jue 31: con control.
 - Vie 1 a dom 3: con control (3 días duros en 7).
 - Lun 4: puedes apretar.
 - Mar 5: descanso por turno MT.
+- Mié 6: con control; si entrenas, por la mañana (TN).
 
 **Si algo duele:** para o adapta ese movimiento.
 
-**Sueño esta noche:** objetivo 8,5 h (necesidad estimada 8,7 h).
+**Sueño esta noche:** necesidad estimada 8,9 h.
 
 No es un diagnóstico médico.
