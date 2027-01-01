@@ -1,28 +1,28 @@
 # Informe de seguimiento · 01/01/2027
 
-`GR-2027-01-01-1308-b768f9` · cita este identificador al reenviar el informe.
+`GR-2027-01-01-1338-4200e6` · cita este identificador al reenviar el informe.
 
-> **Hoy: ⚪ pendiente — Pendiente de datos.** El color solo informa.
+> **Hoy: 🔴 rojo — Has amanecido bastante por debajo de tu normal.** El color solo informa.
 >
-> **Por qué:** faltan datos de hoy (hrv_ms, sleep_hours).
+> **Por qué:** lo marca Recuperación oficial (36); señales: FC en reposo 58 lpm (+3 vs. tu mediana) · Forma -39 % (riesgo_alto).
 >
-> **Qué hacer:** Faltan datos de hoy: se actualizará al sincronizar el sueño. El color solo informa: entrena según la pizarra y cómo te notes. Si algo duele, para o adapta ese movimiento.
+> **Qué hacer:** El color solo informa: entrena según la pizarra y cómo te notes. Si algo duele, para o adapta ese movimiento.
 
-## ⚪ Decisión: pendiente — Pendiente de datos
+## 🔴 Decisión: rojo — Has amanecido bastante por debajo de tu normal
 
 | HRV | FC reposo | Sueño | Garmin Readiness |
 |--:|--:|--:|--:|
-| — ms | 58 lpm | — h | —/100 |
+| 22 ms | 58 lpm | 5,90 h | 1/100 |
 
 <details><summary>Cómo se decide (modelos)</summary>
 
 | Modelo | Puntuación | Zona | Papel |
 |---|--:|---|---|
-| Recuperación oficial | — | pendiente | oficial |
-| Híbrido Garmin + local | 74 | ámbar | informativo |
+| Recuperación oficial | 36 | rojo | oficial |
+| Híbrido Garmin + local | 20 | rojo | informativo |
 | Modelo experimental | — | pendiente | experimental (limita) |
-| Modelo de compatibilidad | 74 | ámbar | compatibilidad |
-| Garmin Training Readiness | — | — | contexto |
+| Modelo de compatibilidad | 32 | rojo | compatibilidad |
+| Garmin Training Readiness | 1 | — | contexto |
 
 _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conservadora entre el modelo oficial y el experimental. El híbrido (Garmin + local) es solo informativo desde V9.59. Si tu HRV de 7 días está bajo tu rango o tu FC en reposo alta, sale un aviso sin cambiar la zona. Si algún modelo está pendiente, sin datos o es de otro día, queda pendiente. Un rojo de otro día sigue limitando hasta que llegue el dato de hoy._
 
@@ -46,8 +46,10 @@ _Las cargas y las series son sobre lo que marque la pizarra. Para una clase conc
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2027-01-01-1233-1a7cec (01/01 12:33):
-- Sin cambios en los datos.
+Frente al informe GR-2027-01-01-1308-b768f9 (01/01 13:08):
+- **Decisión:** pendiente → **rojo**.
+- Híbrido: 74 → 20 (-54).
+- Nueva noche registrada: HRV — → 22 ms, sueño — → 5,90 h, FC reposo 58 → 58 lpm.
 
 ## Actividad de hoy
 
@@ -77,10 +79,6 @@ _Barras: RPE de la sesión más dura de cada día, por tipo. Franja superior: co
 
 </details>
 
-## Acciones pendientes
-
-- Falta la encuesta de sensaciones de hoy: respóndela en el chat.
-
 ## Fuerza (últimos 28 días)
 
 <details><summary>Tabla y progresión</summary>
@@ -107,16 +105,16 @@ _Volumen = kg × repeticiones de las series con carga conocida, con la aproximac
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2027-01-01-1308-b768f9`
+- **Identificador del informe:** `GR-2027-01-01-1338-4200e6`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2027-01-01-0830 · datos sincronizados a las 13:07 · Sync fuera de franja
-- **Antigüedad:** fin del sueño sin marca ! · última HRV sin marca ! · última FC hace 40 min ✓ · último Body Battery hace 62 min ✓
+- **Ciclo:** 2027-01-01-0830 · datos sincronizados a las 13:37 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 25 min ✓ · última HRV hace 27 min ✓ · última FC hace 17 min ✓ · último Body Battery hace 30 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 18/18 (+6 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2027-01-01 13:08 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2027-01-01 13:38 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._

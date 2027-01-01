@@ -1,11 +1,11 @@
 # Resumen semanal · 26/12–01/01
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2027-01-01-1308-b768f9`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2027-01-01-1338-4200e6`)._
 
 ## En una frase
 
-- 12 sesiones (+0); 1 de 6 noches con datos por debajo de 7,5 h de sueño.
-- Decisión registrada en 7/7 días: verde 5 · ámbar 1 · pendiente 1.
+- 12 sesiones (+0); HRV de 7 días dentro de tu rango normal; 2 de 7 noches con datos por debajo de 7,5 h de sueño.
+- Decisión registrada en 7/7 días: verde 5 · ámbar 1 · rojo 1.
 
 ## Gráficas de la semana
 
@@ -36,9 +36,11 @@ Monotonía 1,17 · strain 2203 · ACWR 0,89 · RPE registrado en 9/12 sesiones.
 
 | | Esta semana | Semana previa |
 |---|--:|--:|
-| HRV media | 62,8 ms | 59,3 ms |
+| HRV media | 57,0 ms | 59,3 ms |
 | FC en reposo media | 54,9 lpm | 55,1 lpm |
-| Sueño medio | 7,53 h | 6,93 h |
+| Sueño medio | 7,30 h | 6,93 h |
+
+HRV de 7 días hoy: 53,8 ms (rango normal 49,3–59,1 ms). Turnos: MT, TN.
 
 ## Fuerza de la semana
 
@@ -86,7 +88,7 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 
 ## Calidad de los datos
 
-- Noches con HRV: 6/7 · con sueño: 6/7.
+- Noches con HRV: 7/7 · con sueño: 7/7.
 - Sesiones con RPE: 9/12.
 
 ## Validación de modelos
