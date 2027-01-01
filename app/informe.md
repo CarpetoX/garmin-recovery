@@ -1,6 +1,8 @@
 # Informe de seguimiento · 01/01/2027
 
-`GR-2027-01-01-1352-1d4f1b` · cita este identificador al reenviar el informe.
+`GR-2027-01-01-1650-b8ca98` · cita este identificador al reenviar el informe.
+
+> ⚠️ Certificado con avisos: mediciones no recientes: body_battery_live.
 
 > **Hoy: 🔴 rojo — Has amanecido bastante por debajo de tu normal.** El color solo informa.
 >
@@ -46,7 +48,7 @@ _Las cargas y las series son sobre lo que marque la pizarra. Para una clase conc
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2027-01-01-1338-4200e6 (01/01 13:38):
+Frente al informe GR-2027-01-01-1352-1d4f1b (01/01 13:52):
 - Sin cambios en los datos.
 
 ## Actividad de hoy
@@ -103,16 +105,16 @@ _Volumen = kg × repeticiones de las series con carga conocida, con la aproximac
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2027-01-01-1352-1d4f1b`
+- **Identificador del informe:** `GR-2027-01-01-1650-b8ca98`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2027-01-01-0830-post-sleep · datos sincronizados a las 13:51
-- **Antigüedad:** fin del sueño hace 38 min ✓ · última HRV hace 41 min ✓ · última FC hace 30 min ✓ · último Body Battery hace 43 min ✓
+- **Ciclo:** 2027-01-01-1645 · datos sincronizados a las 16:49
+- **Antigüedad:** fin del sueño hace 3,6 h ✓ · última HRV hace 3,6 h ✓ · última FC hace 77 min ✓ · último Body Battery hace 3,7 h !
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 18/18 (+6 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
-- **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
+- **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2027-01-01 13:52 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2027-01-01 16:50 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._

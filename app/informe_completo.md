@@ -1,6 +1,6 @@
 # Garmin Recovery · Informe de tarde
 
-Viernes, 1 de enero de 2027 · 13:52 · `GR-2027-01-01-1352-1d4f1b`
+Viernes, 1 de enero de 2027 · 16:50 · `GR-2027-01-01-1650-b8ca98`
 
 ```cards
 Decisión|Has amanecido bastante por debajo de tu normal|solo informa|red
@@ -13,7 +13,7 @@ Carga 7 días|12 sesiones|sRPE 1875|unavailable
 
 ## Resumen ejecutivo
 
-- 🟢 **Certificación:** ciclo 2027-01-01-0830-post-sleep validado; 4 de 4 procesos finalizados correctamente.
+- 🟢 **Certificación:** ciclo 2027-01-01-1645 validado; 4 de 4 procesos finalizados correctamente.
 - 🔴 **Recuperación:** 36/100 (oficial, confianza high). Híbrido: 20/100. **Has amanecido bastante por debajo de tu normal** (el color solo informa).
 - 🌙 **Sueño:** 5 h 54 min, puntuación 48/100.
 - ❤️ **Principal alerta:** HRV 22 ms, 60,0 % por debajo de tu mediana de 28 días; FC nocturna 76,2 lpm (14,4 sobre la mediana).
@@ -23,13 +23,13 @@ Carga 7 días|12 sesiones|sRPE 1875|unavailable
 
 | Comprobación | Resultado |
 |---|---|
-| Ciclo | 2027-01-01-0830-post-sleep |
+| Ciclo | 2027-01-01-1645 |
 | Estado del certificado | READY |
 | Sync | Correcto |
 | Heart Rate | Correcto |
 | Advanced Analytics | Correcto |
 | CrossFit Insights | Correcto (publicando en este mismo ciclo) |
-| Certificado generado | 13:52:21 |
+| Certificado generado | 16:50:38 |
 | Instantánea inmutable (SHA-256) | Disponible |
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
@@ -91,7 +91,7 @@ Hoy dormiste de día tras el turno de noche: se compara con tu último sueño tr
 - FC nocturna: 63,2 → 76,2 lpm (desfavorable)
 - Sueño: 3,9 → 5,9 h (favorable)
 - Puntuación de sueño: 57 → 48 (desfavorable)
-- Estrés medio: 32 → 67 (desfavorable)
+- Estrés medio: 32 → 66 (desfavorable)
 
 Son diferencias observadas, no causas.
 
@@ -134,7 +134,7 @@ No se incorporan siestas no confirmadas.
 
 | Ventana | FC diurna | FC nocturna |
 |---|---|---|
-| Hoy* | 82,0 lpm | 76,2 lpm |
+| Hoy* | 81,0 lpm | 76,2 lpm |
 | 3 días | 75,6 lpm | 64,9 lpm |
 | 7 días | 75,2 lpm | 61,8 lpm |
 | 28 días | 75,7 lpm | 61,9 lpm |
@@ -154,8 +154,8 @@ Cobertura histórica fusionada (días con dato de 28):
 
 ### Estrés y Body Battery
 
-- Estrés medio: 67, máximo 93.
-- Body Battery: último valor 22/100, medido a las 13:09.
+- Estrés medio: 66, máximo 93.
+- Body Battery: último valor 22/100, medido a las 13:09 (hace 3 h 42 min: no es una medición nueva).
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 25,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -433,4 +433,4 @@ Datos suficientes para evaluar la recuperación de hoy: la decisión es **🔴 H
 
 ---
 
-Traza: informe de tarde · ciclo 2027-01-01-0830-post-sleep · generado 01/01/2027 13:52 Europe/Madrid · certificado READY · sync_run_id 53140976697.
+Traza: informe de tarde · ciclo 2027-01-01-1645 · generado 01/01/2027 16:50 Europe/Madrid · certificado READY · sync_run_id 53161278578.
