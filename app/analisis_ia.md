@@ -1,22 +1,22 @@
-<!-- cycle_id: 2027-01-01-0830-post-sleep -->
-**En breve:** día en rojo, con datos de hoy claramente peores que tu normal.
+<!-- cycle_id: 2027-01-01-1645 -->
+**En breve:** día en rojo, con señales de hoy claramente peores que tu normal.
 🔴 Recuperación oficial 36/100, confianza alta (ayer, 88/100).
 🌙 Sueño 5 h 54 min, puntuación 48.
 🏋️ Carga 7 días: 12 sesiones, sRPE 1.875.
 ❤️ Alerta: HRV 22 ms (tu mediana, 55).
-Orientación: turno libre y descanso anotado; si entrenas, RPE 6 como mucho y 40–60 % del volumen.
+Orientación: turno libre y descanso anotado; esta noche, prioriza dormir.
 
-**Qué explica la puntuación.** HRV 60 % bajo la mediana, FC nocturna 76,2 lpm (mediana 61,9), FC en reposo 58 (55) y sueño corto, de día. La HRV media de 7 días (53,8 ms) sigue en tu rango (49,3–59,1): la caída es de hoy. La experimental (53, ámbar) es más permisiva; manda el rojo.
+**Qué explica la puntuación.** HRV 60 % bajo la mediana, FC nocturna 76,2 lpm (mediana 61,9), FC en reposo 58 (55) y sueño corto, de día. La HRV media de 7 días (53,8 ms) sigue en tu rango (49,3–59,1). La experimental (53, ámbar) es más permisiva; manda el rojo.
 
-**Carga reciente.** 5 días con actividad de 7 y 3 sesiones de RPE 8 o más. Lo último, el 31: WOD de tríos a RPE 7,5.
+**Carga reciente.** 187 de carga, monotonía 1,17, semejante a la semana previa (-6 %). Lo último, el 31: WOD de tríos a RPE 7,5.
 
 **Prioridades**
 1. **Sueño:** deuda de 7 noches 5,2 h. Acuéstate 30–45 min antes.
-2. **Intensidad:** 13 de 36 sesiones con RPE fueron de 8 o más. Tras un día duro, no pases de RPE 7.
-3. **Reevaluar:** mira mañana HRV y FC al despertar antes de apretar.
+2. **Intensidad:** 13 de 36 sesiones con RPE fueron de 8 o más. Tras un día así, no pases de RPE 7.
+3. **Reevaluar:** mira mañana HRV y FC al despertar.
 
 **Tu margen** (manda la decisión de cada día)
-- Vie 1: sin intensidad alta.
+- Vie 1: descanso anotado.
 - Sáb 2 y dom 3: con control (3 días duros en 7).
 - Lun 4: puedes apretar.
 - Mar 5: descanso (turno MT).
