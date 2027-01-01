@@ -1,6 +1,6 @@
 # Informe de seguimiento · 01/01/2027
 
-`GR-2027-01-01-1338-4200e6` · cita este identificador al reenviar el informe.
+`GR-2027-01-01-1352-1d4f1b` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🔴 rojo — Has amanecido bastante por debajo de tu normal.** El color solo informa.
 >
@@ -20,7 +20,7 @@
 |---|--:|---|---|
 | Recuperación oficial | 36 | rojo | oficial |
 | Híbrido Garmin + local | 20 | rojo | informativo |
-| Modelo experimental | — | pendiente | experimental (limita) |
+| Modelo experimental | 53 | ámbar | experimental (limita) |
 | Modelo de compatibilidad | 32 | rojo | compatibilidad |
 | Garmin Training Readiness | 1 | — | contexto |
 
@@ -46,10 +46,8 @@ _Las cargas y las series son sobre lo que marque la pizarra. Para una clase conc
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2027-01-01-1308-b768f9 (01/01 13:08):
-- **Decisión:** pendiente → **rojo**.
-- Híbrido: 74 → 20 (-54).
-- Nueva noche registrada: HRV — → 22 ms, sueño — → 5,90 h, FC reposo 58 → 58 lpm.
+Frente al informe GR-2027-01-01-1338-4200e6 (01/01 13:38):
+- Sin cambios en los datos.
 
 ## Actividad de hoy
 
@@ -105,16 +103,16 @@ _Volumen = kg × repeticiones de las series con carga conocida, con la aproximac
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2027-01-01-1338-4200e6`
+- **Identificador del informe:** `GR-2027-01-01-1352-1d4f1b`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2027-01-01-0830 · datos sincronizados a las 13:37 · Sync fuera de franja
-- **Antigüedad:** fin del sueño hace 25 min ✓ · última HRV hace 27 min ✓ · última FC hace 17 min ✓ · último Body Battery hace 30 min ✓
+- **Ciclo:** 2027-01-01-0830-post-sleep · datos sincronizados a las 13:51
+- **Antigüedad:** fin del sueño hace 38 min ✓ · última HRV hace 41 min ✓ · última FC hace 30 min ✓ · último Body Battery hace 43 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 18/18 (+6 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2027-01-01 13:38 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2027-01-01 13:52 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
