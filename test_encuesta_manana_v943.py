@@ -41,5 +41,20 @@ class EncuestaManana(unittest.TestCase):
         self.assertIn("al despertar", sn.MOMENTS)
 
 
+class AlcoholFueraDelInforme(unittest.TestCase):
+    """V9.82: la encuesta guarda el alcohol, pero el informe y la web no lo mencionan."""
+
+    def test_se_guarda_y_no_se_menciona(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            respuestas = {"sueno": "Mal", "cansancio": "Cansado", "agujetas": "Nada", "molestias": "Ninguna", "estres": "Normal",
+                          "animo": "Bueno", "motivacion": "Normal", "alimentacion": "Regular", "alcohol": "Más de tres"}
+            sn.record(tmp, "2027-01-01", respuestas, time="13:35", moment="sin entreno")
+            entries = sn.load(tmp)
+        self.assertEqual(sn.level(entries[0], "alcohol"), 3)
+        textos = " ".join(o["text"] for o in sn.analysis(entries, "2027-01-01")["observations"]).lower()
+        self.assertIn("alimentación de ayer", textos)  # el resto del contexto sigue saliendo
+        self.assertNotIn("alcohol", textos)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -687,3 +687,10 @@ Decisión 4 del 25/12, aplicada: el color ya no pone RPE ni volumen máximos, no
 - **Comprobado con la hoja entera:** cambian 18 registros, y solo sus kilos. En el total semanal, solo el split squat del 20/10 (1.800 → 3.600 kg).
 - **`exercise_history.json`:** las tres sesiones que la cadena ya no recalcula (20/10, 26/10 y 04/11) se corrigen a mano en este cambio. La del 04/11 sigue la interpretación apuntada ese día: repeticiones por brazo, como el 26/10.
 - Pedido por el atleta el 30/12/2026; es un arreglo, así que cabe en la decisión 2 del 25/12.
+
+## V9.82 — El alcohol, fuera del informe
+
+- Decisión del atleta (01/01/2027): la respuesta de alcohol de la encuesta se sigue guardando en `sensaciones_registro.json`, pero no sale en el informe visual, en la web ni en el análisis. Antes salía en «Contexto a tener en cuenta» (`sensations.analysis`).
+- No cambia puntuación, color, índice de bienestar ni validación: el alcohol nunca ha entrado ahí.
+- Al registrar la encuesta, no ponerlo tampoco en la nota: la nota llega a `app/panel_claude.json`.
+- En el mismo cambio, una prueba de V9.20 (`test_aviso_token_v920.py`) tenía como caducidad el 01/01/2027 y empezó a fallar ese día: ahora usa 2099. El token real no estaba afectado.
