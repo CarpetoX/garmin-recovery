@@ -1,6 +1,6 @@
 # Garmin Recovery · Cierre matinal
 
-Viernes, 1 de enero de 2027 · 12:03 · `GR-2027-01-01-1203-f1f405`
+Viernes, 1 de enero de 2027 · 12:33 · `GR-2027-01-01-1233-1a7cec`
 
 ```cards
 Decisión|Pendiente de datos|solo informa|unavailable
@@ -33,7 +33,7 @@ Carga 7 días|12 sesiones|sRPE 1875|unavailable
 | Confianza de recuperación | low |
 | Calidad fisiológica de los datos | 75/100 (usable) |
 
-La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (12:02), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (12:32), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
@@ -77,14 +77,14 @@ la FC en reposo está 3 lpm por encima.
 | Modelo de compatibilidad | 🟡 74/100 | compatibilidad |
 | Garmin Training Readiness | — | contexto |
 | Tiempo de recuperación Garmin | — | contexto |
-| Índice personal experimental | 34/100 | provisional |
+| Índice personal experimental | 35/100 | provisional |
 
 **Qué ha cambiado desde ayer**
 
 Cambios notables frente a ayer:
 
 - FC en reposo: 55 → 58 lpm (desfavorable)
-- Estrés medio: 28 → 68 (desfavorable)
+- Estrés medio: 28 → 70 (desfavorable)
 
 Son diferencias observadas, no causas.
 
@@ -127,7 +127,7 @@ No se incorporan siestas no confirmadas.
 
 | Ventana | FC diurna | FC nocturna |
 |---|---|---|
-| Hoy* | 82,4 lpm | — |
+| Hoy* | 79,9 lpm | — |
 | 3 días | 75,6 lpm | 60,6 lpm |
 | 7 días | 75,2 lpm | 59,7 lpm |
 | 28 días | 75,7 lpm | 61,4 lpm |
@@ -147,8 +147,8 @@ Cobertura histórica fusionada (días con dato de 28):
 
 ### Estrés y Body Battery
 
-- Estrés medio: 68, máximo 93.
-- Body Battery: último valor 12/100, medido a las 03:51 (hace 8 h 12 min: no es una medición nueva).
+- Estrés medio: 70, máximo 93.
+- Body Battery: último valor 20/100, medido a las 12:06.
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 25,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -336,7 +336,7 @@ No se atribuyen desgloses no confirmados ni se comparan récords no equivalentes
 ## 7. Balance y orientación
 
 Turno: hoy libre, mañana libre.
-- Señales adversas: Body Battery bajo (12/100).
+- Señales adversas: Body Battery bajo (20/100).
 
 ### Recomendaciones
 
@@ -427,4 +427,4 @@ Datos insuficientes para evaluar la recuperación de hoy: la decisión es **⚪ 
 
 ---
 
-Traza: cierre matinal · ciclo 2027-01-01-0830 · generado 01/01/2027 12:03 Europe/Madrid · certificado READY · sync_run_id 53107580657.
+Traza: cierre matinal · ciclo 2027-01-01-0830 · generado 01/01/2027 12:33 Europe/Madrid · certificado READY · sync_run_id 53107580657.

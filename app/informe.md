@@ -1,8 +1,6 @@
-# Informe matutino · 01/01/2027
+# Informe de seguimiento · 01/01/2027
 
-`GR-2027-01-01-1203-f1f405` · cita este identificador al reenviar el informe.
-
-> ⚠️ Certificado con avisos: mediciones no recientes: heart_rate_live, body_battery_live.
+`GR-2027-01-01-1233-1a7cec` · cita este identificador al reenviar el informe.
 
 > **Hoy: ⚪ pendiente — Pendiente de datos.** El color solo informa.
 >
@@ -48,32 +46,28 @@ _Las cargas y las series son sobre lo que marque la pizarra. Para una clase conc
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2027-01-01-1128-de7de0 (01/01 11:28):
+Frente al informe GR-2027-01-01-1203-f1f405 (01/01 12:03):
 - Sin cambios en los datos.
 
-## Qué ha cambiado respecto a tu línea base
+## Actividad de hoy
 
-- **FC:** reposo 58 lpm (+3 vs. mediana 55); nocturna — lpm (—).
-- **Estrés Garmin ayer:** 28 de media (tu mediana 32).
+_Sin sesiones registradas._
 
-**Señales coincidentes:** 2 de 3 señales en contra (FC en reposo y nocturna, Carga de entrenamiento); a favor: Estrés del día anterior (Garmin). Sin datos: Variabilidad cardiaca (HRV), Sueño, Sensaciones (Intervals).
+**Carga 7 días:** 187 en 12 sesiones (-6 % vs. semana previa) · sRPE 1.875 · monotonía 1,17.
 
-## Incertidumbre
+## Gráficas
 
-- Confianza de los datos: **baja** (faltan datos de hoy: hrv_ms, sleep_hours; sueño de hoy sin confirmar)
-- Confianza de la recomendación: **baja** (sin evaluación completa hoy)
+![RPE más alto de cada día](charts/rpe.svg)
 
-## Tu día
+![Carga](charts/load.svg)
 
-- Faltan datos de hoy: se actualizará al sincronizar el sueño. El color solo informa: entrena según la pizarra y cómo te notes. Si algo duele, para o adapta ese movimiento.
+![Sesiones](charts/sessions.svg)
 
-## Tendencias
-
-![Disponibilidad](charts/readiness.svg)
+_Barras: RPE de la sesión más dura de cada día, por tipo. Franja superior: color de ese día (solo informa)._
 
 ## Recuperación: tendencias de 28 días
 
-<details open><summary>HRV, FC y sueño</summary>
+<details><summary>HRV, FC y sueño</summary>
 
 ![HRV](charts/hrv.svg)
 
@@ -113,16 +107,16 @@ _Volumen = kg × repeticiones de las series con carga conocida, con la aproximac
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2027-01-01-1203-f1f405`
+- **Identificador del informe:** `GR-2027-01-01-1233-1a7cec`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2027-01-01-0830 · datos sincronizados a las 12:02 · Sync fuera de franja
-- **Antigüedad:** fin del sueño sin marca ! · última HRV sin marca ! · última FC hace 8,2 h ! · último Body Battery hace 8,2 h !
+- **Ciclo:** 2027-01-01-0830 · datos sincronizados a las 12:32 · Sync fuera de franja
+- **Antigüedad:** fin del sueño sin marca ! · última HRV sin marca ! · última FC hace 5 min ✓ · último Body Battery hace 27 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 18/18 (+6 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
-- **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
+- **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2027-01-01 12:03 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2027-01-01 12:33 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
