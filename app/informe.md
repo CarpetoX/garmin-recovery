@@ -1,6 +1,6 @@
 # Informe de seguimiento · 01/01/2027
 
-`GR-2027-01-01-1233-1a7cec` · cita este identificador al reenviar el informe.
+`GR-2027-01-01-1308-b768f9` · cita este identificador al reenviar el informe.
 
 > **Hoy: ⚪ pendiente — Pendiente de datos.** El color solo informa.
 >
@@ -46,7 +46,7 @@ _Las cargas y las series son sobre lo que marque la pizarra. Para una clase conc
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2027-01-01-1203-f1f405 (01/01 12:03):
+Frente al informe GR-2027-01-01-1233-1a7cec (01/01 12:33):
 - Sin cambios en los datos.
 
 ## Actividad de hoy
@@ -107,16 +107,16 @@ _Volumen = kg × repeticiones de las series con carga conocida, con la aproximac
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2027-01-01-1233-1a7cec`
+- **Identificador del informe:** `GR-2027-01-01-1308-b768f9`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2027-01-01-0830 · datos sincronizados a las 12:32 · Sync fuera de franja
-- **Antigüedad:** fin del sueño sin marca ! · última HRV sin marca ! · última FC hace 5 min ✓ · último Body Battery hace 27 min ✓
+- **Ciclo:** 2027-01-01-0830 · datos sincronizados a las 13:07 · Sync fuera de franja
+- **Antigüedad:** fin del sueño sin marca ! · última HRV sin marca ! · última FC hace 40 min ✓ · último Body Battery hace 62 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 18/18 (+6 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2027-01-01 12:33 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2027-01-01 13:08 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._

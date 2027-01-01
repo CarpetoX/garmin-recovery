@@ -1,6 +1,6 @@
 # Garmin Recovery · Cierre matinal
 
-Viernes, 1 de enero de 2027 · 12:33 · `GR-2027-01-01-1233-1a7cec`
+Viernes, 1 de enero de 2027 · 13:08 · `GR-2027-01-01-1308-b768f9`
 
 ```cards
 Decisión|Pendiente de datos|solo informa|unavailable
@@ -33,7 +33,7 @@ Carga 7 días|12 sesiones|sRPE 1875|unavailable
 | Confianza de recuperación | low |
 | Calidad fisiológica de los datos | 75/100 (usable) |
 
-La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (12:32), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
+La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (13:07), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
 
 ### Fuentes de datos
 
@@ -427,4 +427,4 @@ Datos insuficientes para evaluar la recuperación de hoy: la decisión es **⚪ 
 
 ---
 
-Traza: cierre matinal · ciclo 2027-01-01-0830 · generado 01/01/2027 12:33 Europe/Madrid · certificado READY · sync_run_id 53107580657.
+Traza: cierre matinal · ciclo 2027-01-01-0830 · generado 01/01/2027 13:08 Europe/Madrid · certificado READY · sync_run_id 53107580657.
