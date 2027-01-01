@@ -56,7 +56,7 @@ class Record(unittest.TestCase):
         def api(*a, **k):
             raise OSError("red")
         out = tw.main({"GARMIN_TOKENS_B64": b64(OLD), "GARMIN_SECRET_WRITER": "w", "GITHUB_REPOSITORY": "o/r"},
-                      tokens, api=api, header=lambda *a: "2027-01-01 00:00:00 UTC", status_path=status)
+                      tokens, api=api, header=lambda *a: "2099-01-01 00:00:00 UTC", status_path=status)
         self.assertEqual(out["token_writeback"], "error")
         saved = json.loads(status.read_text(encoding="utf-8"))
         self.assertEqual(saved["status"], "success")

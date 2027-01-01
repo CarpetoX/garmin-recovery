@@ -388,7 +388,8 @@ def analysis(entries: list[dict], today: str, trend: list[dict] | None = None, z
             elif ls >= 2 and sc >= 80:
                 obs.append({"level": "info", "text": f"Sientes que dormiste mal, aunque Garmin puntúa el sueño en {sc:g}."})
         ctx = {k: level(e, k) for k, *_ in CONTEXT}
-        flags = [n.lower() for k, n, *_ in CONTEXT if k != "rendimiento" and (ctx.get(k) or 0) >= 2]
+        # V9.82: el alcohol se guarda, pero el atleta no quiere que salga en el informe ni en la web.
+        flags = [n.lower() for k, n, *_ in CONTEXT if k not in ("rendimiento", "alcohol") and (ctx.get(k) or 0) >= 2]
         if flags:
             obs.append({"level": "info", "text": "Contexto a tener en cuenta: " + ", ".join(flags) + " por debajo de lo habitual."})
         if (ctx.get("rendimiento") or 0) >= 2 and zone == "green":
