@@ -1,6 +1,6 @@
 # Informe matutino · 01/01/2027
 
-`GR-2027-01-01-0908-4b9593` · cita este identificador al reenviar el informe.
+`GR-2027-01-01-0943-72f1fc` · cita este identificador al reenviar el informe.
 
 > ⚠️ Certificado con avisos: mediciones no recientes: heart_rate_live, body_battery_live.
 
@@ -48,7 +48,7 @@ _Las cargas y las series son sobre lo que marque la pizarra. Para una clase conc
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2027-01-01-0835-3dd816 (01/01 08:35):
+Frente al informe GR-2027-01-01-0908-4b9593 (01/01 09:08):
 - Sin cambios en los datos.
 
 ## Qué ha cambiado respecto a tu línea base
@@ -113,16 +113,16 @@ _Volumen = kg × repeticiones de las series con carga conocida, con la aproximac
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2027-01-01-0908-4b9593`
+- **Identificador del informe:** `GR-2027-01-01-0943-72f1fc`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2027-01-01-0830 · datos sincronizados a las 09:07 · Sync fuera de franja
-- **Antigüedad:** fin del sueño sin marca ! · última HRV sin marca ! · última FC hace 5,2 h ! · último Body Battery hace 5,3 h !
+- **Ciclo:** 2027-01-01-0830 · datos sincronizados a las 09:42 · Sync fuera de franja
+- **Antigüedad:** fin del sueño sin marca ! · última HRV sin marca ! · última FC hace 5,8 h ! · último Body Battery hace 5,9 h !
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 18/18 (+6 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2027-01-01 09:08 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2027-01-01 09:43 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
