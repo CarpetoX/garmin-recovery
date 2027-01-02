@@ -1,10 +1,10 @@
 # Informe matutino · 02/01/2027
 
-`GR-2027-01-02-1008-0f8677` · cita este identificador al reenviar el informe.
+`GR-2027-01-02-1208-3b2931` · cita este identificador al reenviar el informe.
 
 > **Hoy: 🟢 verde — Has amanecido en tu normal.** El color solo informa.
 >
-> **Por qué:** lo marcan Recuperación oficial (88) y Modelo experimental (74); señales: Estrés Garmin ayer 56 de media (tu mediana 32) · Forma -23 % (optimo).
+> **Por qué:** lo marcan Recuperación oficial (88) y Modelo experimental (72); señales: Estrés Garmin ayer 56 de media (tu mediana 32) · Forma -45 % (riesgo_alto).
 >
 > **Qué hacer:** El color solo informa: entrena según la pizarra y cómo te notes. Si algo duele, para o adapta ese movimiento.
 
@@ -20,7 +20,7 @@
 |---|--:|---|---|
 | Recuperación oficial | 88 | verde | oficial |
 | Híbrido Garmin + local | 49 | rojo | informativo |
-| Modelo experimental | 74 | verde | experimental (limita) |
+| Modelo experimental | 72 | verde | experimental (limita) |
 | Modelo de compatibilidad | 100 | verde | compatibilidad |
 | Garmin Training Readiness | 17 | — | contexto |
 
@@ -46,8 +46,9 @@ _Las cargas y las series son sobre lo que marque la pizarra. Para una clase conc
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2027-01-02-0943-2623df (02/01 09:43):
-- **Decisión:** pendiente → **verde**.
+Frente al informe GR-2027-01-02-1008-0f8677 (02/01 10:08):
+- v3: 74 → 72 (-2).
+- Sesiones nuevas desde entonces: **1** (carga +30).
 
 ## Qué ha cambiado respecto a tu línea base
 
@@ -84,6 +85,10 @@ Frente al informe GR-2027-01-02-0943-2623df (02/01 09:43):
 
 </details>
 
+## Acciones pendientes
+
+- Añade el RPE de la actividad **i231281724** (2/1 10:40, Sin detalle, 84 min, carga 30) en la pestaña `RPE` de tu hoja, con ese ID exacto. Si fue un calentamiento registrado aparte, anótalo así. No se estima.
+
 ## Fuerza (últimos 28 días)
 
 <details><summary>Tabla y progresión</summary>
@@ -110,16 +115,16 @@ _Volumen = kg × repeticiones de las series con carga conocida, con la aproximac
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2027-01-02-1008-0f8677`
+- **Identificador del informe:** `GR-2027-01-02-1208-3b2931`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2027-01-02-0830-post-sleep · datos sincronizados a las 10:07
-- **Antigüedad:** fin del sueño hace 32 min ✓ · última HRV hace 32 min ✓ · última FC hace 23 min ✓ · último Body Battery hace 1,6 h ✓
-- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 17/17 (+6 sin RPE por diseño: calentamiento/técnica)
+- **Ciclo:** 2027-01-02-0830-post-sleep · datos sincronizados a las 12:07 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 2,5 h ✓ · última HRV hace 2,5 h ✓ · última FC hace 5 min ✓ · último Body Battery hace 9 min ✓
+- **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 17/18 (+6 sin RPE por diseño: calentamiento/técnica) (sin RPE: 2/1 10:40)
 - **Ejecución:** 0 franja(s) de Sync perdidas
 - **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2027-01-02 10:08 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2027-01-02 12:08 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
