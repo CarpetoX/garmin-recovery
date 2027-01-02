@@ -1,6 +1,6 @@
 # Resumen semanal · 27/12–02/01
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2027-01-02-1208-3b2931`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2027-01-02-1650-f5f952`)._
 
 ## En una frase
 
@@ -28,9 +28,9 @@ _Barras: RPE de la sesión más dura de cada día; la franja superior es el colo
 | Sesiones | 13 | 11 |
 | Minutos | 466 | 307 |
 | Carga (Intervals) | 217 | 176 |
-| sRPE (RPE × min) | 1875 | 1363 |
+| sRPE (RPE × min) | 2464 | 1363 |
 
-Monotonía 1,17 · strain 2203 · ACWR 0,97 · RPE registrado en 9/13 sesiones.
+Monotonía 1,59 · strain 3920 · ACWR 1,18 · RPE registrado en 10/13 sesiones.
 
 ## Recuperación
 
@@ -57,12 +57,17 @@ HRV de 7 días hoy: 54,1 ms (rango normal 49,3–59,1 ms). Turnos: TN.
 | 30/12 | squat snatch | 85,0 kg | 85 × 1 | 85,0 kg | 3/3 |
 | 30/12 | remo con mancuerna | 32,5 kg | — | — | 4/4 |
 | 30/12 | goblet reverse lunge | 40,0 kg | — | — | 4/4 |
+| 02/01 | sentadilla trasera | 170,0 kg | 170 × 2 | 181,3 kg | 12/12 |
+| 02/01 | sentadilla péndulo | 80,0 kg | — | — | 4/4 |
+| 02/01 | extensión de cuádriceps sentado unilateral | 40,0 kg | — | — | 3/3 |
+| 02/01 | curl femoral tumbado | 74,0 kg | — | — | 4/4 |
+| 02/01 | curl femoral de pie unilateral | 40,0 kg | — | — | 3/3 |
 
 _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es igual o mayor. Solo es comparable con el mismo ejercicio e implemento._
 
 ## Puntualidad de los informes
 
-**19 de 19** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
+**20 de 20** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
 
 | Fecha | Franja | Sync | Informe listo | Margen |
 |---|---|--:|--:|--:|
@@ -85,11 +90,12 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 | 01/01 | 16:45 | 16:49 | 16:50 | 19 min ✓ |
 | 01/01 | 22:45 | 22:49 | 22:50 | 19 min ✓ |
 | 02/01 | 08:30 | 08:34 | 08:35 | 29 min ✓ |
+| 02/01 | 16:45 | 16:49 | 16:50 | 19 min ✓ |
 
 ## Calidad de los datos
 
 - Noches con HRV: 7/7 · con sueño: 7/7.
-- Sesiones con RPE: 9/13.
+- Sesiones con RPE: 10/13.
 
 ## Validación de modelos
 
