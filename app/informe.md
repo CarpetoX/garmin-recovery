@@ -1,12 +1,10 @@
 # Informe matutino · 02/01/2027
 
-`GR-2027-01-02-0908-cd25c7` · cita este identificador al reenviar el informe.
-
-> ⚠️ Certificado con avisos: mediciones no recientes: heart_rate_live, body_battery_live.
+`GR-2027-01-02-0943-2623df` · cita este identificador al reenviar el informe.
 
 > **Hoy: ⚪ pendiente — Pendiente de datos.** El color solo informa.
 >
-> **Por qué:** faltan datos de hoy (hrv_ms, sleep_hours).
+> **Por qué:** faltan datos de hoy.
 >
 > **Qué hacer:** Faltan datos de hoy: se actualizará al sincronizar el sueño. El color solo informa: entrena según la pizarra y cómo te notes. Si algo duele, para o adapta ese movimiento.
 
@@ -14,17 +12,17 @@
 
 | HRV | FC reposo | Sueño | Garmin Readiness |
 |--:|--:|--:|--:|
-| — ms | 55 lpm | — h | —/100 |
+| 73 ms | 50 lpm | 10,22 h | 17/100 |
 
 <details><summary>Cómo se decide (modelos)</summary>
 
 | Modelo | Puntuación | Zona | Papel |
 |---|--:|---|---|
-| Recuperación oficial | — | pendiente | oficial |
-| Híbrido Garmin + local | 74 | ámbar | informativo |
+| Recuperación oficial | 88 | verde | oficial |
+| Híbrido Garmin + local | 49 | rojo | informativo |
 | Modelo experimental | — | pendiente | experimental (limita) |
-| Modelo de compatibilidad | 74 | ámbar | compatibilidad |
-| Garmin Training Readiness | — | — | contexto |
+| Modelo de compatibilidad | 100 | verde | compatibilidad |
+| Garmin Training Readiness | 17 | — | contexto |
 
 _Las puntuaciones no son equivalentes entre sí. Zona operativa = la más conservadora entre el modelo oficial y el experimental. El híbrido (Garmin + local) es solo informativo desde V9.59. Si tu HRV de 7 días está bajo tu rango o tu FC en reposo alta, sale un aviso sin cambiar la zona. Si algún modelo está pendiente, sin datos o es de otro día, queda pendiente. Un rojo de otro día sigue limitando hasta que llegue el dato de hoy._
 
@@ -48,20 +46,24 @@ _Las cargas y las series son sobre lo que marque la pizarra. Para una clase conc
 
 ## Qué ha cambiado desde el informe anterior
 
-Frente al informe GR-2027-01-02-0835-0a16ae (02/01 08:35):
-- Sin cambios en los datos.
+Frente al informe GR-2027-01-02-0908-cd25c7 (02/01 09:08):
+- Híbrido: 74 → 49 (-25).
+- Nueva noche registrada: HRV — → 73 ms, sueño — → 10,22 h, FC reposo 55 → 50 lpm.
 
 ## Qué ha cambiado respecto a tu línea base
 
-- **FC:** reposo 55 lpm (0 vs. mediana 55); nocturna — lpm (—).
+- **HRV:** 73 ms esta noche (+35 % vs. base 54 ms); media de 7 días 54,1 ms, dentro de tu rango normal (49–59 ms).
+- **FC:** reposo 50 lpm (-5 vs. mediana 55); nocturna 55,5 lpm (-6,3).
+- **Sueño:** 10,22 h, puntuación 90; deuda 1,6 h en 3 noches frente a 7,5 h de necesidad.
 - **Estrés Garmin ayer:** 56 de media (tu mediana 32).
 
-**Señales coincidentes:** 2 de 3 señales en contra (Estrés del día anterior (Garmin), Carga de entrenamiento). Sin datos: Variabilidad cardiaca (HRV), Sueño, Sensaciones (Intervals).
+**Señales coincidentes:** 2 de 5 señales en contra (Estrés del día anterior (Garmin), Carga de entrenamiento); a favor: Variabilidad cardiaca (HRV), FC en reposo y nocturna. Sin datos: Sensaciones (Intervals).
 
 ## Incertidumbre
 
-- Confianza de los datos: **baja** (faltan datos de hoy: hrv_ms, sleep_hours; sueño de hoy sin confirmar)
+- Confianza de los datos: **baja** (sueño de hoy sin confirmar)
 - Confianza de la recomendación: **baja** (sin evaluación completa hoy)
+- El híbrido (Garmin + local) marca rojo; es solo informativo y no cambia la zona.
 
 ## Tu día
 
@@ -82,10 +84,6 @@ Frente al informe GR-2027-01-02-0835-0a16ae (02/01 08:35):
 ![Sueño](charts/sleep.svg)
 
 </details>
-
-## Acciones pendientes
-
-- Falta la encuesta de sensaciones de hoy: respóndela en el chat.
 
 ## Fuerza (últimos 28 días)
 
@@ -113,16 +111,16 @@ _Volumen = kg × repeticiones de las series con carga conocida, con la aproximac
 
 ## Certificado
 
-- **Identificador del informe:** `GR-2027-01-02-0908-cd25c7`
+- **Identificador del informe:** `GR-2027-01-02-0943-2623df`
 
 <details><summary>Detalle del certificado</summary>
 
-- **Ciclo:** 2027-01-02-0830 · datos sincronizados a las 09:07 · Sync fuera de franja
-- **Antigüedad:** fin del sueño sin marca ! · última HRV sin marca ! · última FC hace 6,0 h ! · último Body Battery hace 6,0 h !
+- **Ciclo:** 2027-01-02-0830 · datos sincronizados a las 09:42 · Sync fuera de franja
+- **Antigüedad:** fin del sueño hace 7 min ✓ · última HRV hace 7 min ✓ · última FC hace 9 min ✓ · último Body Battery hace 70 min ✓
 - **Integridad:** coherencia experimental/oficial ✓ · sesiones con RPE 17/17 (+6 sin RPE por diseño: calentamiento/técnica)
 - **Ejecución:** 0 franja(s) de Sync perdidas
-- **Estado:** con avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
+- **Estado:** sin avisos · fuentes con huella SHA-256: 17 · entrega: no verificable desde los datos
 
 </details>
 
-_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2027-01-02 09:08 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
+_Herramienta de entrenamiento basada en tendencias personales; no es un diagnóstico médico. Generado 2027-01-02 09:43 · app 6.1.0 · modelo readiness-v3.2. Fuente única: `app/readiness_v3.json`._
