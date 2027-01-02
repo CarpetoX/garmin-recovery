@@ -1,11 +1,11 @@
 # Resumen semanal · 27/12–02/01
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2027-01-02-0943-2623df`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2027-01-02-1008-0f8677`)._
 
 ## En una frase
 
 - 12 sesiones (+1); HRV de 7 días dentro de tu rango normal; 2 de 7 noches con datos por debajo de 7,5 h de sueño.
-- Decisión registrada en 7/7 días: verde 4 · ámbar 1 · rojo 1 · pendiente 1.
+- Decisión registrada en 7/7 días: verde 5 · ámbar 1 · rojo 1.
 
 ## Gráficas de la semana
 

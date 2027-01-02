@@ -1,9 +1,9 @@
 # Garmin Recovery · Cierre matinal
 
-Sábado, 2 de enero de 2027 · 09:43 · `GR-2027-01-02-0943-2623df`
+Sábado, 2 de enero de 2027 · 10:08 · `GR-2027-01-02-1008-0f8677`
 
 ```cards
-Decisión|Pendiente de datos|solo informa|unavailable
+Decisión|Has amanecido en tu normal|solo informa|green
 Recuperación oficial|88/100|confianza high|green
 HRV|73 ms|+33 % vs mediana|green
 Sueño|10 h 13 min|puntuación 90|unavailable
@@ -13,28 +13,28 @@ Carga 7 días|12 sesiones|sRPE 1875|unavailable
 
 ## Resumen ejecutivo
 
-- 🟢 **Certificación:** ciclo 2027-01-02-0830 validado; 4 de 4 procesos finalizados correctamente.
-- ⚪ **Recuperación:** 88/100 (oficial, confianza high). Híbrido: 49/100. **Pendiente de datos** (el color solo informa).
+- 🟢 **Certificación:** ciclo 2027-01-02-0830-post-sleep validado; 4 de 4 procesos finalizados correctamente.
+- 🟢 **Recuperación:** 88/100 (oficial, confianza high). Híbrido: 49/100. **Has amanecido en tu normal** (el color solo informa).
 - 🌙 **Sueño:** 10 h 13 min, puntuación 90/100.
 - ❤️ **Principal alerta:** HRV 73 ms, 32,7 % por encima de tu mediana de 28 días.
-- 🏋️ **Qué hacer:** Faltan datos de hoy: se actualizará al sincronizar el sueño. El color solo informa: entrena según la pizarra y cómo te notes. Si algo duele, para o adapta ese movimiento.
+- 🏋️ **Qué hacer:** El color solo informa: entrena según la pizarra y cómo te notes. Si algo duele, para o adapta ese movimiento.
 
 ## 1. Certificación y calidad
 
 | Comprobación | Resultado |
 |---|---|
-| Ciclo | 2027-01-02-0830 |
+| Ciclo | 2027-01-02-0830-post-sleep |
 | Estado del certificado | READY |
 | Sync | Correcto |
 | Heart Rate | Correcto |
 | Advanced Analytics | Correcto |
 | CrossFit Insights | Correcto (publicando en este mismo ciclo) |
-| Certificado generado | 08:35:32 |
+| Certificado generado | 10:08:37 |
 | Instantánea inmutable (SHA-256) | Disponible |
 | Confianza de recuperación | high |
 | Calidad fisiológica de los datos | 100/100 (good) |
 
-La calidad describe los datos disponibles, no el software. Incluye datos de un Sync posterior al ciclo (09:42), sin certificado de franja propio: sesiones, FC diurna y Body Battery pueden ser más recientes que el certificado.
+La calidad describe los datos disponibles, no el software. No se han incorporado mediciones posteriores al ciclo.
 
 ### Fuentes de datos
 
@@ -56,7 +56,7 @@ _Un retraso de un día es normal a primera hora; se avisa por GitHub si Interval
 |---|---|---|---|
 | HRV | 73 ms | 55 ms | 28 |
 | FC en reposo | 50 lpm | 55 lpm | 28 |
-| FC nocturna | 55,5 lpm | 61,9 lpm | 28 |
+| FC nocturna | 55,6 lpm | 61,9 lpm | 28 |
 | Duración del sueño | 10 h 13 min | 7 h 19 min | 28 |
 | Puntuación de sueño | 90 | 80 | 28 |
 
@@ -74,7 +74,7 @@ La HRV está 33 % por encima de su mediana; la FC en reposo está 5 lpm por deba
 |---|---|---|
 | Recuperación oficial | 🟢 88/100 | oficial |
 | Híbrido Garmin + local | 🔴 49/100 | informativo |
-| Modelo experimental | — | experimental (limita) |
+| Modelo experimental | 🟢 74/100 | experimental (limita) |
 | Modelo de compatibilidad | 🟢 100/100 | compatibilidad |
 | Garmin Training Readiness | ⚪ 17/100 | contexto |
 | Tiempo de recuperación Garmin | 50,3 h | contexto |
@@ -88,7 +88,7 @@ Modelo experimental: 78 → 74 (green → green). Cambios notables frente a tu �
 
 - HRV: 67 → 73 ms (favorable)
 - FC en reposo: 55 → 50 lpm (favorable)
-- FC nocturna: 59,3 → 55,5 lpm (favorable)
+- FC nocturna: 59,3 → 55,6 lpm (favorable)
 - Sueño: 8,4 → 10,2 h (favorable)
 - Estrés medio: 28 → 9 (favorable)
 
@@ -133,9 +133,9 @@ No se incorporan siestas no confirmadas.
 
 | Ventana | FC diurna | FC nocturna |
 |---|---|---|
-| Hoy* | — | 55,5 lpm |
-| 3 días | 76,3 lpm | 62,0 lpm |
-| 7 días | 76,6 lpm | 61,0 lpm |
+| Hoy* | 69,8 lpm | 55,6 lpm |
+| 3 días | 76,3 lpm | 62,1 lpm |
+| 7 días | 76,6 lpm | 61,1 lpm |
 | 28 días | 75,7 lpm | 61,5 lpm |
 
 \* La FC diurna de hoy es de un día parcial: no es FC en reposo.
@@ -153,8 +153,8 @@ Cobertura histórica fusionada (días con dato de 28):
 
 ### Estrés y Body Battery
 
-- Estrés medio: 9, máximo 36.
-- Body Battery: último valor 100/100, medido a las 08:33.
+- Estrés medio: 9, máximo 45.
+- Body Battery: último valor 100/100, medido a las 08:33 (hace 1 h 36 min: no es una medición nueva).
 - Recuperación de FC a 1 min tras el ejercicio: 7 observaciones recientes, mediana 25,0 lpm.
 
 **Diario de correlaciones (HRV del día siguiente)**
@@ -346,7 +346,7 @@ Turno: hoy libre, mañana libre.
 
 ### Recomendaciones
 
-1. **Pendiente de datos** — Faltan datos de hoy: se actualizará al sincronizar el sueño. El color solo informa: entrena según la pizarra y cómo te notes. Si algo duele, para o adapta ese movimiento.
+1. **Has amanecido en tu normal** — El color solo informa: entrena según la pizarra y cómo te notes. Si algo duele, para o adapta ese movimiento.
 2. Adapta la pizarra parte por parte con «Cómo adaptar la pizarra» del informe del ciclo (`app/informe.md`).
 
 ## 8. Análisis de mejora física y recuperación
@@ -418,7 +418,7 @@ La previsión falla 13,1 puntos de media; tu media fallaría 17,1 y «mañana co
 
 ### Reglas para los próximos 7 días
 
-1. **Hoy:** Pendiente de datos. El color solo informa; si algo duele, para.
+1. **Hoy:** Has amanecido en tu normal. El color solo informa; si algo duele, para.
 2. **Días duros seguidos:** si ayer fue a RPE ≥ 8, hoy controla la carga y el ritmo, venga lo que venga en la pizarra.
 3. **Sueño:** suma 30–45 min cada noche en lugar de una sola noche larga; antes de un turno de noche, siesta corta.
 4. **Registro:** el mismo día, el RPE de cada sesión, la encuesta de sensaciones y si algo te ha dolido en el entreno.
@@ -428,8 +428,8 @@ _Los puntos 2 y 3 son criterios generales de entrenamiento y descanso, no una pr
 
 ## Conclusión
 
-Datos insuficientes para evaluar la recuperación de hoy: la decisión es **⚪ Pendiente de datos**. No es un diagnóstico médico. Que el informe esté publicado no prueba que se haya leído una notificación.
+Datos suficientes para evaluar la recuperación de hoy: la decisión es **🟢 Has amanecido en tu normal**. No es un diagnóstico médico. Que el informe esté publicado no prueba que se haya leído una notificación.
 
 ---
 
-Traza: cierre matinal · ciclo 2027-01-02-0830 · generado 02/01/2027 09:43 Europe/Madrid · certificado READY · sync_run_id 53266844403.
+Traza: cierre matinal · ciclo 2027-01-02-0830-post-sleep · generado 02/01/2027 10:08 Europe/Madrid · certificado READY · sync_run_id 53276217591.
