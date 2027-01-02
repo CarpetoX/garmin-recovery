@@ -1,11 +1,11 @@
-# Resumen semanal · 26/12–01/01
+# Resumen semanal · 27/12–02/01
 
-_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2027-01-01-2250-77cd69`)._
+_Semana móvil que termina hoy, comparada con los 7 días anteriores. Fuente: `app/readiness_v3.json` (informe `GR-2027-01-02-0835-0a16ae`)._
 
 ## En una frase
 
-- 12 sesiones (+0); HRV de 7 días dentro de tu rango normal; 2 de 7 noches con datos por debajo de 7,5 h de sueño.
-- Decisión registrada en 7/7 días: verde 5 · ámbar 1 · rojo 1.
+- 12 sesiones (+1); 2 de 6 noches con datos por debajo de 7,5 h de sueño.
+- Decisión registrada en 7/7 días: verde 4 · ámbar 1 · rojo 1 · pendiente 1.
 
 ## Gráficas de la semana
 
@@ -25,22 +25,20 @@ _Barras: RPE de la sesión más dura de cada día; la franja superior es el colo
 
 | | Esta semana | Semana previa |
 |---|--:|--:|
-| Sesiones | 12 | 12 |
-| Minutos | 382 | 377 |
-| Carga (Intervals) | 187 | 199 |
-| sRPE (RPE × min) | 1875 | 1716 |
+| Sesiones | 12 | 11 |
+| Minutos | 382 | 307 |
+| Carga (Intervals) | 187 | 176 |
+| sRPE (RPE × min) | 1875 | 1363 |
 
-Monotonía 1,17 · strain 2203 · ACWR 0,89 · RPE registrado en 9/12 sesiones.
+Monotonía 1,17 · strain 2203 · ACWR 0,97 · RPE registrado en 9/12 sesiones.
 
 ## Recuperación
 
 | | Esta semana | Semana previa |
 |---|--:|--:|
-| HRV media | 57,0 ms | 59,3 ms |
-| FC en reposo media | 54,9 lpm | 55,1 lpm |
-| Sueño medio | 7,30 h | 6,93 h |
-
-HRV de 7 días hoy: 53,8 ms (rango normal 49,3–59,1 ms). Turnos: MT, TN.
+| HRV media | 54,8 ms | 62,7 ms |
+| FC en reposo media | 55,3 lpm | 54,4 lpm |
+| Sueño medio | 7,26 h | 6,58 h |
 
 ## Fuerza de la semana
 
@@ -62,13 +60,10 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 
 ## Puntualidad de los informes
 
-**21 de 21** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
+**19 de 19** franjas con el informe listo antes de que ChatGPT lo lea (09:05, 17:10 y 23:10).
 
 | Fecha | Franja | Sync | Informe listo | Margen |
 |---|---|--:|--:|--:|
-| 26/12 | 08:30 | 08:34 | 08:35 | 29 min ✓ |
-| 26/12 | 16:45 | 16:49 | 16:50 | 20 min ✓ |
-| 26/12 | 22:45 | 22:49 | 22:50 | 19 min ✓ |
 | 27/12 | 08:30 | 08:34 | 08:35 | 29 min ✓ |
 | 27/12 | 16:45 | 16:49 | 16:50 | 20 min ✓ |
 | 27/12 | 22:45 | 22:49 | 22:50 | 20 min ✓ |
@@ -87,10 +82,11 @@ _1RM mín. = Epley con la mejor serie (hasta 10 repeticiones): tu 1RM real es ig
 | 01/01 | 08:30 | 08:34 | 08:35 | 29 min ✓ |
 | 01/01 | 16:45 | 16:49 | 16:50 | 19 min ✓ |
 | 01/01 | 22:45 | 22:49 | 22:50 | 19 min ✓ |
+| 02/01 | 08:30 | 08:34 | 08:35 | 29 min ✓ |
 
 ## Calidad de los datos
 
-- Noches con HRV: 7/7 · con sueño: 7/7.
+- Noches con HRV: 6/7 · con sueño: 6/7.
 - Sesiones con RPE: 9/12.
 
 ## Validación de modelos
